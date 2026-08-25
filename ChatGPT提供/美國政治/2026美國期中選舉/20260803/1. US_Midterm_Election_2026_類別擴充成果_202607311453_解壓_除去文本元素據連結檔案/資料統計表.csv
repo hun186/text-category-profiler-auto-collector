@@ -1,0 +1,15 @@
+﻿語言,底層細緻類別,A類底層直接樣本數,B1單篇直接來源候選數,A類上層補充樣本數,B2搜尋結果集合數,A+B1單篇直接來源總數,A類占100份理想正式配額比例,A類占A+B1單篇來源比例,A+B1是否達到100,A+B1單篇來源缺額,正式A類缺額,成功取得正文數,正文總字數,因分類不符剔除數,降至上層類別數,重複或近似重複來源剔除數,失敗或受限來源數,不足原因
+中文,US Midterm Election 2026-Races By Office-House Elections,4,0,0,2,4,4%,100.0%,否,96,96,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+English,US Midterm Election 2026-Races By Office-House Elections,4,1,0,2,5,4%,80.0%,否,95,96,0,0,0,0,0,1,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+中文,US Midterm Election 2026-Races By Office-Senate Elections,4,0,0,2,4,4%,100.0%,否,96,96,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+English,US Midterm Election 2026-Races By Office-Senate Elections,4,0,0,2,4,4%,100.0%,否,96,96,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+中文,US Midterm Election 2026-Races By Office-Gubernatorial Elections,4,1,0,2,5,4%,80.0%,否,95,96,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+English,US Midterm Election 2026-Races By Office-Gubernatorial Elections,4,1,0,2,5,4%,80.0%,否,95,96,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+中文,US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection,4,0,0,2,4,4%,100.0%,否,96,96,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+English,US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection,4,0,0,2,4,4%,100.0%,否,96,96,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+中文,US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising,3,0,0,2,3,3%,100.0%,否,97,97,0,0,0,0,2,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+English,US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising,4,0,0,2,4,4%,100.0%,否,96,96,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+中文,US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity,3,0,2,2,3,3%,100.0%,否,97,97,0,0,0,2,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+English,US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity,4,0,0,2,4,4%,100.0%,否,96,96,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+中文,US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control,4,0,0,2,4,4%,100.0%,否,96,96,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。
+English,US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control,3,0,0,2,3,3%,100.0%,否,97,97,0,0,0,0,0,0,本次交付採內容精度優先的種子資料包；未以低品質或重複來源填滿配額，後續應優先展開 B2、取得更多直接來源並完成 B1/A 核驗。

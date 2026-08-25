@@ -1,0 +1,12 @@
+﻿#母類別,子類別,日期,關係,備註
+TW Stock Market,TW Technology Stocks,202607281126,contains,新增必要中間節點；建立臺灣股市下之科技股直接分類；＠ChatGPT
+TW Technology Stocks,TW AI Technology Stocks,202607281126,contains,新增主要層級；建立臺灣科技股下之 AI 科技股主題；＠ChatGPT
+TW AI Technology Stocks,TW AI Technology Stocks-AI Semiconductor And Advanced Packaging,202607281126,contains,新增底層細緻類別；依 AI 硬體供應鏈角色分類；＠ChatGPT
+TW AI Technology Stocks,TW AI Technology Stocks-AI Server And System Manufacturing,202607281126,contains,新增底層細緻類別；依 AI 硬體供應鏈角色分類；＠ChatGPT
+TW AI Technology Stocks,TW AI Technology Stocks-AI Networking And High-Speed Connectivity,202607281126,contains,新增底層細緻類別；依 AI 硬體供應鏈角色分類；＠ChatGPT
+TW AI Technology Stocks,TW AI Technology Stocks-AI Power Thermal And Electronic Components,202607281126,contains,新增底層細緻類別；依 AI 硬體供應鏈角色分類；＠ChatGPT
+TW Technology Company Development,TW Technology Company Development-Capital Market,202607281126,contains,新增檢索橋接中間節點；由科技公司發展維度轉入資本市場維度，並保留未來 IPO、股權融資與估值等擴充空間；＠ChatGPT
+TW Technology Company Development-Capital Market,TW Technology Stocks,202607281126,contains,新增檢索型主題包含；供科技公司發展上層向下展開時取得臺灣科技股相關資訊；＠ChatGPT
+Artificial Intelligence,Artificial Intelligence-Industry And Market,202607281126,contains,新增檢索橋接中間節點；由 AI 技術主題轉入產業與市場維度；＠ChatGPT
+Artificial Intelligence-Industry And Market,Artificial Intelligence-Industry And Market-Public Equity,202607281126,contains,新增檢索橋接中間節點；由 AI 產業與市場轉入公開股權市場，保留不同國家 AI 股市分支之擴充空間；＠ChatGPT
+Artificial Intelligence-Industry And Market-Public Equity,TW AI Technology Stocks,202607281126,contains,新增檢索型主題包含；供 AI 主題向下展開時取得臺灣 AI 科技股相關資訊；＠ChatGPT

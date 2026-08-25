@@ -1,0 +1,17 @@
+候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議的橋接方式或替代處理
+結構捷徑,TW Politics,TW Election-CPC Election Interference,contains,未採用,已可經 TW Politics → TW Election → 主類別到達，直連會跳過必要中間層級。,保留 TW Election 作為直接父類別。
+結構捷徑,TW Affairs,TW Election-CPC Election Interference,contains,未採用,已可經 TW Politics 與 TW Election 到達。,依循舊樹的臺灣政治—選舉層級。
+結構捷徑,Cross-Strait Relations,TW Election-CPC Election Interference,contains,未採用,已可經 Cross-Strait Relations → CN Policy For TW → 主類別到達。,保留 CN Policy For TW 的結構型交叉父邊。
+結構捷徑,CN Strategy,TW Election-CPC Election Interference,contains,未採用,已可經 CN Policy For TW 到達，直連會構成捷徑。,保留 CN Policy For TW 作為交叉父類別。
+結構捷徑,TW Election,TW Election-CPC Election Interference-Information And Digital Operations,contains,未採用,已可經主類別到達資訊分支。,TW Election → 主類別 → 資訊底層類別。
+結構捷徑,TW Election,TW Election-CPC Election Interference-United Front Networks And Political Influence,contains,未採用,已可經主類別到達統戰分支。,TW Election → 主類別 → 統戰底層類別。
+結構捷徑,TW Election,TW Election-CPC Election Interference-Military Coercion And Threat Signaling,contains,未採用,已可經主類別到達軍事分支。,TW Election → 主類別 → 軍事底層類別。
+結構捷徑,CN Policy For TW,TW Election-CPC Election Interference-Information And Digital Operations,contains,未採用,CN Policy For TW 已可經主類別到達該葉節點。,另保留 CN Cognitive Warfare In TW 與 Cyberattack From CN On TW 的精確交叉父邊。
+結構捷徑,CN Policy For TW,TW Election-CPC Election Interference-United Front Networks And Political Influence,contains,未採用,CN Policy For TW 已可經主類別到達，且 United Front In Taiwan 為更精確的機制父類別。,保留 United Front In Taiwan 的交叉父邊。
+結構捷徑,CN Policy For TW,TW Election-CPC Election Interference-Military Coercion And Threat Signaling,contains,未採用,CN Policy For TW 已可經主類別到達，而軍事機制有更精確父類別。,保留 CN Military Operation 與 Grey Zone Conflicts 的交叉父邊。
+粒度過寬,United Front In Taiwan,TW Election-CPC Election Interference,contains,未採用,主類別還包含資訊／網路與軍事機制，不是整體的在臺統戰子類別。,改連至「United Front Networks And Political Influence」葉節點。
+粒度過寬,CN Cognitive Warfare In TW,TW Election-CPC Election Interference,contains,未採用,該父類別只支持資訊與數位機制，無法包含整個主類別。,改連至資訊葉節點。
+上下位不成立,CPC Propaganda,TW Election-CPC Election Interference-Information And Digital Operations,contains,未採用,既有 CN Cognitive Warfare In TW 已更精確地對應臺灣與認知作戰；CPC Propaganda 過寬，尚無直接子類別證據。,不建立人工橋接；使用現有精確分支。
+結構捷徑,Cybersecurity,TW Election-CPC Election Interference-Information And Digital Operations,contains,未採用,網路安全過寬，且已有 Cyberattack → Cyberattack From CN → Cyberattack From CN On TW 的必要中間層級。,由 Cyberattack From CN On TW 連至資訊葉節點。
+粒度過寬,Grey Zone Conflicts,TW Election-CPC Election Interference,contains,未採用,灰色地帶衝突僅對應軍事威懾分支，無法包含主類別全部機制。,改連至軍事葉節點。
+冗餘語意邊,TW Election-CPC Election Interference,TW Election,is affected by,未採用,與已採用的 TW Election contains 主類別重複表達分類關係，且未增加必要方向性語意。,保留單一結構型 contains 邊。

@@ -1,0 +1,13 @@
+﻿TSMC, Amkor sign 10-year deal to boost advanced chip packaging in U.S.
+Taipei, June 18 (CNA) Taiwan Semiconductor Manufacturing Co. (TSMC) and U.S.-based chip packaging and testing provider Amkor Technology have signed a 10-year agreement aimed at expanding advanced semiconductor packaging and testing capabilities in the United States.
+In a statement released Tuesday U.S. time, Amkor said the partnership will support the development of a more integrated semiconductor supply chain in Arizona, where TSMC is investing heavily in chip manufacturing facilities.
+Under the agreement, TSMC will procure advanced packaging and testing services from Amkor, which said growing demand for artificial intelligence (AI), high-performance computing (HPC) and other advanced technologies has increased the importance of high-end chip assembly services.
+Amkor said the collaboration is expected to create a more resilient U.S.-based semiconductor supply chain and benefit customers across a wide range of industries.
+"This Agreement marks an important next step in our partnership with TSMC as we accelerate advanced semiconductor manufacturing in the U.S. to provide our customers a full U.S. supply chain from advanced silicon manufacturing to tested packaged devices," Amkor CEO Kevin Engel said.
+TSMC Senior Vice President and Deputy Co-COO Kevin Zhang (張曉強) said the companies have a long history of working together on advanced packaging technologies.
+"We are pleased to enter into this agreement with our partner Amkor," Zhang said. "We are confident that our collaboration in the United States will be successful as we look to enhance our capabilities to jointly serve our customers."
+The agreement builds on a memorandum of understanding signed by the two companies in October 2024 to bring advanced packaging and testing capabilities to Arizona, including Chip-on-Wafer-on-Substrate (CoWoS) technology, which is widely used in AI applications.
+Amkor is the world's second-largest chip packaging and testing company after Taiwan's ASE Technology Holding Co.
+TSMC's Arizona campus currently includes one fab in mass production, a second scheduled to begin mass production in 2027. Construction of a third fab started earlier this year.
+The three fabs were the centerpieces of TSMC's US$65 billion initial investment project in Arizona.
+TSMC has also announced plans to invest an additional US$100 billion in Arizona, including three more new fabs, two packaging facilities and a research and development center.

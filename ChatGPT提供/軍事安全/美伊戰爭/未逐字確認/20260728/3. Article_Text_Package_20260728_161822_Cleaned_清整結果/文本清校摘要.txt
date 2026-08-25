@@ -1,0 +1,51 @@
+文本清校摘要
+================================================
+原始 ZIP：Article_Text_Package_20260728_161822(1).zip
+原始分類目錄數量：11
+原始 TXT 數量：1451
+最終保留 TXT 數量：711
+保留並清理數量：116
+保留原文數量：397
+完整移動數量：198
+切割來源檔數量：0
+切割後產生片段數量：0
+重複文本排除數量：734
+正文不足排除數量：4
+抓取失敗排除數量：0
+類別不符排除數量：2
+其他排除數量：0
+
+各分類目錄清校前後數量
+------------------------------------------------
+#T#[2026 US-Iran War-Diplomacy And Legal Response-Ceasefire And Renewed Hostilities]：49 → 29
+#T#[2026 US-Iran War-Diplomacy And Legal Response-Mediation And Peace Negotiations]：134 → 62
+#T#[2026 US-Iran War-Diplomacy And Legal Response-UN Security Council Action]：44 → 21
+#T#[2026 US-Iran War-Diplomacy And Legal Response-US War Powers And International Law]：110 → 68
+#T#[2026 US-Iran War-Diplomacy And Legal Response]：148 → 0
+#T#[2026 US-Iran War-Humanitarian And Economic Impact-Civilian Casualties And Humanitarian Conditions]：89 → 49
+#T#[2026 US-Iran War-Humanitarian And Economic Impact-Energy And Global Economic Impact]：208 → 119
+#T#[2026 US-Iran War-Humanitarian And Economic Impact]：89 → 0
+#T#[2026 US-Iran War-Military And Regional Operations-Military Operations And Regional Escalation]：255 → 135
+#T#[2026 US-Iran War-Military And Regional Operations-Strait Of Hormuz And Maritime Security]：245 → 228
+#T#[2026 US-Iran War-Military And Regional Operations]：80 → 0
+
+重要異常與處理說明
+------------------------------------------------
+1. 原始包中存在大量相同來源網址或相同正文跨目錄重複抓取；已全包去重，優先保留 direct 單篇來源及正文較完整版本。
+2. 部分新聞頁面在正文後黏接「其他人也在看」、推薦新聞或整篇其他文章；已依明確分隔標記、重複尾段與多文章頁面結構清除。
+3. 類別移動採保守原則：僅在另一既有類別的核心主題訊號顯著較高時移動，避免只因關鍵字偶然出現而錯置。
+4. 不建立任何新分類目錄，所有輸出均使用原文件包既有類別名稱。
+5. 三個上層概括目錄清校後為 0 篇，原因是其中正文均與較細分類版本重複；已保留較具體分類中的最佳版本，未刪除唯一正文。
+
+最終品質檢查
+------------------------------------------------
+[通過] TXT 可正常以 UTF-8 開啟
+[通過] 不存在空白 TXT
+[通過] 不存在完全重複正文
+[通過] 輸出檔案數與 CSV 保留紀錄一致
+[通過] CSV 涵蓋全部原始 TXT
+[通過] 切割檔名格式正確
+[通過] 所有輸出類別目錄均為原有目錄
+[通過] 未發現高相似度近似重複正文
+[通過] 未發現指定網頁雜訊標記殘留
+[通過] 最終 ZIP 可正常解壓縮

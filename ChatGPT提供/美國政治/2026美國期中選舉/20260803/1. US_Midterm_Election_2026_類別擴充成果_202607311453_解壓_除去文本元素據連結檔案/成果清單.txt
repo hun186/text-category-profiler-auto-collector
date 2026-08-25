@@ -1,0 +1,106 @@
+B1單篇直接來源候選清單.csv
+B1後續核驗轉換狀態紀錄.csv
+B2候選來源集合清單.csv
+README.md
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/A_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/A_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/A_EN_003.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/A_EN_004.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/B2_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/B2_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/A_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/A_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/A_EN_003.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/A_EN_004.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/B2_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/B2_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/A_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/A_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/A_EN_003.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/A_EN_004.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/B2_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/B2_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/A_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/A_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/A_EN_003.txt
+training_data/English/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/B2_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/B2_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/A_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/A_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/A_EN_003.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/A_EN_004.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/B1_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/B2_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/B2_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-House Elections]/A_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-House Elections]/A_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-House Elections]/A_EN_003.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-House Elections]/A_EN_004.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-House Elections]/B1_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-House Elections]/B2_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-House Elections]/B2_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/A_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/A_EN_002.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/A_EN_003.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/A_EN_004.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/B2_EN_001.txt
+training_data/English/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/B2_EN_002.txt
+training_data/中文/#T#[Election Administration]/A_ZH_001.txt
+training_data/中文/#T#[Election Administration]/A_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/A_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/A_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/A_ZH_003.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/B2_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]/B2_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/A_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/A_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/A_ZH_003.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/A_ZH_004.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/B2_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]/B2_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/A_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/A_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/A_ZH_003.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/B2_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity]/B2_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/A_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/A_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/A_ZH_003.txt
+training_data/中文/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/A_ZH_004.txt
+training_data/中文/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/B2_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control]/B2_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/A_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/A_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/A_ZH_003.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/A_ZH_004.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/B1_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/B2_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]/B2_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-House Elections]/A_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-House Elections]/A_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-House Elections]/A_ZH_003.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-House Elections]/A_ZH_004.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-House Elections]/B2_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-House Elections]/B2_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/A_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/A_ZH_002.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/A_ZH_003.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/A_ZH_004.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/B2_ZH_001.txt
+training_data/中文/#T#[US Midterm Election 2026-Races By Office-Senate Elections]/B2_ZH_002.txt
+中文類別子圖.dot
+中文類別子圖.md
+中文類別子圖.png
+來源清單.csv
+分類設計說明.md
+因分類不符而剔除候選來源紀錄.csv
+待核驗來源紀錄.csv
+新增邊.csv
+新增邊檢核報告.md
+未採用候選邊.csv
+正文抓取失敗或受限來源紀錄.csv
+英文類別子圖.dot
+英文類別子圖.md
+英文類別子圖.png
+資料統計表.csv
+重複或近似重複來源剔除紀錄.csv

@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議的橋接方式或替代處理方式
+直接跨維度 contains,Energy Security,2026 US-Iran War-Humanitarian And Economic Impact-Energy And Global Economic Impact,contains,未採用,跨越能源安全與事件經濟影響維度；直接連線缺少穩定橋接層，且會跨越本次已建立的橋接節點。,Energy Security → Energy Security-Geopolitical Conflict Impact → 目標葉節點
+直接跨維度 contains,International Economics,2026 US-Iran War-Humanitarian And Economic Impact-Energy And Global Economic Impact,contains,未採用,跨越國際經濟與特定戰爭事件影響維度；直接連線不利未來擴充，且會成為橋接路徑捷徑。,International Economics → International Economics-Geopolitical Conflict Impact → 目標葉節點
+階層捷徑,Middle East Affairs,2026 US-Iran War,contains,未採用,原始與新增階層已可經 IR Affairs → IR Diplomacy → US-IR Relations → US-IR Confrontation → US-IR Military Confrontation 到達事件。,沿用完整既有與新增路徑
+階層捷徑,US Diplomacy,US-IR Military Confrontation,contains,未採用,US Diplomacy 已經由 US-IR Relations 到達；直接連向軍事對抗既是捷徑，也混淆外交與軍事分類軸。,US Diplomacy → US-IR Relations → US-IR Confrontation → US-IR Military Confrontation
+階層捷徑,IR Military,2026 US-Iran War,contains,未採用,已經由 IR Military → US-IR Military Confrontation → 2026 US-Iran War 到達。,保留直接父類別 US-IR Military Confrontation

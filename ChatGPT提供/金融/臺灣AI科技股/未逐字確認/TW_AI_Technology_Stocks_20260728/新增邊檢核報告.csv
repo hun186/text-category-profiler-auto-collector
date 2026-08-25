@@ -1,0 +1,12 @@
+﻿母類別,子類別,邊類型,原始CSV已存在,移除本邊後仍有替代階層路徑,加入後形成循環,結果
+TW Stock Market,TW Technology Stocks,structural,False,False,False,PASS
+TW Technology Stocks,TW AI Technology Stocks,structural,False,False,False,PASS
+TW AI Technology Stocks,TW AI Technology Stocks-AI Semiconductor And Advanced Packaging,structural,False,False,False,PASS
+TW AI Technology Stocks,TW AI Technology Stocks-AI Server And System Manufacturing,structural,False,False,False,PASS
+TW AI Technology Stocks,TW AI Technology Stocks-AI Networking And High-Speed Connectivity,structural,False,False,False,PASS
+TW AI Technology Stocks,TW AI Technology Stocks-AI Power Thermal And Electronic Components,structural,False,False,False,PASS
+TW Technology Company Development,TW Technology Company Development-Capital Market,bridge_structural,False,False,False,PASS
+TW Technology Company Development-Capital Market,TW Technology Stocks,retrieval,False,False,False,PASS
+Artificial Intelligence,Artificial Intelligence-Industry And Market,bridge_structural,False,False,False,PASS
+Artificial Intelligence-Industry And Market,Artificial Intelligence-Industry And Market-Public Equity,bridge_structural,False,False,False,PASS
+Artificial Intelligence-Industry And Market-Public Equity,TW AI Technology Stocks,retrieval,False,False,False,PASS

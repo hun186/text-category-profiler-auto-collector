@@ -1,0 +1,24 @@
+﻿Nvidia CEO says its advanced packaging technology needs are changing
+Nvidia Corp’s demand for advanced packaging from Taiwan Semiconductor Manufacturing Co (TSMC, 台積電) remains strong though the kind of technology it needs is changing, Nvidia CEO Jensen Huang (黃仁勳) said yesterday, after he was asked whether the company was cutting orders.
+Nvidia’s most advanced artificial intelligence (AI) chip, Blackwell, consists of multiple chips glued together using a complex chip-on-wafer-on-substrate (CoWoS) advanced packaging technology offered by TSMC, Nvidia’s main contract chipmaker.
+“As we move into Blackwell, we will use largely CoWoS-L. Of course, we’re still manufacturing Hopper, and Hopper will use CowoS-S. We will also transition the CoWoS-S capacity to CoWos-L,” Huang said on the sidelines of an event by chip testing and packaging company Siliconware Precision Industries Co (SPIL, 矽品精密) in Taichung.
+“So it’s not about reducing capacity. It’s actually increasing capacity into CoWoS-L,” he added.
+Hopper refers to Nvidia’s graphics processing unit (GPU) architecture platform before the company announced Blackwell in March last year.
+Nvidia has so far relied mainly on one type of CoWoS technology, CoWoS-S, to combine its AI chips.
+TF International Securities Group Co (天風國際證券) analyst Kuo Ming-chi (郭明錤) on Wednesday said Nvidia was shifting its focus to a newer type of technology, CoWoS-L, and that suppliers would be affected.
+In addition, local media reported that Nvidia was cutting CoWoS-S orders from TSMC in a potential hit to the Taiwanese chip foundry’s revenue.
+Nvidia has been selling its Blackwell chips as quickly as TSMC can make them, but packaging has remained a bottleneck due to capacity constraints.
+Still, Huang said that the amount of advanced chip packaging capacity was “probably four times” the amount available less than two years ago.
+He declined to answer questions on the new US export restrictions that limit AI chip exports to most countries except for a select group of close US allies including Taiwan.
+Huang was in Taichung yesterday to attend the opening ceremony of a new SPIL plant in the city’s Tanzi Technology Industrial Park (潭子科技產業園區).
+“The technology that we’re working on is becoming more sophisticated. Chips are getting more and more complex, and the packaging technology will need to evolve as well. What’s even more exciting is the integration of silicon photonics, enabling us to connect multiple packages into one massive system,” Huang said.
+He said Nvidia’s partnership with SPIL would be instrumental in pushing the boundaries of innovation in coming years.
+Huang also addressed the broader implications of AI development, saying that AI combined with robotics will bring tremendous benefits to Taiwan’s world-leading electronics industry.
+SPIL expressed enthusiasm for the collaboration, stating that Huang’s visit highlights the strong relationship between the two companies.
+Industrial sources told CNA that Huang’s visit to SPIL aims to secure production of 3D CoWoS packaging services used in AI chip manufacturing.
+TSMC, which has entered advanced CoWoS development, has outsourced the services to SPIL to meet strong global demand, the sources said.
+As its CoWoS services have secured certification, SPIL is expected to raise production gradually starting from the second quarter of this year, the sources added.
+It was the first public event for Huang in Taiwan this year. He is also expected to attend Nvidia Taiwan’s annual Lunar New Year party this week in Taipei.
+In addition, Huang is to meet with Taiwanese tech executives from Hon Hai Precision Industry Co (鴻海), Quanta Computer Inc (廣達) and Inventec Corp (英業達), which all roll out AI servers powered by Nvidia’s chips, as well as PC brands Asustek Computer Inc (華碩) and Micro-Star International Co (微星).
+Huang, who was born in Tainan, Taiwan’s historic capital, before emigrating to the US at the age of nine, is hugely popular in the country.
+Additional reporting by CNA and AP

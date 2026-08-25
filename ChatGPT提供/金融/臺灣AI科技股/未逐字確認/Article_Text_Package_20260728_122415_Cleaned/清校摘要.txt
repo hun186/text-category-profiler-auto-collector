@@ -1,0 +1,24 @@
+﻿類別文本清校摘要
+========================================
+原始正文檔：195 篇
+清校後輸出：134 篇
+
+處理動作：
+- 分割轉存：7 筆
+- 刪除：35 筆
+- 刪除重複稿：30 筆
+- 清理後保留：124 筆
+- 清理後移動：3 筆
+
+清校後類別：
+- TW AI Technology Stocks-AI Networking And High-Speed Connectivity：30 篇，41,695 字元
+- TW AI Technology Stocks-AI Power Thermal And Electronic Components：20 篇，24,656 字元
+- TW AI Technology Stocks-AI Semiconductor And Advanced Packaging：60 篇，129,062 字元
+- TW AI Technology Stocks-AI Server And System Manufacturing：24 篇，25,705 字元
+
+主要規則：
+- 去除網站導覽、推薦新聞、延伸閱讀、贊助／版權提示、作者與媒體聯絡資訊、其他新聞黏入段落。
+- 付費牆前摘要若清理後不足 450 字元，視為正文不足而移除。
+- 完全或高度重複稿僅保留較完整、直接來源或可信度較高版本。
+- 跨分類文章依原文段落切割，檔名使用原檔名_P1、_P2、_P3。
+- 原始抓取摘要與來源紀錄保留於「_原始抓取紀錄」目錄。

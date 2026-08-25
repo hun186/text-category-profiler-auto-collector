@@ -1,0 +1,17 @@
+﻿Taiwanese companies across the artificial intelligence (AI) supply chain yesterday said they expect robust growth ahead as AI investment accelerates, but warned that bottlenecks are emerging in areas ranging from memory chips and advanced packaging to semiconductor material analyses.
+At a Taiwan Stock Exchange (TWSE) news conference held alongside Computex Taipei, executives from chip designer Alchip Technologies Ltd (世芯電子), memory maker Nanya Technology Corp (南亞科技), semiconductor analysis provider Msscorps Co (汎銓科技) and substrate supplier Unimicron Technology Corp (欣興電子) outlined the challenges facing the industry’s next stage of expansion.
+One emerging issue is the analysis of semiconductor materials, which Msscorps said would become increasingly important as chipmakers move toward more advanced process technologies.
+“Materials are becoming the next scaling bottleneck,” MSS USA Corp chief executive officer Gene Liu (柳淳浩) said, adding that the shift to angstrom-era processes and AI-driven computing is increasing demand for advanced characterization technologies, proprietary analytical expertise and expanded laboratory capacity.
+MSS USA Corp is Msscorps’ US subsidiary.
+The comments came as demand grows across Taiwan’s AI semiconductor ecosystem.
+Nanya Technology senior vice president Joseph Wu (吳志祥) said that AI demand is expected to support annual industrywide DRAM bit growth of more than 20 percent in the next few years.
+To capitalize on the trend, Nanya Technology plans to increase research and development spending by up to 70 percent and double its output in the next few years through capacity expansion, Wu said.
+The company recently completed a US$2.5 billion private placement and has about US$5.8 billion in cash, which would support its expansion plans, he said.
+At Unimicron Technology, financial division director Victor Hsu (徐興源) said that AI-related business is expected to account for more than 60 percent of the company’s revenue this year.
+The rapid upgrade cycle for AI chips and servers is driving demand for advanced Ajinomoto Build-up Film substrates and packaging materials, while increasing pressure on manufacturers to expand capacity, Hsu said.
+Meanwhile, AI-related projects account for about 80 percent of Alchip Technologies’ revenue, chief financial officer Daniel Wang (王德善) said.
+That reflects growing demand from cloud service providers for custom AI chips designed to improve efficiency and reduce infrastructure costs, Wang said.
+The slowdown in Moore’s Law has made advanced packaging technologies such as 2.5D packaging and chip-on-wafer-on-substrate increasingly important, creating new capacity constraints across the industry, he said.
+Moore’s Law is based on observations that the number of transistors on a microchip doubles about every two years.
+The news conference was part of TWSE’s efforts to showcase Taiwan’s semiconductor ecosystem during Computex.
+The TWSE said it expects about 40 initial public offering applicants this year, about 40 percent of which would be AI-related.

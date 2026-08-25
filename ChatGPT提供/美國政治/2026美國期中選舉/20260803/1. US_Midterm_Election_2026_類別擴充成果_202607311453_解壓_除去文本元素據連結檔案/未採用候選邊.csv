@@ -1,0 +1,10 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議橋接方式或替代處理方式
+捷徑候選,US Politics,US Midterm Election 2026,contains,未採用,已可沿 US Politics → US GOV Personnel Change → US Election → US Midterm Election → US Midterm Election 2026 到達，直接連線構成傳遞性捷徑。,保留完整主要路徑。
+捷徑候選,US Election,US Midterm Election 2026,contains,未採用,已新增 US Midterm Election 作為必要中間節點，直接連線會跨越該層級。,US Election → US Midterm Election → US Midterm Election 2026。
+過度寬泛父類別,US Election,US Midterm Election 2026-Races By Office-House Elections,contains,未採用,葉節點已由事件分支與 US House Election 兩條直接分類路徑涵蓋；再由 US Election 直連會形成捷徑。,使用 US Congressional Election → US House Election。
+過度寬泛父類別,US Election,US Midterm Election 2026-Races By Office-Senate Elections,contains,未採用,葉節點已由事件分支與 US Senate Election 兩條直接分類路徑涵蓋；再由 US Election 直連會形成捷徑。,使用 US Congressional Election → US Senate Election。
+跨維度直接捷徑,US Finance,US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising,contains,未採用,US Finance 與事件底層類別跨越財務領域、競選財務及特定事件三個層次。,US Finance → US Campaign Finance → 事件底層類別。
+跨維度直接捷徑,Public Governance,US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity,contains,未採用,公共治理過於寬泛，直接連到事件葉節點會省略具有可重用價值的 Election Administration。,Public Governance → Election Administration → 事件底層類別。
+不成立的交叉父類別,Cybersecurity,US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity,contains,未採用,該葉節點同時包含投票權、選務管理、選舉公正與部分安全議題，並非 Cybersecurity 的直接下位類別。,未來若資料量足夠，可在該葉節點下另建 Election Cybersecurity 細類。
+非階層語意邊,US House Election,US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control,is affected by,未採用,民調與預測主要是測量／推估選情，並非穩定直接的「受影響」關係；方向也難以一致界定。,以 US Election Polling And Forecasts 的分類路徑表達。
+模糊語意邊,Cybersecurity,US Midterm Election 2026,related_to,未採用,related_to 為模板明確禁止的模糊關係，且無法表示直接、穩定、方向性的語意。,不建立；待未來有 Election Cybersecurity 類別時再依直接上下位建模。

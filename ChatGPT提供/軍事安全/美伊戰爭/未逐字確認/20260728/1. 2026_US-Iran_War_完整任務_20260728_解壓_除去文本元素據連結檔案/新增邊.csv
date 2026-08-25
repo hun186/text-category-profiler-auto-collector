@@ -1,0 +1,23 @@
+﻿#母類別,子類別,日期,關係,備註
+US-IR Relations,US-IR Confrontation,202607281522,contains,新增必要中間節點；建立美伊關係下的直接對抗層級；＠ChatGPT
+US-IR Confrontation,US-IR Military Confrontation,202607281522,contains,新增必要中間節點；建立美伊對抗下的直接軍事對抗層級；＠ChatGPT
+US-IR Military Confrontation,2026 US-Iran War,202607281522,contains,新增特定戰爭事件類別；＠ChatGPT
+2026 US-Iran War,2026 US-Iran War-Military And Regional Operations,202607281522,contains,新增軍事與區域行動主題群；＠ChatGPT
+2026 US-Iran War,2026 US-Iran War-Diplomacy And Legal Response,202607281522,contains,新增外交與法律回應主題群；＠ChatGPT
+2026 US-Iran War,2026 US-Iran War-Humanitarian And Economic Impact,202607281522,contains,新增人道與經濟影響主題群；＠ChatGPT
+2026 US-Iran War-Military And Regional Operations,2026 US-Iran War-Military And Regional Operations-Military Operations And Regional Escalation,202607281522,contains,新增軍事行動與區域升級底層類別；＠ChatGPT
+2026 US-Iran War-Military And Regional Operations,2026 US-Iran War-Military And Regional Operations-Strait Of Hormuz And Maritime Security,202607281522,contains,新增荷莫茲海峽與海事安全底層類別；＠ChatGPT
+2026 US-Iran War-Diplomacy And Legal Response,2026 US-Iran War-Diplomacy And Legal Response-Ceasefire And Renewed Hostilities,202607281522,contains,新增停火與再起敵對行動底層類別；＠ChatGPT
+2026 US-Iran War-Diplomacy And Legal Response,2026 US-Iran War-Diplomacy And Legal Response-Mediation And Peace Negotiations,202607281522,contains,新增調解與和平談判底層類別；＠ChatGPT
+2026 US-Iran War-Diplomacy And Legal Response,2026 US-Iran War-Diplomacy And Legal Response-UN Security Council Action,202607281522,contains,新增聯合國安理會行動底層類別；＠ChatGPT
+2026 US-Iran War-Diplomacy And Legal Response,2026 US-Iran War-Diplomacy And Legal Response-US War Powers And International Law,202607281522,contains,新增美國戰爭權力與國際法底層類別；＠ChatGPT
+2026 US-Iran War-Humanitarian And Economic Impact,2026 US-Iran War-Humanitarian And Economic Impact-Civilian Casualties And Humanitarian Conditions,202607281522,contains,新增平民傷亡與人道狀況底層類別；＠ChatGPT
+2026 US-Iran War-Humanitarian And Economic Impact,2026 US-Iran War-Humanitarian And Economic Impact-Energy And Global Economic Impact,202607281522,contains,新增能源與全球經濟影響底層類別；＠ChatGPT
+IR Military,US-IR Military Confrontation,202607281522,contains,新增結構型交叉父類別；補充伊朗軍事分類維度的直接上下位關係；＠ChatGPT
+US Military,US-IR Military Confrontation,202607281522,contains,新增結構型交叉父類別；補充美國軍事分類維度的直接上下位關係；＠ChatGPT
+UN Affairs,2026 US-Iran War-Diplomacy And Legal Response-UN Security Council Action,202607281522,contains,新增結構型交叉父類別；補充聯合國事務分類維度的直接上下位關係；＠ChatGPT
+Legal Analysis,2026 US-Iran War-Diplomacy And Legal Response-US War Powers And International Law,202607281522,contains,新增結構型交叉父類別；補充法律分析分類維度的直接上下位關係；＠ChatGPT
+Energy Security,Energy Security-Geopolitical Conflict Impact,202607281522,contains,新增檢索橋接中間節點；由能源安全轉入地緣衝突影響維度；＠ChatGPT
+Energy Security-Geopolitical Conflict Impact,2026 US-Iran War-Humanitarian And Economic Impact-Energy And Global Economic Impact,202607281522,contains,新增檢索型主題包含；供能源安全上層向下展開取得本戰爭能源與經濟影響資訊；＠ChatGPT
+International Economics,International Economics-Geopolitical Conflict Impact,202607281522,contains,新增檢索橋接中間節點；由國際經濟轉入地緣衝突影響維度；＠ChatGPT
+International Economics-Geopolitical Conflict Impact,2026 US-Iran War-Humanitarian And Economic Impact-Energy And Global Economic Impact,202607281522,contains,新增檢索型主題包含；供國際經濟上層向下展開取得本戰爭能源與經濟影響資訊；＠ChatGPT

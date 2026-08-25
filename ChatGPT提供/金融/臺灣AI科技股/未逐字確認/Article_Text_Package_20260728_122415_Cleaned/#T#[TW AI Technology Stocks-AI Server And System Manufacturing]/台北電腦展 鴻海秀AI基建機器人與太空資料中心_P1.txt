@@ -1,0 +1,4 @@
+﻿台北電腦展 鴻海秀AI基建機器人與太空資料中心
+鴻海並宣布,將攜手法國AI高速運算龍頭Bull,共同布局歐洲AI資料中心(AIDC)產業,由Bull主導系統設計,鴻海負責生產製造,結合雙方技術與供應鏈優勢,加速歐洲AI基建發展。
+在AI基建方面,鴻海指出,COMPUTEX將展示輝達(NVIDIA)Vera Rubin NVL72相關製造與系統整合能力,及最新AI伺服器與高速互連技術,包括NVIDIA Groq 3 LPX、NVIDIA Vera處理器平台、NVIDIA HGX Rubin NVL8 平台、NVIDIA MGX 2U與4U模組化系統,推動新世代AI工廠快速部署。
+在AI算力應用方面,鴻海指出,旗下亞灣超算整合集團AI伺服器製造、散熱、供應鏈及資料中心領域的垂直整合能力,打造針對AI Agent生態繪圖處理器雲端GPU Cloud平台,以「AI養蝦池」為概念,協助企業與開發者快速部署、管理與拓展AI Agent應用。

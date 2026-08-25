@@ -1,0 +1,42 @@
+分類訓練正文抓取摘要
+================================
+完成時間：2026-07-28T16:49:09+08:00
+來源元素據：2026_US-Iran_War_完整任務成果包_20260728.zip
+執行模式：正式模式
+每個搜尋集合上限：不限（展開端點回傳的全部候選）
+每類文章上限：不限
+原始記錄：1307
+單篇來源記錄：1083
+搜尋結果集合記錄：224
+成功展開的不重複搜尋索引：141
+未成功展開的搜尋索引記錄：83
+展開前文章工作：2196
+網址去重移除：338
+類別數量上限移除：0
+實際文章工作：1858
+不重複文章網址：1092
+成功輸出：1451
+失敗／受限：407
+
+類別結果：
+- 2026 US-Iran War-Diplomacy And Legal Response: 成功 148 / 文章工作 172 / 原始記錄 172
+- 2026 US-Iran War-Diplomacy And Legal Response-Ceasefire And Renewed Hostilities: 成功 49 / 文章工作 63 / 原始記錄 45
+- 2026 US-Iran War-Diplomacy And Legal Response-Mediation And Peace Negotiations: 成功 134 / 文章工作 155 / 原始記錄 124
+- 2026 US-Iran War-Diplomacy And Legal Response-UN Security Council Action: 成功 44 / 文章工作 54 / 原始記錄 65
+- 2026 US-Iran War-Diplomacy And Legal Response-US War Powers And International Law: 成功 110 / 文章工作 126 / 原始記錄 115
+- 2026 US-Iran War-Humanitarian And Economic Impact: 成功 89 / 文章工作 108 / 原始記錄 108
+- 2026 US-Iran War-Humanitarian And Economic Impact-Civilian Casualties And Humanitarian Conditions: 成功 89 / 文章工作 109 / 原始記錄 112
+- 2026 US-Iran War-Humanitarian And Economic Impact-Energy And Global Economic Impact: 成功 208 / 文章工作 297 / 原始記錄 132
+- 2026 US-Iran War-Military And Regional Operations: 成功 80 / 文章工作 94 / 原始記錄 94
+- 2026 US-Iran War-Military And Regional Operations-Military Operations And Regional Escalation: 成功 255 / 文章工作 340 / 原始記錄 154
+- 2026 US-Iran War-Military And Regional Operations-Strait Of Hormuz And Maritime Security: 成功 245 / 文章工作 340 / 原始記錄 186
+
+處理規則：
+- 每個搜尋索引不設程式端篇數上限，合併 RSS 與 HTML 可取得的候選文章。
+- 每類文章不設篇數上限。
+- 網址去重範圍：category。
+- Bing News 索引優先以 RSS 展開，失敗時再解析搜尋頁 HTML。
+- 搜尋結果頁本身不會被存成訓練正文。
+- 每份成功 TXT 僅含清理後主文；類別由所在的 #T#[類別] 目錄表示。
+- 未繞過登入、付費牆、CAPTCHA、robots.txt 或網站封鎖。
+- 詳細原因請查看抓取結果.csv與索引展開結果.csv。

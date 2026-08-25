@@ -1,0 +1,29 @@
+﻿#母類別,子類別,日期,關係,備註
+US Election,US Midterm Election,202607311453,contains,新增必要中間節點；＠ChatGPT
+US Midterm Election,US Midterm Election 2026,202607311453,contains,新增主要層級；＠ChatGPT
+US Midterm Election 2026,US Midterm Election 2026-Races By Office,202607311453,contains,新增主要層級；＠ChatGPT
+US Midterm Election 2026,US Midterm Election 2026-Campaign And Election Process,202607311453,contains,新增主要層級；＠ChatGPT
+US Midterm Election 2026,US Midterm Election 2026-Electoral Outlook And Governance Impact,202607311453,contains,新增主要層級；＠ChatGPT
+US Midterm Election 2026-Races By Office,US Midterm Election 2026-Races By Office-House Elections,202607311453,contains,新增底層細緻類別；＠ChatGPT
+US Midterm Election 2026-Races By Office,US Midterm Election 2026-Races By Office-Senate Elections,202607311453,contains,新增底層細緻類別；＠ChatGPT
+US Midterm Election 2026-Races By Office,US Midterm Election 2026-Races By Office-Gubernatorial Elections,202607311453,contains,新增底層細緻類別；＠ChatGPT
+US Midterm Election 2026-Campaign And Election Process,US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection,202607311453,contains,新增底層細緻類別；＠ChatGPT
+US Midterm Election 2026-Campaign And Election Process,US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising,202607311453,contains,新增底層細緻類別；＠ChatGPT
+US Midterm Election 2026-Campaign And Election Process,US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity,202607311453,contains,新增底層細緻類別；＠ChatGPT
+US Midterm Election 2026-Electoral Outlook And Governance Impact,US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control,202607311453,contains,新增底層細緻類別；＠ChatGPT
+US Election,US Congressional Election,202607311453,contains,新增必要中間節點；＠ChatGPT
+US Congressional Election,US House Election,202607311453,contains,新增必要中間節點；＠ChatGPT
+US Congressional Election,US Senate Election,202607311453,contains,新增必要中間節點；＠ChatGPT
+US House Election,US Midterm Election 2026-Races By Office-House Elections,202607311453,contains,新增結構型交叉父類別；補充選舉類型分類維度的直接上下位關係；＠ChatGPT
+US Senate Election,US Midterm Election 2026-Races By Office-Senate Elections,202607311453,contains,新增結構型交叉父類別；補充選舉類型分類維度的直接上下位關係；＠ChatGPT
+US Election,US Gubernatorial Election,202607311453,contains,新增必要中間節點；＠ChatGPT
+US Gubernatorial Election,US Midterm Election 2026-Races By Office-Gubernatorial Elections,202607311453,contains,新增結構型交叉父類別；補充選舉類型分類維度的直接上下位關係；＠ChatGPT
+US Election,US Primary Election,202607311453,contains,新增必要中間節點；＠ChatGPT
+US Primary Election,US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection,202607311453,contains,新增結構型交叉父類別；補充選舉類型分類維度的直接上下位關係；＠ChatGPT
+US Politics,US Campaign Finance,202607311453,contains,新增檢索橋接中間節點；建立可重用的跨分類維度檢索路徑；＠ChatGPT
+US Finance,US Campaign Finance,202607311453,contains,新增檢索型主題包含；透過可重用的競選財務橋接節點供財務主題向下展開；＠ChatGPT
+US Campaign Finance,US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising,202607311453,contains,新增結構型交叉父類別；補充競選財務分類維度的直接上下位關係；＠ChatGPT
+Public Governance,Election Administration,202607311453,contains,新增檢索橋接中間節點；建立可重用的跨分類維度檢索路徑；＠ChatGPT
+Election Administration,US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administration And Integrity,202607311453,contains,新增結構型交叉父類別；補充選務治理分類維度的直接上下位關係；＠ChatGPT
+US Election,US Election Polling And Forecasts,202607311453,contains,新增必要中間節點；＠ChatGPT
+US Election Polling And Forecasts,US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Congressional Control,202607311453,contains,新增結構型交叉父類別；補充選情分析分類維度的直接上下位關係；＠ChatGPT

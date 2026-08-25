@@ -1,0 +1,49 @@
+﻿文本清校摘要
+================
+
+原始分類目錄數量：7
+原始分類正文 TXT 數量：45
+原始根目錄非正文 TXT 數量：1
+最終保留分類正文 TXT 數量：43
+保留並清理來源檔數量：28
+完整移動來源檔數量：3
+其中移動時同時清除雜訊數量：2
+切割來源檔數量：1
+切割後產生片段數量：2
+重複文本排除數量：1
+正文不足排除數量：2
+抓取失敗排除數量：0
+類別不符且無適合類別排除數量：0
+其他排除數量：0
+
+各分類目錄清校前後數量：
+- #T#[US Midterm Election 2026-Campaign And Election Process-Campaign Finance And Political Advertising]：6 → 6
+- #T#[US Midterm Election 2026-Campaign And Election Process-Primaries And Candidate Selection]：8 → 7
+- #T#[US Midterm Election 2026-Campaign And Election Process-Voting Access Election Administrat__904acdde]：6 → 5
+- #T#[US Midterm Election 2026-Electoral Outlook And Governance Impact-Polling Forecasts And Co__db34eb0b]：6 → 7
+- #T#[US Midterm Election 2026-Races By Office-Gubernatorial Elections]：8 → 6
+- #T#[US Midterm Election 2026-Races By Office-House Elections]：7 → 7
+- #T#[US Midterm Election 2026-Races By Office-Senate Elections]：5 → 5
+
+重要處理情況：
+- 將「伊朗戰爭延燒 川普期中選舉政治風險升高」移至民調／國會控制權展望類別。
+- 將「美期中選舉前兩黨選區重劃 爭取各自選戰優勢」移至眾議院選舉類別。
+- 將「美初選最新選情盤點 川普神話破功民主黨多點突圍」移至初選與候選人產生類別。
+- 將「The 2026 Midterms： Key Dates and Events」切為初選流程 P1，以及投票日、開票認證、選後爭議與國會就任程序 P2。
+- 排除 1 篇與較完整「地獄貓」報導高度重複的中文稿。
+- 排除 2 篇主要由導航、舊年度列表或極短概述構成、訓練價值不足的頁面。
+- 清除推薦清單、廣告插句、社群宣傳、版權尾註、圖片說明、通訊社協作署名與編輯代碼等非正文資訊。
+
+最終品質檢查：
+- 所有分類 TXT 均可正常以 UTF-8 開啟：通過
+- 不存在空白分類 TXT：通過
+- 不存在完全相同的分類正文：通過
+- 未發現已知廣告、推薦清單、社群宣傳、版權尾註或圖片說明殘留：通過
+- 切割檔名均符合「原檔名_Pn.txt」格式：通過
+- 既有 7 個類別目錄名稱保持不變：通過
+- CSV 涵蓋全部 45 篇原始分類正文：通過
+- CSV 所列保留、移動與切割輸出檔均實際存在：通過
+- 被排除的原始檔未殘留於分類目錄：通過
+- 原始抓取紀錄與來源紀錄均已保留：通過
+
+重要異常或需人工注意的情況：無。

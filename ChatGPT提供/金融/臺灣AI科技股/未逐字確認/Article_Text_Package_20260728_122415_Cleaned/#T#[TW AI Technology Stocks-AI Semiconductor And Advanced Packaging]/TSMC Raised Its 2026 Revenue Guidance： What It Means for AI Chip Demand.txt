@@ -1,0 +1,19 @@
+﻿TSMC Raised Its 2026 Revenue Guidance: What It Means for AI Chip Demand
+Taiwan Semiconductor Manufacturing Co. (TSMC) raised its full-year 2026 revenue growth guidance to slightly above 40%, up from more than 30%, after the second-quarter profit hit a record, and artificial intelligence (AI) chip demand held firm.
+The chipmaker raised its 2026 capital spending target to between $60 billion and $64 billion. It also pledged a further $100 billion for chip factories in Arizona.
+Record Profit Sets Up the Guidance Raise
+TSMC posted second-quarter net income of NT$706.56 billion, a 77.4% jump from a year earlier. The result beat the NT$632.6 billion analyst forecast and marked a record high.
+Profit also climbed 23.4% from the prior quarter, a fifth straight quarterly record. Revenue reached NT$1.27 trillion, or roughly $40 billion, up 36% year-on-year.
+Gross margin came in at 67.7%, above the company's guided range. June capped the quarter as its strongest month, with revenue of NT$442.68 billion ($13.7 billion).
+The stronger figures gave management room to lift its outlook. TSMC now expects 2026 capital spending of $60 billion to $64 billion. That is up to 14% above its prior $56 billion ceiling.
+For the third quarter, TSMC guided revenue of $44.6 billion to $45.8 billion.
+What TSMC's 2026 Revenue Guidance Signals for Chip Demand
+The figures matter beyond the headline. TSMC's spending plans and margins act as a read on where chip demand is heading.
+For now, the guidance raise points to a firm underlying demand. Analysts said orders for TSMC's 3-nanometre and 2-nanometre process technologies remain strong. Interest in its CoWoS packaging is also holding up well.
+The capital spending increase carries added weight. TSMC committed an additional $100 billion to Arizona, adding to $165 billion already set aside for factories there. The scale suggests management sees the AI buildout as durable rather than a short-cycle project.
+"This is to build several or more semiconductor logical wafer fab for two nanometer MP [mass production] technologies, as well as advanced packaging fabs to support the strong multi-year demand from our leading U.S. customers," said TSMC Chairman C.C. Wei.
+Because TSMC supplies the most advanced AI chips, the twin raise reads as a green light for customers. That includes Nvidia, AMD, and other chip designers.
+Still, the aggressive commitment raises the stakes. If AI spending slows, TSMC would feel it late, having added capacity at peak utilization.
+The next test comes with third-quarter results, which will show whether the $45 billion revenue pace holds.
+https://youtu.be/2_JJv4gIQt0
+Read the Original story TSMC Raised Its 2026 Revenue Guidance: What It Means for AI Chip Demand by Kamina Bashir at beincrypto.com

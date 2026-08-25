@@ -1,0 +1,66 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F5F7FA", pad="0.35", nodesep="0.28", ranksep="0.42", splines=polyline, labelloc=t, label="臺灣 AI 科技股－上下游類別子圖\n既有分類脈絡、新增主題、檢索橋接與四個細緻訓練標籤", fontsize=22, fontname="Noto Sans CJK TC"];
+node [shape=box, style="rounded,filled", fontname="Noto Sans CJK TC", fontsize=12, margin="0.13,0.08", penwidth=1.2, color="#8292A6", fillcolor="#FFFFFF"];
+edge [fontname="Noto Sans CJK TC", fontsize=9, color="#98A2B3", arrowsize=0.65, penwidth=1.1];
+"TW AI Technology Stocks-AI Power Thermal And Electronic Components" [label="臺灣 AI 科技股－AI\n電力、散熱與電子基礎元件",fillcolor="#FFF0ED",color="#D85A4F",fontcolor="#6D2A26",penwidth=1.5];
+"TW Industrial Development" [label="臺灣產業發展",fillcolor="#EAF3F4",color="#5A9BA2"];
+"Asia-Pacific Affairs" [label="亞太事務",fillcolor="#EAF4ED",color="#6EA77D"];
+"East Asia Affairs" [label="東亞事務",fillcolor="#EAF4ED",color="#6EA77D"];
+"TW Finance" [label="臺灣金融",fillcolor="#EAF4ED",color="#6EA77D"];
+"TW Economics" [label="臺灣經濟",fillcolor="#EAF4ED",color="#6EA77D"];
+"TW AI Technology Stocks-AI Semiconductor And Advanced Packaging" [label="臺灣 AI 科技股－AI\n半導體與先進封裝",fillcolor="#FFF0ED",color="#D85A4F",fontcolor="#6D2A26",penwidth=1.5];
+"Artificial Intelligence-Industry And Market" [label="人工智慧－產業與市場",fillcolor="#F0ECFA",color="#8069C6"];
+"Information Technology" [label="資訊科技",fillcolor="#F1ECFA",color="#8A76C5"];
+"Informative" [label="資訊類",fillcolor="#244F78",fontcolor="white",color="#173B5C",penwidth=1.8];
+"TW Technology Company Development-Capital Market" [label="臺灣科技公司發展－資本市場",fillcolor="#E8F4F2",color="#4A9A91"];
+"TW AI Technology Stocks-AI Networking And High-Speed Connectivity" [label="臺灣 AI 科技股－AI\n網通與高速連接",fillcolor="#FFF0ED",color="#D85A4F",fontcolor="#6D2A26",penwidth=1.5];
+"TW Company Development" [label="臺灣公司發展",fillcolor="#EAF3F4",color="#5A9BA2"];
+"TW Technology Company Development" [label="臺灣科技公司發展",fillcolor="#EAF3F4",color="#5A9BA2"];
+"TW AI Technology Stocks-AI Server And System Manufacturing" [label="臺灣 AI 科技股－AI\n伺服器與系統製造",fillcolor="#FFF0ED",color="#D85A4F",fontcolor="#6D2A26",penwidth=1.5];
+"Geographic Areas" [label="地理區域",fillcolor="#EAF4ED",color="#6EA77D"];
+"Artificial Intelligence" [label="人工智慧",fillcolor="#F1ECFA",color="#8A76C5"];
+"International Stock Market" [label="國際股市",fillcolor="#EEF2F6",color="#8493A6"];
+"Asia Affairs" [label="亞洲事務",fillcolor="#EAF4ED",color="#6EA77D"];
+"TW Stock Market" [label="臺灣股市",fillcolor="#EAF4ED",color="#6EA77D"];
+"International Financial Indicators" [label="國際金融指標",fillcolor="#EEF2F6",color="#8493A6"];
+"TW Affairs" [label="臺灣事務",fillcolor="#EAF4ED",color="#6EA77D"];
+"TW AI Technology Stocks" [label="臺灣 AI 科技股",fillcolor="#B94137",fontcolor="white",color="#8E2C25",penwidth=2.0];
+"Science And Technology" [label="科學與科技",fillcolor="#F1ECFA",color="#8A76C5"];
+"TW Technology Stocks" [label="臺灣科技股",fillcolor="#E8F4F2",color="#4A9A91"];
+"International Economics" [label="國際經濟",fillcolor="#EEF2F6",color="#8493A6"];
+"International Finance" [label="國際金融",fillcolor="#EEF2F6",color="#8493A6"];
+"Artificial Intelligence-Industry And Market-Public Equity" [label="人工智慧－產業與市場－公開股權市場",fillcolor="#F0ECFA",color="#8069C6"];
+"Informative" -> "Geographic Areas" [color="#98A2B3"];
+"Geographic Areas" -> "Asia Affairs" [color="#98A2B3"];
+"Asia Affairs" -> "Asia-Pacific Affairs" [color="#98A2B3"];
+"Asia-Pacific Affairs" -> "East Asia Affairs" [color="#98A2B3"];
+"East Asia Affairs" -> "TW Affairs" [color="#98A2B3"];
+"TW Affairs" -> "TW Economics" [color="#98A2B3"];
+"TW Economics" -> "TW Finance" [color="#98A2B3"];
+"TW Finance" -> "TW Stock Market" [color="#98A2B3"];
+"Informative" -> "International Economics" [color="#98A2B3"];
+"International Economics" -> "International Finance" [color="#98A2B3"];
+"International Finance" -> "International Financial Indicators" [color="#98A2B3"];
+"International Financial Indicators" -> "International Stock Market" [color="#98A2B3"];
+"International Stock Market" -> "TW Stock Market" [color="#98A2B3"];
+"TW Economics" -> "TW Industrial Development" [color="#98A2B3"];
+"TW Industrial Development" -> "TW Company Development" [color="#98A2B3"];
+"TW Company Development" -> "TW Technology Company Development" [color="#98A2B3"];
+"Informative" -> "Science And Technology" [color="#98A2B3"];
+"Science And Technology" -> "Information Technology" [color="#98A2B3"];
+"Information Technology" -> "Artificial Intelligence" [color="#98A2B3"];
+"TW Stock Market" -> "TW Technology Stocks" [color="#D85A4F", penwidth=1.5];
+"TW Technology Stocks" -> "TW AI Technology Stocks" [color="#D85A4F", penwidth=1.5];
+"TW AI Technology Stocks" -> "TW AI Technology Stocks-AI Semiconductor And Advanced Packaging" [color="#D85A4F", penwidth=1.5];
+"TW AI Technology Stocks" -> "TW AI Technology Stocks-AI Server And System Manufacturing" [color="#D85A4F", penwidth=1.5];
+"TW AI Technology Stocks" -> "TW AI Technology Stocks-AI Networking And High-Speed Connectivity" [color="#D85A4F", penwidth=1.5];
+"TW AI Technology Stocks" -> "TW AI Technology Stocks-AI Power Thermal And Electronic Components" [color="#D85A4F", penwidth=1.5];
+"TW Technology Company Development" -> "TW Technology Company Development-Capital Market" [color="#D85A4F", penwidth=1.5];
+"Artificial Intelligence" -> "Artificial Intelligence-Industry And Market" [color="#D85A4F", penwidth=1.5];
+"Artificial Intelligence-Industry And Market" -> "Artificial Intelligence-Industry And Market-Public Equity" [color="#D85A4F", penwidth=1.5];
+"TW Technology Company Development-Capital Market" -> "TW Technology Stocks" [color="#6D70B3", style=dashed, penwidth=1.6, label="檢索型包含"];
+"Artificial Intelligence-Industry And Market-Public Equity" -> "TW AI Technology Stocks" [color="#6D70B3", style=dashed, penwidth=1.6, label="檢索型包含"];
+{rank=same; "Geographic Areas"; "International Economics"; "Science And Technology";}
+{rank=same; "TW Stock Market"; "TW Technology Company Development"; "Artificial Intelligence";}
+{rank=same; "TW Technology Stocks"; "TW Technology Company Development-Capital Market"; "Artificial Intelligence-Industry And Market";}
+}

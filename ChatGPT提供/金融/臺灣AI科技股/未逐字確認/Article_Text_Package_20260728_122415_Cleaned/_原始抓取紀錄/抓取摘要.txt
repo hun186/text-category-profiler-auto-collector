@@ -1,0 +1,35 @@
+分類訓練正文抓取摘要
+================================
+完成時間：2026-07-28T12:27:58+08:00
+來源元素據：TW_AI_Technology_Stocks_20260728.zip
+執行模式：正式模式
+每個搜尋集合上限：不限（展開端點回傳的全部候選）
+每類文章上限：不限
+原始記錄：103
+單篇來源記錄：79
+搜尋結果集合記錄：24
+成功展開的不重複搜尋索引：23
+未成功展開的搜尋索引記錄：1
+展開前文章工作：217
+網址去重移除：4
+類別數量上限移除：0
+實際文章工作：213
+不重複文章網址：211
+成功輸出：195
+失敗／受限：18
+
+類別結果：
+- TW AI Technology Stocks-AI Networking And High-Speed Connectivity: 成功 45 / 文章工作 48 / 原始記錄 20
+- TW AI Technology Stocks-AI Power Thermal And Electronic Components: 成功 37 / 文章工作 41 / 原始記錄 25
+- TW AI Technology Stocks-AI Semiconductor And Advanced Packaging: 成功 83 / 文章工作 92 / 原始記錄 33
+- TW AI Technology Stocks-AI Server And System Manufacturing: 成功 30 / 文章工作 32 / 原始記錄 25
+
+處理規則：
+- 每個搜尋索引不設程式端篇數上限，合併 RSS 與 HTML 可取得的候選文章。
+- 每類文章不設篇數上限。
+- 網址去重範圍：category。
+- Bing News 索引優先以 RSS 展開，失敗時再解析搜尋頁 HTML。
+- 搜尋結果頁本身不會被存成訓練正文。
+- 每份成功 TXT 僅含清理後主文；類別由所在的 #T#[類別] 目錄表示。
+- 未繞過登入、付費牆、CAPTCHA、robots.txt 或網站封鎖。
+- 詳細原因請查看抓取結果.csv與索引展開結果.csv。

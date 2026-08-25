@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議橋接方式或替代處理方式
+階層捷徑,TW Stock Market,TW AI Technology Stocks,contains,未採用,已有 TW Stock Market → TW Technology Stocks → TW AI Technology Stocks；直接連線為傳遞性捷徑,保留經 TW Technology Stocks 的直接層級
+跨維度直接邊,TW Technology Company Development,TW Technology Stocks,contains,未採用,公司發展 → 股票市場跨越分類維度；直接相連語意過寬,改用 TW Technology Company Development-Capital Market 橋接
+跨維度直接邊,Artificial Intelligence,TW AI Technology Stocks,contains,未採用,AI 技術主題 → 臺灣股票跨越技術、產業與金融市場維度,改用 Artificial Intelligence-Industry And Market → ...-Public Equity 橋接
+跨維度直接邊,Artificial Intelligence Chips,TW AI Technology Stocks-AI Semiconductor And Advanced Packaging,contains,未採用,技術種類不直接包含特定地區之上市櫃股票類別，且會把技術維度與金融標的維度混在一起,維持 AI 主題的 Public Equity 橋接路徑；不新增模糊 related_to
+非階層模糊關係,TW Technology Company Development,TW Technology Stocks,related_to,未採用,related_to 為模板明確禁止的模糊關係，也不能用來規避橋接與捷徑規則,使用有實質意義的 Capital Market 橋接 contains 路徑

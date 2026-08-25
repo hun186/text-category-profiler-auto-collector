@@ -1,0 +1,35 @@
+文本清校摘要
+============================================================
+原始分類目錄數量：4
+原始 TXT 數量：74
+最終保留 TXT 數量：63
+保留並清理數量（含移動後同時清理者）：35
+完整移動數量：11
+切割來源檔數量：0
+切割後產生的片段數量：0
+重複文本排除數量：10
+正文不足排除數量：1
+抓取失敗排除數量：0
+類別不符排除數量：0
+其他排除數量：0
+
+各分類目錄清校前後文本數量：
+- #T#[Grey Zone Conflicts-Maritime Coercion-CN Coast Guard Pressure On TW Offshore Islands-Boar__94b71f9c]：16 -> 12
+- #T#[Grey Zone Conflicts-Maritime Coercion-CN Coast Guard Pressure On TW Offshore Islands-Dete__e72dc35c]：17 -> 11
+- #T#[Grey Zone Conflicts-Maritime Coercion-CN Coast Guard Pressure On TW Offshore Islands-Juri__078b1425]：19 -> 14
+- #T#[Grey Zone Conflicts-Maritime Coercion-CN Coast Guard Pressure On TW Offshore Islands-Patr__f0e59c43]：22 -> 26
+
+重要處理情況：
+- 跨四個類別的同篇「Taiwan slams Chinese coast guard for harassment off Kinmen」僅保留於巡航／禁限制水域操作類別，其餘跨類別重複版本排除。
+- 多組同站重複抓取（含空格／標點不同檔名、__2 版本）已擇較乾淨版本保留。
+- 多篇 Taipei Times、NOWNEWS、Newtalk、鏡週刊等頁面抓取在正文後黏入其他新聞；已於主文結束處截除，未將其他新聞另行切割。
+- 一篇「Taiwan fishing boat crew detained in China likely to be released Tuesday」只有一個有效正文句，後續全為即時新聞清單，判定正文不足排除。
+- 本批次未發現需要把單一有效正文拆成兩個既有分類的可靠案例，因此未進行主題切割；被黏接的其他新聞均屬網頁雜訊而非可保留切割內容。
+
+最終品質檢查：
+- 所有最終 TXT 可用 UTF-8 解碼：通過
+- 空白 TXT：0（通過）
+- 最終完全重複正文群組：0（通過）
+- CSV 原始 TXT 覆蓋列數：74 / 74（通過）
+- 既有分類目錄名稱：未修改（通過）
+- _P1/_P2/_P3 檔名：本批次無切割輸出，不適用
