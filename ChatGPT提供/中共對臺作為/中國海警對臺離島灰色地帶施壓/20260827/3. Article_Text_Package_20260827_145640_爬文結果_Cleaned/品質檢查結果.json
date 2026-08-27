@@ -1,0 +1,12 @@
+{
+  "original_txt_count": 75,
+  "final_txt_count": 60,
+  "all_utf8_nonempty": true,
+  "exact_duplicate_groups": [],
+  "csv_covers_all_original_txt": true,
+  "csv_output_references_exist": true,
+  "missing_output_references": [],
+  "suspicious_residue_hits": [],
+  "category_names_preserved": true,
+  "counts_match_summary": true
+}

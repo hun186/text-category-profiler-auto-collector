@@ -1,0 +1,7 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議的橋接方式或替代處理方式
+傳遞性捷徑候選,Cross-Strait Relations,CN Coast Guard Pressure On TW Offshore Islands,contains,未採用,既有 Cross-Strait Relations → CN Policy For TW，加上本次 CN Policy For TW → 目標類別後已可達；直接連線將形成階層捷徑。,重用既有 CN Policy For TW 路徑。
+傳遞性捷徑候選,Asia-Pacific Security,CN Coast Guard Pressure On TW Offshore Islands,contains,未採用,本次已建立 Asia-Pacific Security → Cross-Strait Security → 目標類別；直接連線會跨越檢索橋接層。,經 Cross-Strait Security 橋接。
+語意不成立候選,CN Military Operation,CN Coast Guard Pressure On TW Offshore Islands,contains,未採用,中國海警屬海上執法／準軍事灰色地帶工具，目標主題不宜整體視為解放軍軍事行動之直接下位類別。,保留 Grey Zone Conflicts → Maritime Coercion 主路徑；軍事協同可於文章層次記錄為次要線索。
+跨維度候選,International Maritime Law,CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization,contains,未採用,國際海洋法與管轄權主張具有分析關聯，但不是該底層類別之直接結構上位，直接 contains 會混合「法律領域」與「事件／施壓手段」兩種分類軸。,若日後法律面資料量顯著增加，可另建具泛化性的 Maritime Jurisdiction Disputes 類橋接層後再評估。
+過度寬泛候選,Military,CN Coast Guard Pressure On TW Offshore Islands,contains,未採用,Military 過度寬泛且與海警執法主體不構成直接上下位；用於提高召回會破壞分類邊界。,由 Strategy And Security／Grey Zone Conflicts 分支檢索。
+傳遞性捷徑候選,Grey Zone Conflicts,CN Coast Guard Pressure On TW Offshore Islands,contains,未採用,新增 Maritime Coercion 後，Grey Zone Conflicts 已可經該必要中間層到達目標；直接連線屬捷徑。,Grey Zone Conflicts → Maritime Coercion → 目標類別。

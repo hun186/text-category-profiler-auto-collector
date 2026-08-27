@@ -1,0 +1,27 @@
+文本清校摘要
+============
+原始分類目錄數量：3
+原始 TXT 數量：75
+最終保留 TXT 數量：60
+保留並清理數量（含移動後同時清理者）：38
+完整移動數量：3
+切割來源檔數量：0
+切割後產生的片段數量：0
+重複文本排除數量：11
+正文不足排除數量：2
+抓取失敗排除數量：0
+類別不符排除數量：2
+其他排除數量：0
+
+各分類目錄清校前後文本數量：
+- #T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]：23 → 20
+- #T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]：26 → 19
+- #T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]：26 → 21
+
+重要異常或人工注意事項：
+- 1 份檔案抓取內容實際僅為大篇幅參考文獻／來源清單，未含研究正文，已排除。
+- 1 份新聞抓取僅剩單句導語，其餘為網站其他新聞與股價／天氣推薦清單，清理後正文不足，已排除。
+- 2 份長篇報告的主要內容分別為 Joint Sword-2024B 全面軍事／外交時序與全台海上隔離情境，與現有三類的核心語意不夠集中，已按「不符任何類別」排除。
+- 近重複與跨類別重複共排除 11 份，均在 CSV 中記載保留對應版本。
+- 未發現需要可靠切割成多篇獨立分類文本的混合檔，因此本次切割數為 0；避免為增加樣本而過度切割。
+- 「字數」欄以去除空白後的 Unicode 字元數計算。

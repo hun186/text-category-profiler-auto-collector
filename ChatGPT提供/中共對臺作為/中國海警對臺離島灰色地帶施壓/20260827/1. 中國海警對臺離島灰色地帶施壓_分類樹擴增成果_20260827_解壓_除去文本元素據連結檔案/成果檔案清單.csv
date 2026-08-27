@@ -1,0 +1,120 @@
+﻿相對路徑,大小_bytes
+B1單篇直接來源候選清單.csv,6806
+B1後續核驗_轉換狀態紀錄.csv,2790
+README.md,2105
+中文類別子圖.md,3735
+中文類別子圖.png,296959
+來源清單.csv,64806
+分類設計說明.md,5537
+因分類不符而剔除的候選來源紀錄.csv,1315
+待核驗來源紀錄.csv,8820
+新增邊.csv,2284
+新增邊檢核報告.md,3708
+未採用候選邊.csv,2108
+正文抓取失敗或受限來源紀錄.csv,4549
+總體統計.csv,371
+英文類別子圖.md,3125
+英文類別子圖.png,324856
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_EN_001.txt,2988
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_EN_002.txt,2953
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_EN_003.txt,2885
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_EN_004.txt,2896
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_EN_005.txt,2871
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_EN_006.txt,2891
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_EN_007.txt,2900
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_EN_008.txt,2909
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/B1/B1_EN_001.txt,3103
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/B1/B1_EN_002.txt,3160
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/B1/B1_EN_003.txt,3004
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/B1/B1_EN_004.txt,3061
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/B1/B1_EN_005.txt,3072
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/B2/B2_EN_001.txt,2452
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/B2/B2_EN_002.txt,2418
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_EN_001.txt,3089
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_EN_002.txt,3259
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_EN_003.txt,3169
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_EN_004.txt,3187
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_EN_005.txt,3140
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_EN_006.txt,3116
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_EN_007.txt,3251
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_EN_008.txt,3151
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_EN_009.txt,3049
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_EN_010.txt,3093
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/B1/B1_EN_001.txt,3291
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/B1/B1_EN_002.txt,3327
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/B1/B1_EN_003.txt,3179
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/B1/B1_EN_004.txt,3266
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/B2/B2_EN_001.txt,2575
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/B2/B2_EN_002.txt,2603
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_001.txt,3194
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_002.txt,3194
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_003.txt,3193
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_004.txt,3193
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_005.txt,3193
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_006.txt,3193
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_007.txt,3192
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_008.txt,3193
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_009.txt,3192
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_010.txt,3193
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_011.txt,3193
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_012.txt,3195
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_013.txt,3193
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_014.txt,3178
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_015.txt,3188
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_016.txt,3194
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_017.txt,3203
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_018.txt,3189
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_EN_019.txt,3188
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/B2/B2_EN_001.txt,2486
+訓練資料/English/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/B2/B2_EN_002.txt,2480
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_001.txt,2685
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_002.txt,2620
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_003.txt,2599
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_004.txt,2632
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_005.txt,2666
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_006.txt,2623
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_007.txt,2662
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_008.txt,2632
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_009.txt,2576
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_010.txt,2647
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/A/A_ZH_011.txt,2605
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/B2/B2_ZH_001.txt,2236
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Inspection Boarding And Vessel Interdiction]/B2/B2_ZH_002.txt,2196
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_001.txt,2734
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_002.txt,2797
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_003.txt,2726
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_004.txt,2814
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_005.txt,2803
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_006.txt,2785
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_007.txt,2752
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_008.txt,2763
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_009.txt,2758
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_010.txt,2743
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_011.txt,2728
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/A/A_ZH_012.txt,2886
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/B1/B1_ZH_001.txt,2807
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/B1/B1_ZH_002.txt,2783
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/B2/B2_ZH_001.txt,2354
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Jurisdiction Claims And Law Enforcement Normalization]/B2/B2_ZH_002.txt,2321
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_001.txt,2718
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_002.txt,2720
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_003.txt,2794
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_004.txt,2693
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_005.txt,2757
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_006.txt,2696
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_007.txt,2682
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_008.txt,2672
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_009.txt,2761
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_010.txt,2705
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_011.txt,2665
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_012.txt,2650
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_013.txt,2670
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_014.txt,2642
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_015.txt,2675
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_016.txt,2656
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_017.txt,2770
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/A/A_ZH_018.txt,2766
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/B2/B2_ZH_001.txt,2360
+訓練資料/中文/#T#[CN Coast Guard Pressure On TW Offshore Islands-Patrol And Restricted Waters Operations]/B2/B2_ZH_002.txt,2300
+資料統計表.csv,2798
+重複或近似重複來源剔除紀錄.csv,678
