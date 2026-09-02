@@ -1,0 +1,15 @@
+﻿語言,底層類別,A類底層直接樣本數,B1單篇直接來源候選數,A類上層補充樣本數,B2搜尋結果集合數,A+B1單篇直接來源總數,A類占100份理想正式配額比例,A類占A+B1單篇來源比例,A+B1是否達100,A+B1單篇來源缺額,正式A類缺額,已完成內容核驗A類數,尚待正文核驗B1數,尚待展開B2搜尋集合數,成功取得正文數,正文總字數,分類不符剔除數,降至上層數,重複或近似重複剔除數,上層補充樣本數,B1轉A數,失敗或受限來源數
+中文,PLA Capability To Blockade And Quarantine TW-Maritime Interdiction And Sea Control,2,0,0,1,2,0.02,1.0,否,98,98,2,0,1,0,0,0,0,0,0,0,0
+中文,PLA Capability To Blockade And Quarantine TW-Air Interdiction And Airspace Control,1,1,0,1,2,0.01,0.5,否,98,99,1,1,1,0,0,0,0,0,0,0,0
+中文,PLA Capability To Blockade And Quarantine TW-Joint Firepower And Port And Airfield Denial,2,0,0,1,2,0.02,1.0,否,98,98,2,0,1,0,0,0,0,0,0,0,0
+中文,PLA Capability To Blockade And Quarantine TW-Quarantine Support And Escalation Control,2,0,0,1,2,0.02,1.0,否,98,98,2,0,1,0,0,0,0,0,0,0,0
+中文,PLA Capability To Blockade And Quarantine TW-ISR Targeting And Command Control,0,1,0,1,1,0.0,0.0,否,99,100,0,1,1,0,0,0,0,0,0,0,0
+中文,PLA Capability To Blockade And Quarantine TW-Cyber Electronic And Space Support,1,1,0,1,2,0.01,0.5,否,98,99,1,1,1,0,0,0,0,0,0,0,0
+中文,PLA Capability To Blockade And Quarantine TW-Logistics Sustainment And Force Endurance,0,2,0,1,2,0.0,0.0,否,98,100,0,2,1,0,0,0,0,0,0,0,0
+English,PLA Capability To Blockade And Quarantine TW-Maritime Interdiction And Sea Control,1,1,0,1,2,0.01,0.5,否,98,99,1,1,1,0,0,0,0,0,0,0,0
+English,PLA Capability To Blockade And Quarantine TW-Air Interdiction And Airspace Control,0,2,0,1,2,0.0,0.0,否,98,100,0,2,1,0,0,0,0,0,0,0,1
+English,PLA Capability To Blockade And Quarantine TW-Joint Firepower And Port And Airfield Denial,1,1,0,1,2,0.01,0.5,否,98,99,1,1,1,0,0,0,0,0,0,0,0
+English,PLA Capability To Blockade And Quarantine TW-Quarantine Support And Escalation Control,2,0,0,1,2,0.02,1.0,否,98,98,2,0,1,0,0,0,0,0,0,0,0
+English,PLA Capability To Blockade And Quarantine TW-ISR Targeting And Command Control,0,2,0,1,2,0.0,0.0,否,98,100,0,2,1,0,0,0,0,0,0,0,0
+English,PLA Capability To Blockade And Quarantine TW-Cyber Electronic And Space Support,1,1,0,1,2,0.01,0.5,否,98,99,1,1,1,0,0,0,0,0,0,0,1
+English,PLA Capability To Blockade And Quarantine TW-Logistics Sustainment And Force Endurance,0,2,0,1,2,0.0,0.0,否,98,100,0,2,1,0,0,0,0,0,0,0,0

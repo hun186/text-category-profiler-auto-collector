@@ -1,0 +1,38 @@
+文本清校摘要 - 2. Article_Text_Package_20260902_151719
+
+1. 原始分類目錄數量：3
+2. 原始 TXT 數量（僅 #T# 類別正文）：37
+3. 最終保留 TXT 數量（僅 #T# 類別正文）：34
+4. 保留並清理數量：27
+   保留原文數量：7
+5. 完整移動數量：0
+6. 切割來源檔數量：0
+7. 切割後產生的片段數量：0
+8. 重複文本排除數量：1
+9. 正文不足排除數量：1
+10. 抓取失敗排除數量：0
+11. 類別不符排除數量：1
+12. 其他排除數量：0
+
+13. 各分類目錄清校前後文本數量：
+   - #T#[CN Threats To TW Critical Infrastructure-Blockade Isolation And Essential Service Disruption]: 9 -> 9
+   - #T#[CN Threats To TW Critical Infrastructure-Cyber Intrusion And Network Disruption]: 10 -> 9
+   - #T#[CN Threats To TW Critical Infrastructure-Submarine Cable Damage And Maritime Interference]: 18 -> 16
+
+14. 重要異常或需人工注意情況：
+   - 「BLACKPINK十週年風波燒6天!Lisa首度道歉.txt」檔名與正文標題不一致；實際正文是中資背景「宏泰」權宜輪涉嫌拖斷台灣海纜，語意符合原海纜類別，因此保留原檔名並在CSV註明。
+   - 「中共散布爭議訊息今年已逾51萬則 國安局曝認知作戰路徑.txt」主軸為認知作戰與爭議訊息，無合適既有類別，已排除；未為了保留少量網攻段落而過度切割。
+   - 「Taiwan catches Chinese-owned ship in act of cutting subsea cable.txt」僅抓到付費牆，無有效正文，已排除。
+   - 兩個「永恆號」檔案正文完全相同，保留「颱風過後又溜回來!權宜輪「永恆號」逼近台灣海纜 海巡監控中.txt」，排除空格異常檔名版本。
+   - 多篇 Taipei Times / 民視抓取結果在正文後黏接其他新聞，已依正文結束點截除；中央社頁尾推薦日期列與圖片圖說亦已清除。
+   - 本包未發現需要可靠切割成兩個以上既有類別的混合文本，因此切割數為0。
+
+15. 最終品質檢查：
+   - 所有保留TXT可正常以UTF-8開啟: 通過
+   - 不存在空白TXT: 通過
+   - 不存在完全重複正文: 通過
+   - 未發現已知推薦新聞/付費牆/日期尾列殘留: 通過
+   - CSV涵蓋全部原始TXT: 通過
+   - CSV中所有保留輸出檔案均實際存在: 通過
+   - 既有類別目錄名稱與數量完全保留: 通過
+   - 切割檔名格式正確（本包未需切割）: 通過

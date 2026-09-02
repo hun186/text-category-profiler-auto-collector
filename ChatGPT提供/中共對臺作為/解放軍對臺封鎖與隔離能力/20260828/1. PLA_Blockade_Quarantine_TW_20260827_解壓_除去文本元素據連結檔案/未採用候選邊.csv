@@ -1,0 +1,9 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議的橋接方式或替代處理方式
+結構型候選,CN Strategy,PLA Capability To Blockade And Quarantine TW,contains,不採用,原圖已有 CN Strategy → CN Military → CN Military Power，新增直連將形成傳遞性捷徑,沿既有軍事能力路徑到達目標
+結構型候選,Military,PLA Capability To Blockade And Quarantine TW,contains,不採用,原圖已有 Military → CN Military → CN Military Power，直連將形成捷徑,沿既有軍事分類路徑到達目標
+結構型候選,CN Military Operation,PLA Capability To Blockade And Quarantine TW,contains,不採用,目標是能力而非單次或一般軍事行動；分類軸不同,主要結構放在 CN Military Power
+結構型候選,CN Invade TW,PLA Capability To Blockade And Quarantine TW,contains,不採用,封鎖／隔離可作為低於全面入侵門檻的脅迫選項，不能縮限為侵臺行動子類,透過 Cross-Strait Security 的檢索型路徑補足台海安全檢索
+結構型候選,CN Military Exercise To Invade TW,PLA Capability To Blockade And Quarantine TW,contains,不採用,軍演可驗證封鎖能力但不是能力本身之直接上位概念,軍演資料可作訓練來源，不建立階層邊
+檢索型候選,CN Policy For TW,PLA Capability To Blockade And Quarantine TW,contains,不採用,政策到軍事能力跨分類維度且已有 Cross-Strait Security 可作穩定檢索橋接；避免額外跨維度直連,重用 Cross-Strait Security → 目標類別
+檢索型候選,Maritime Coercion,PLA Capability To Blockade And Quarantine TW-Quarantine Support And Escalation Control,contains,不採用,隔離支援可能跨越軍事與海警執法，但 Maritime Coercion 直接包含軍事封鎖能力會使灰色地帶範圍過寬,保留非階層 is supported by 至既有海警施壓主題
+非階層語意候選,PLA Capability To Blockade And Quarantine TW-Quarantine Support And Escalation Control,CN Coast Guard Pressure On TW Offshore Islands,is supported by,不採用,既有節點明確限定「TW Offshore Islands」，範圍比本次全臺封鎖／隔離能力窄；若直接宣稱其支援整體隔離能力，方向性雖可能成立但語意範圍不足夠穩定。,不建立圖邊；於來源分類時把海警協同列為內容線索或 Secondary candidate，未來若新增全臺尺度海警隔離節點再重新評估。

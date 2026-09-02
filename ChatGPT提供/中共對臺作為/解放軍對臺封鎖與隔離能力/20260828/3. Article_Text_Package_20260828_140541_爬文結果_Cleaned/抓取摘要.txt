@@ -1,0 +1,42 @@
+分類訓練正文抓取摘要
+================================
+完成時間：2026-08-28T14:08:18+08:00
+來源元素據：PLA_Blockade_Quarantine_TW_20260827.zip
+執行模式：正式模式
+每個搜尋集合上限：不限（展開端點回傳的全部候選）
+每類文章上限：不限
+完整路徑安全上限：停用
+路徑模式：Windows Long Paths 已啟用；自動停用 240 字元路徑預算
+原始記錄：41
+單篇來源記錄：27
+搜尋結果集合記錄：14
+成功展開的不重複搜尋索引：7
+未成功展開的搜尋索引記錄：7
+展開前文章工作：43
+網址去重移除：0
+類別數量上限移除：0
+實際文章工作：43
+不重複文章網址：39
+成功輸出：28
+失敗／受限：15
+
+類別結果：
+- PLA Capability To Blockade And Quarantine TW-Air Interdiction And Airspace Control: 成功 3 / 文章工作 5 / 原始記錄 6
+- PLA Capability To Blockade And Quarantine TW-Cyber Electronic And Space Support: 成功 4 / 文章工作 5 / 原始記錄 6
+- PLA Capability To Blockade And Quarantine TW-ISR Targeting And Command Control: 成功 0 / 文章工作 4 / 原始記錄 5
+- PLA Capability To Blockade And Quarantine TW-Joint Firepower And Port And Airfield Denial: 成功 2 / 文章工作 5 / 原始記錄 6
+- PLA Capability To Blockade And Quarantine TW-Logistics Sustainment And Force Endurance: 成功 2 / 文章工作 5 / 原始記錄 6
+- PLA Capability To Blockade And Quarantine TW-Maritime Interdiction And Sea Control: 成功 4 / 文章工作 5 / 原始記錄 6
+- PLA Capability To Blockade And Quarantine TW-Quarantine Support And Escalation Control: 成功 13 / 文章工作 14 / 原始記錄 6
+
+處理規則：
+- 每個搜尋索引不設程式端篇數上限，合併 RSS 與 HTML 可取得的候選文章。
+- 每類文章不設篇數上限。
+- 網址去重範圍：category。
+- Bing News 索引優先以 RSS 展開，失敗時再解析搜尋頁 HTML。
+- 搜尋結果頁本身不會被存成訓練正文。
+- 每份成功 TXT 僅含清理後主文；類別由所在的 #T#[類別] 目錄表示。
+- #T#[正式類別 label] 目錄名稱永不截斷、雜湊或自動替換；路徑過長時只縮短文章檔名。
+- 若類別 label 本身含 Windows 不合法字元或單一目錄元件過長，程式會明確報錯而不是偷改類別名。
+- 未繞過登入、付費牆、CAPTCHA、robots.txt 或網站封鎖。
+- 詳細原因請查看抓取結果.csv與索引展開結果.csv。

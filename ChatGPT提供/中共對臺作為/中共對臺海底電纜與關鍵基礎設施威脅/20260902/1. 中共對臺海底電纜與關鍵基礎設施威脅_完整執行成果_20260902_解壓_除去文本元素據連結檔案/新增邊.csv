@@ -1,0 +1,11 @@
+﻿#母類別,子類別,日期,關係,備註
+Strategy And Security,Critical Infrastructure Security,202609020932,contains,新增必要中間節點；建立國家安全框架下可持續擴充之關鍵基礎設施安全分類層；目標類別：中共對臺海底電纜與關鍵基礎設施威脅；＠ChatGPT
+Critical Infrastructure Security,CN Threats To TW Critical Infrastructure,202609020932,contains,新增主要層級；建立中共對臺關鍵基礎設施威脅之核心主題節點；目標類別：中共對臺海底電纜與關鍵基礎設施威脅；＠ChatGPT
+CN Threats To TW Critical Infrastructure,CN Threats To TW Critical Infrastructure-Submarine Cable Damage And Maritime Interference,202609020932,contains,新增底層細緻類別；依威脅手段區分海底電纜拖錨、割纜、可疑船舶徘徊及海上干擾；目標類別：中共對臺海底電纜與關鍵基礎設施威脅；＠ChatGPT
+CN Threats To TW Critical Infrastructure,CN Threats To TW Critical Infrastructure-Cyber Intrusion And Network Disruption,202609020932,contains,新增底層細緻類別；依威脅手段區分對關鍵基礎設施之網路滲透、DDoS、供應鏈攻擊與數位中斷；目標類別：中共對臺海底電纜與關鍵基礎設施威脅；＠ChatGPT
+CN Threats To TW Critical Infrastructure,CN Threats To TW Critical Infrastructure-Blockade Isolation And Essential Service Disruption,202609020932,contains,新增底層細緻類別；依威脅手段區分封鎖隔離、港口要域封控與能源及必要服務中斷；目標類別：中共對臺海底電纜與關鍵基礎設施威脅；＠ChatGPT
+CN Policy For TW,CN Threats To TW Critical Infrastructure,202609020932,contains,新增結構型交叉父類別；補充中共對臺政策分類維度下之關鍵基礎設施施壓與威脅主題；目標類別：中共對臺海底電纜與關鍵基礎設施威脅；＠ChatGPT
+Cross-Strait Security,CN Threats To TW Critical Infrastructure,202609020932,contains,新增檢索型主題包含；供台海安全上層向下展開取得關鍵基礎設施與海纜威脅資訊；目標類別：中共對臺海底電纜與關鍵基礎設施威脅；＠ChatGPT
+Maritime Coercion,CN Threats To TW Critical Infrastructure-Submarine Cable Damage And Maritime Interference,202609020932,contains,新增檢索型主題包含；供海上脅迫上層向下展開取得以船舶、拖錨及海上干擾造成海纜風險之資訊；目標類別：中共對臺海底電纜與關鍵基礎設施威脅；＠ChatGPT
+Cyberattack From CN On TW,CN Threats To TW Critical Infrastructure-Cyber Intrusion And Network Disruption,202609020932,contains,新增結構型交叉父類別；此底層類別為中國來源對臺網路攻擊中鎖定關鍵基礎設施之直接子類；目標類別：中共對臺海底電纜與關鍵基礎設施威脅；＠ChatGPT
+PLA Capability To Blockade And Quarantine TW,CN Threats To TW Critical Infrastructure-Blockade Isolation And Essential Service Disruption,202609020932,contains,新增檢索型主題包含；供對臺封鎖與隔離能力主題向下展開取得基礎設施隔離與必要服務中斷資訊；目標類別：中共對臺海底電纜與關鍵基礎設施威脅；＠ChatGPT

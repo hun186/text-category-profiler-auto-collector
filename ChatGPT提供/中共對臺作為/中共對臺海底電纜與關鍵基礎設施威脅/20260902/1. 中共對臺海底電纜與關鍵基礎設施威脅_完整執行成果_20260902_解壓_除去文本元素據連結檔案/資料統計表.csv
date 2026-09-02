@@ -1,0 +1,7 @@
+﻿底層類別,語言,A底層直接樣本數,B1單篇候選數,A上層補充樣本數,B2搜尋集合數,A類總數,B1總數,B2總數,A+B1單篇來源總數,A/100正式配額比例,A占A+B1比例,A+B1是否達100,A+B1缺額,正式A缺額,已完成內容核驗A數,尚待正文核驗B1數,尚待展開B2數,成功取得並保存正文數,正文總字數,分類不符剔除數,降至上層數,重複剔除數,失敗或受限來源數
+CN Threats To TW Critical Infrastructure-Submarine Cable Damage And Maritime Interference,zh,5,0,0,2,5,0,2,5,5%,100%,否,95,95,5,0,2,0,0,0,0,0,0
+CN Threats To TW Critical Infrastructure-Submarine Cable Damage And Maritime Interference,en,5,1,0,2,5,1,2,6,5%,83%,否,94,95,5,1,2,0,0,0,0,0,1
+CN Threats To TW Critical Infrastructure-Cyber Intrusion And Network Disruption,zh,5,0,0,2,5,0,2,5,5%,100%,否,95,95,5,0,2,0,0,0,0,0,0
+CN Threats To TW Critical Infrastructure-Cyber Intrusion And Network Disruption,en,5,0,0,2,5,0,2,5,5%,100%,否,95,95,5,0,2,0,0,0,0,0,0
+CN Threats To TW Critical Infrastructure-Blockade Isolation And Essential Service Disruption,zh,5,0,0,2,5,0,2,5,5%,100%,否,95,95,5,0,2,0,0,0,0,0,0
+CN Threats To TW Critical Infrastructure-Blockade Isolation And Essential Service Disruption,en,5,0,0,2,5,0,2,5,5%,100%,否,95,95,5,0,2,0,0,0,0,0,0

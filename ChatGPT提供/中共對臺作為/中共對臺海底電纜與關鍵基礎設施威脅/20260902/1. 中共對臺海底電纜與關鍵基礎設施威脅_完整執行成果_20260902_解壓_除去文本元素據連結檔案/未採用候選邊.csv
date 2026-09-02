@@ -1,0 +1,5 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議的橋接方式或替代處理方式
+結構型／檢索型候選,Grey Zone Conflicts,CN Threats To TW Critical Infrastructure,contains,未採用,主題同時涵蓋灰色地帶、網攻與可能戰時封鎖；直接置於 Grey Zone Conflicts 會把整體範圍過度限縮。,改以 Strategy And Security → Critical Infrastructure Security 為主要結構，並以 Cross-Strait Security 補充檢索。
+檢索型候選,Information Infrastructure,CN Threats To TW Critical Infrastructure-Cyber Intrusion And Network Disruption,contains,未採用,Infrastructure → threat 跨分類維度且現有節點偏技術／資源本體，直接包含會混淆受威脅資產與威脅事件。,保留在 Critical Infrastructure Security 主題下，不建立跨維度捷徑。
+檢索型候選,Critical Infrastructure Hacking Intelligence,CN Threats To TW Critical Infrastructure-Cyber Intrusion And Network Disruption,contains,未採用,既有節點語意偏「駭侵情資／情報」而非實際攻擊事件上位概念，直接 contains 可能混淆情報產品與威脅活動。,使用 Cyberattack From CN On TW 作結構型交叉父類別。
+非階層候選,PLA Navy,CN Threats To TW Critical Infrastructure-Submarine Cable Damage And Maritime Interference,supports,未採用,海纜干擾案例可能涉及商船、權宜輪、海警或其他代理行動，無足夠穩定證據認定 PLA Navy 對此類別提供直接支援。,不建立語意過度推論的 supports 邊。

@@ -1,0 +1,43 @@
+文本清校摘要
+========================================
+原始分類目錄數量：6
+原始 TXT 數量（僅 #T# 分類正文）：28
+最終保留 TXT 數量（僅 #T# 分類正文）：24
+保留並清理數量：14
+保留原文數量：7
+完整移動數量：1
+切割來源檔數量：2
+切割後產生的片段數量：2
+重複文本排除數量：3
+正文不足排除數量：1
+抓取失敗排除數量：0
+類別不符排除數量：0
+其他排除數量：0
+
+各分類目錄清校前後文本數量：
+- #T#[PLA Capability To Blockade And Quarantine TW-Air Interdiction And Airspace Control]：3 → 3
+- #T#[PLA Capability To Blockade And Quarantine TW-Cyber Electronic And Space Support]：4 → 4
+- #T#[PLA Capability To Blockade And Quarantine TW-Joint Firepower And Port And Airfield Denial]：2 → 2
+- #T#[PLA Capability To Blockade And Quarantine TW-Logistics Sustainment And Force Endurance]：2 → 2
+- #T#[PLA Capability To Blockade And Quarantine TW-Maritime Interdiction And Sea Control]：4 → 3
+- #T#[PLA Capability To Blockade And Quarantine TW-Quarantine Support And Escalation Control]：13 → 10
+
+重要處理與人工注意事項：
+- 「顧立雄：若中共封鎖台灣 國軍進入應急作戰階段.txt」由 Maritime Interdiction And Sea Control 移至 Quarantine Support And Escalation Control，因正文核心在 quarantine／blockade 法律門檻、海警登檢與危機升高。
+- 「Tracking China's Increased Military Activities in the Indo-Pacific in 2025.txt」為跨區域長文，只保留可獨立閱讀且與本分類樹相關的 Taiwan 章節，輸出為 _P1；其餘南海、日本、第一島鏈外與中俄軍演部分不輸出。
+- 「China Bulletin： July 23, 2026.txt」為多主題 Bulletin，只保留台灣東部海警常態巡航／lawfare／封鎖準備段落，輸出為 _P1；其餘核威懾、總體經濟與資料中心內容不輸出。
+- 排除 3 個重複或高度重疊版本：7 月 4 日中國海警巡航縮短轉載、7 月底兩艘海警船同事件較短版本、台灣反封鎖桌上推演近完全重複版本。
+- 「Taiwan says five China coast guard ships entered waters near frontline islands.txt」只抓到付費牆前兩段，後接訂閱促銷，判定正文不足而排除。
+- 原始根目錄的「索引展開結果.csv」「抓取摘要.txt」「抓取結果.csv」均原樣保留，未當作分類正文處理。
+- CSV 的「字數」採非空白 Unicode 字元數計算，便於中英文混合資料使用一致尺度。
+
+最終品質檢查：
+- 所有分類 TXT 可用 UTF-8 開啟：通過
+- 不存在空白分類 TXT：通過
+- 不存在完全重複正文：通過
+- 不存在 7-gram 包含率≥90%的高度重複正文：通過
+- 未發現已知付費牆／推薦清單／抓取標記殘留：通過
+- 切割檔名格式正確：通過
+- CSV 所列輸出檔案全部存在：通過
+- CSV 涵蓋全部原始分類 TXT：通過
+- 既有分類目錄名稱與集合未被修改：通過
