@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議橋接方式或替代處理方式
+結構型交叉父類別,United Front In Taiwan,CN Intelligence And Espionage Against TW-Espionage Network Operations,contains,未採用,統戰網絡與間諜網絡存在重疊，但並非所有對臺間諜招募與組織運作都屬於 United Front In Taiwan；直接 contains 會混淆影響工作與情報工作的分類邊界。,保留為相鄰主題；若未來建立更一般的「CN Infiltration Operations」橋接節點，可再評估。
+結構型交叉父類別,CN Poaching From TW,CN Intelligence And Espionage Against TW-Technology And Economic Targets,contains,未採用,挖角是取得人才／技術的一種手段，而 Technology And Economic Targets 是被蒐集／被鎖定的目標領域；方法維度與目標維度不宜直接形成父子包含。,以來源的 Primary label 判定區分「挖角」與「情報／竊密目標」；不新增捷徑。
+檢索型主題包含,Cyberattack From CN On TW,CN Intelligence And Espionage Against TW-Technology And Economic Targets,contains,未採用,網路攻擊是技術手段，科技與經濟目標類別同時涵蓋 HUMINT、營業秘密、人才與其他非網攻途徑；直接包含會造成方法與目標軸混用。,未來若需要，可在獨立 Cyber Espionage 分支下建模，不與本次目標類別硬接。
+檢索型主題包含,TW Election-CPC Election Interference,CN Intelligence And Espionage Against TW-Government Political And Security Targets,contains,未採用,政府政治情報目標遠超過選舉干預，且選舉干預亦包含資訊操作、統戰與軍事威懾等非情報蒐集活動；雙方不是穩定的上下位範圍。,維持兩分支獨立；由 CN Policy For TW 與 Cross-Strait Security 提供較高層檢索交會。
+明確非階層語意關係,CN Military,CN Intelligence And Espionage Against TW,supports,未採用,雖然部分案件由解放軍或軍委相關單位指揮，但整體情報來源亦含中共黨務與國家情報／安全機關；用 CN Military supports 整體主題會過度概括。,不新增非階層語意邊；以 CN Intelligence System 作為主要結構父類別。

@@ -1,0 +1,29 @@
+文本清校摘要
+
+1. 原始分類目錄數量：5
+2. 原始分類TXT數量：73（另有根目錄非正文TXT「抓取摘要.txt」1份，依規則原樣保留，不納入分類正文清校統計）
+3. 最終保留TXT數量：65
+4. 保留並清理數量：52
+5. 完整移動數量：3
+6. 切割來源檔數量：0
+7. 切割後產生片段數量：0
+8. 重複文本排除數量：6
+9. 正文不足排除數量：0
+10. 抓取失敗排除數量：0
+11. 類別不符排除數量：2
+12. 其他排除數量：0
+
+13. 各分類目錄清校前後文本數量：
+   - #T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]：13 → 12
+   - #T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]：16 → 13
+   - #T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]：12 → 13
+   - #T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]：12 → 11
+   - #T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]：20 → 16
+
+14. 重要異常或需人工注意的情況：
+   - 多篇英文新聞抓取結果在原正文後黏接其他無關新聞（娛樂、天氣、人口、軍購等）；已依明確文章邊界刪除黏接尾段，未將無關文章切入任何既有類別。
+   - 部分中央社抓取檔尾端帶有網站推薦新聞時間列／重複標題索引；已移除。
+   - 3篇以「五大滲透管道／資金與通訊方式」為主軸的文本，從軍事目標／招募類移至 Network Infrastructure Financing And Communication Channels。
+   - 排除6篇高度重複抓取；同一案件若屬不同司法階段，或為中英文獨立報導，未僅因事件相同而刪除。
+   - 排除2篇不宜勉強歸類的文本：一篇為台灣向中國人士蒐集情報的反向情報蒐集文章，一篇為跨多領域的靜態國安任務說明。
+   - 本批次無需將有效正文切成_P1/_P2片段；遇到的多文章混接均屬無關網站尾段，直接作為抓取雜訊清除。

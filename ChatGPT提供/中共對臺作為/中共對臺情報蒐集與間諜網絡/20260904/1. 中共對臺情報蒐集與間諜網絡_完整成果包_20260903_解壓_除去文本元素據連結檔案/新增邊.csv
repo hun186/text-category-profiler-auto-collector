@@ -1,0 +1,12 @@
+﻿#母類別,子類別,日期,關係,備註
+CN Strategy,CN Intelligence System,202609031701,contains,新增必要中間節點；比照既有 US Intelligence System、UK Intelligence System 命名與層級，補足中國情報體系分類層；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT
+CN Intelligence System,CN Intelligence And Espionage Against TW,202609031701,contains,新增主要層級；建立中共對臺情報蒐集、間諜活動與組織網絡之核心主題節點；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT
+CN Intelligence And Espionage Against TW,CN Intelligence And Espionage Against TW-Targeted Intelligence Collection,202609031701,contains,新增必要中間節點；將情報蒐集依被鎖定目標領域形成一致的下層分類軸；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT
+CN Intelligence And Espionage Against TW,CN Intelligence And Espionage Against TW-Espionage Network Operations,202609031701,contains,新增必要中間節點；將間諜網絡依招募運作與網絡基礎設施形成一致的下層分類軸；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT
+CN Intelligence And Espionage Against TW-Targeted Intelligence Collection,CN Intelligence And Espionage Against TW-Military And Defense Targets,202609031701,contains,新增底層細緻類別；依情報蒐集目標領域區分軍事、國防、武器、演訓與部隊機敏資訊；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT
+CN Intelligence And Espionage Against TW-Targeted Intelligence Collection,CN Intelligence And Espionage Against TW-Government Political And Security Targets,202609031701,contains,新增底層細緻類別；依情報蒐集目標領域區分政府、政黨、外交、首長行程及國安機敏資訊；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT
+CN Intelligence And Espionage Against TW-Targeted Intelligence Collection,CN Intelligence And Espionage Against TW-Technology And Economic Targets,202609031701,contains,新增底層細緻類別；依情報蒐集目標領域區分高科技、產業、營業秘密、人才與經濟競爭資訊；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT
+CN Intelligence And Espionage Against TW-Espionage Network Operations,CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling,202609031701,contains,新增底層細緻類別；依間諜網絡運作機制區分物色、接觸、培養、招募、利誘、脅迫與代理人處理；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT
+CN Intelligence And Espionage Against TW-Espionage Network Operations,CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels,202609031701,contains,新增底層細緻類別；依間諜網絡運作機制區分掩護據點、組織基礎、資金移轉及通訊傳遞管道；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT
+CN Policy For TW,CN Intelligence And Espionage Against TW,202609031701,contains,新增結構型交叉父類別；補充中共對臺政策分類維度下之情報蒐集與間諜滲透工具；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT
+Cross-Strait Security,CN Intelligence And Espionage Against TW,202609031701,contains,新增檢索型主題包含；供台海安全上層向下展開取得中共對臺情報蒐集、滲透及間諜網絡資訊；目標類別：中共對臺情報蒐集與間諜網絡；＠ChatGPT

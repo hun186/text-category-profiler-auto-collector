@@ -1,0 +1,11 @@
+﻿底層類別,語言,A 類底層直接樣本數,B1 單篇直接來源候選數,A 類上層補充樣本數,B2 搜尋結果集合數,A 類總數,B1 總數,B2 總數,A+B1 單篇直接來源總數,A 類占 100 份理想正式配額比例,A 類占 A+B1 單篇來源比例,A+B1 是否達到100,A+B1 單篇來源缺額,正式 A 類缺額,已完成內容核驗 A 類數,尚待正文核驗 B1 數,尚待展開 B2 搜尋集合數,成功取得正文數,正文總字數,因分類不符被剔除數,降至上層類別數,重複或近似重複來源剔除數,上層補充樣本數,失敗或受限來源數,不足原因
+CN Intelligence And Espionage Against TW-Military And Defense Targets,中文,4,2,0,2,4,2,2,6,4%,66.7%,否,94,96,4,2,2,0,0,0,0,0,0,0,A+B1 尚未達 100；本輪以高可信度種子集與 B1/B2 管線為主，未以低品質來源湊配額
+CN Intelligence And Espionage Against TW-Government Political And Security Targets,中文,4,2,0,2,4,2,2,6,4%,66.7%,否,94,96,4,2,2,0,0,0,0,0,0,0,A+B1 尚未達 100；本輪以高可信度種子集與 B1/B2 管線為主，未以低品質來源湊配額
+CN Intelligence And Espionage Against TW-Technology And Economic Targets,中文,4,2,0,2,4,2,2,6,4%,66.7%,否,94,96,4,2,2,0,0,0,0,0,0,0,A+B1 尚未達 100；本輪以高可信度種子集與 B1/B2 管線為主，未以低品質來源湊配額
+CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling,中文,4,2,0,2,4,2,2,6,4%,66.7%,否,94,96,4,2,2,0,0,0,0,0,0,0,A+B1 尚未達 100；本輪以高可信度種子集與 B1/B2 管線為主，未以低品質來源湊配額
+CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels,中文,4,2,0,2,4,2,2,6,4%,66.7%,否,94,96,4,2,2,0,0,0,0,0,0,0,A+B1 尚未達 100；本輪以高可信度種子集與 B1/B2 管線為主，未以低品質來源湊配額
+CN Intelligence And Espionage Against TW-Military And Defense Targets,English,4,2,0,2,4,2,2,6,4%,66.7%,否,94,96,4,2,2,0,0,0,0,0,0,0,A+B1 尚未達 100；本輪以高可信度種子集與 B1/B2 管線為主，未以低品質來源湊配額
+CN Intelligence And Espionage Against TW-Government Political And Security Targets,English,4,2,0,2,4,2,2,6,4%,66.7%,否,94,96,4,2,2,0,0,0,0,0,0,1,A+B1 尚未達 100；本輪以高可信度種子集與 B1/B2 管線為主，未以低品質來源湊配額
+CN Intelligence And Espionage Against TW-Technology And Economic Targets,English,4,2,0,2,4,2,2,6,4%,66.7%,否,94,96,4,2,2,0,0,0,0,0,0,0,A+B1 尚未達 100；本輪以高可信度種子集與 B1/B2 管線為主，未以低品質來源湊配額
+CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling,English,4,2,0,2,4,2,2,6,4%,66.7%,否,94,96,4,2,2,0,0,0,0,0,0,0,A+B1 尚未達 100；本輪以高可信度種子集與 B1/B2 管線為主，未以低品質來源湊配額
+CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels,English,4,2,0,2,4,2,2,6,4%,66.7%,否,94,96,4,2,2,0,0,0,0,0,0,0,A+B1 尚未達 100；本輪以高可信度種子集與 B1/B2 管線為主，未以低品質來源湊配額

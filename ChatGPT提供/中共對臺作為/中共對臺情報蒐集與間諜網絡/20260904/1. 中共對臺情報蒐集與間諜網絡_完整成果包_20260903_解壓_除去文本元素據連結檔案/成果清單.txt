@@ -1,0 +1,99 @@
+B1單篇直接來源候選清單.csv
+B1後續核驗_轉換狀態紀錄.csv
+README.md
+中文類別子圖.md
+中文類別子圖.png
+來源清單.csv
+分類不符剔除候選來源紀錄.csv
+分類設計說明.md
+待核驗來源紀錄.csv
+成果清單.txt
+新增邊.csv
+新增邊檢核報告.md
+未採用候選邊.csv
+正文抓取失敗或受限來源紀錄.csv
+總體統計.txt
+英文類別子圖.md
+英文類別子圖.png
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/A_001_reuters.com_2025-06-10.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/A_002_taipeitimes.com_2026-07-09.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/A_003_taipeitimes.com_2025-06-03.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/A_004_taipeitimes.com_2025-04-13.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/B1_001_theguardian.com_2025-06-11.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/B1_002_taipeitimes.com_2025-06-04.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/B2_001_bing.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/B2_002_bing.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/A_001_taipeitimes.com_2026-04-15.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/A_002_taipeitimes.com_2026-07-03.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/A_003_taipeitimes.com_2026-06-22.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/A_004_taipeitimes.com_2026-07-16.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/B1_001_taipeitimes.com_2025-02-15.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/B1_002_taipeitimes.com_2025-11-18.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/B2_001_bing.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/B2_002_bing.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/A_001_taipeitimes.com_2026-04-16.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/A_002_taipeitimes.com_2025-06-26.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/A_003_taipeitimes.com_2026-06-27.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/A_004_mjib.gov.tw_2026-05-12.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/B1_001_taipeitimes.com_2025-11-19.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/B1_002_taipeitimes.com_2025-10-23.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/B2_001_bing.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/B2_002_bing.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/A_001_taipeitimes.com_2026-04-07.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/A_002_taipeitimes.com_2026-08-22.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/A_003_taipeitimes.com_2026-04-08.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/A_004_nsb.gov.tw_2025.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/B1_001_taipeitimes.com_2025-12-11.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/B1_002_taipeitimes.com_2026-08-19.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/B2_001_bing.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/B2_002_bing.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/A_001_reuters.com_2026-07-20.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/A_002_reuters.com_2026-04-07.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/A_003_reuters.com_2025-08-07.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/A_004_mjib.gov.tw_2025-03-28.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/B1_001_taipeitimes.com_2026-03-31.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/B1_002_taipeitimes.com_2026-08-06.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/B2_001_bing.txt
+訓練資料/English/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/B2_002_bing.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/A_001_cna.com.tw_2025-06-10.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/A_002_cna.com.tw_2026-06-25.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/A_003_cna.com.tw_2026-01-26.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/A_004_mjib.gov.tw_2026-01-26.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/B1_001_cna.com.tw_2025-12-05.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/B1_002_cna.com.tw_2025-05-21.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/B2_001_bing.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Government Political And Security Targets]/B2_002_bing.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/A_001_cna.com.tw_2026-07-02.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/A_002_cna.com.tw_2026-04-15.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/A_003_cna.com.tw_2026-05-22.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/A_004_cna.com.tw_2026-08-25.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/B1_001_cna.com.tw_2026-07-15.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/B1_002_cna.com.tw_2024-12-31.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/B2_001_bing.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Military And Defense Targets]/B2_002_bing.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/A_001_cna.com.tw_2025-04-22.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/A_002_mjib.gov.tw_2025-11-18.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/A_003_cna.com.tw_2025-02-25.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/A_004_cna.com.tw_2025-01-12.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/B1_001_cna.com.tw_2025-06-04.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/B1_002_cna.com.tw_2025-04-19.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/B2_001_bing.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Network Infrastructure Financing And Communication Channels]/B2_002_bing.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/A_001_cna.com.tw_2026-01-03.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/A_002_cna.com.tw_2026-04-07.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/A_003_cna.com.tw_2026-08-18.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/A_004_cna.com.tw_2026-03-04.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/B1_001_cna.com.tw_2026-07-09.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/B1_002_cna.com.tw_2025-06-24.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/B2_001_bing.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Recruitment Cultivation And Agent Handling]/B2_002_bing.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/A_001_cna.com.tw_2026-07-20.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/A_002_cna.com.tw_2026-04-06.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/A_003_mjib.gov.tw_2026-08-05.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/A_004_mjib.gov.tw_2026-03-30.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/B1_001_cna.com.tw_2025-01-14.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/B1_002_mjib.gov.tw_2024-05-30.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/B2_001_bing.txt
+訓練資料/中文/#T#[CN Intelligence And Espionage Against TW-Technology And Economic Targets]/B2_002_bing.txt
+資料統計表.csv
+重複或近似重複來源剔除紀錄.csv
