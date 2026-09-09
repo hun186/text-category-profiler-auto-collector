@@ -1,0 +1,8 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議的橋接方式或替代處理方式
+檢索型主題包含,Israeli-Palestinian Conflict,IL West Bank Control Expansion And De Facto Annexation,contains,未採用,既有 Israeli-Palestinian Conflict 位於 IL-PS Military Confrontation 之下；若掛接本主題，會使行政、土地與法律措施錯誤繼承軍事對抗祖先語意。,維持本主題於 IL-PS Relations 下的領土與主權爭議路徑；軍事衝突文章可依實際 Primary label 另行分類。
+結構型交叉父類別,IL Affairs,IL West Bank Control Expansion And De Facto Annexation,contains,未採用,新增主要路徑後，IL Affairs 已可經 IL Diplomacy → IL-PS Relations → 中間節點到達本主題，直接再連接會形成傳遞性捷徑。,使用既有 IL Affairs → IL Diplomacy → IL-PS Relations 路徑。
+結構型交叉父類別,PS Affairs,IL West Bank Control Expansion And De Facto Annexation,contains,未採用,新增主要路徑後，PS Affairs 已可經 PS Diplomacy → IL-PS Relations → 中間節點到達本主題，直接再連接會形成傳遞性捷徑。,使用既有 PS Affairs → PS Diplomacy → IL-PS Relations 路徑。
+檢索型主題包含,Human Rights,IL West Bank Control Expansion And De Facto Annexation,contains,未採用,定居點與土地政策可能產生人權影響，但本主題同時涵蓋領土規劃、行政治理與主權立法；Human Rights 對整個主題不是穩定直接上位範圍。,人權／流離失所來源視文章主軸歸入上層補充或未來另建影響軸，不建立模糊跨維度捷徑。
+檢索型主題包含,Geopolitics,IL West Bank Control Expansion And De Facto Annexation,contains,未採用,Geopolitics 過度寬泛，若直接包含單一西岸政策主題會形成低選擇性的檢索捷徑，且原始分支缺乏同類直接掛接慣例。,由 Geographic Areas → Asia Affairs → Middle East Affairs 及 IL-PS Relations 路徑檢索。
+結構型交叉父類別,LA-International Law,IL West Bank Control Expansion And De Facto Annexation-Sovereignty Legislation And Legal Integration,contains,未採用,底層類別同時涵蓋以色列國內主權立法、管轄與行政法制整合，並非純粹國際法子類；掛在 LA-International Law 會縮窄語意。,採較上層 Legal Analysis → 該底層類別的交叉父類別。
+明確非階層語意關係,IL West Bank Control Expansion And De Facto Annexation,Human Rights,is affected by,未採用,方向語意不自然：本主題並非「受人權影響」；反向關係詞又未在允許的 relation vocabulary 中定義。,不新增未定義或模糊 relation；人權影響留待未來以正式關係詞規格擴充。

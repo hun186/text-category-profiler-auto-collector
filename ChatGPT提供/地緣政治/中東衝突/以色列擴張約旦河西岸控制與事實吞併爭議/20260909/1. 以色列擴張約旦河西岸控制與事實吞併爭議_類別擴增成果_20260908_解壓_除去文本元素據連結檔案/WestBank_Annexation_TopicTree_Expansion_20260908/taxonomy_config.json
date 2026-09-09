@@ -1,0 +1,45 @@
+{
+  "target_zh": "以色列擴張約旦河西岸控制與事實吞併爭議",
+  "stamp": "202609081959",
+  "intermediate": "IL-PS Territorial And Sovereignty Disputes",
+  "target": "IL West Bank Control Expansion And De Facto Annexation",
+  "groups": [
+    "IL West Bank Control Expansion And De Facto Annexation-Territorial And Settlement Control",
+    "IL West Bank Control Expansion And De Facto Annexation-Administrative And Legal Integration"
+  ],
+  "leaves": [
+    "IL West Bank Control Expansion And De Facto Annexation-Settlement Expansion And Outpost Legalization",
+    "IL West Bank Control Expansion And De Facto Annexation-Land Registration Planning And Territorial Consolidation",
+    "IL West Bank Control Expansion And De Facto Annexation-Civilian Governance And Administrative Transfer",
+    "IL West Bank Control Expansion And De Facto Annexation-Sovereignty Legislation And Legal Integration"
+  ],
+  "group_of": {
+    "IL West Bank Control Expansion And De Facto Annexation-Settlement Expansion And Outpost Legalization": "IL West Bank Control Expansion And De Facto Annexation-Territorial And Settlement Control",
+    "IL West Bank Control Expansion And De Facto Annexation-Land Registration Planning And Territorial Consolidation": "IL West Bank Control Expansion And De Facto Annexation-Territorial And Settlement Control",
+    "IL West Bank Control Expansion And De Facto Annexation-Civilian Governance And Administrative Transfer": "IL West Bank Control Expansion And De Facto Annexation-Administrative And Legal Integration",
+    "IL West Bank Control Expansion And De Facto Annexation-Sovereignty Legislation And Legal Integration": "IL West Bank Control Expansion And De Facto Annexation-Administrative And Legal Integration"
+  },
+  "zh": {
+    "Informative": "資訊類",
+    "Geographic Areas": "地理區域",
+    "Asia Affairs": "亞洲事務",
+    "Middle East Affairs": "中東事務",
+    "IL Affairs": "以色列事務",
+    "IL Diplomacy": "以色列外交",
+    "PS Affairs": "巴勒斯坦事務",
+    "PS Diplomacy": "巴勒斯坦外交",
+    "IL-PS Relations": "以巴關係",
+    "IL-PS Confrontation": "以巴對抗",
+    "IL-PS Military Confrontation": "以巴軍事對抗",
+    "Israeli-Palestinian Conflict": "以巴衝突",
+    "Legal Analysis": "法律分析",
+    "IL-PS Territorial And Sovereignty Disputes": "以巴領土與主權爭議",
+    "IL West Bank Control Expansion And De Facto Annexation": "以色列擴張西岸控制與事實吞併",
+    "IL West Bank Control Expansion And De Facto Annexation-Territorial And Settlement Control": "以色列擴張西岸控制與事實吞併－領土與定居點控制",
+    "IL West Bank Control Expansion And De Facto Annexation-Administrative And Legal Integration": "以色列擴張西岸控制與事實吞併－行政與法律整合",
+    "IL West Bank Control Expansion And De Facto Annexation-Settlement Expansion And Outpost Legalization": "以色列擴張西岸控制與事實吞併－定居點擴張與前哨站合法化",
+    "IL West Bank Control Expansion And De Facto Annexation-Land Registration Planning And Territorial Consolidation": "以色列擴張西岸控制與事實吞併－土地登記、規劃與領土整合",
+    "IL West Bank Control Expansion And De Facto Annexation-Civilian Governance And Administrative Transfer": "以色列擴張西岸控制與事實吞併－文人治理與行政權力移交",
+    "IL West Bank Control Expansion And De Facto Annexation-Sovereignty Legislation And Legal Integration": "以色列擴張西岸控制與事實吞併－主權立法與法律整合"
+  }
+}

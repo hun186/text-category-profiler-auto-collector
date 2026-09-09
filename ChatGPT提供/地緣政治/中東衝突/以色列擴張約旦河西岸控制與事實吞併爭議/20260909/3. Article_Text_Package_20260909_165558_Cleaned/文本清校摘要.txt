@@ -1,0 +1,36 @@
+文本清校摘要
+
+原始分類目錄數量：4
+原始 TXT 數量：54
+最終保留 TXT 數量：47
+保留並清理數量：19
+保留原文數量：17
+完整移動數量：4
+切割來源檔數量：3
+切割後產生的片段數量：7
+重複文本排除數量：8
+正文不足排除數量：0
+抓取失敗排除數量：1
+類別不符排除數量：2
+其他排除數量：0
+
+各分類目錄清校前後文本數量：
+- #T#[IL West Bank Control Expansion And De Facto Annexation-Civilian Governance And Administrative Transfer]：13 → 11
+- #T#[IL West Bank Control Expansion And De Facto Annexation-Land Registration Planning And Territorial Consolidation]：20 → 21
+- #T#[IL West Bank Control Expansion And De Facto Annexation-Settlement Expansion And Outpost Legalization]：17 → 11
+- #T#[IL West Bank Control Expansion And De Facto Annexation-Sovereignty Legislation And Legal Integration]：4 → 4
+
+重要異常或人工注意事項：
+- 兩份大型聯合國報告原文跨越多個主題，依其既有章節標題切割為治理權移轉、定居點／前哨、土地與資源徵用等可獨立分類片段；原始混合全文不再保留。
+- 「Israeli forces kill Palestinian boy...」前半屬槍擊／突襲與一般暴力事件，與現有四個分類不符；僅保留其既有「E1 settlement project」小節為切割片段。
+- E1 相關重複文章跨「土地規劃」與「定居點擴張」兩類出現；依文章核心的領土連續性、空間切割與規劃影響，統一優先保留於土地登記／規劃與領土整合類。
+- OCHA Humanitarian Situation Update #305 與 #354 主要是人道情勢、傷亡、暴力、生計與援助，未勉強歸入現有四類。
+
+最終品質檢查：
+- UTF-8 可讀：通過
+- 無空白 TXT：通過
+- 無完全重複正文：通過
+- 切割檔名格式：通過
+- CSV 輸出檔存在性：通過
+- CSV 涵蓋全部原始 TXT：通過
+- 綜合結果：通過
