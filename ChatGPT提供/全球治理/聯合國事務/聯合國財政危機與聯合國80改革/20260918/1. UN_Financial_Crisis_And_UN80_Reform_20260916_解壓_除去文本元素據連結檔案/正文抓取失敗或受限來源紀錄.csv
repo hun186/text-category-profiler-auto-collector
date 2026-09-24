@@ -1,0 +1,2 @@
+﻿日期,來源/網域,目標類別,語言,狀態,原因,後續處理
+2026-09-16,news.un.org/zh search access,跨類別研究,中文,受限,研究過程中網路工具回報robots.txt限制；未將此索引冒充A/B1來源,改用可直接存取的un.org、webtv.un.org、documents/digitallibrary官方來源

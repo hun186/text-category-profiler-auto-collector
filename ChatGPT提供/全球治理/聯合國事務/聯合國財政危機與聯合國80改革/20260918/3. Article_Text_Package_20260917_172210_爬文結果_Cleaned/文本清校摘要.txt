@@ -1,0 +1,29 @@
+文本清校摘要
+
+原始分類目錄數量：5
+原始 TXT 數量：12
+最終保留 TXT 數量：13
+保留並清理數量：5
+保留原文數量：5
+完整移動數量：0
+切割來源檔數量：1
+切割後產生的片段數量：3
+重複文本排除數量：0
+正文不足排除數量：1
+抓取失敗排除數量：0
+類別不符排除數量：0
+其他排除數量：0
+
+各分類目錄清校前後文本數量：
+- #T#[UN Financial Crisis-Budget Cuts Cash Conservation And Financial Rule Reform]：2 → 2
+- #T#[UN Financial Crisis-Contributions Arrears And Liquidity]：3 → 2
+- #T#[UN80 Initiative-Mandate Creation Implementation And Review]：4 → 5
+- #T#[UN80 Initiative-Secretariat Efficiency And Administrative Consolidation]：1 → 1
+- #T#[UN80 Initiative-Structural Changes And Programme Realignment]：2 → 3
+
+重要異常或需人工注意：
+- 「Contributions received for 2026 for the United Nations Regular Budget.txt」抓取正文不足：有效內容僅一個繳款狀態句，其餘為網站導覽，已排除。
+- 「What is the UN80 initiative？.txt」明確包含三個可獨立分類的 Workstream，已依原文段落切成 P1/P2/P3 並分別存入既有對應類別。
+- 「UN80 Initiative Progress Report： May 2026.txt」為單一完整進度報告，含三個 Workstream 的必要脈絡；因主體篇幅與具體方案集中於 Workstream 3，保留在 Structural 類，未為追求純度而過度切割。
+- 未發現完整正文重複或同文不同檔名的情況。
+- 未修改任何既有類別目錄名稱；根目錄的抓取摘要與 CSV 原始紀錄均保留。

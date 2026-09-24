@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議橋接方式或替代處理方式
+結構型候選,UN Affairs,UN Projects-UN80 Initiative,contains,未採用,已有既有 UN Affairs → UN Projects，加上本次 UN Projects → UN Projects-UN80 Initiative，可形成可達路徑；直接新增會構成傳遞性捷徑。,沿用 UN Affairs → UN Projects → UN Projects-UN80 Initiative。
+結構型候選,Public Governance,UN Governance And Reform,contains,未採用,已有 Public Governance → Global Governance，且本次 Global Governance → UN Governance And Reform；直接相連會形成傳遞性捷徑。,沿用 Public Governance → Global Governance → UN Governance And Reform。
+跨維度候選,International Finance,UN Financial Crisis And UN80 Reform-Financial Sustainability,contains,未採用,此主題是聯合國機構財務、會費與內部預算流動性，不是國際金融市場或跨國金融制度的直接下位概念。,維持於 UN Affairs / UN Governance And Reform 路徑，不強接 International Finance。
+非階層語意候選,UN Financial Crisis-Contributions Arrears And Liquidity,UN Projects-UN80 Initiative,is affected by,未採用,財政壓力與UN80改革之間存在背景與政策關聯，但不是穩定單向的『is affected by』關係；官方UN80說明亦明確區分改革倡議與財政危機本身。,以共同目標主題與檢索型 contains 表達，不建立模糊因果邊。
+結構型候選,UN Financial Crisis And UN80 Reform,UN80 Initiative-Secretariat Efficiency And Administrative Consolidation,contains,未採用,已透過 target → UN Projects-UN80 Initiative → 此葉節點可達，直接連線會跨越必要語意錨點而形成捷徑。,保留 UN Projects-UN80 Initiative 中間節點。
