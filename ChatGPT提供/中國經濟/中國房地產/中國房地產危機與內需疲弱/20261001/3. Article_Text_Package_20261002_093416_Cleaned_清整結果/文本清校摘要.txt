@@ -1,0 +1,40 @@
+文本清校摘要
+
+原始分類目錄數量：4
+原始分類 TXT 數量：34
+根目錄原始非正文 TXT 數量：1
+ZIP 內原始 TXT 總數：35
+最終保留 TXT 數量：30
+保留並清理數量：12
+完整移動數量：1
+切割來源檔數量：0
+切割後產生的片段數量：0
+重複文本排除數量：0
+正文不足排除數量：1
+抓取失敗排除數量：0
+類別不符排除數量：2
+其他排除數量：1
+
+各分類目錄清校前後文本數量：
+- #T#[CN Real Estate Crisis-Developer Debt And Restructuring]：7 → 6
+- #T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]：9 → 8
+- #T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]：11 → 10
+- #T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]：7 → 6
+
+重要異常或需人工注意的情況：
+- 「CHINA PROPERTY CRISIS.txt」為專題聚合頁，混合多則短摘要，個別段落不足以可靠切割成完整訓練文本，已排除。
+- 「2026年8月份70个大中城市商品住宅销售价格变动情况.txt」只抓到表格標題與方法附注，未抓到核心價格數據，已以正文不足排除。
+- 兩篇以出口／先進製造為主的文章與現有三類語意邊界不符，未勉強歸類。
+- 「Rebalancing Growth： China Economic Update.txt」由家庭消費類完整移至總體需求與投資疲弱類，並清除頁面樣式與機構固定尾註。
+- 未發現完全重複正文。三份房地產市場月度累計統計稿相似度較高，但期間與核心數值不同，判定為不同月份正式發布，未按重複抓取排除。
+- 本批次沒有符合「可可靠拆成兩篇以上且各片段均有既有目標類別」的文本，因此未進行切割。
+
+最終品質檢查：
+- 保留的分類 TXT 均可用 UTF-8 解碼且非空白檔。
+- 未發現完全重複正文。
+- 未發現殘留 Legal Disclaimer、作者聯絡、World Bank 固定機構介紹或中央社推薦日期清單等已指定雜訊。
+- CSV 所列分類輸出檔均實際存在；CSV 另含根目錄原始非正文 TXT 的保留紀錄。
+- 四個既有分類目錄名稱與字元完全保留，未新建分類。
+- 最終 ZIP 已通過完整性測試，可正常解壓。
+
+字數口徑：CSV 的「原始字數／清理後字數」以去除空白字元後的 Unicode 字元數計算。
