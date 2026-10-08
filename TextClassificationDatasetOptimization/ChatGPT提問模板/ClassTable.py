@@ -1,11 +1,11 @@
 ClassTable = {
-    "Commerce":{"CT":"商務","Explaination":"2016年尼斯襲擊，是2016年7月14日在法國尼斯的一場恐怖襲擊事件。突尼西亞裔法國人穆罕默德·拉豪傑·布哈勒蓄意駕駛一輛貨車撞向在法國尼斯盎格魯街慶祝國慶日的人群，隨後又向民眾開槍，造成至少86人喪生。襲擊者一邊以Z字形駕駛貨車向人群衝撞，一邊高喊「真主至大」。最終他被警方擊斃。這是自2015年1月7日的查理周刊總部槍擊案和2015年11月13日的2015年11月巴黎襲擊事件之後法國發生的第三起較大型的恐怖襲擊。"},
-    "2016 Nice Truck Attack":{"CT":"學術","Explaination":"學術界、學術研究"},
+    "Commerce":{"CT":"商務"},
+    "2016 Nice Truck Attack":{"CT":"學術","Explaination":"2016年尼斯襲擊，是2016年7月14日在法國尼斯的一場恐怖襲擊事件。突尼西亞裔法國人穆罕默德·拉豪傑·布哈勒蓄意駕駛一輛貨車撞向在法國尼斯盎格魯街慶祝國慶日的人群，隨後又向民眾開槍，造成至少86人喪生。襲擊者一邊以Z字形駕駛貨車向人群衝撞，一邊高喊「真主至大」。最終他被警方擊斃。這是自2015年1月7日的查理周刊總部槍擊案和2015年11月13日的2015年11月巴黎襲擊事件之後法國發生的第三起較大型的恐怖襲擊。"},
     "2024 Trump Administration Cabinet Personnel":{"CT":"2024川普政府內閣人事"},
     "3C Product News":{"CT":"3C產品新聞","Explaination":"3C是對電腦（computer）及其週邊、通訊（communications，多半是手機）和消費電子（consumer electronics）三種家用電器產品的代稱。"},
     "3C Product News-Apple Product News":{"CT":"Apple產品新聞"},
-    "3C Product News-Asus Product News":{"CT":"Apple產品新聞"},
-    "3C Product News-Samsung Product News":{"CT":"Apple產品新聞"},
+    "3C Product News-Asus Product News":{"CT":"華碩產品新聞"},
+    "3C Product News-Samsung Product News":{"CT":"三星產品新聞"},
 
     "5G":{"CT":"5G通信"},
     "6G":{"CT":"6G通信"},
