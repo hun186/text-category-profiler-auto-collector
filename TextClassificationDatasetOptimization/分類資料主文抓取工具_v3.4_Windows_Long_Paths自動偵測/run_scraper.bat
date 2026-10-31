@@ -39,7 +39,7 @@ if not defined PY_LAUNCHER (
     python -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
     if not errorlevel 1 set "PY_LAUNCHER=python"
 )
-if not defined PY_LAUNCHER goto :error
+if not defined PY_LAUNCHER goto :python_not_found
 
 echo [INFO] Python launcher: %PY_LAUNCHER%
 %PY_LAUNCHER% -c "import sys; print('Python version:',sys.version); print('Python executable:',sys.executable)" >> "%SETUP_LOG%" 2>&1
@@ -140,6 +140,21 @@ echo [OK] Python environment is ready. No article fetching was started.
 echo Setup diagnostics: "%SETUP_LOG%"
 call :maybe_pause
 exit /b 0
+
+:python_not_found
+>> "%SETUP_LOG%" echo Python 3.10+ launcher check failed.
+>> "%SETUP_LOG%" echo PATH candidate locations:
+where py >> "%SETUP_LOG%" 2>&1
+where python >> "%SETUP_LOG%" 2>&1
+where conda >> "%SETUP_LOG%" 2>&1
+echo.
+echo [ERROR] No working Python 3.10+ was found in this CMD environment.
+where python 2>nul | findstr /I /C:"\Microsoft\WindowsApps\python.exe" >nul
+if not errorlevel 1 echo [HINT] WindowsApps\python.exe is usually just a Windows App Execution Alias, not a working Python.
+echo [HINT] If Python is installed via Anaconda or Miniconda, open Anaconda Prompt and activate the correct environment.
+echo [HINT] Otherwise install Python 3.12 from https://www.python.org/downloads/windows/
+echo [HINT] Enable Add Python to PATH if offered, then close and reopen CMD.
+goto :error
 
 :error
 echo.
