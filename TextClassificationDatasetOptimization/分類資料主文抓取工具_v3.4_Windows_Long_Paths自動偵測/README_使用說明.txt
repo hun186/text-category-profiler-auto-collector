@@ -149,6 +149,20 @@ Windows 一鍵啟動：Python 環境建立失敗的處理方式
 %TEMP%\article_scraper_setup_*.log，日誌會列出所選 Python 路徑和失敗訊息。
 若要提供日誌給他人，請先遮蔽本機帳號、私人套件來源、Proxy 或憑證資訊。
 
+已確認案例（Windows CMD 找不到 Python）：
+  where python
+  C:\Users\<使用者>\AppData\Local\Microsoft\WindowsApps\python.exe
+  python --version                 (沒有版本)
+  python -m venv ...               (Exit code: 9009)
+
+此路徑通常是 Windows App Execution Alias，而非實際可執行的 Python。
+先確認電腦是否已有 Anaconda／Miniconda；若有，請開啟 Anaconda Prompt，
+執行 python --version（必須正常顯示 3.10+），再從該視窗執行 BAT。
+若沒有任何 Python 安裝，請到 https://www.python.org/downloads/windows/
+安裝 Python 3.12，若安裝程式提供 Add Python to PATH 請勾選，
+安裝後關閉並重開 CMD，先確認 python --version 能正確顯示版本。
+不要把 WindowsApps 的 python.exe 當成真正的 Python 安裝位置。
+
 常見修復：
 1. Python 找不到／版本太舊：安裝可正常執行的 Python 3.10+，開新 CMD 重試。
 2. venv/ensurepip 報錯：確認 Python 安裝完整、磁碟空間和目錄寫入權限。
