@@ -131,3 +131,37 @@ Windows 輸出
 - 在 240 字元模式下，若類別目錄本身已長到無法容納最短文章檔名，程式會明確報錯；建議把來源 ZIP／輸出位置移到較短路徑，例如 `C:\AT`。
 - 若正式類別 label 含 Windows 不合法字元，程式會拒絕自動替換，以免破壞分類一致性。
 
+
+
+Windows 一鍵啟動：Python 環境建立失敗的處理方式
+--------------------------------------------
+若只顯示 [1/3] Creating local Python environment，代表尚未安裝抓取套件，
+也尚未開始抓取文章；不要先重新整理訓練集 ZIP。
+
+新版 run_scraper.bat 會：
+- 先確認可執行的 Python 3.10+（優先 py -3，否則 python）。
+- 建立 .venv 前保留完整錯誤日誌，並將診斷檔路徑顯示在視窗中。
+- 只有在不存在 .venv 時才建立；若發現殘缺的 .venv，不會刪除或覆寫。
+- 若 .venv 已存在，先確認內部 Python 及 pip 可以執行。
+- 套件安裝只在必要時呼叫 pip install -r，不會每次強制升級 pip。
+
+若出現 [ERROR] Failed at stage，請查看視窗所示的
+%TEMP%\article_scraper_setup_*.log，日誌會列出所選 Python 路徑和失敗訊息。
+若要提供日誌給他人，請先遮蔽本機帳號、私人套件來源、Proxy 或憑證資訊。
+
+常見修復：
+1. Python 找不到／版本太舊：安裝可正常執行的 Python 3.10+，開新 CMD 重試。
+2. venv/ensurepip 報錯：確認 Python 安裝完整、磁碟空間和目錄寫入權限。
+3. Windows 路徑過長：把整個工具資料夾移到較短路徑（例如 C:\AT），
+   但請保留其中的 requirements 與 Python 腳本，避免只搬 BAT。
+4. 現有 .venv 損壞：先停止執行中的工作，把 .venv 改名 .venv_backup 後重試；
+   不要刪除來源 ZIP、已抓取 TXT 或紀錄 CSV。
+5. pip 安裝失敗：檢查日誌中的網路、Proxy、SSL、套件相容性訊息。
+
+僅驗證 Python 環境／套件，不啟動文章抓取：
+  run_scraper.bat --setup-only
+
+給自動化測試使用，可避免執行結束時停在 pause：
+  set ARTICLE_SCRAPER_NO_PAUSE=1
+  call run_scraper.bat --setup-only
+
