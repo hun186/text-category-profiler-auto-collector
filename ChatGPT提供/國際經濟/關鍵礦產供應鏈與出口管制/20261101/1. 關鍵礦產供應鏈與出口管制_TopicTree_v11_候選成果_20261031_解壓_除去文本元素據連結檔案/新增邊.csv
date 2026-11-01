@@ -1,0 +1,19 @@
+﻿#母類別,子類別,日期,關係,備註
+Resource Security,Critical Mineral Security,20261031,contains,新增必要中間節點；在既有資源安全分支建立關鍵礦產安全主題；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Security,Critical Mineral Supply Chains And Export Controls,20261031,contains,新增主要層級；串聯關鍵礦產供應、出口政策與經濟安全資訊；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Supply Chains And Export Controls,Critical Mineral Supply Chains,20261031,contains,新增主要層級；依供應、生產管制、韌性與經濟影響的主要主題軸分流；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Supply Chains And Export Controls,Critical Mineral Export Controls,20261031,contains,新增主要層級；依供應、生產管制、韌性與經濟影響的主要主題軸分流；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Supply Chains And Export Controls,Critical Mineral Supply Resilience,20261031,contains,新增主要層級；依供應、生產管制、韌性與經濟影響的主要主題軸分流；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Supply Chains And Export Controls,Critical Mineral Economic And Industrial Impacts,20261031,contains,新增主要層級；依供應、生產管制、韌性與經濟影響的主要主題軸分流；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Supply Chains,Critical Mineral Supply Chains-Mining Concentration,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Supply Chains,Critical Mineral Supply Chains-Refining And Processing Bottlenecks,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Export Controls,Critical Mineral Export Controls-China Licensing And Restrictions,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Export Controls,Critical Mineral Export Controls-Other Producer Restrictions,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Supply Resilience,Critical Mineral Supply Resilience-Alternative Mining And Refining,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Supply Resilience,Critical Mineral Supply Resilience-Strategic Stockpiling,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Supply Resilience,Critical Mineral Supply Resilience-Recycling And Material Substitution,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Economic And Industrial Impacts,Critical Mineral Economic And Industrial Impacts-High Tech And Defence,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Economic And Industrial Impacts,Critical Mineral Economic And Industrial Impacts-Automotive And Energy,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Critical Mineral Economic And Industrial Impacts,Critical Mineral Economic And Industrial Impacts-Prices And Trade Flows,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Export Controls,Critical Mineral Export Controls,20261031,contains,新增結構型交叉父類別；關鍵礦產出口管制是出口管制政策的一種；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Ore Supply and Demand,Critical Mineral Supply Chains-Mining Concentration,20261031,contains,新增檢索型主題包含；原礦供需查詢可穩定召回關鍵礦產開採集中度分析；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT

@@ -1,0 +1,21 @@
+﻿底層類別,語言,A直接來源,B1直接來源候選,上層補充A,B2搜尋集合,A加B1單篇來源,A正式缺額,A加B1單篇來源缺額,A配額百分比,A佔單篇來源比,A加B1是否達100,已取得正文數,正文總字數,因分類不符剔除,降至上層,去重剔除,受限來源數,B1轉A,B1重新歸類,B1降至上層,B1剔除,B1正文失敗
+Critical Mineral Supply Chains-Mining Concentration,中文,2,0,0,0,2,98,98,2%,100.0%,否,0,0,0,0,0,2,0,0,0,0,0
+Critical Mineral Supply Chains-Mining Concentration,英文,1,0,0,0,1,99,99,1%,100.0%,否,0,0,0,0,0,1,0,0,0,0,0
+Critical Mineral Supply Chains-Refining And Processing Bottlenecks,中文,2,0,0,0,2,98,98,2%,100.0%,否,0,0,0,0,0,2,0,0,0,0,0
+Critical Mineral Supply Chains-Refining And Processing Bottlenecks,英文,1,0,0,0,1,99,99,1%,100.0%,否,0,0,0,0,0,1,0,0,0,0,0
+Critical Mineral Export Controls-China Licensing And Restrictions,中文,3,0,0,0,3,97,97,3%,100.0%,否,0,0,0,0,0,3,0,0,0,0,0
+Critical Mineral Export Controls-China Licensing And Restrictions,英文,2,1,0,0,3,98,97,2%,66.7%,否,0,0,0,0,0,3,0,0,0,0,0
+Critical Mineral Export Controls-Other Producer Restrictions,中文,2,0,0,0,2,98,98,2%,100.0%,否,0,0,0,0,0,2,0,0,0,0,0
+Critical Mineral Export Controls-Other Producer Restrictions,英文,1,1,0,0,2,99,98,1%,50.0%,否,0,0,0,0,0,2,0,0,0,0,0
+Critical Mineral Supply Resilience-Alternative Mining And Refining,中文,3,0,0,0,3,97,97,3%,100.0%,否,0,0,0,0,0,3,0,0,0,0,0
+Critical Mineral Supply Resilience-Alternative Mining And Refining,英文,2,0,0,0,2,98,98,2%,100.0%,否,0,0,0,0,0,2,0,0,0,0,0
+Critical Mineral Supply Resilience-Strategic Stockpiling,中文,1,0,0,0,1,99,99,1%,100.0%,否,0,0,0,0,0,1,0,0,0,0,0
+Critical Mineral Supply Resilience-Strategic Stockpiling,英文,1,0,0,0,1,99,99,1%,100.0%,否,0,0,0,0,0,1,0,0,0,0,0
+Critical Mineral Supply Resilience-Recycling And Material Substitution,中文,1,0,0,0,1,99,99,1%,100.0%,否,0,0,0,0,0,1,0,0,0,0,0
+Critical Mineral Supply Resilience-Recycling And Material Substitution,英文,2,0,0,0,2,98,98,2%,100.0%,否,0,0,0,0,0,2,0,0,0,0,0
+Critical Mineral Economic And Industrial Impacts-High Tech And Defence,中文,2,0,0,0,2,98,98,2%,100.0%,否,0,0,0,0,0,2,0,0,0,0,0
+Critical Mineral Economic And Industrial Impacts-High Tech And Defence,英文,1,0,0,0,1,99,99,1%,100.0%,否,0,0,0,0,0,1,0,0,0,0,0
+Critical Mineral Economic And Industrial Impacts-Automotive And Energy,中文,1,0,0,0,1,99,99,1%,100.0%,否,0,0,0,0,0,1,0,0,0,0,0
+Critical Mineral Economic And Industrial Impacts-Automotive And Energy,英文,1,0,0,0,1,99,99,1%,100.0%,否,0,0,0,0,0,1,0,0,0,0,0
+Critical Mineral Economic And Industrial Impacts-Prices And Trade Flows,中文,2,0,0,0,2,98,98,2%,100.0%,否,0,0,0,0,0,2,0,0,0,0,0
+Critical Mineral Economic And Industrial Impacts-Prices And Trade Flows,英文,1,0,0,0,1,99,99,1%,100.0%,否,0,0,0,0,0,1,0,0,0,0,0

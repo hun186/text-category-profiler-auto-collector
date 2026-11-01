@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+直接包含,Export Controls,Critical Mineral Supply Chains And Export Controls,contains,不採用,核心主題也涵蓋採礦、回收、產業影響，非出口管制之子類型；已連到專門出口管制分支,Export Controls → Critical Mineral Export Controls
+跨維度檢索,International Trade,Critical Mineral Economic And Industrial Impacts-Prices And Trade Flows,contains,不採用,價格與產業風險並非全屬國際貿易，直接跨接會擴大貿易類別語意,保留於關鍵礦產經濟與產業影響分支
+不恰當直接包含,Rare-Earth Ore Supply and Demand,Critical Mineral Supply Chains-Mining Concentration,contains,不採用,關鍵礦產採礦集中度包含多種礦物，不是稀土供需的子集合,用更廣義 Ore Supply and Demand 做檢索型包含
+資料清理,Climate and Resource Security,Climate And Resource Security,contains,不採用,既有圖存在大小寫不同的近義分支；本次不擅自修復歷史拼字／結構,列入後續資料治理檢核，不改舊邊
+關聯性,Critical Mineral Export Controls,Critical Mineral Supply Resilience,related_to,不採用,只表示一般相關性，relation vocabulary 禁止,不建非階層語意邊

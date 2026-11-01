@@ -1,0 +1,20 @@
+{
+  "source_snapshot": "2-1.TopicTree_old(20261031-140407).csv",
+  "source_edges": 3140,
+  "source_nodes": 2679,
+  "class_rows": 1994,
+  "added_edges": 18,
+  "new_nodes": 16,
+  "metadata_new": 16,
+  "metadata_existing": 3,
+  "leaf_labels": 10,
+  "A": 32,
+  "B1": 2,
+  "B2": 0,
+  "texts_retrieved": 0,
+  "zh": 19,
+  "en": 15,
+  "cycles_old": 0,
+  "cycles_all": 0,
+  "shortcuts": []
+}

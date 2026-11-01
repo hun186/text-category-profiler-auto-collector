@@ -1,0 +1,9 @@
+﻿底層類別,語言,A類底層直接樣本數,B1單篇直接來源候選數,A類上層補充樣本數,B2搜尋結果集合數,A類總數,B1總數,B2總數,A+B1單篇直接來源總數,A占100份理想正式配額比例,A占A+B1單篇來源比例,A+B1是否達到100,A+B1單篇來源缺額,正式A類缺額,已完成內容核驗A類數,尚待正文核驗B1數,尚待展開B2搜尋集合數,成功取得正文數,正文總字數,分類不符剔除數,降至上層類別數,重複或近似重複剔除數,上層補充樣本數,不足原因
+CN Real Estate Crisis-Developer Debt And Restructuring,中文,4,2,0,1,4,2,1,6,4.0%,66.7%,否,94,96,4,2,1,0,0,0,0,0,0,本輪先建立高精度可核驗 starter corpus；未以低品質來源或大量 B2 湊配額
+CN Real Estate Crisis-Developer Debt And Restructuring,English,4,2,0,1,4,2,1,6,4.0%,66.7%,否,94,96,4,2,1,0,0,0,0,0,0,本輪先建立高精度可核驗 starter corpus；未以低品質來源或大量 B2 湊配額
+CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery,中文,4,2,0,1,4,2,1,6,4.0%,66.7%,否,94,96,4,2,1,0,0,0,0,0,0,本輪先建立高精度可核驗 starter corpus；未以低品質來源或大量 B2 湊配額
+CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery,English,4,2,0,1,4,2,1,6,4.0%,66.7%,否,94,96,4,2,1,0,0,0,0,0,0,本輪先建立高精度可核驗 starter corpus；未以低品質來源或大量 B2 湊配額
+CN Weak Domestic Demand-Household Consumption Confidence And Savings,中文,4,2,0,1,4,2,1,6,4.0%,66.7%,否,94,96,4,2,1,0,0,0,0,0,0,本輪先建立高精度可核驗 starter corpus；未以低品質來源或大量 B2 湊配額
+CN Weak Domestic Demand-Household Consumption Confidence And Savings,English,4,2,0,1,4,2,1,6,4.0%,66.7%,否,94,96,4,2,1,0,0,0,0,0,0,本輪先建立高精度可核驗 starter corpus；未以低品質來源或大量 B2 湊配額
+CN Weak Domestic Demand-Aggregate Demand And Investment Weakness,中文,4,2,0,1,4,2,1,6,4.0%,66.7%,否,94,96,4,2,1,0,0,0,0,0,0,本輪先建立高精度可核驗 starter corpus；未以低品質來源或大量 B2 湊配額
+CN Weak Domestic Demand-Aggregate Demand And Investment Weakness,English,4,2,0,1,4,2,1,6,4.0%,66.7%,否,94,96,4,2,1,0,0,0,0,0,0,本輪先建立高精度可核驗 starter corpus；未以低品質來源或大量 B2 湊配額
