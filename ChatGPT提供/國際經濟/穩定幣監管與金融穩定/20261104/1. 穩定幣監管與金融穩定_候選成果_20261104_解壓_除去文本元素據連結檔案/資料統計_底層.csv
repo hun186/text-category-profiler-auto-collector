@@ -1,0 +1,17 @@
+﻿語言,底層label,A,B1,B2,A+B1,距A=100缺額,距A+B1=100缺額,達到A+B1≥100,備註
+ZH,Stablecoin-Issuer Licensing And Supervision,0,1,0,1,100,99,否,僅先導批次，配額未達標
+ZH,Stablecoin-Reserve Backing And Transparency,0,0,0,0,100,100,否,僅先導批次，配額未達標
+ZH,Stablecoin-Redemption Rights And Consumer Protection,0,0,0,0,100,100,否,僅先導批次，配額未達標
+ZH,Stablecoin-Cross Border Regulatory Coordination,0,0,0,0,100,100,否,僅先導批次，配額未達標
+ZH,Stablecoin-Run Risk And Liquidity Stress,0,1,0,1,100,99,否,僅先導批次，配額未達標
+ZH,Stablecoin-Depegging And Market Contagion,0,0,0,0,100,100,否,僅先導批次，配額未達標
+ZH,Stablecoin-Banking Sector Exposure,0,1,0,1,100,99,否,僅先導批次，配額未達標
+ZH,Stablecoin-Monetary Sovereignty And Capital Flows,0,1,0,1,100,99,否,僅先導批次，配額未達標
+EN,Stablecoin-Issuer Licensing And Supervision,1,0,0,1,99,99,否,僅先導批次，配額未達標
+EN,Stablecoin-Reserve Backing And Transparency,1,0,0,1,99,99,否,僅先導批次，配額未達標
+EN,Stablecoin-Redemption Rights And Consumer Protection,1,0,0,1,99,99,否,僅先導批次，配額未達標
+EN,Stablecoin-Cross Border Regulatory Coordination,1,0,0,1,99,99,否,僅先導批次，配額未達標
+EN,Stablecoin-Run Risk And Liquidity Stress,1,0,0,1,99,99,否,僅先導批次，配額未達標
+EN,Stablecoin-Depegging And Market Contagion,1,0,0,1,99,99,否,僅先導批次，配額未達標
+EN,Stablecoin-Banking Sector Exposure,1,0,0,1,99,99,否,僅先導批次，配額未達標
+EN,Stablecoin-Monetary Sovereignty And Capital Flows,1,0,0,1,99,99,否,僅先導批次，配額未達標

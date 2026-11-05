@@ -1,0 +1,5 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+結構型交叉父類別,Distributed Cryptocurrency,Stablecoin,contains,未採用,穩定幣存在中心化發行及多種技術實作，不宜一律視為分散式加密貨幣的直接下位類別,以 Digital Currency → Stablecoin 主路徑取代
+結構／檢索型,International Finance,Stablecoin-Financial Stability Risks,contains,未採用,已可經 International Finance → Digital Currency → Stablecoin → 目標主題到達；直接增加會成為捷徑,保留主路徑
+跨國別維度,US Finance,Stablecoin-Regulation And Financial Stability,contains,未採用,美國金融不是全球穩定幣監管與金融穩定的直接上位概念；直接接入會混淆國別與全球維度,未來若增加「美國穩定幣監管」專門節點再評估合理橋接
+非階層語意,Stablecoin-Run Risk And Liquidity Stress,Stablecoin-Depegging And Market Contagion,is affected by,未採用,方向性影響視情境而定；未有一致且獨立可驗的直接關係，不為畫圖勉強新增,在單篇樣本中記錄 Secondary candidate labels

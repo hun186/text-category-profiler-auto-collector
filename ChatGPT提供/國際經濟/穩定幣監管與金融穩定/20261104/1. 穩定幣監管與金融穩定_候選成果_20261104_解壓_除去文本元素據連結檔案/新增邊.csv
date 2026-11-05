@@ -1,0 +1,13 @@
+﻿#母類別,子類別,日期,關係,備註
+Digital Currency,Stablecoin,20261104,contains,新增必要中間節點；在既有數位貨幣分支加入穩定幣主題；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin,Stablecoin-Regulation And Financial Stability,20261104,contains,新增主要層級；聚焦穩定幣監理及金融穩定；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin-Regulation And Financial Stability,Stablecoin-Regulatory Framework,20261104,contains,新增主要層級；按監理制度與金融風險劃分主軸；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin-Regulation And Financial Stability,Stablecoin-Financial Stability Risks,20261104,contains,新增主要層級；按監理制度與金融風險劃分主軸；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin-Regulatory Framework,Stablecoin-Issuer Licensing And Supervision,20261104,contains,新增底層細緻類別；依監理義務與規範議題區分；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin-Regulatory Framework,Stablecoin-Reserve Backing And Transparency,20261104,contains,新增底層細緻類別；依監理義務與規範議題區分；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin-Regulatory Framework,Stablecoin-Redemption Rights And Consumer Protection,20261104,contains,新增底層細緻類別；依監理義務與規範議題區分；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin-Regulatory Framework,Stablecoin-Cross Border Regulatory Coordination,20261104,contains,新增底層細緻類別；依監理義務與規範議題區分；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin-Financial Stability Risks,Stablecoin-Run Risk And Liquidity Stress,20261104,contains,新增底層細緻類別；依金融風險傳遞機制區分；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin-Financial Stability Risks,Stablecoin-Depegging And Market Contagion,20261104,contains,新增底層細緻類別；依金融風險傳遞機制區分；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin-Financial Stability Risks,Stablecoin-Banking Sector Exposure,20261104,contains,新增底層細緻類別；依金融風險傳遞機制區分；目標類別：穩定幣監管與金融穩定；＠ChatGPT
+Stablecoin-Financial Stability Risks,Stablecoin-Monetary Sovereignty And Capital Flows,20261104,contains,新增底層細緻類別；依金融風險傳遞機制區分；目標類別：穩定幣監管與金融穩定；＠ChatGPT

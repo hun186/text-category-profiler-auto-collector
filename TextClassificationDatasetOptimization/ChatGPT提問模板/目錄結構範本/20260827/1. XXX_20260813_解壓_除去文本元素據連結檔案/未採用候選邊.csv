@@ -1,0 +1,8 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議的橋接方式或替代處理方式
+傳遞性捷徑,CN Economics,CN Real Estate Crisis,contains,不採用,已可經 CN Economics → 目標複合節點 → CN Real Estate Crisis 到達；直接邊會成為捷徑,保留主要路徑即可
+傳遞性捷徑,CN Economics,CN Weak Domestic Demand,contains,不採用,已可經 CN Economics → 目標複合節點 → CN Weak Domestic Demand 到達；直接邊會成為捷徑,保留主要路徑即可
+傳遞性捷徑,CN Industrial Development,CN Real Estate Crisis,contains,不採用,既有 CN Industrial Development → CN Real Estate Industry，加上交叉父類別後已可到達房地產危機；不得跨越中間層,使用 CN Real Estate Industry 作為橋接
+範圍不匹配,CN Real Estate Industry,CN Real Estate Crisis And Weak Domestic Demand,contains,不採用,目標複合節點同時包含內需疲弱分支，整體並非房地產業的直接下位主題,只將 CN Real Estate Crisis 接入 CN Real Estate Industry
+範圍不匹配,CN Income And Consumption,CN Weak Domestic Demand,contains,不採用,內需疲弱還包含投資與總體需求，範圍大於收入與消費；直接包含會過度擴張父節點語意,只交叉連到居民消費信心與儲蓄葉節點
+非階層候選,CN Government Real Estate Policy,CN Real Estate Crisis,can be improved with,不採用,方向與因果有效性過度概括，且既有 relation vocabulary 不足以精確表達「政策回應／穩定」而不暗示成效,保留既有政策節點，不新增模糊或過強語意邊
+非階層候選,CN Consumption Promotion Policy,CN Weak Domestic Demand,can be improved with,不採用,會把政策效果概括成既定改善關係；不宜為增加圖面連線而強行建立,保留既有政策節點，不新增模糊或過強語意邊

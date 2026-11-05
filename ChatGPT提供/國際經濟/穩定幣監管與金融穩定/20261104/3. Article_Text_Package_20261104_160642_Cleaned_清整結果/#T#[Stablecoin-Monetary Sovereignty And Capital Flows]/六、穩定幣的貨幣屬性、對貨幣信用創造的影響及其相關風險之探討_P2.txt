@@ -1,0 +1,56 @@
+六、穩定幣的貨幣屬性、對貨幣信用創造的影響及其相關風險之探討
+
+Q4：美元穩定幣的推出是否削弱他國貨幣主權？
+A4：經濟與金融體質脆弱的新興市場經濟體，其貨幣主權易受威脅，至於支付系統具成本效率、物價
+穩定且債信佳的經濟體(如台灣)，較不易受影響；另歐元區與中國大陸，因地緣政治及自身情況，
+加速因應美元穩定幣之可能衝擊。
+(一)部分新興市場經濟體因經濟與金融體質脆弱，較易遭美元穩定幣侵蝕貨幣主權；至於支付系統具
+成本效率、物價穩定且債信佳的經濟體(如台灣)，則不易受影響
+1. 美元穩定幣因與美元掛勾，得益於美元貨幣體系的網絡外部性 (network externalities)及可信度(credibility)；對那些身處
+金融體系脆弱 、受資本管制 或外部制裁 的國家民眾而言，是比當地通貨更穩定且便利 的支付及價值儲藏工具13。
+(1) 美元及其相關安全資產長期被視為全球公共財(global public goods)，而美元穩定幣承襲美元作為全球最重要通貨
+的特性，在支付系統落後或資本管制嚴格的國家中，成為當地民眾難以取得美元時的替代方案14。
+(2) 儘管許多國家存在美元黑市，但因現金的驗證難度高、安全性差、儲運成本高，加上黑市的美元供給有限且經常
+伴隨溢價；反觀美元穩定幣憑藉其高安全性與便於儲藏與流通的特性，更受當地民眾青睞。
+2. 部分新興市場經濟體普遍存在高通膨、幣值不穩及資本外流等問題，本就有較高的美元化15(dollarization)傾向，而
+美元穩定幣的普及可能加劇此現象 16。
+3. 相形之下，支付系統具成本效率、物價穩定且債信佳的經濟體(如台灣)，民眾高度信任本國貨幣，不易陷入部分
+新興市場經濟體因穩定幣而被「美元化」的風險。
+
+13 Rey, Hélène (2025), “Stablecoins, Tokens, and Global Dominance,” IMF Finance & Development Magazine, Sep.
+14 Miran, Stephen I. (2025), “A Global Stablecoin Glut: Implications for Monetary Policy,” Speech at the BCVC Summit 2025, Harvard Club of New York City, New York, Nov. 7.
+15 美元化有多種形式，一是將美元作為一國主要或唯一法定貨幣的「完全或正式美元化」(full or official dollarization)；另一是本國貨幣仍在境內流通，但亦允許
+以美元自由地進行支付及交易的「部分美元化」(partial dollarization)。美元化可進一步區分為 3種形式：(1)支付美元化(payments dollarization)，係指美元主要
+被用作支付工具；(2)金融美元化(financial dollarization)，係指國內居住民握有以美元計價的金融資產；(3)實質美元化(real dollarization)，係指當地價格及(或)工
+資以美元訂價。詳 Heysen, Socorro (2005), “Dollarization：Controlling Risk Is Key,” IMF Finance & Development Magazine, Mar.
+16 BIS (2025), “The Next-Generation Monetary and Financial System,” BIS Annual Economic Report, Jun. 24; Miran, Stephen I. (2025), “A Global Stablecoin Glut:
+Implications for Monetary Policy,” Speech at the BCVC Summit 2025, Harvard Club of New York City, New York, Nov. 7.
+
+(二)除地緣政治考量外，歐元區擔憂美元穩定幣侵蝕當地支付系統，中國大陸則擔憂其削弱外匯管制
+措施，因而加速採取因應對策
+1. 歐元區擔憂美元穩定幣的出現，進一步弱化支付系統的主導性，因此推動數位歐元以維護貨幣主權17。
+(1) 支付系統及貨幣日益成為地緣政治影響力的工具，大國致力於確保自身的貨幣主權獨立性。ECB 執行委員會成員
+Philip Lane示警，美元穩定幣壯大，恐削弱歐元支配地位與貨幣主權，並帶來金融風險及更高融資成本。
+(2) 歐元區的數位支付系統呈現碎片化(fragmentation)狀態，缺乏一個能真正涵蓋歐洲、處理零售支付的當地數位解
+決方案，而過度倚賴美國支付巨擘18，使其易受到歐元區以外的政策轉變及經濟決策之影響。
+(3) ECB 以發展數位歐元為優先策略，認為其有助維護以歐洲銀行為基礎的貨幣金融體系，並在實體交易場景成為 捍
+衛歐元區貨幣主權 的重要防線。
+2. 中國大陸擔憂美元穩定幣普及恐致若干資本移動無法監控，正採取「分隔式」數位通貨策略，以數位人民幣鞏固
+貨幣管理，另以港元穩定幣或離岸人民幣穩定幣擴大其人民幣的國際地位影響力 19。
+(1) 近期中國人民銀行召開「打擊虛擬貨幣交易炒作工作協調機制會議」，對外表示穩定幣存在被用於洗錢、集資詐
+騙、違規跨境轉移資金等非法活動的風險，拒絕其在境內作為支付工具使用。
+(2) 美國外交關係委員會研究員認為，美元穩定幣普及後，將成為中國大陸政府無法監控的資本流通管道，面臨喪失
+人民幣地位及政治影響力的風險。
+(3) 芬蘭赫爾辛基大學學者指出，中國大陸似正採取「分隔式」數位通貨策略：境內以數位人民幣鞏固國家主導的貨幣
+治理地位；境外則以香港試點，允許發行港元或離岸人民幣穩定幣，以擴大其通貨的全球影響力 。
+
+17 Prasad, Eswar S. (2025), “The Stablecoin Paradox,” IMF F&D Magazine, Dec.; Schaaf, Jürgen (2025), “From Hype to Hazard: What Stablecoins Mean for Europe,” ECB
+Blog, Jul. 28; Cipollone, Piero (2025), “The Digital Euro: Ensuring Resilience and Inclusion in Digital Payments,” Introductory Statement at the Committee on Economic
+and Monetary Affairs of the European Parliament, Sep. 4. ; Lane, Philip R. (2025), “The Digital Euro: Maintaining the Autonomy of the Monetary System,” Keynote speech
+at University College Cork Economics Society Conference 2025, Mar. 20; Cipollone, Piero (2024), “Monetary Sovereignty in the Digital Age: The Case for A Digital Euro,”
+Keynote speech at the Economics of Payments XIII Conference organised by the Oesterreichische Nationalbank, Sep. 27.
+18 國際信用卡機制 Visa、Mastercard處理歐元區 65%的卡片支付交易；另科技巨擘 Apple、Google及PayPal主導的行動支付，亦占歐元區零售交易近 1/10，且
+呈兩位數的年成長。
+19 中國人民銀行(2025)，「打擊虛擬貨幣交易炒作工作協調機制會議召開」，新聞稿，11 月 28日；中國評論新聞(2025) ，「中美金融貨幣博弈下的香港穩定幣新
+政」，11 月7 日；Zongyuan, Zoe Liu (2025), “Why China Is Spooked by Dollar Stablecoins and How It Will Respond,” Council on Foreign Relations, Aug. 21；Taylor, Monique
+(2025), “Stablecoins Prompt Strategic Rethink of China’s Financial Strategy,” East Asia Forum, Aug. 22。

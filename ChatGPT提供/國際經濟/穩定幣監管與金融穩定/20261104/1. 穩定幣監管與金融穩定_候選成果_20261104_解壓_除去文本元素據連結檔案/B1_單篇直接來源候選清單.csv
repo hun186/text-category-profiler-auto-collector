@@ -1,0 +1,5 @@
+﻿語言,目標底層類別,來源標題,來源網站,發布日期,直接單篇URL,候選判定依據,目前核驗狀態,後續處理優先級,備註
+ZH,Stablecoin-Issuer Licensing And Supervision,《穩定幣條例》持牌穩定幣發行人監管指引,香港金融管理局,2025-08,https://www.hkma.gov.hk/media/chi/doc/key-functions/ifc/stablecoin-issuers/Guideline_on_supervision_of_licensed_stablecoin_issuers_chi.pdf,官方指引標題及片段顯示討論持牌發行人監督與合規；尚未逐項做全文與兄弟類別比對。,待正文核驗,1,禁止直接當作 A
+ZH,Stablecoin-Run Risk And Liquidity Stress,穩定幣可能衍生哪些風險？目前國際監理趨勢為何？,中央銀行,Unconfirmed,https://www.cbc.gov.tw/tw/dl-223350-14e1c5579ef141cbaf4d2129618af2af.html,央行簡報的問答內容包含擠兌及流動性風險，但整份文件可能跨多個兄弟類別，需核驗 Primary label。,待正文核驗,1,禁止直接當作 A
+ZH,Stablecoin-Banking Sector Exposure,央行理監事會後記者會參考資料,中央銀行,Unconfirmed,https://www.cbc.gov.tw/tw/dl-226952-6ade15b61ea748ca9f5017581bd70096.html,已知摘錄涉及穩定幣弱化銀行信用中介功能及流動性壓力；尚待確認整份報告的主題重心。,待正文核驗,1,禁止直接當作 A
+ZH,Stablecoin-Monetary Sovereignty And Capital Flows,金融穩定報告 115年5月（摘要）,中央銀行,2026-05,https://www.cbc.gov.tw/dl-225875-4755c05d7686425f86b26ffcd6aa98d2.html,官方摘要提及美元化、貨幣主權、資本流動與國際金融穩定；需查核完整內容是否以此單一葉節點為主。,待正文核驗,1,禁止直接當作 A
