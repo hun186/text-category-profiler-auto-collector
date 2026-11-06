@@ -1,0 +1,7 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議替代
+跨維度直接父類別,Renewable Energy,Grid-Connected Energy Storage,contains,未採用,儲能不限再生能源，構成過度寬泛的檢索型包含,不建立；以專案描述保留再生能源關聯
+階層捷徑,Energy Security,Grid Expansion And Modernization,contains,未採用,已可經由新設共同中間層級到達，屬傳遞性捷徑,Energy Security → Electric Power Infrastructure And Resilience → Grid Expansion And Modernization
+階層捷徑,Energy Security,Power System Resilience,contains,未採用,已可經由新設共同中間層級到達，屬傳遞性捷徑,Energy Security → Electric Power Infrastructure And Resilience → Power System Resilience
+分類維度不符,Energy Technology,Grid-Connected Energy Storage-Utility Scale Battery Projects,contains,未採用,公用事業規模儲能專案不等於電池技術分類；資產部署與技術維度不同,保留在電網級儲能專案維度
+分類維度不符,Critical Infrastructure Security,Power System Resilience,contains,未採用,電力韌性涵蓋天災與故障，範圍大於設施安全保護,不建立不實直接包含
+非階層語意,Grid-Connected Energy Storage,Power System Resilience,supports,未採用,泛指儲能支援韌性並非所有個案成立；缺乏具體施動者且容易與包含語意混淆,由新聞內容記錄具體因果，不添加泛化語意邊
