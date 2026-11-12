@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+檢索型包含,Energy Security,Small Modular Reactors,contains,未採用,直接把整個 SMR 主題納入能源安全，會把不屬能源安全的核安監管文件一併擴展；跨維度太寬,未來如增設明確「SMR 能源安全應用」及合理中介節點，再評估
+檢索型包含,Energy Security,Small Modular Reactors-Power And Industrial Applications,contains,未採用,應用範圍含工業製程熱能，並非全屬能源安全；欠缺合適直接上位,必要時設立能源安全專用子分支，先分析新增可持續文本
+結構型交叉父類別,Nuclear Engineering Research Paper,Small Modular Reactors-Design Safety And Passive Systems,contains,未採用,研究論文文類與核安設計主題是不同分類軸，直接 contains 會混淆類別與文體,可在後續獨立建立研究文獻主題橋接
+結構型交叉父類別,Uranium Mining And Extraction,Small Modular Reactors-Fuel Waste And Safeguards,contains,未採用,核燃料及廢物管理不限於鈾礦開採，與該舊節點非上下位,維持在 SMR 核安分支
+非階層語意關係,Small Modular Reactors-Manufacturing And Supply Chain,Small Modular Reactors-Project Development And Construction,supports,未採用,一般供應鏈確實支撐工程，但目前缺乏判斷此具體主題邊具有額外檢索價值之必要性,保留各自結構父子與文本次要分類候選

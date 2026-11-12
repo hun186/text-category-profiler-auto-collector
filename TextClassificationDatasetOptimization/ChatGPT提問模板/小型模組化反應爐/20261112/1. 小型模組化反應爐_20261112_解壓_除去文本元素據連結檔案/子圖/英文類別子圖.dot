@@ -1,0 +1,38 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#f4f6f9", pad="0.45", nodesep="0.48", ranksep="0.82", splines=polyline, newrank=true, outputorder=edgesfirst, label="Small Modular Reactors | TopicTree Candidate Subgraph", labelloc=t, fontsize=27, fontname="Noto Sans CJK TC", fontcolor="#1d344a"];
+node [shape=box, style="rounded,filled", fontname="Noto Sans CJK TC", fontsize=17, penwidth=1.6, margin="0.22,0.15"];
+edge [color="#a0abb8", arrowsize=0.6, penwidth=1.6];
+n0 [label="Energy Technology", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n1 [label="Informative", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n2 [label="Nuclear Power", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n3 [label="Particle Physics", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n4 [label="Science And Technology", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n5 [label="Small Modular Reactors", fillcolor="#b33d38", fontcolor="#ffffff", color="#852e2a"];
+n6 [label="Small Modular\nReactors-Commercialization\nAnd Deployment", fillcolor="#d5ecea", fontcolor="#234951", color="#399890"];
+n7 [label="Small Modular Reactors-Cost\nFinancing And Business\nModels", fillcolor="#e9f0e8", fontcolor="#22363e", color="#649d83"];
+n8 [label="Small Modular\nReactors-Design Safety And\nPassive Systems", fillcolor="#e8e7f5", fontcolor="#22363e", color="#8b80b7"];
+n9 [label="Small Modular Reactors-Fuel\nWaste And Safeguards", fillcolor="#e8e7f5", fontcolor="#22363e", color="#8b80b7"];
+n10 [label="Small Modular\nReactors-Licensing And\nRegulatory Framework", fillcolor="#e8e7f5", fontcolor="#22363e", color="#8b80b7"];
+n11 [label="Small Modular\nReactors-Manufacturing And\nSupply Chain", fillcolor="#e9f0e8", fontcolor="#22363e", color="#649d83"];
+n12 [label="Small Modular\nReactors-Nuclear Safety And\nGovernance", fillcolor="#d5ecea", fontcolor="#234951", color="#399890"];
+n13 [label="Small Modular\nReactors-Power And\nIndustrial Applications", fillcolor="#e9f0e8", fontcolor="#22363e", color="#649d83"];
+n14 [label="Small Modular\nReactors-Project\nDevelopment And\nConstruction", fillcolor="#e9f0e8", fontcolor="#22363e", color="#649d83"];
+n15 [label="Small Modular\nReactors-Siting And\nEmergency Preparedness", fillcolor="#e8e7f5", fontcolor="#22363e", color="#8b80b7"];
+n16 [label="Spacetime Singularity Of\nTree", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n16 -> n1 [color="#aab3bf", penwidth=1.5];
+n1 -> n4 [color="#aab3bf", penwidth=1.5];
+n4 -> n0 [color="#aab3bf", penwidth=1.5];
+n0 -> n2 [color="#aab3bf", penwidth=1.5];
+n3 -> n2 [color="#aab3bf", penwidth=1.5];
+n2 -> n5 [color="#b74c42", penwidth=2.5];
+n5 -> n6 [color="#b74c42", penwidth=2.5];
+n5 -> n12 [color="#b74c42", penwidth=2.5];
+n6 -> n14 [color="#b74c42", penwidth=2.5];
+n6 -> n7 [color="#b74c42", penwidth=2.5];
+n6 -> n11 [color="#b74c42", penwidth=2.5];
+n6 -> n13 [color="#b74c42", penwidth=2.5];
+n12 -> n8 [color="#b74c42", penwidth=2.5];
+n12 -> n10 [color="#b74c42", penwidth=2.5];
+n12 -> n15 [color="#b74c42", penwidth=2.5];
+n12 -> n9 [color="#b74c42", penwidth=2.5];
+}
