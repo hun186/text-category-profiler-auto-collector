@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議的橋接方式或替代處理方式
+傳遞性捷徑,Public Health,Obesity,contains,未採用,原有 Public Health → Medicine，再經新增 Medicine → Obesity 已可到達；直接相連為捷徑,沿用現有 Public Health → Medicine → Obesity
+傳遞性捷徑,Medicine,GLP-1 Medicines For Obesity,contains,未採用,Medicine → Obesity → GLP-1 已形成路徑,沿用新增中間節點 Obesity
+跨維度包含,Pharmacy,GLP-1 Medicines For Obesity-Unapproved And Illegally Marketed Products,contains,未採用,既有 Pharmacy 是藥學專業分類，未核准產品與非法行銷並非其直接下位類別；直接跨越臨床藥物主題不恰當,如未來有大批藥品法規文章，可增設可泛化之藥品監理橋接主題
+跨維度包含,Social Insurance,GLP-1 Medicines For Obesity-Insurance Coverage And Reimbursement,contains,未採用,底層含私人保險及商業給付，並非社會保險的直接子類,保留於 GLP-1 的可近性分支，社會保險主題以獨立標籤檢索
+非階層關係,Pharmacology,GLP-1 Medicines For Obesity,related_to,未採用,只有一般研究關聯，且 related_to 為禁止詞,不建立模糊非階層邊

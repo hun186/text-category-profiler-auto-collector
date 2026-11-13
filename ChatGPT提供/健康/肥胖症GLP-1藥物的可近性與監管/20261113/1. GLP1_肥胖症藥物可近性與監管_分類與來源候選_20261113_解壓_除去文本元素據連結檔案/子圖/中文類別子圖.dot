@@ -1,0 +1,44 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F4F6FA", pad="0.40", nodesep="0.36", ranksep="0.47", splines=polyline, outputorder=edgesfirst, fontname="Noto Sans CJK TC"];
+node [shape=box, style="rounded,filled", fontname="Noto Sans CJK TC", fontsize=17, margin="0.18,0.13", penwidth=1.5];
+edge [color="#96A8B8", penwidth=2.3, arrowsize=.62];
+n0 [label="有意義資訊", fillcolor="#203F61", fontcolor="#FFFFFF", color="#17364E", fontsize=17];
+n1 [label="科學與科技", fillcolor="#E9F0F5", fontcolor="#264057", color="#88A1B4", fontsize=17];
+n2 [label="內政事務", fillcolor="#E9F0F5", fontcolor="#264057", color="#88A1B4", fontsize=17];
+n3 [label="公衛", fillcolor="#E9F0F5", fontcolor="#264057", color="#88A1B4", fontsize=17];
+n4 [label="醫學、藥學", fillcolor="#E9F0F5", fontcolor="#264057", color="#88A1B4", fontsize=17];
+n5 [label="肥胖症", fillcolor="#EDF2F7", fontcolor="#2B4151", color="#6C8BA2", fontsize=17];
+n6 [label="肥胖症 GLP-1 類藥物", fillcolor="#1E567A", fontcolor="#FFFFFF", color="#1D4D6E", fontsize=17];
+n7 [label="肥胖症 GLP-1 類藥物－可近性與監管", fillcolor="#2B6586", fontcolor="#FFFFFF", color="#1A506F", fontsize=17];
+n8 [label="肥胖症 GLP-1 類藥物－取得與負擔能力", fillcolor="#E4F4F3", fontcolor="#145B62", color="#409299", fontsize=17];
+n9 [label="肥胖症 GLP-1 類藥物－監管與安全", fillcolor="#F0E8FA", fontcolor="#52347C", color="#8162B0", fontsize=17];
+n10 [label="GLP-1 肥胖治療藥物－\n保險給付與費用補償", fillcolor="#E9F6EF", fontcolor="#236446", color="#62A585", fontsize=15];
+n11 [label="GLP-1 肥胖治療藥物－\n定價與負擔能力", fillcolor="#E9F6EF", fontcolor="#236446", color="#62A585", fontsize=15];
+n12 [label="GLP-1 肥胖治療藥物－\n供應與取得情況", fillcolor="#E9F6EF", fontcolor="#236446", color="#62A585", fontsize=15];
+n13 [label="GLP-1 肥胖治療藥物－\n全球公平可近性", fillcolor="#E9F6EF", fontcolor="#236446", color="#62A585", fontsize=15];
+n14 [label="GLP-1 肥胖治療藥物－\n核准與仿單標示", fillcolor="#F4EDFC", fontcolor="#503A73", color="#9A7CC8", fontsize=15];
+n15 [label="GLP-1 肥胖治療藥物－\n未核准及非法行銷產品", fillcolor="#F4EDFC", fontcolor="#503A73", color="#9A7CC8", fontsize=15];
+n16 [label="GLP-1 肥胖治療藥物－\n藥品安全監測與警示", fillcolor="#F4EDFC", fontcolor="#503A73", color="#9A7CC8", fontsize=15];
+n17 [label="GLP-1 肥胖治療藥物－\n處方與使用資格", fillcolor="#F4EDFC", fontcolor="#503A73", color="#9A7CC8", fontsize=15];
+n7 -> n8 [color="#CF6E60", penwidth=2.5, style=solid];
+n7 -> n9 [color="#CF6E60", penwidth=2.5, style=solid];
+n6 -> n7 [color="#CF6E60", penwidth=2.5, style=solid];
+n8 -> n10 [color="#CF6E60", penwidth=2.5, style=solid];
+n8 -> n11 [color="#CF6E60", penwidth=2.5, style=solid];
+n8 -> n12 [color="#CF6E60", penwidth=2.5, style=solid];
+n8 -> n13 [color="#CF6E60", penwidth=2.5, style=solid];
+n2 -> n3 [color="#9BAAB9", penwidth=2, style=solid];
+n4 -> n5 [color="#CF6E60", penwidth=2.5, style=solid];
+n1 -> n4 [color="#9BAAB9", penwidth=2, style=solid];
+n0 -> n1 [color="#9BAAB9", penwidth=2, style=solid];
+n0 -> n2 [color="#9BAAB9", penwidth=2, style=solid];
+n3 -> n4 [color="#9BAAB9", penwidth=2, style=solid];
+n5 -> n6 [color="#CF6E60", penwidth=2.5, style=solid];
+n9 -> n14 [color="#CF6E60", penwidth=2.5, style=solid];
+n9 -> n15 [color="#CF6E60", penwidth=2.5, style=solid];
+n9 -> n16 [color="#CF6E60", penwidth=2.5, style=solid];
+n9 -> n17 [color="#CF6E60", penwidth=2.5, style=solid];
+{rank=same;n1;n2;}
+{rank=same;n8;n9;}
+{rank=same;n10;n11;n12;n13;n14;n15;n16;n17;}
+}
