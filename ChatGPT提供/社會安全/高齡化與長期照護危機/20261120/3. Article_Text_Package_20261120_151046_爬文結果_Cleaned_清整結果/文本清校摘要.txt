@@ -1,0 +1,48 @@
+文本分類資料清校摘要
+原始檔案：2. Article_Text_Package_20261120_151046_爬文結果.zip
+輸出檔案：2. Article_Text_Package_20261120_151046_爬文結果_Cleaned.zip
+
+【數量統計】
+原始分類目錄數量：6
+原始 TXT 數量：48（只計 #T# 分類目錄，不含原始抓取摘要 TXT）
+最終保留 TXT 數量：49
+保留並清理數量：21
+保留原文數量：23
+完整移動來源檔數量：3
+切割來源檔數量：1
+切割後產生片段數量：2
+重複文本排除數量：0
+正文不足排除數量：0
+抓取失敗排除數量：0
+類別不符排除數量：0
+無法可靠切割排除數量：0
+其他排除數量：0
+附帶保留之原始非正文資料數量：3
+
+【各分類目錄清校前後 TXT 數量】
+類別目錄 | 清校前 | 清校後
+#T#[Aging And Long-Term Care Crisis-Care Quality And Safety] | 8 | 8
+#T#[Aging And Long-Term Care Crisis-Care Workforce And Service Shortages] | 10 | 9
+#T#[Aging And Long-Term Care Crisis-Family Caregiver Burden] | 9 | 8
+#T#[Aging And Long-Term Care Crisis-Financing And Affordability] | 8 | 8
+#T#[Aging And Long-Term Care Crisis-Rising Care Demand] | 11 | 10
+#T#[Aging And Long-Term Care Crisis] | 2 | 6
+
+【重要處理與注意事項】
+1. 長篇 UN DESA「Gender Matters in an Ageing World」有可獨立閱讀的「older women as care providers/recipients」章節，拆為兩個不重複片段：主體政策報告移至綜合類、照顧者章節留在家庭照顧類。
+2. 世界銀行「Building inclusive support systems for persons with disabilities」、UN DESA「What GDP can’t see」及財部長照機構營業額報導由過窄子類移入現有綜合長照類，未建立新類別。
+3. 個別原始文章含直向散落的數字表格；已刪除失去欄列對應的表格殘片，保留周邊敘述與可判讀的統計數字，未任意重建表格。
+4. 長照安排假報導後段混入育兒／12歲以下孩童聘僱幫傭之另一話題，保留長照安排假核心正文，剔除不適合現存長照標籤的後段。
+5. 少數文本為政府或國際組織的官方摘要或政策簡介，但其內容完整可讀且主題明確，為避免過度刪除，仍予保留；這些不是完整下載的報告全文。
+6. 同一研討會、同一補助政策的不同媒體報導保留；其文字與細節不相同，並非完全或高度重複抓取，不應機械判定為重複。
+7. 未改寫、翻譯或變更原始繁簡中文；保留原有類別名稱、原始來源 CSV 與抓取摘要。
+8. 類別判斷依本文主要內容與既有標籤邊界；保留的跨領域文章可能仍適合人工進一步調整類別定義。
+
+【輸出品質驗收】
+PASS：49篇輸出 TXT 均可用 UTF-8 嚴格解碼，且非空白。
+PASS：清理後正文去除空白字元後 SHA-256 值均不重複。
+PASS：所有原始分類 TXT 皆有 CSV 紀錄；切割者每片段各列，欄位與實體輸出一一對應。
+PASS：所有原始目錄名稱維持原樣；已確認切割片段檔名符合 _P1/_P2 格式。
+PASS：來源紀錄皆保留；未重寫來源檔案；無空白輸出 TXT。
+PASS：針對已知頁面雜訊與混入其他新聞之案例實施刪除規則；不保證機器自動化能發現一切語意細節。
+待查項目：來源部分官方簡介只提供摘要；若未來要求完整報告級的訓練正文，須另行取得來源全文。

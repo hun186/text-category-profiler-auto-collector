@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理方式
+階層捷徑,Social Welfare,Aging And Long-Term Care Crisis,contains,未採用,已有 Social Welfare → Long-Term Care → 主題的可達路徑，直接連線構成傳遞捷徑,經 Long-Term Care 橋接
+階層捷徑,Social Security,Aging And Long-Term Care Crisis,contains,未採用,既可經 Population → Aging Affairs，也可經 Social Welfare → Long-Term Care 抵達,沿用既有上游
+類別邊界,Public Health Crisis,Aging And Long-Term Care Crisis,contains,未採用,公共衛生危機不必然包含人口老化所致長照政策壓力，語意非穩定上下位,不連接；日後若有專門公衛分支再評估
+語意關係,Artificial Intelligence For Elderly Care,Aging And Long-Term Care Crisis,supports,未採用,科技可能減輕照護壓力，但缺乏直接穩定且對全部危機面向成立的支持語意,保留既有 AI 應用分支
+跨維度,Social Insurance,Aging And Long-Term Care Crisis-Financing And Affordability,contains,未採用,長照財務來源不一定採社會保險制，直接包含容易誤導,透過 Social Welfare 長照橋接取得
