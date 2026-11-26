@@ -1,0 +1,60 @@
+文本清校摘要
+原始 ZIP：2. Article_Text_Package_20261126_135714_爬文結果.zip
+交付 ZIP：2. Article_Text_Package_20261126_135714_爬文結果_Cleaned.zip
+
+一、處理統計（正文範圍：#T# 類別目錄內的 TXT）
+原始分類目錄數量：6
+原始正文 TXT 數量：26
+最終保留正文 TXT 數量：26
+保留並清理：11
+保留原文：15
+完整移動：0
+切割來源檔：0
+切割產生片段：0
+重複文本排除：0
+正文不足排除：0
+抓取失敗排除：0
+不符任何類別排除：0
+無法可靠切割排除：0
+其他排除：0
+原始非正文紀錄：3 份（抓取摘要.txt、抓取結果.csv、索引展開結果.csv），逐位元保留，不計入正文統計。
+字元數（含原有標點、空白及換行）：52,251 → 50,217
+
+二、各分類目錄清校前後數量
+#T#[US Mass Deportation And Immigration Enforcement-Arrests And Detention Operations]
+  清校前：2；清校後：2
+#T#[US Mass Deportation And Immigration Enforcement-Deportation And Third Country Transfers]
+  清校前：2；清校後：2
+#T#[US Mass Deportation And Immigration Enforcement-Federal State Local And Public Response]
+  清校前：9；清校後：9
+#T#[US Mass Deportation And Immigration Enforcement-Human Rights And Family Impact]
+  清校前：4；清校後：4
+#T#[US Mass Deportation And Immigration Enforcement-Judicial Review And Due Process]
+  清校前：6；清校後：6
+#T#[US Mass Deportation And Immigration Enforcement-Policy And Administrative Measures]
+  清校前：3；清校後：3
+
+三、主要清校及分類判斷
+- 5 篇中央社文本移除正文後推薦新聞日期與重複標題清單。
+- 2 篇司法部新聞稿移除頁面標籤、相關內容導覽與孤立閱讀連結提示。
+- 公視家庭共同拘留報導移除空白日期欄及重複六段正文。
+- 國際特赦組織中文報告移除五組重複突出引言及重複署名。
+- ACLU 新聞稿移除孤立裁決連結提示；中央社快速遣返報導移除贊助及版權尾註。
+- 兩份行政命令保留原有完整條款、法律引用、簽署資訊；不同命令不視為重複。
+- 國民兵背景說明與示威報導主題相關，保留。
+- 英文官方聲明與中文獨立報導即使涉及同一事件，仍有獨立內容，不視為重複翻譯。
+- 逐篇檢查後，所有原分類均合理；未發現足以獨立成文且需要另行分類的混合正文，因此無移動或切割。
+- 短篇尋求庇護家庭分離個案具完整事件及訴求，保留。
+- 家庭共同拘留報導看來屬川普先前任期；原文無有效年份，任務未指定時間範圍，按主題保留。若資料集限第二任期，需另行確認。
+- 未上網查證報導的事實或補抓缺失正文；本次為來源文本清校，不是事實查核。
+
+四、品質檢查
+PASS：26 篇原始正文全部具有逐篇 CSV 紀錄；26 個輸出檔案均存在。
+PASS：所有正文 UTF-8 嚴格解碼成功，無空白或只有網址／標題的輸出。
+PASS：跨 26 篇正文進行標點空白正規化精確比對及 325 組字元五元組相似度／包含度比對，並檢視同事件的跨語言及不同來源文本；未見需要排除的跨檔重複正文。
+PASS：人工語意核對全部 26 篇；未發現明顯分類錯置或需要獨立切割的文章。
+PASS：已清除辨識出的推薦清單、孤立連結、空白日期欄、重複正文及網站尾註。
+PASS：6 個原始類別名稱與層級完全保留；3 份原始非正文紀錄位元一致。
+PASS：無切割檔，切割命名規則不適用。
+PASS：CSV 採 UTF-8 BOM，欄位及輸出對應核對通過。
+封裝：ZIP 直接保留原始分類根層級，新增兩份清校紀錄；不額外增加一層資料夾，以維持原始解壓結構。

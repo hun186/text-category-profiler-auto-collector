@@ -1,0 +1,37 @@
+文本清校摘要
+原始 ZIP：2. Article_Text_Package_20261126_141344.zip
+原始分類目錄數量：5
+原始 TXT 數量：40（不含根目錄原始抓取摘要）
+最終保留 TXT 數量：38
+保留並清理數量：13
+保留原文數量：14
+完整移動數量：3
+切割來源檔數量：2
+切割後產生的片段數量：8
+重複文本排除數量：6
+正文不足排除數量：2
+抓取失敗排除數量：0
+類別不符排除數量：0
+其他排除數量：0
+有正文雜訊清除之來源數量：16
+CSV 資料列數量：46
+字數定義：Unicode非空白字元數（中英文統一計算，非英文單詞數）。
+
+各分類清校前 → 後
+#T#[EU Migration And Asylum Reform-Border Screening And Asylum Procedures]：11 → 10
+#T#[EU Migration And Asylum Reform-Implementation And Crisis Management]：9 → 10
+#T#[EU Migration And Asylum Reform-International Protection And Reception]：8 → 4
+#T#[EU Migration And Asylum Reform-Solidarity And Responsibility Sharing]：9 → 9
+#T#[EU Migration And Asylum Reform]：3 → 5
+
+重要異常及人工注意
+- 兩組各四份完全相同的跨類別正文，各保留一份，合計排除6份。
+- 兩份EUR-Lex摘要抓取缺漏嚴重，排除；正式團結池決定缺附表，實施報告部分引文/圖表缺漏，正文仍有訓練價值，未擅自補寫。
+- 邊境與遣返沒有獨立遣返分類，以現有最相近邊境篩查與庇護程序分類保留。
+- 波蘭緊急機制為短影音摘要，主題完整明確，保留。
+- 官方實施進度報告的十個工作項目均屬同一進度評估，不過度切割。
+- 類別與正文清校依原抓取文字，未對新聞日期、數字、翻譯品質或事實真偽做外部核實。
+- 去重使用完全正文比對與字元9-gram相似性/包含率篩查（包含率≥75%或Jaccard≥65%列候選），候選數：0。此方法不能保證辨識所有跨語言或深度改寫重複。
+- 原始根目錄三個紀錄檔逐位元保留；原抓取紀錄仍反映清校前狀態，請以新CSV追蹤輸出。
+
+品質檢查：分類名稱、UTF-8正文、非空、標準化完全去重、切割檔名、原始檔涵蓋、CSV輸出路徑、數量平衡、ZIP CRC均檢查。原始內容缺漏如上，無法還原。

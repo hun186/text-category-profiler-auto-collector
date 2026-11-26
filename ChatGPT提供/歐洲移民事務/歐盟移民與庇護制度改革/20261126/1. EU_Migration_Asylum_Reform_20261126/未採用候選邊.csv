@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+檢索型,Social Security,EU Migration And Asylum Reform,contains,不採用,已經透過 Migration And Asylum Policy 可達,保留橋接路徑
+檢索型,Refugee Crisis,EU Migration And Asylum Reform,contains,不採用,制度改革不必然屬於難民危機；非穩定包含,透過 Migration And Asylum Policy 檢索
+檢索型,Asylum Seeker Affairs,EU Migration And Asylum Reform,contains,不採用,改革也包含非庇護移民及制度治理，直接包含過廣,使用政策橋接
+檢索型,Illegal Migrants Crisis,EU Migration And Asylum Reform-Border Screening And Asylum Procedures,contains,不採用,程序改革不等於危機事件,保留主要路徑
+非階層,Human Rights,EU Migration And Asylum Reform-International Protection And Reception,supports,不採用,主題相關不等於具有明確支持施動關係,不增加語意邊

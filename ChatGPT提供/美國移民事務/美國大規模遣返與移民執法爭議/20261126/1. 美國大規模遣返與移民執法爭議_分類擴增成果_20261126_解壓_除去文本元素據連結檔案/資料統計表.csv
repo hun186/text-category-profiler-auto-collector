@@ -1,0 +1,13 @@
+﻿語言,底層類別,A底層直接,B1直接候選,A上層補充,B2搜尋集合,A總數,A+B1,A理想配額比例,A占單篇比例,單篇目標達標,單篇缺額,A缺額,已核驗A,待核驗B1,待展開B2,保存正文數,正文總字數,不符剔除,降至上層,疑似重複暫排除,實際抓取失敗,未保存正文來源,不足原因
+中文,US Mass Deportation And Immigration Enforcement-Policy And Administrative Measures,1,1,0,0,1,2,1%,50.0%,否,98,99,1,1,0,0,0,0,0,0,0,2,無全文下載；B1待核驗；搜尋深度未達配額
+中文,US Mass Deportation And Immigration Enforcement-Arrests And Detention Operations,1,1,0,0,1,2,1%,50.0%,否,98,99,1,1,0,0,0,0,0,0,0,2,無全文下載；B1待核驗；搜尋深度未達配額
+中文,US Mass Deportation And Immigration Enforcement-Deportation And Third Country Transfers,3,0,0,0,3,3,3%,100.0%,否,97,97,3,0,0,0,0,0,0,0,0,3,無全文下載；B1待核驗；搜尋深度未達配額
+中文,US Mass Deportation And Immigration Enforcement-Judicial Review And Due Process,1,4,0,0,1,5,1%,20.0%,否,95,99,1,4,0,0,0,0,0,0,0,5,無全文下載；B1待核驗；搜尋深度未達配額
+中文,US Mass Deportation And Immigration Enforcement-Human Rights And Family Impact,1,2,0,0,1,3,1%,33.3%,否,97,99,1,2,0,0,0,0,0,0,0,3,無全文下載；B1待核驗；搜尋深度未達配額
+中文,US Mass Deportation And Immigration Enforcement-Federal State Local And Public Response,2,4,0,0,2,6,2%,33.3%,否,94,98,2,4,0,0,0,0,0,0,0,6,無全文下載；B1待核驗；搜尋深度未達配額
+English,US Mass Deportation And Immigration Enforcement-Policy And Administrative Measures,1,0,0,0,1,1,1%,100.0%,否,99,99,1,0,0,0,0,2,0,0,0,1,無全文下載；B1待核驗；搜尋深度未達配額
+English,US Mass Deportation And Immigration Enforcement-Arrests And Detention Operations,2,1,0,0,2,3,2%,66.7%,否,97,98,2,1,0,0,0,0,0,0,0,3,無全文下載；B1待核驗；搜尋深度未達配額
+English,US Mass Deportation And Immigration Enforcement-Deportation And Third Country Transfers,1,1,0,0,1,2,1%,50.0%,否,98,99,1,1,0,0,0,0,0,0,0,2,無全文下載；B1待核驗；搜尋深度未達配額
+English,US Mass Deportation And Immigration Enforcement-Judicial Review And Due Process,1,1,0,0,1,2,1%,50.0%,否,98,99,1,1,0,0,0,0,0,0,0,2,無全文下載；B1待核驗；搜尋深度未達配額
+English,US Mass Deportation And Immigration Enforcement-Human Rights And Family Impact,2,1,0,0,2,3,2%,66.7%,否,97,98,2,1,0,0,0,0,0,1,0,3,無全文下載；B1待核驗；搜尋深度未達配額
+English,US Mass Deportation And Immigration Enforcement-Federal State Local And Public Response,2,1,0,0,2,3,2%,66.7%,否,97,98,2,1,0,0,0,0,0,0,0,3,無全文下載；B1待核驗；搜尋深度未達配額

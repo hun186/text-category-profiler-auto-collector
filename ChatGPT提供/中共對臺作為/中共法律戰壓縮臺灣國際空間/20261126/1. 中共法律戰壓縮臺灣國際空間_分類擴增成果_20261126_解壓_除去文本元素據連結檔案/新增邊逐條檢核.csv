@@ -1,0 +1,11 @@
+﻿母類別,子類別,類型,非重複,非捷徑,無環
+CN Policy For TW,CN Lawfare Against TW,主要,PASS,PASS,PASS
+CN Lawfare Against TW,CN Lawfare To Restrict TW International Space,主要,PASS,PASS,PASS
+CN Lawfare To Restrict TW International Space,CN Lawfare To Restrict TW International Space-UNGA Resolution 2758 Interpretation,主要,PASS,PASS,PASS
+CN Lawfare To Restrict TW International Space,CN Lawfare To Restrict TW International Space-International Organization Participation Restrictions,主要,PASS,PASS,PASS
+CN Lawfare To Restrict TW International Space,CN Lawfare To Restrict TW International Space-Bilateral Diplomatic Documents And Commitments,主要,PASS,PASS,PASS
+TW Diplomacy,CN Lawfare To Restrict TW International Space,檢索,PASS,PASS,PASS
+TW To Join International Organization,CN Lawfare To Restrict TW International Space-International Organization Participation Restrictions,檢索,PASS,PASS,PASS
+UN Affairs,CN Lawfare To Restrict TW International Space-UNGA Resolution 2758 Interpretation,檢索,PASS,PASS,PASS
+One China Principle,CN Lawfare To Restrict TW International Space-Bilateral Diplomatic Documents And Commitments,檢索,PASS,PASS,PASS
+One China Principle,CN Lawfare To Restrict TW International Space-UNGA Resolution 2758 Interpretation,檢索,PASS,PASS,PASS

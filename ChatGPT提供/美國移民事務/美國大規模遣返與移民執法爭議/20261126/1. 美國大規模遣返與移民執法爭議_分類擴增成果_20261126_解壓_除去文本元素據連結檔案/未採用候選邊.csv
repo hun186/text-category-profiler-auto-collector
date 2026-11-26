@@ -1,0 +1,7 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+主要,US Affairs,US Mass Deportation And Immigration Enforcement,contains,拒絕,已有移民事務及執法路徑，構成捷徑,US Immigration Affairs → US Immigration Enforcement
+檢索,Human Rights,US Mass Deportation And Immigration Enforcement,contains,拒絕,會召回非人權主題的行政措施及例行遣返,只連人權葉節點
+檢索,Illegal Migrants Crisis,US Mass Deportation And Immigration Enforcement,contains,拒絕,無證移民危機與執法爭議不是等價；可能涉及合法身分者,不建立邊
+檢索,Immigration Policy Documents,US Mass Deportation And Immigration Enforcement,contains,拒絕,該類為文件形式而非政策主題,保留原文件分類
+語意,US Politics,US Mass Deportation And Immigration Enforcement,related_to,拒絕,模糊關係，且政治爭議已有專門檢索葉,不新增非階層邊
+檢索,Judiciary,US Mass Deportation And Immigration Enforcement,contains,拒絕,司法不涵蓋所有執法及社會影響,只連司法審查葉節點

@@ -1,0 +1,11 @@
+﻿#母類別,子類別,日期,關係,備註
+Food Safety,Food Supply Chain Traceability And Cross-Border Recalls,20261126,contains,新增主要層級；將批次追溯及跨境回收置於既有食品安全；目標類別：食品供應鏈批次追溯與跨境召回；＠ChatGPT
+Food Supply Chain Traceability And Cross-Border Recalls,Food Supply Chain Traceability,20261126,contains,新增必要中間節點；依追溯流程分支；目標類別：食品供應鏈批次追溯與跨境召回；＠ChatGPT
+Food Supply Chain Traceability And Cross-Border Recalls,Cross-Border Food Recalls,20261126,contains,新增必要中間節點；依事故應變流程分支；目標類別：食品供應鏈批次追溯與跨境召回；＠ChatGPT
+Food Supply Chain Traceability,Food Supply Chain Traceability-Batch Identification And Records,20261126,contains,新增底層細緻類別；辨識與紀錄義務；目標類別：食品供應鏈批次追溯與跨境召回；＠ChatGPT
+Food Supply Chain Traceability,Food Supply Chain Traceability-Digital Systems And Data Exchange,20261126,contains,新增底層細緻類別；數位互通及技術實作；目標類別：食品供應鏈批次追溯與跨境召回；＠ChatGPT
+Cross-Border Food Recalls,Cross-Border Food Recalls-International Alerts And Coordination,20261126,contains,新增底層細緻類別；國際資訊交換及協調；目標類別：食品供應鏈批次追溯與跨境召回；＠ChatGPT
+Cross-Border Food Recalls,Cross-Border Food Recalls-Recall Execution And Market Withdrawal,20261126,contains,新增底層細緻類別；已跨境流通產品回收執行；目標類別：食品供應鏈批次追溯與跨境召回；＠ChatGPT
+Public Health,Food Supply Chain Traceability And Cross-Border Recalls,20261126,contains,新增檢索型主題包含；公共衛生可檢索食品追溯及跨境回收，避免擴及既有 GMP；目標類別：食品供應鏈批次追溯與跨境召回；＠ChatGPT
+International Trade,Food Safety In International Trade,20261126,contains,新增檢索橋接中間節點；新增檢索型主題包含；國際貿易中的食品安全治理；目標類別：食品供應鏈批次追溯與跨境召回；＠ChatGPT
+Food Safety In International Trade,Cross-Border Food Recalls,20261126,contains,新增檢索型主題包含；跨境流通食品的警訊與回收；目標類別：食品供應鏈批次追溯與跨境召回；＠ChatGPT

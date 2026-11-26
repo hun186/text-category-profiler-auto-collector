@@ -1,0 +1,8 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代方式
+階層,Strategy And Security,CN Economic Coercion Against TW,contains,捷徑,已經由 Economic Coercion 到達,重用中間節點
+階層,Cross-Strait Relations,CN Economic Coercion Against TW,contains,捷徑,經既有 CN Policy For TW 或 Cross-Strait Economic Relations 已可到達,保留兩條獨立路徑
+階層,Economic Sanctions,CN Economic Coercion Against TW,contains,語意過窄,脅迫包含威脅與非正式限制，不全屬制裁,並列於國際經濟分支
+階層,Grey Zone Conflicts,CN Economic Coercion Against TW,contains,範圍不完全包含,部分公開關稅措施非典型灰色地帶行動,Cross-Strait Security
+階層,United Front In Taiwan,CN Economic Coercion Against TW,contains,非完整包含,統戰與脅迫有交集但非全量從屬,按主要內容個別標註
+階層,Cross-Strait Trade,CN Economic Coercion Against TW,contains,範圍過窄,觀光及企業政治施壓超出一般貨品貿易,Cross-Strait Economic Relations
+階層,TW Election-CPC Election Interference,CN Economic Coercion Against TW,contains,範圍過窄,經濟脅迫不必然針對選舉,選舉為次要候選標籤

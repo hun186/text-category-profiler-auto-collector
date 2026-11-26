@@ -1,0 +1,9 @@
+﻿底層類別,語言,A底層,B1,A上層補充,B2,A總數,A+B1,A占理想配額,A占A+B1,達100,A+B1缺額,A缺額,已核驗A,待核驗B1,待展開B2,取得乾淨正文數,正文總字數,分類不符剔除數,降至上層數,重複剔除數,抓取失敗數,不足原因
+Food Supply Chain Traceability-Batch Identification And Records,中文,3,0,0,0,3,3,3%,100.0%,否,97,97,3,0,0,0,0,0,0,0,0,本輪有限來源搜尋及核驗；未達配額，尚可繼續蒐集
+Food Supply Chain Traceability-Batch Identification And Records,English,3,1,0,0,3,4,3%,75.0%,否,96,97,3,1,0,0,0,0,0,0,0,本輪有限來源搜尋及核驗；未達配額，尚可繼續蒐集
+Food Supply Chain Traceability-Digital Systems And Data Exchange,中文,2,1,0,0,2,3,2%,66.7%,否,97,98,2,1,0,0,0,0,0,0,1,本輪有限來源搜尋及核驗；未達配額，尚可繼續蒐集
+Food Supply Chain Traceability-Digital Systems And Data Exchange,English,6,0,0,0,6,6,6%,100.0%,否,94,94,6,0,0,0,0,0,0,0,0,本輪有限來源搜尋及核驗；未達配額，尚可繼續蒐集
+Cross-Border Food Recalls-International Alerts And Coordination,中文,3,0,0,0,3,3,3%,100.0%,否,97,97,3,0,0,0,0,0,0,0,0,本輪有限來源搜尋及核驗；未達配額，尚可繼續蒐集
+Cross-Border Food Recalls-International Alerts And Coordination,English,5,0,0,0,5,5,5%,100.0%,否,95,95,5,0,0,0,0,0,0,0,0,本輪有限來源搜尋及核驗；未達配額，尚可繼續蒐集
+Cross-Border Food Recalls-Recall Execution And Market Withdrawal,中文,5,0,0,0,5,5,5%,100.0%,否,95,95,5,0,0,0,0,0,0,0,0,本輪有限來源搜尋及核驗；未達配額，尚可繼續蒐集
+Cross-Border Food Recalls-Recall Execution And Market Withdrawal,English,5,1,0,0,5,6,5%,83.3%,否,94,95,5,1,0,0,0,0,0,0,0,本輪有限來源搜尋及核驗；未達配額，尚可繼續蒐集
