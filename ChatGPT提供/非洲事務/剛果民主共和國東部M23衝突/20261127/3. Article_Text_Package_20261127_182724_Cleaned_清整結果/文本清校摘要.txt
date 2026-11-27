@@ -1,0 +1,43 @@
+文本清校摘要
+原始 ZIP：2. Article_Text_Package_20261127_182724.zip
+範圍：剛果（金）東部 M23 衝突相關文本。逐篇閱讀正文及類別後裁切明確雜訊，不翻譯、不改寫、不補抓外部資料。
+字數定義：Unicode 字元數（含空白與換行）；原始字數不含 UTF-8 BOM，切割各列重複記錄原始檔字數，不可加總為原始全文總字數。
+
+一、數量統計
+原始分類目錄數量：8
+原始正文 TXT 數量：27（根目錄抓取摘要.txt 不列入正文）
+最終保留正文 TXT 數量：27
+保留並清理數量：16
+保留原文數量：9
+完整移動數量：0
+切割來源檔數量：1
+切割後產生片段數量：2（1片段跨類別轉存）
+重複文本排除數量：0
+正文不足排除數量：1
+抓取失敗排除數量：0
+類別不符排除數量：0
+其他排除數量：0
+處理紀錄列數：28
+原始非正文紀錄：3 份，位元內容不變。
+
+二、各類別清校前後
+#T#[Eastern DRC M23 Conflict-Ceasefire And Peace Mediation]：7 → 7
+#T#[Eastern DRC M23 Conflict-Civilian Protection And Human Rights]：3 → 2
+#T#[Eastern DRC M23 Conflict-Conflict Minerals And War Economy]：2 → 2
+#T#[Eastern DRC M23 Conflict-Humanitarian Assistance And Health Services]：3 → 4
+#T#[Eastern DRC M23 Conflict-Military Conflict And Territorial Governance]：1 → 1
+#T#[Eastern DRC M23 Conflict-Refugees And Internal Displacement]：6 → 6
+#T#[Eastern DRC M23 Conflict-Regional Involvement And Security]：1 → 1
+#T#[Eastern DRC M23 Conflict-UN Peacekeeping And Monitoring]：4 → 4
+
+三、重要處理與人工注意
+1. 聯合國難民署：剛果（金）暴力升級、難民逃往布隆迪的綜合報導，依正文原有段落分成難民與糧食／人道援助兩部分；沒有重複正文。原始檔不再保留。
+2. 國際特赦組織 They said we would die 僅有研究範圍簡介，缺少報告本體，排除。兩份 UNHCR 月度短文及一份 MONUSCO 短公告包含可獨立分類的具體資訊，保留。
+3. QNA 調停報導內 Nov. 15, 2015 與同篇多處 2025 年相互矛盾；未改寫，請人工核對來源。
+4. 同一事件的官方聲明、新聞與獨立分析具有不同文字及內容，並非重複抓取；同一正式聲明中的多項談判條款保留完整。
+5. 移除無關推薦、影片製作欄位、圖說、重複醒目引文、地理標籤與固定法律／轉載尾註。保留相關的原文法律分析與制裁效果。
+
+四、品質檢查
+UTF-8正文逐檔解碼、非空、標準化全文去重、字元5-gram相似度與包含度候選檢視、類別原名、切割命名、紀錄與輸出一一對應、原始來源紀錄位元比對：PASS。
+正文與類別、混入推薦或其他新聞尾段：逐篇檢視並清理；未發現仍須完整移動的文章。
+原始全文以外的資料未補抓；不對原文事件與日期做外部事實查核。

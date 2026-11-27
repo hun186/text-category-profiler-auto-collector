@@ -1,0 +1,9 @@
+﻿原目標類別,來源 URL,正文抓取狀態,最終 Primary label,Secondary candidate labels,最終處理結果,處理日期,失敗或重新歸類原因
+2023 Sudan Civil War-Ceasefire And Peace Mediation,https://www.un.org/zh/249353,待取得／來源核驗,待核驗,待核驗,保留 B1,2026-11-27,HTTP 403；僅搜尋摘要
+2023 Sudan Civil War-Ceasefire And Peace Mediation,https://dppa.un.org/en/node/137126,待取得／來源核驗,待核驗,待核驗,保留 B1,2026-11-27,HTTP 403; search snippet only
+2023 Sudan Civil War-Ceasefire And Peace Mediation,https://dppa.un.org/en/news/sudan-conflict-peace-efforts-resume-to-end-drone-war-fuelling-humanitarian-crisis,待取得／來源核驗,待核驗,待核驗,保留 B1,2026-11-27,HTTP 403; search snippet only
+2023 Sudan Civil War-Refugees And Internal Displacement,https://www.unhcr.org/news/briefing-notes/three-years-war-weary-sudanese-remain-move,待取得／來源核驗,待核驗,待核驗,保留 B1,2026-11-27,HTTP 429; search snippet only
+2023 Sudan Civil War-Refugees And Internal Displacement,https://www.unhcr.org/us/news/briefing-notes/unhcr-its-fourth-year-sudan-conflict-drives-new-displacement-chad-funding-falls,待取得／來源核驗,待核驗,待核驗,保留 B1,2026-11-27,HTTP 429; search snippet only
+2023 Sudan Civil War-Civilian Protection And Human Rights,https://wapsphp.test.ohchr.un-icc.cloud/en/press-releases/2026/06/sudan-arbitrary-detention-torture-and-enforced-disappearances-fueling,待取得／來源核驗,待核驗,待核驗,保留 B1,2026-11-27,OHCHR test-host URL; verify canonical production link before ingestion
+2023 Sudan Civil War-Refugees And Internal Displacement,https://www.unhcr.org/sites/default/files/2026-06/unhcr-annual-results-report-2025-sudan.pdf,待取得／來源核驗,待核驗,待核驗,保留 B1,2026-11-27,PDF not opened; pending content review
+2023 Sudan Civil War-Refugees And Internal Displacement,https://dtm.iom.int/reports/dtm-sudan-displacement-and-return-snapshot-10,待取得／來源核驗,待核驗,待核驗,保留 B1,2026-11-27,HTTP 403; search snippet only

@@ -1,0 +1,5 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+階層,SD Affairs,2023 Sudan Civil War,contains,不採用,已有 SD Security 中介，為傳遞性捷徑,SD Affairs → SD Security → 2023 Sudan Civil War
+階層,Food Security,2023 Sudan Civil War-Food Insecurity And Famine,contains,不採用,Food Crisis 中介已可達,Food Crisis → 2023 Sudan Civil War-Food Insecurity And Famine
+階層,Military,2023 Sudan Civil War,contains,不採用,全事件包含大量非軍事內容，泛化過寬,由 SD Security 檢索
+階層,SS Affairs,2023 Sudan Civil War,contains,不採用,南蘇丹不是本事件主體,難民跨境來源歸難民葉節點

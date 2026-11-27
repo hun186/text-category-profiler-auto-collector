@@ -1,0 +1,9 @@
+﻿語言,目標底層類別,URL,限制
+zh,2023 Sudan Civil War-Ceasefire And Peace Mediation,https://www.un.org/zh/249353,HTTP 403；僅搜尋摘要
+en,2023 Sudan Civil War-Ceasefire And Peace Mediation,https://dppa.un.org/en/node/137126,HTTP 403; search snippet only
+en,2023 Sudan Civil War-Ceasefire And Peace Mediation,https://dppa.un.org/en/news/sudan-conflict-peace-efforts-resume-to-end-drone-war-fuelling-humanitarian-crisis,HTTP 403; search snippet only
+en,2023 Sudan Civil War-Refugees And Internal Displacement,https://www.unhcr.org/news/briefing-notes/three-years-war-weary-sudanese-remain-move,HTTP 429; search snippet only
+en,2023 Sudan Civil War-Refugees And Internal Displacement,https://www.unhcr.org/us/news/briefing-notes/unhcr-its-fourth-year-sudan-conflict-drives-new-displacement-chad-funding-falls,HTTP 429; search snippet only
+en,2023 Sudan Civil War-Civilian Protection And Human Rights,https://wapsphp.test.ohchr.un-icc.cloud/en/press-releases/2026/06/sudan-arbitrary-detention-torture-and-enforced-disappearances-fueling,OHCHR test-host URL; verify canonical production link before ingestion
+en,2023 Sudan Civil War-Refugees And Internal Displacement,https://www.unhcr.org/sites/default/files/2026-06/unhcr-annual-results-report-2025-sudan.pdf,PDF not opened; pending content review
+en,2023 Sudan Civil War-Refugees And Internal Displacement,https://dtm.iom.int/reports/dtm-sudan-displacement-and-return-snapshot-10,HTTP 403; search snippet only

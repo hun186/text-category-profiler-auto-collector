@@ -1,0 +1,16 @@
+﻿#母類別,子類別,日期,關係,備註
+CD Security,Eastern DRC M23 Conflict,20261127,contains,新增主要層級；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict,Eastern DRC M23 Conflict-Conflict Dynamics And Regional Security,20261127,contains,新增必要中間節點；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict,Eastern DRC M23 Conflict-Peace Process And Peacekeeping,20261127,contains,新增必要中間節點；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict,Eastern DRC M23 Conflict-Humanitarian Impact,20261127,contains,新增必要中間節點；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict-Conflict Dynamics And Regional Security,Eastern DRC M23 Conflict-Military Conflict And Territorial Governance,20261127,contains,新增底層細緻類別；戰局、領土控制與武裝團體治理；排除以區域國家關係、談判或救援為主者。；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict-Conflict Dynamics And Regional Security,Eastern DRC M23 Conflict-Regional Involvement And Security,20261127,contains,新增底層細緻類別；鄰國介入、區域組織安全政策及跨境緊張；談判協議為主則歸停火與和平斡旋。；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict-Peace Process And Peacekeeping,Eastern DRC M23 Conflict-Ceasefire And Peace Mediation,20261127,contains,新增底層細緻類別；停火協議、談判、第三方斡旋及和平協議落實；以聯合國任務執行為主者另歸維和。；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict-Peace Process And Peacekeeping,Eastern DRC M23 Conflict-UN Peacekeeping And Monitoring,20261127,contains,新增底層細緻類別；聯剛穩定團任務、維和授權及停火監測支援；不將所有聯剛團工作視為M23衝突。；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict-Humanitarian Impact,Eastern DRC M23 Conflict-Refugees And Internal Displacement,20261127,contains,新增底層細緻類別；M23相關強迫遷移、跨境難民、境內流離失所與安全返鄉。；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict-Humanitarian Impact,Eastern DRC M23 Conflict-Civilian Protection And Human Rights,20261127,contains,新增底層細緻類別；平民保護、侵害調查、法律責任；以服務交付為主的文本歸人道援助。；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict-Humanitarian Impact,Eastern DRC M23 Conflict-Humanitarian Assistance And Health Services,20261127,contains,新增底層細緻類別；救援准入、醫療衛生、糧食與物資援助、資金和服務交付；人口移動為主者另分。；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Eastern DRC M23 Conflict,Eastern DRC M23 Conflict-Conflict Minerals And War Economy,20261127,contains,新增底層細緻類別；武裝衝突中的礦產控制、非法貿易、衝突融資與供應鏈盡職調查；一般礦災或礦價不納入。；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+UNP-MONUSCO,Eastern DRC M23 Conflict-UN Peacekeeping And Monitoring,20261127,contains,新增檢索型主題包含；聯剛團的M23相關維和與監測工作；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Refugee Crisis,Eastern DRC M23 Conflict-Refugees And Internal Displacement,20261127,contains,新增檢索型主題包含；M23相關強迫遷移；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+Human Rights,Eastern DRC M23 Conflict-Civilian Protection And Human Rights,20261127,contains,新增檢索型主題包含；M23相關平民保護與人權調查；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
