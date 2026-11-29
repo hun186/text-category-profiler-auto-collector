@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代方式
+直接階層,International Economics,Developing Countries Debt Crisis And Development Financing Gap,contains,不採用,經 International Finance 已可到達，屬傳遞捷徑,保留主要路徑
+交叉父類別,Africa Debt,Developing Countries Debt Crisis,contains,不採用,區域債務不等於全球債務危機，反向也會涵蓋非危機內容,按實際文本選擇既有或新 label
+檢索型主題包含,CN Debt-Trap Diplomacy,Developing Countries Debt Crisis,contains,不採用,債務陷阱外交為特定外交論述，非所有發展中國家債務危機,按內容區分
+交叉父類別,AIIB,Developing Countries Development Financing Gap-Multilateral Development Banks And Concessional Finance,contains,不採用,單一機構不包含所有多邊開發銀行及優惠融資議題,可按實際主題標註 AIIB
+檢索型主題包含,UN Affairs,Developing Countries Development Financing Gap-SDG Financing Shortfall,contains,不採用,SDG 資金不足不僅是聯合國機構事務，直接連線過廣,若未來建立專門 UN 發展融資議程節點再評估

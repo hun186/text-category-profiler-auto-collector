@@ -1,0 +1,15 @@
+EU Commission imposes countervailing duties on imports of battery electric vehicles (BEVs) from China
+Definitive countervailing duties on imports of battery electric vehicles (BEVs) from China have been adopted by the EU Commission under Implementing Regulation (EU) 2024/2754, applicable as of 30 October 2024. The investigation carried out has concluded that the BEV value chain in China benefits from unfair government subsidies that are causing a threat of economic injury to EU BEV producers.
+The products subject to this anti-subsidy measure are new battery electric vehicles (BEVs), designed primarily for the transport of up to nine persons, including the driver, excluding vehicles of category L and motorcycles, propelled (regardless of the number of wheels set in motion) solely by one or more electric motor(s), including those with an internal combustion range extender (an auxiliary power unit), currently classified under EU CN code ex 8703 80 10 (TARIC code 8703 80 10 10 10).
+Chinese exporting producers are subject to the following countervailing duties for a period of five years:
+- BYD Group: 17.0%.
+- Geely Group: 18.8%.
+- SAIC Group: 35.3%.
+- Tesla (Shanghai) Co., Ltd.: 7.8% (upon application for individual examination)
+- All other cooperating companies: 20.7%.
+- All other non-cooperating companies: 35.3%.
+The additional codes assigned to each company for the application of the relevant countervailing duty rate in each case can be found in Article 1.2 of the Regulation.
+Individual duty rates shall be applicable upon presentation to Member States' customs authorities of a valid commercial invoice containing a dated declaration (additional code D008 in the import declaration) signed by an official of the entity issuing such invoice, identified by his name and function, and bearing the text indicated in Article 1.3.
+If no such invoice is presented, the highest duty applicable to all other companies shall apply.
+The definitive duties shall be collected, but not the amounts secured by way of the provisional countervailing duty imposed on 4 July 2024.
+Importers may request a refund of the amount paid in countervailing duties if they can substantiate with sufficient evidence that their exporter does not receive subsidies or that their subsidy margin is lower than the duties paid.

@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+主要結構,CN Economics,CN Overcapacity And Export Impact,contains,拒絕,已經由 CN Industrial Development 可達,保留主要路徑
+檢索型,International Trade,CN Overcapacity And Export Impact-Export And Global Market Impact,contains,拒絕,已經由 CN Trade 可達,保留 CN Trade 路徑
+檢索型,CN Trade,CN Overcapacity And Export Impact,contains,拒絕,全專題包含非貿易的國內產能形成與治理,只連出口分支及外國貿易措施
+檢索型,Global Tariff War And Multilateral Trading System Crisis,CN Overcapacity And Export Impact-Foreign Trade Remedies And Restrictions,contains,拒絕,過剩產能救濟不必然屬於全球關稅戰,各自分類，跨主題可另外檢索
+非階層,CN Weak Domestic Demand,CN Overcapacity And Export Impact,is affected by,拒絕,方向與欲表達的需求不足成因相反且不能自創關係,僅保留需求與利用率的檢索包含

@@ -1,0 +1,40 @@
+文本清校摘要
+原始ZIP：2. Article_Text_Package_20261129_181043.zip
+原始分類目錄數量：6
+原始正文TXT數量：26（不計根目錄抓取摘要）
+最終保留正文TXT數量：27
+保留並清理：8 篇（不計切割來源）
+保留原文：17 篇（僅統一UTF-8及換行／首尾空白）
+完整移動：0 篇
+切割來源檔：1 篇
+切割後片段：2 篇（原類別1篇，轉至償債負擔與財政空間類1篇）
+重複文本排除：0
+正文不足排除：0
+抓取失敗排除：0
+類別不符排除：0
+無法可靠切割排除：0
+其他排除：0
+原始非正文紀錄：3 份，原始位元組保留。
+
+各分類清校前後（正文TXT）
+#T#[Developing Countries Debt Crisis-Debt Restructuring And Creditor Coordination]：4 → 4
+#T#[Developing Countries Debt Crisis-Debt Service Burden And Fiscal Space]：4 → 5
+#T#[Developing Countries Debt Crisis-Sovereign Debt Distress And Default Risk]：3 → 3
+#T#[Developing Countries Development Financing Gap-Multilateral Development Banks And Concessional Finance]：5 → 5
+#T#[Developing Countries Development Financing Gap-Private Capital Mobilization And Blended Finance]：5 → 5
+#T#[Developing Countries Development Financing Gap-SDG Financing Shortfall]：5 → 5
+
+重要處理及人工注意事項
+- 依正文逐篇判斷，非僅標題或關鍵詞；各原分類主題適合，僅長篇低收入國家債務風險報告之第12–16段獨立轉存，原報告其他實質分析留在P1。
+- 原報告圖表未包含在抓取文本，保留原文圖表引用和方法說明，不補造圖表或修訂原文。P1段落編號有切割造成的間隔，P2可依原專節標題辨識。
+- 同一報告／事件的不同原創報導（IDA21、2024與2026年聯合國籌資報告、UNCTAD債務成本文章）存在內容與統計重疊，但各篇有不同論述或額外內容，未判為重複抓取。
+- G7文章原文日期1160617與網站時間列2026/06/17不一致，僅記錄異常，未查證或改寫原文。
+- 未擅自新增類別、改寫、翻譯或轉換繁簡。非正文抓取紀錄保留原編碼、原內容。
+
+品質檢查
+- 正文UTF-8解碼、非空白、原始來源涵蓋26/26、CSV輸出路徑與實體檔案一一核對：通過。
+- 跨類別完整正文及空白正規化後的完全重複：0；字符5-gram相似度／包含度檢查及同源文章人工語意判斷，未發現須排除的近重複。
+- 明顯導覽、推薦列表、訂閱提示、樣式短碼、固定版權／機構尾註及大量孤立URL：檢查通過；原文研究圖表引用與編譯署名保留。
+- 切割片段命名及原分類目錄名稱核對：通過。
+- 清校紀錄CSV：UTF-8 BOM，27筆；輸出正文27篇。
+- ZIP解壓及內部檔名、內容校驗：打包後另行執行並確認。
