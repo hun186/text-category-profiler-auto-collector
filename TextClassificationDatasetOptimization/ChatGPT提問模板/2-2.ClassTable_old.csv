@@ -1436,7 +1436,7 @@ International Economics Research Paper,國際經濟學研究論文,,AI新增｜�
 International Economics-Geopolitical Conflict Impact,國際經濟－地緣政治衝突影響,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 International Finance,國際金融,如：國際金融關係、債務,
 International Financial Indicators,國際金融指標,如：股市指數、黃金價格,
-International Maritime Law,國際社會支持新疆再教育營作為,國際海事法，也稱為海洋法，是指用於管理國際水域的法律。它由一系列用於管理航海問題和監管海事組織的公約、法規和條約組成。,
+International Maritime Law,國際海事法,AI補充｜日期=2026-11-28｜來源=原始ClassTable及聯合國文章｜理由=更正明顯錯置譯名｜狀態=待人工審核,
 International Relations,國際關係,,
 International Relations Research Paper,國際關係研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 International Stock Market,股市分析,本類係指股市整體概況分析，如果為個股指數總覧清單，則屬於Uncertainty-Individual Stock Index List類別,
@@ -2832,3 +2832,39 @@ Eastern DRC M23 Conflict-Peace Process And Peacekeeping,剛果東部M23衝突－
 Eastern DRC M23 Conflict-Refugees And Internal Displacement,剛果東部M23衝突－難民與境內流離失所,M23相關強迫遷移、跨境難民、境內流離失所與安全返鄉。,AI新增｜日期=2026-11-27｜來源=本次類別結構分析及公開來源索引｜理由=精確中文顯示及必要分類邊界｜狀態=待人工審核
 Eastern DRC M23 Conflict-Regional Involvement And Security,剛果東部M23衝突－區域介入與安全,鄰國介入、區域組織安全政策及跨境緊張；談判協議為主則歸停火與和平斡旋。,AI新增｜日期=2026-11-27｜來源=本次類別結構分析及公開來源索引｜理由=精確中文顯示及必要分類邊界｜狀態=待人工審核
 Eastern DRC M23 Conflict-UN Peacekeeping And Monitoring,剛果東部M23衝突－聯合國維和與監測,聯剛穩定團任務、維和授權及停火監測支援；不將所有聯剛團工作視為M23衝突。,AI新增｜日期=2026-11-27｜來源=本次類別結構分析及公開來源索引｜理由=精確中文顯示及必要分類邊界｜狀態=待人工審核
+MM Civil War And Military Rule,緬甸內戰與軍政府統治,限2021年政變後的內戰、軍方直接或透過制度延續的統治，以及相關衝突影響；不含與該危機無關的一般緬甸國情。,AI新增｜日期=2026-11-27｜來源=類別結構分析｜理由=新增中文顯示名稱，便於辨識與分類｜目標類別=【緬甸內戰與軍政府統治】｜狀態=待人工審核
+MM Civil War And Military Rule-Armed Conflict And Resistance,緬甸內戰－武裝衝突與抵抗勢力,聚焦武裝勢力、衝突格局及抵抗組織；停火談判為主則歸和平斡旋。,AI新增｜日期=2026-11-27｜來源=類別結構分析｜理由=新增中文顯示名稱，便於辨識與分類｜目標類別=【緬甸內戰與軍政府統治】｜狀態=待人工審核
+MM Civil War And Military Rule-Ceasefire And Peace Mediation,緬甸內戰－停火與和平斡旋,聚焦停火、和平談判、東協或第三方外交調停；一般雙邊外交不納入。,AI新增｜日期=2026-11-27｜來源=類別結構分析｜理由=新增中文顯示名稱，便於辨識與分類｜目標類別=【緬甸內戰與軍政府統治】｜狀態=待人工審核
+MM Civil War And Military Rule-Conflict And Peace Process,緬甸內戰與軍政府統治－衝突與和平進程,,AI新增｜日期=2026-11-27｜來源=類別結構分析｜理由=新增中文顯示名稱，便於辨識與分類｜目標類別=【緬甸內戰與軍政府統治】｜狀態=待人工審核
+MM Civil War And Military Rule-Humanitarian Assistance And Basic Needs,緬甸內戰－人道援助與基本需求,聚焦衝突引發的糧食、醫療與基本需求缺口、援助分配及准入；單純自然災害不納入。,AI新增｜日期=2026-11-27｜來源=類別結構分析｜理由=新增中文顯示名稱，便於辨識與分類｜目標類別=【緬甸內戰與軍政府統治】｜狀態=待人工審核
+MM Civil War And Military Rule-Humanitarian Crisis,緬甸內戰與軍政府統治－人道危機,,AI新增｜日期=2026-11-27｜來源=類別結構分析｜理由=新增中文顯示名稱，便於辨識與分類｜目標類別=【緬甸內戰與軍政府統治】｜狀態=待人工審核
+MM Civil War And Military Rule-Military Governance,緬甸內戰與軍政府統治－軍方治理,,AI新增｜日期=2026-11-27｜來源=類別結構分析｜理由=新增中文顯示名稱，便於辨識與分類｜目標類別=【緬甸內戰與軍政府統治】｜狀態=待人工審核
+MM Civil War And Military Rule-Military Institutions And Elections,緬甸軍方統治－軍事體制與選舉,聚焦軍方政權架構、行政改組、軍方主導選舉與權力延續；以逮捕或侵害公民自由為主則歸政治鎮壓。,AI新增｜日期=2026-11-27｜來源=類別結構分析｜理由=新增中文顯示名稱，便於辨識與分類｜目標類別=【緬甸內戰與軍政府統治】｜狀態=待人工審核
+MM Civil War And Military Rule-Political Repression And Civil Liberties,緬甸軍方統治－政治鎮壓與公民自由,聚焦政治拘禁、異議打壓、新聞及公民自由；軍方制度及選舉程序為主另歸軍事體制與選舉。,AI新增｜日期=2026-11-27｜來源=類別結構分析｜理由=新增中文顯示名稱，便於辨識與分類｜目標類別=【緬甸內戰與軍政府統治】｜狀態=待人工審核
+MM Civil War And Military Rule-Refugees And Internal Displacement,緬甸內戰－難民與境內流離失所,聚焦戰爭或相關迫害造成的境內遷移、跨境逃難、庇護與安全返鄉。,AI新增｜日期=2026-11-27｜來源=類別結構分析｜理由=新增中文顯示名稱，便於辨識與分類｜目標類別=【緬甸內戰與軍政府統治】｜狀態=待人工審核
+CN-PH Confrontation,中菲對抗,,AI新增｜日期=2026-11-28｜來源=本次類別結構分析｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【中菲南海海警衝突與海上灰色地帶對抗】
+CN-PH South China Sea Coast Guard Confrontation,中菲南海海警衝突與海上灰色地帶對抗,,AI新增｜日期=2026-11-28｜來源=本次類別結構分析｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【中菲南海海警衝突與海上灰色地帶對抗】
+CN-PH South China Sea Coast Guard Confrontation-Diplomatic Protests And Crisis Management,中菲南海海警衝突－外交抗議與危機管控,以抗議、雙邊磋商、海警溝通、臨時安排及降溫機制為主；一般雙邊合作、軍演或泛南海行為準則談判不自動納入。,AI新增｜日期=2026-11-28｜來源=本次類別結構分析｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【中菲南海海警衝突與海上灰色地帶對抗】
+CN-PH South China Sea Coast Guard Confrontation-Jurisdiction Claims And Law Enforcement,中菲南海海警衝突－管轄權主張與執法法理,以海域管轄、領海基線、國內立法、仲裁及執法法理為主；僅在海警衝突有實質關聯時納入，非所有南海法律爭端。,AI新增｜日期=2026-11-28｜來源=本次類別結構分析｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【中菲南海海警衝突與海上灰色地帶對抗】
+CN-PH South China Sea Coast Guard Confrontation-Patrol And Maritime Access Restrictions,中菲南海海警衝突－巡航與海上通行限制,以持續巡航、伴航、阻攔、補給與漁業通行限制為主；若主要敘事是水砲、碰撞、登船強制行動或損害，歸實體衝突。,AI新增｜日期=2026-11-28｜來源=本次類別結構分析｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【中菲南海海警衝突與海上灰色地帶對抗】
+CN-PH South China Sea Coast Guard Confrontation-Physical Confrontation And Vessel Damage,中菲南海海警衝突－實體衝突與船舶損害,以水砲、碰撞、強制登船或相關傷損事件為主；不把一般無接觸巡航或政策聲明歸入本類。,AI新增｜日期=2026-11-28｜來源=本次類別結構分析｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【中菲南海海警衝突與海上灰色地帶對抗】
+Houthi Movement,胡塞武裝,,AI新增｜日期=2026-11-28｜來源=類別結構分析｜理由=新增中文顯示名稱，便於介面辨識｜狀態=待人工審核
+Houthi Red Sea Shipping Attacks And Blockade,胡塞武裝紅海航運襲擊與封鎖,封鎖指組織宣稱或實際海上阻斷行動，不預設合法性；涵蓋危機各階段。,AI新增｜日期=2026-11-28｜來源=類別結構分析｜理由=新增中文顯示名稱，便於介面辨識｜狀態=待人工審核
+Houthi Red Sea Shipping Attacks And Blockade-Attacks On Shipping And Blockade Declarations,胡塞紅海航運危機－商船襲擊與封鎖聲明,以商船遭襲、海上威脅及封鎖聲明為主；不代表承認封鎖合法，也不蒐集操作性攻擊細節。,AI新增｜日期=2026-11-28｜來源=類別結構分析｜理由=新增中文顯示名稱，便於介面辨識｜狀態=待人工審核
+Houthi Red Sea Shipping Attacks And Blockade-Ceasefire And Diplomatic Mediation,胡塞紅海航運危機－停火與外交斡旋,以談判、斡旋、停火協議與停火相關敵對行動變化為主；不以單方擴大封鎖為主。,AI新增｜日期=2026-11-28｜來源=類別結構分析｜理由=新增中文顯示名稱，便於介面辨識｜狀態=待人工審核
+Houthi Red Sea Shipping Attacks And Blockade-International Law And Institutional Response,胡塞紅海航運危機－國際法與國際組織回應,以國際法、決議及國際組織制度性回應為主；區別於雙邊談判或實際軍事行動。,AI新增｜日期=2026-11-28｜來源=類別結構分析｜理由=新增中文顯示名稱，便於介面辨識｜狀態=待人工審核
+Houthi Red Sea Shipping Attacks And Blockade-International Military Response And Naval Protection,胡塞紅海航運危機－國際軍事回應與海上護航,以外部軍事回應、護航及海上安全任務為主；不以單純胡塞襲擊報導為主。,AI新增｜日期=2026-11-28｜來源=類別結構分析｜理由=新增中文顯示名稱，便於介面辨識｜狀態=待人工審核
+Houthi Red Sea Shipping Attacks And Blockade-Shipping And Trade Disruption,胡塞紅海航運危機－航運與貿易中斷,以航線、運力、運費、供應鏈及貿易影響為主；非以軍事行動為主。,AI新增｜日期=2026-11-28｜來源=類別結構分析｜理由=新增中文顯示名稱，便於介面辨識｜狀態=待人工審核
+Maritime Security,海上安全,,AI新增｜日期=2026-11-28｜來源=類別結構分析｜理由=新增中文顯示名稱，便於介面辨識｜狀態=待人工審核
+Maritime Trade Disruptions,海運貿易中斷,,AI新增｜日期=2026-11-28｜來源=類別結構分析｜理由=新增中文顯示名稱，便於介面辨識｜狀態=待人工審核
+YM Affairs,葉門事務,,AI新增｜日期=2026-11-28｜來源=類別結構分析｜理由=新增中文顯示名稱，便於介面辨識｜狀態=待人工審核
+Global Tariff War And Multilateral Trading System Crisis,全球關稅戰與多邊貿易體系危機,聚焦跨國關稅升級與多邊貿易制度承壓；不限單一國家或年份。,AI新增｜日期=2026-11-28｜來源=類別結構分析及公開來源分類檢視｜理由=新增中文顯示名稱與相鄰分類界線｜目標類別=【全球關稅戰與多邊貿易體系危機】｜狀態=待人工審核
+Global Tariff War-Macroeconomic Impact,全球關稅戰－總體經濟影響,成長、通膨、投資、就業、消費等總體經濟結果；不以個別供應鏈重配為主。,AI新增｜日期=2026-11-28｜來源=類別結構分析及公開來源分類檢視｜理由=新增中文顯示名稱與相鄰分類界線｜目標類別=【全球關稅戰與多邊貿易體系危機】｜狀態=待人工審核
+Global Tariff War-Retaliation And Trade Negotiations,全球關稅戰－反制措施與貿易談判,報復、暫緩、雙邊或多邊關稅磋商與協議；以互動或協商為主。,AI新增｜日期=2026-11-28｜來源=類別結構分析及公開來源分類檢視｜理由=新增中文顯示名稱與相鄰分類界線｜目標類別=【全球關稅戰與多邊貿易體系危機】｜狀態=待人工審核
+Global Tariff War-Tariff Measures And Implementation,全球關稅戰－關稅措施與實施,關稅稅率、適用範圍、法源、豁免及實施時程；以政策本身為主。,AI新增｜日期=2026-11-28｜來源=類別結構分析及公開來源分類檢視｜理由=新增中文顯示名稱與相鄰分類界線｜目標類別=【全球關稅戰與多邊貿易體系危機】｜狀態=待人工審核
+Global Tariff War-Tariff Policy And Responses,全球關稅戰－關稅政策與各方回應,以政府關稅措施及對手政策回應為主，不涵蓋純經濟後果。,AI新增｜日期=2026-11-28｜來源=類別結構分析及公開來源分類檢視｜理由=新增中文顯示名稱與相鄰分類界線｜目標類別=【全球關稅戰與多邊貿易體系危機】｜狀態=待人工審核
+Global Tariff War-Trade And Economic Impact,全球關稅戰－貿易與經濟影響,聚焦關稅衝擊傳導至貿易流向、供應鏈與總體經濟。,AI新增｜日期=2026-11-28｜來源=類別結構分析及公開來源分類檢視｜理由=新增中文顯示名稱與相鄰分類界線｜目標類別=【全球關稅戰與多邊貿易體系危機】｜狀態=待人工審核
+Global Tariff War-Trade Diversion And Supply Chain Reconfiguration,全球關稅戰－貿易轉移與供應鏈重組,貿易流向、轉單、轉運、原產地與產能配置；以結構調整為主。,AI新增｜日期=2026-11-28｜來源=類別結構分析及公開來源分類檢視｜理由=新增中文顯示名稱與相鄰分類界線｜目標類別=【全球關稅戰與多邊貿易體系危機】｜狀態=待人工審核
+Multilateral Trading System Crisis-WTO Governance And Disputes,多邊貿易體系危機－WTO治理與貿易爭端,聚焦WTO規則、關稅爭端及制度效能。,AI新增｜日期=2026-11-28｜來源=類別結構分析及公開來源分類檢視｜理由=新增中文顯示名稱與相鄰分類界線｜目標類別=【全球關稅戰與多邊貿易體系危機】｜狀態=待人工審核
+Multilateral Trading System Crisis-WTO Reform And Institutional Deadlock,多邊貿易體系危機－WTO改革與制度僵局,制度性失能、上訴機構、共識決策及WTO改革；具體個案僅為例證。,AI新增｜日期=2026-11-28｜來源=類別結構分析及公開來源分類檢視｜理由=新增中文顯示名稱與相鄰分類界線｜目標類別=【全球關稅戰與多邊貿易體系危機】｜狀態=待人工審核
+Multilateral Trading System Crisis-WTO Tariff Disputes,多邊貿易體系危機－WTO關稅爭端,具體WTO關稅爭端、磋商、專家小組與裁決；不等於一般雙邊談判。,AI新增｜日期=2026-11-28｜來源=類別結構分析及公開來源分類檢視｜理由=新增中文顯示名稱與相鄰分類界線｜目標類別=【全球關稅戰與多邊貿易體系危機】｜狀態=待人工審核

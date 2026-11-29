@@ -3309,3 +3309,56 @@ Eastern DRC M23 Conflict,Eastern DRC M23 Conflict-Conflict Minerals And War Econ
 UNP-MONUSCO,Eastern DRC M23 Conflict-UN Peacekeeping And Monitoring,20261127,contains,新增檢索型主題包含；聯剛團的M23相關維和與監測工作；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
 Refugee Crisis,Eastern DRC M23 Conflict-Refugees And Internal Displacement,20261127,contains,新增檢索型主題包含；M23相關強迫遷移；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
 Human Rights,Eastern DRC M23 Conflict-Civilian Protection And Human Rights,20261127,contains,新增檢索型主題包含；M23相關平民保護與人權調查；目標類別：剛果民主共和國東部M23衝突；＠ChatGPT
+MM Affairs,MM Civil War And Military Rule,20261127,contains,新增主要層級；整合政變後內戰與軍方統治；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Civil War And Military Rule,MM Civil War And Military Rule-Conflict And Peace Process,20261127,contains,新增必要中間節點；依穩定主題分支區分；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Civil War And Military Rule,MM Civil War And Military Rule-Military Governance,20261127,contains,新增必要中間節點；依穩定主題分支區分；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Civil War And Military Rule,MM Civil War And Military Rule-Humanitarian Crisis,20261127,contains,新增必要中間節點；依穩定主題分支區分；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Civil War And Military Rule-Conflict And Peace Process,MM Civil War And Military Rule-Armed Conflict And Resistance,20261127,contains,新增底層細緻類別；聚焦武裝勢力、衝突格局及抵抗組織；停火談判為主則歸和平斡旋。；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Civil War And Military Rule-Conflict And Peace Process,MM Civil War And Military Rule-Ceasefire And Peace Mediation,20261127,contains,新增底層細緻類別；聚焦停火、和平談判、東協或第三方外交調停；一般雙邊外交不納入。；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Civil War And Military Rule-Military Governance,MM Civil War And Military Rule-Military Institutions And Elections,20261127,contains,新增底層細緻類別；聚焦軍方政權架構、行政改組、軍方主導選舉與權力延續；以逮捕或侵害公民自由為主則歸政治鎮壓。；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Civil War And Military Rule-Military Governance,MM Civil War And Military Rule-Political Repression And Civil Liberties,20261127,contains,新增底層細緻類別；聚焦政治拘禁、異議打壓、新聞及公民自由；軍方制度及選舉程序為主另歸軍事體制與選舉。；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Civil War And Military Rule-Humanitarian Crisis,MM Civil War And Military Rule-Refugees And Internal Displacement,20261127,contains,新增底層細緻類別；聚焦戰爭或相關迫害造成的境內遷移、跨境逃難、庇護與安全返鄉。；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Civil War And Military Rule-Humanitarian Crisis,MM Civil War And Military Rule-Humanitarian Assistance And Basic Needs,20261127,contains,新增底層細緻類別；聚焦衝突引發的糧食、醫療與基本需求缺口、援助分配及准入；單純自然災害不納入。；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Security,MM Civil War And Military Rule-Conflict And Peace Process,20261127,contains,新增檢索型主題包含；安全主題的內戰及和平進程；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Politics,MM Civil War And Military Rule-Military Governance,20261127,contains,新增檢索型主題包含；緬甸政治與軍方治理；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+MM Diplomacy,MM Civil War And Military Rule-Ceasefire And Peace Mediation,20261127,contains,新增檢索型主題包含；緬甸危機外交斡旋；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+Refugee Crisis,MM Civil War And Military Rule-Refugees And Internal Displacement,20261127,contains,新增檢索型主題包含；戰爭難民與境內流離失所；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+Human Rights,MM Civil War And Military Rule-Political Repression And Civil Liberties,20261127,contains,新增檢索型主題包含；政治拘禁與公民自由；目標類別：緬甸內戰與軍政府統治；＠ChatGPT
+CN-PH Relations,CN-PH Confrontation,20261128,contains,新增必要中間節點；與既有 CN-PH Cooperation 對應，保留其他對抗議題擴充空間；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+CN-PH Confrontation,CN-PH South China Sea Coast Guard Confrontation,20261128,contains,新增主要層級；海警及相關海上灰色地帶對抗；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+Maritime Coercion,CN-PH South China Sea Coast Guard Confrontation,20261128,contains,新增檢索型主題包含；海上脅迫及相應抗衡、危機管控為穩定議題；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+South Sea,CN-PH South China Sea Coast Guard Confrontation,20261128,contains,新增檢索型主題包含；南海地理議題下之中菲海警長期對抗；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+PH Security,CN-PH South China Sea Coast Guard Confrontation,20261128,contains,新增檢索型主題包含；菲律賓安全議題下的海警對抗與回應；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Patrol And Maritime Access Restrictions,20261128,contains,新增底層細緻類別；以持續巡航、伴航、阻攔、補給與漁業通行限制為主；若主要敘事是水砲、碰撞、登船強制行動或損害，歸實體衝突。；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Physical Confrontation And Vessel Damage,20261128,contains,新增底層細緻類別；以水砲、碰撞、強制登船或相關傷損事件為主；不把一般無接觸巡航或政策聲明歸入本類。；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Jurisdiction Claims And Law Enforcement,20261128,contains,新增底層細緻類別；以海域管轄、領海基線、國內立法、仲裁及執法法理為主；僅在海警衝突有實質關聯時納入，非所有南海法律爭端。；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Diplomatic Protests And Crisis Management,20261128,contains,新增底層細緻類別；以抗議、雙邊磋商、海警溝通、臨時安排及降溫機制為主；一般雙邊合作、軍演或泛南海行為準則談判不自動納入。；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+PH Diplomacy,CN-PH South China Sea Coast Guard Confrontation-Diplomatic Protests And Crisis Management,20261128,contains,新增檢索型主題包含；菲律賓外交分支可檢索與中菲海警衝突直接相關的危機管控；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+Middle East Affairs,YM Affairs,20261128,contains,新增必要中間節點；延續國別事務結構；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+YM Affairs,Houthi Movement,20261128,contains,新增必要中間節點；容納葉門胡塞武裝各類主題；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Movement,Houthi Red Sea Shipping Attacks And Blockade,20261128,contains,新增主要層級；武裝組織相關持續性航運危機；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Red Sea Shipping Attacks And Blockade,Houthi Red Sea Shipping Attacks And Blockade-Attacks On Shipping And Blockade Declarations,20261128,contains,新增底層細緻類別；以商船遭襲、海上威脅及封鎖聲明為主；不代表承認封鎖合法，也不蒐集操作性攻擊細節。；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Red Sea Shipping Attacks And Blockade,Houthi Red Sea Shipping Attacks And Blockade-International Military Response And Naval Protection,20261128,contains,新增底層細緻類別；以外部軍事回應、護航及海上安全任務為主；不以單純胡塞襲擊報導為主。；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Red Sea Shipping Attacks And Blockade,Houthi Red Sea Shipping Attacks And Blockade-Shipping And Trade Disruption,20261128,contains,新增底層細緻類別；以航線、運力、運費、供應鏈及貿易影響為主；非以軍事行動為主。；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Red Sea Shipping Attacks And Blockade,Houthi Red Sea Shipping Attacks And Blockade-Ceasefire And Diplomatic Mediation,20261128,contains,新增底層細緻類別；以談判、斡旋、停火協議與停火相關敵對行動變化為主；不以單方擴大封鎖為主。；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Red Sea Shipping Attacks And Blockade,Houthi Red Sea Shipping Attacks And Blockade-International Law And Institutional Response,20261128,contains,新增底層細緻類別；以國際法、決議及國際組織制度性回應為主；區別於雙邊談判或實際軍事行動。；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Strategy And Security,Maritime Security,20261128,contains,新增檢索橋接中間節點；建立一般海上安全分支；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Maritime Security,Houthi Red Sea Shipping Attacks And Blockade-Attacks On Shipping And Blockade Declarations,20261128,contains,新增檢索型主題包含；海上安全威脅；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Maritime Security,Houthi Red Sea Shipping Attacks And Blockade-International Military Response And Naval Protection,20261128,contains,新增檢索型主題包含；海上安全維護；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Military,Houthi Red Sea Shipping Attacks And Blockade-International Military Response And Naval Protection,20261128,contains,新增結構型交叉父類別；國際軍事回應與護航任務；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Maritime Industry,Maritime Trade Disruptions,20261128,contains,新增檢索橋接中間節點；海運產業中斷；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+International Trade,Maritime Trade Disruptions,20261128,contains,新增結構型交叉父類別；海運貿易中斷；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Maritime Trade Disruptions,Houthi Red Sea Shipping Attacks And Blockade-Shipping And Trade Disruption,20261128,contains,新增結構型交叉父類別；紅海危機的商業航運與貿易影響；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Diplomacy,Houthi Red Sea Shipping Attacks And Blockade-Ceasefire And Diplomatic Mediation,20261128,contains,新增檢索型主題包含；紅海危機停火及斡旋；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+International Maritime Law,Houthi Red Sea Shipping Attacks And Blockade-International Law And Institutional Response,20261128,contains,新增檢索型主題包含；航行權及海事制度回應；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+International Trade,Global Tariff War And Multilateral Trading System Crisis,20261128,contains,新增主要層級；跨國關稅與多邊貿易體制皆為國際貿易主題；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT
+Global Tariff War And Multilateral Trading System Crisis,Global Tariff War-Tariff Policy And Responses,20261128,contains,新增主要結構分支；依政策、制度及影響三種敘事範圍區分；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT
+Global Tariff War And Multilateral Trading System Crisis,Multilateral Trading System Crisis-WTO Governance And Disputes,20261128,contains,新增主要結構分支；依政策、制度及影響三種敘事範圍區分；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT
+Global Tariff War And Multilateral Trading System Crisis,Global Tariff War-Trade And Economic Impact,20261128,contains,新增主要結構分支；依政策、制度及影響三種敘事範圍區分；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT
+Global Tariff War-Tariff Policy And Responses,Global Tariff War-Tariff Measures And Implementation,20261128,contains,新增底層細緻類別；關稅稅率、適用範圍、法源、豁免及實施時程；以政策本身為主。；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT
+Global Tariff War-Tariff Policy And Responses,Global Tariff War-Retaliation And Trade Negotiations,20261128,contains,新增底層細緻類別；報復、暫緩、雙邊或多邊關稅磋商與協議；以互動或協商為主。；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT
+Multilateral Trading System Crisis-WTO Governance And Disputes,Multilateral Trading System Crisis-WTO Tariff Disputes,20261128,contains,新增底層細緻類別；具體WTO關稅爭端、磋商、專家小組與裁決；不等於一般雙邊談判。；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT
+Multilateral Trading System Crisis-WTO Governance And Disputes,Multilateral Trading System Crisis-WTO Reform And Institutional Deadlock,20261128,contains,新增底層細緻類別；制度性失能、上訴機構、共識決策及WTO改革；具體個案僅為例證。；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT
+Global Tariff War-Trade And Economic Impact,Global Tariff War-Trade Diversion And Supply Chain Reconfiguration,20261128,contains,新增底層細緻類別；貿易流向、轉單、轉運、原產地與產能配置；以結構調整為主。；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT
+Global Tariff War-Trade And Economic Impact,Global Tariff War-Macroeconomic Impact,20261128,contains,新增底層細緻類別；成長、通膨、投資、就業、消費等總體經濟結果；不以個別供應鏈重配為主。；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT
+WTO Affairs,Multilateral Trading System Crisis-WTO Governance And Disputes,20261128,contains,新增檢索型主題包含；WTO事務向下檢索可涵蓋本危機的制度治理及具體爭端；目標類別：全球關稅戰與多邊貿易體系危機；＠ChatGPT

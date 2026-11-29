@@ -1,0 +1,5 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代方式
+階層捷徑,Grey Zone Conflicts,CN-PH South China Sea Coast Guard Confrontation,contains,不採用,已經由 Maritime Coercion 到達,沿既有橋接
+階層捷徑,CN-PH Relations,CN-PH South China Sea Coast Guard Confrontation,contains,不採用,已有 CN-PH Confrontation 路徑,保留中間節點
+階層捷徑,PH Affairs,CN-PH South China Sea Coast Guard Confrontation,contains,不採用,已經由 PH Security 到達,保留安全分支
+跨維度,International Maritime Law,CN-PH South China Sea Coast Guard Confrontation,contains,不採用,整體衝突非海洋法子類，直接涵蓋實體衝突過寬,使用法律葉節點搜尋；不強建邊

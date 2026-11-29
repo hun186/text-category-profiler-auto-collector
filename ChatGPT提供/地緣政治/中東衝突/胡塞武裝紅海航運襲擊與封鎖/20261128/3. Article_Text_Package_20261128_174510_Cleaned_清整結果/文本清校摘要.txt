@@ -1,0 +1,55 @@
+文本清校摘要
+來源：2. Article_Text_Package_20261128_174510.zip
+主題：Houthi Red Sea Shipping Attacks And Blockade
+統計口徑：分類目錄內 TXT 為訓練正文，根目錄原始抓取摘要不計入。
+
+一、處理統計
+原始分類目錄數量：5
+原始 TXT 數量：52
+最終保留 TXT 數量：48
+保留原文數量：14
+保留並清理數量：24
+完整移動數量：7
+切割來源檔數量：1
+切割後產生的片段數量：3
+重複文本排除數量：6（完全相同 3，近似／截短版本 3）
+正文不足排除數量：0
+抓取失敗排除數量：0
+類別不符排除數量：0
+無法可靠切割排除數量：0
+其他排除數量：0
+總數核對：52－6－1＋3＝48
+CSV 處理紀錄：54 列（不含表頭；一個來源切割為三列）。
+保留原文指未刪改正文內容，仍可能統一換行及編碼。
+
+二、各分類清校前後數量
+#T#[Houthi Red Sea Shipping Attacks And Blockade-Attacks On Shipping And Blockade Declarations]
+  原始：13；清校後：8
+#T#[Houthi Red Sea Shipping Attacks And Blockade-Ceasefire And Diplomatic Mediation]
+  原始：7；清校後：6
+#T#[Houthi Red Sea Shipping Attacks And Blockade-International Law And Institutional Response]
+  原始：14；清校後：12
+#T#[Houthi Red Sea Shipping Attacks And Blockade-International Military Response And Naval Protection]
+  原始：14；清校後：16
+#T#[Houthi Red Sea Shipping Attacks And Blockade-Shipping And Trade Disruption]
+  原始：4；清校後：6
+
+
+三、重要處理與注意事項
+1. 跨類別重複的即時新聞彙整保留制度回應分類中的來源，切出瑞典外長聲明、油輪改道報導、能源供應與價格報導；其餘無關美伊戰況不作訓練正文。
+2. 沙國反攻報導、英國軍事支援、歐盟護航與美軍應對等依主題移入軍事回應分類；胡塞擴張及美艦遭襲聲明歸入襲船與封鎖分類。
+3. 非洲安全評論因涉及區域組織合作及制度回應，保留在原制度回應分類，屬跨主題邊界樣本。英國議會綜合研究簡報保持全文主體，避免破壞連貫性。
+4. 不以長度單獨排除短文；阿曼外交部停火公告、瑞典外長簡訊等具明確主題與有效正文，予以保留。
+5. 保留原始文章語言及內容，不翻譯、不摘要替代原文。來源事實、日期與各方聲稱未作外部查證；清校不代表證實新聞內容。既有正文的可疑主張與原始文字錯誤原則上不改寫。
+6. 原始抓取摘要、抓取結果及索引展開結果三份紀錄保持原始位元組。原始紀錄可能仍列有已排除的來源，應配合本次清校 CSV 查閱。
+7. 瀏覽器下載時的實際命名由平台與瀏覽器決定，本次驗證的是容器實體檔名及 ZIP 內部名稱。
+
+四、品質檢查
+PASS：52 個來源正文皆有紀錄；所有 48 個輸出與 CSV 一一對應。
+PASS：5 個既有分類目錄名稱完全一致。
+PASS：48 個分類正文皆可 UTF-8 解碼、非空白、含有效正文。
+PASS：完全重複及正規化重複檢查；另做字元五元組重疊檢查，無保留配對達較短文本特徵集合 65% 重疊門檻（不保證語意重複完全不存在）。
+PASS：切割檔名符合 _P1.txt、_P2.txt、_P3.txt。
+PASS：逐篇檢視分類及清理範圍；常見推薦、促銷、導覽與孤立網址等殘留掃描未發現指定樣式。
+PASS：三份原始非正文紀錄位元組一致。
+注意：語意歸類為人工語意式判定，跨主題內容仍可能存在邊界爭議；不宣稱完全無任何殘留雜訊。

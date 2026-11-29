@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+階層,Middle East Affairs,Houthi Red Sea Shipping Attacks And Blockade,contains,拒絕,經YM Affairs與Houthi Movement已有路徑，捷徑,保留主線
+階層,Maritime Coercion,Houthi Red Sea Shipping Attacks And Blockade,contains,拒絕,既有節點屬灰色地帶；不宜涵蓋公開武裝衝突及經濟外交反應,Maritime Security僅接安全相關葉節點
+階層,2026 US-Iran War,Houthi Red Sea Shipping Attacks And Blockade,contains,拒絕,危機早於2026，時間與事件範圍不同,不建立包含；依來源主要敘事判別
+階層,Israeli-Palestinian Conflict,Houthi Red Sea Shipping Attacks And Blockade,contains,拒絕,背景關聯不等同整個跨年度航運危機的包含,保留獨立葉門主線
+階層,Maritime Industry,Houthi Red Sea Shipping Attacks And Blockade-Shipping And Trade Disruption,contains,拒絕,橋接已有路徑,Maritime Trade Disruptions

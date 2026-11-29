@@ -1,0 +1,46 @@
+文本清校摘要
+================================
+原始 ZIP：2. Article_Text_Package_20261128_154422.zip
+清校 ZIP：2. Article_Text_Package_20261128_154422_Cleaned.zip
+原始分類目錄數：4
+原始分類 TXT 數：40（不計根目錄抓取摘要及其他非正文紀錄）
+最終分類 TXT 數：41
+保留原文：19
+保留並清理：20
+完整移動：0
+切割來源檔：1
+切割輸出片段：2
+重複排除：0
+正文不足排除：0
+抓取失敗排除：0
+類別不符排除：0
+其他排除：0
+原始非正文紀錄：3 份，逐位元組保留
+CSV 紀錄：41 列，涵蓋全部 40 個原始正文
+字數口徑：不含空白的 Unicode 字元數（切割各列原始字數為同一來源全篇）。
+
+各分類清校前後數量
+#T#[CN-PH South China Sea Coast Guard Confrontation-Diplomatic Protests And Crisis Management]
+  8 → 8
+#T#[CN-PH South China Sea Coast Guard Confrontation-Jurisdiction Claims And Law Enforcement]
+  8 → 8
+#T#[CN-PH South China Sea Coast Guard Confrontation-Patrol And Maritime Access Restrictions]
+  15 → 16
+#T#[CN-PH South China Sea Coast Guard Confrontation-Physical Confrontation And Vessel Damage]
+  9 → 9
+
+重要處理及邊界案例
+- Update： China Blocks Another Philippine Resupply Mission.txt：按明示舊文刊登邊界分為 P1 更新報導、P2 舊文完整分析，均留在原巡邏與通行限制分類，不重複正文。
+- 清除推薦日期清單、募款、App、版權、重複導言摘要及孤立圖說等；保留新聞署名、正文原有觀點與爭議雙方表述。
+- Wary Filipino fishermen... 同時談拘留新規、漁民影響及海洋法，保留管轄權與執法類；其餘邊界判定見 CSV。
+- Philippines accuses Chinese coast guard... 的孤立 AI generated 標籤已移除；原純文字無法判定標籤指向，完整 Reuters 正文保留，建議若要求來源純度極高可回查原站。
+- 同事件不同報導及不同統計期間的研究並非同篇複製，保留各自的事實敘述與分析。未外部核驗原文事實或原始抓取完整性。
+- 清校採保守的正文語意審閱；不將法律背景、外交背景或單一研究的各節強行拆分。
+
+品質檢查
+- 原始 ZIP CRC：PASS；正文 UTF-8 解碼、非空、無替換字元：PASS。
+- 正規化全文重複：0；全包 820 組字元 5-gram 交叉比對，最高包含率 35.4%；未發現可判定同篇重複。
+- 輸出正文所有非空行均來自原始正文，未新增改寫內容：PASS。
+- 已知推薦日期清單、募款、版權尾註、孤立網址等殘留掃描：PASS。
+- 原始分類名稱及非正文紀錄完整保留、CSV 與輸出對應、切割命名：PASS。
+- 最終 ZIP 完成後另以 CRC 與逐檔位元組核驗。

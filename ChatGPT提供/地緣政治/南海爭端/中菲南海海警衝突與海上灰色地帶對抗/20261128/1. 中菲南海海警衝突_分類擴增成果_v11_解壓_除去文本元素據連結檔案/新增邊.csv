@@ -1,0 +1,11 @@
+﻿#母類別,子類別,日期,關係,備註
+CN-PH Relations,CN-PH Confrontation,20261128,contains,新增必要中間節點；與既有 CN-PH Cooperation 對應，保留其他對抗議題擴充空間；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+CN-PH Confrontation,CN-PH South China Sea Coast Guard Confrontation,20261128,contains,新增主要層級；海警及相關海上灰色地帶對抗；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+Maritime Coercion,CN-PH South China Sea Coast Guard Confrontation,20261128,contains,新增檢索型主題包含；海上脅迫及相應抗衡、危機管控為穩定議題；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+South Sea,CN-PH South China Sea Coast Guard Confrontation,20261128,contains,新增檢索型主題包含；南海地理議題下之中菲海警長期對抗；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+PH Security,CN-PH South China Sea Coast Guard Confrontation,20261128,contains,新增檢索型主題包含；菲律賓安全議題下的海警對抗與回應；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Patrol And Maritime Access Restrictions,20261128,contains,新增底層細緻類別；以持續巡航、伴航、阻攔、補給與漁業通行限制為主；若主要敘事是水砲、碰撞、登船強制行動或損害，歸實體衝突。；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Physical Confrontation And Vessel Damage,20261128,contains,新增底層細緻類別；以水砲、碰撞、強制登船或相關傷損事件為主；不把一般無接觸巡航或政策聲明歸入本類。；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Jurisdiction Claims And Law Enforcement,20261128,contains,新增底層細緻類別；以海域管轄、領海基線、國內立法、仲裁及執法法理為主；僅在海警衝突有實質關聯時納入，非所有南海法律爭端。；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Diplomatic Protests And Crisis Management,20261128,contains,新增底層細緻類別；以抗議、雙邊磋商、海警溝通、臨時安排及降溫機制為主；一般雙邊合作、軍演或泛南海行為準則談判不自動納入。；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT
+PH Diplomacy,CN-PH South China Sea Coast Guard Confrontation-Diplomatic Protests And Crisis Management,20261128,contains,新增檢索型主題包含；菲律賓外交分支可檢索與中菲海警衝突直接相關的危機管控；目標類別：中菲南海海警衝突與海上灰色地帶對抗；＠ChatGPT

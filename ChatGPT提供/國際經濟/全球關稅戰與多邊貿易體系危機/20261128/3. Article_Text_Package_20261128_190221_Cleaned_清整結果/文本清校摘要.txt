@@ -1,0 +1,36 @@
+文本清校摘要
+原始 ZIP：2. Article_Text_Package_20261128_190221.zip
+
+原始分類目錄數量：6
+原始分類正文 TXT 數量：45（不含根目錄原始抓取摘要）
+最終保留 TXT 數量：46
+保留並清理數量：28
+保留原文數量：15
+完整移動數量：1
+切割來源檔數量：1
+切割後產生片段數量：2
+重複文本排除數量：0
+正文不足排除數量：0
+抓取失敗排除數量：0
+類別不符整篇排除數量：0
+其他整篇排除數量：0
+CSV紀錄列數：46（不含表頭）
+原始非正文紀錄保留：3 份，位元組不變
+字數口徑：Unicode非空白字元數；同一來源切割各列重複列示原始字數，勿直接加總。
+
+各分類清校前後：
+#T#[Global Tariff War-Macroeconomic Impact]：5 → 5
+#T#[Global Tariff War-Retaliation And Trade Negotiations]：8 → 8
+#T#[Global Tariff War-Tariff Measures And Implementation]：10 → 11
+#T#[Global Tariff War-Trade Diversion And Supply Chain Reconfiguration]：6 → 7
+#T#[Multilateral Trading System Crisis-WTO Reform And Institutional Deadlock]：10 → 9
+#T#[Multilateral Trading System Crisis-WTO Tariff Disputes]：6 → 6
+
+重要處理及人工注意：
+1. IMF《Chapter 1: Global Prospects and Policies》原文為廣泛宏觀展望，含大量能源、AI、戰爭、表格殘留與獨立貿易轉向專題。保留第84–86行及第126–132行為P1/P2，其他章節不納入分類訓練。原始ZIP未修改，可回溯原文。
+2. 美韓聯合事實清單保留前25行經貿相關條款，排除無相應類別的軍事與區域安全章節。
+3. 《從反傾銷到貿易戰》整篇移至關稅措施與執行類，因核心是關稅工具與政策演變，而非WTO制度改革。
+4. WTO個案短文保留實際案號與法律主張，移除共用程序FAQ；官方文件及獨立新聞報導即使討論同一事件仍可保留。
+5. 正文語言與原始拼寫不變；未查證原文事實真偽。官方法令保留具有法律效力的條款。
+6. 交付前執行UTF-8解碼、非空、跨類別正規化完全重複檢查、5字元片段相似度篩查、推薦時間戳與常見雜訊檢查、CSV對應、原目錄名稱核對與ZIP CRC及檔名驗證。相似度篩查命中1組：EO 14266與EO 14257，因共用法源與條款而相似，但為不同日期及政策措施的獨立行政命令，兩篇均保留。相似度篩查不能保證辨識所有跨語言或改寫重複。
+7. 未驗證瀏覽器端下載時實際顯示的檔名。
