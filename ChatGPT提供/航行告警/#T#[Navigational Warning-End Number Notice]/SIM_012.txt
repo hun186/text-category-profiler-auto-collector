@@ -1,0 +1,4 @@
+SAT RX SIM-122421
+AREA receiver log
+Check for missing warnings in the current batch. Last serial: SIM-SEQ-0084; cycle 02.
+Compare the final serial and retrieve missing notices. Advance advisory; effective status awaits confirmation.

@@ -1,0 +1,5 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+主要,International Finance,Private Credit Expansion And Financial Stability Risks,contains,拒絕,經非銀行金融中介可達，構成捷徑,Non-Bank Financial Intermediation
+交叉,Financial Industry,Private Credit Expansion And Financial Stability Risks,contains,拒絕,原圖此節點位於中國金融分支，會使全球議題錯誤進入中國分類,使用 International Finance
+交叉,Insurance Industry,Private Credit-Financial Interconnectedness And Contagion,contains,拒絕,跨機構傳染不全屬保險產業，無穩定直接包含,保留於風險分支
+非階層,Private Credit-Borrower Credit Risk And Defaults,Private Credit-Financial Interconnectedness And Contagion,related_to,拒絕,模糊關係且未獲允許,不建邊

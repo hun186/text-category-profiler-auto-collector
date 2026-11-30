@@ -1,0 +1,4 @@
+RX SIM-392913
+[SEG 2 MISSING] A�S
+Parser: BeiDou notice contains replacement characters in the AIS request. Integrity verification pending.
+Do not interpret a decoding failure as a valid instruction.

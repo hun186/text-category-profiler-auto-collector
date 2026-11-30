@@ -103,7 +103,7 @@ Aerospace,航太,航太、飛機、太空船、太空站、航天技術、對地
 Aerospace Engineering Research Paper,航太工程研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 Afghanistan Affairs,阿富汗事務,,
 Africa Affairs,非洲事務,,
-Africa Cup of Nations,非洲國家盃足球賽,非洲國家盃是非洲地區足球運動領域中最高規格的國家隊賽事，由非洲足協負責舉辦。1957年開始舉辦，1968年起每兩年舉行一屆，但在之前曾不定期地舉辦，冠軍隊伍可以代表非洲參加由國際足總舉辦的聯合會盃。,
+Africa Cup Of Nations,非洲國家盃足球賽,非洲國家盃是非洲地區足球運動領域中最高規格的國家隊賽事，由非洲足協負責舉辦。1957年開始舉辦，1968年起每兩年舉行一屆，但在之前曾不定期地舉辦，冠軍隊伍可以代表非洲參加由國際足總舉辦的聯合會盃。,
 Africa Debt,非洲債務,,
 Africa Economics,非洲經濟,,
 Africa Finance,非洲金融,,
@@ -235,7 +235,6 @@ BDB-Economics,經濟類參考書目,,
 BDB-Energy,能源類參考書目,,
 BDB-Finance,金融類參考書目,,
 BDB-Graph Theory,圖論類參考書目,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核｜提醒=縮寫或術語請依專案定義複核
-BDB-Grapy Theory,圖論參考書目,,
 BDB-Healthcare,衛生保健參考書目,,
 BDB-History,歷史類參考書目,,
 BDB-Humanities,人文學科類參考書目,,
@@ -691,7 +690,7 @@ CN-VN Cooperation,中越合作,中國-越南合作,
 CN-VN Investment,中國-越南投資,,
 CN-VN Relations,中越關係,中國-越南關係,
 CN-VN Trade,中國-越南貿易,,
-CN–BY Industrial Park Great Stone,巨石中白工業區,中白巨石工業園位於白俄羅斯明斯克州斯莫列維奇區，是歐亞大陸至歐盟及大西洋港口的重要通道，“一帶一路”倡議的重要節點，也是中國目前對外合作層次最高、開發面積最大、政策條件最為優越的園區。,
+CN-BY Industrial Park Great Stone,巨石中白工業區,中白巨石工業園位於白俄羅斯明斯克州斯莫列維奇區，是歐亞大陸至歐盟及大西洋港口的重要通道，“一帶一路”倡議的重要節點，也是中國目前對外合作層次最高、開發面積最大、政策條件最為優越的園區。,
 COVID-19,新冠肺炎,,
 COVID-19 Economic Stimulus And Relief,新冠肺炎經濟刺激與紓困作為,,
 COVID-19 Effect On Economics,新冠肺炎的經濟影響,,
@@ -773,7 +772,6 @@ Climate Change Action,氣候變遷應對措施,例如：碳中和,
 Climate Refugee,氣候難民,受氣候變遷及環境衝擊而遷移者的相關議題；「氣候難民」未必具有正式國際難民法身分。,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核｜提醒=存在相近或重複名稱，請確認是否保留獨立節點
 Climate Refugees,氣候難民,受氣候變遷及環境衝擊而遷移者的相關議題；「氣候難民」未必具有正式國際難民法身分。,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核｜提醒=存在相近或重複名稱，請確認是否保留獨立節點
 Climate Security,氣候安全,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
-Climate and Resource Security,氣候與資源安全,與「Climate And Resource Security」僅英文大小寫不同；請確認是否應在TopicTree整併。,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核｜提醒=存在相近或重複名稱，請確認是否保留獨立節點
 Climatology,氣候學,例如：氣候變遷、極端氣候、氣象,
 Clinical Infrastructure,醫院臨床基礎設施,,
 Clinical Medicine Research Paper,臨床醫學研究論文,,
@@ -1169,7 +1167,7 @@ Forum On CN-AFR Cooperation,中非合作論譠,,
 Forums Between CN And TW,中國與台灣之間的論譠,,
 Fossil Fuel,化石燃料,化石燃料，亦稱礦石燃料，是一種碳氫化合物或其衍生物，包括煤炭、石油和天然氣等天然資源。,
 Fossil Fuel Supply And Demand,化石燃料供需,,
-Fraudulent Call for Papers Email Content,虛假論文徵稿郵件內容,疑似或已識別為不實論文徵稿之電子郵件文本；判讀時需檢查來源與證據。,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
+Fraudulent Call For Papers Email Content,虛假論文徵稿郵件內容,疑似或已識別為不實論文徵稿之電子郵件文本；判讀時需檢查來源與證據。,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 Fraudulent Email,詐騙電郵,,
 Fujian Affairs,福建事務,,
 Fujian Economics,福建經濟,,
@@ -1595,9 +1593,9 @@ Material Experiment Research Paper,材料實驗研究論文,,AI新增｜來源=T
 Materials Engineering Research Paper,材料工程研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 Materials Science,材料科學,,
 Math-Algebras,代數學,,
-Math-Geometry‎,幾何學,,
+Math-Geometry,幾何學,,
 Math-Graph Theory,圖論學,,
-Math-Mathematical Analysis‎,數學分析,數學分析是專門研究實數與複數及其函數的數學分支。它的發展由微積分開始，並擴展到函數的連續性、可微分及可積性等各種特性。這些特性，有助我們應用在對物理世界的研究，研究及發現自然界的規律。,
+Math-Mathematical Analysis,數學分析,數學分析是專門研究實數與複數及其函數的數學分支。它的發展由微積分開始，並擴展到函數的連續性、可微分及可積性等各種特性。這些特性，有助我們應用在對物理世界的研究，研究及發現自然界的規律。,
 Math-Statistics,統計學,,
 Mathematical Analysis Research Paper,數學分析研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 Mathematical Biology Research Paper,數學生物學研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
@@ -1713,7 +1711,7 @@ Navigational Warning-Equipment Test,裝備測試相關航行警告,,
 Navigational Warning-Event And Rescue,沉船及救援等需蒐救之事故相關航行警告,,
 Navigational Warning-Fairway,航道或特定大船航行路線相關航行警告,,
 Navigational Warning-Fishery Resource Conservation Zone Avoidance,漁業資源保護區驅避相關航行警告,,
-Navigational Warning-Fishing in Unauthorized Zone,未授權區域捕漁相關航行警告,,
+Navigational Warning-Fishing In Unauthorized Zone,未授權區域捕漁相關航行警告,,
 Navigational Warning-Foreign Warship Activities,外國軍艦活動相關航行警告,,
 Navigational Warning-Hoisting,輪吊作業相關航行警告,,
 Navigational Warning-Illegal Fishing,非法捕漁相關航行警告,,
@@ -1807,7 +1805,6 @@ Optics,光學,,
 Optics Research Paper,光學研究學術論文,,
 Ordinary Differential Equation Research Paper,常微分方程研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 Ore Supply And Demand,礦石供需,,
-Ore Supply and Demand,礦石供需,,AI新增｜日期=2026-10-31｜來源=本次類別結構分析（待核驗）｜理由=為本次使用之既有圖節點提供中文顯示｜目標類別=關鍵礦產供應鏈與出口管制｜狀態=待人工審核
 Organic Chemistry Research Paper,有機化學研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 Organic Polymer Materials Research Paper,有機高分子材料研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 Organizational Behavior And Theory Research Paper,組織行為與理論研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
@@ -1933,7 +1930,7 @@ Psychology,心理學,,
 Psychology Of Emotion,情緒心理學,情緒心理學是研究情緒的科學，包括快樂與悲傷、期望與失望以及愛戀與淡漠、憤怒與恐懼、憂郁與焦慮等情感變化的奧秘。只要把情緒的成分、維量、整合水平、適應作用、通訊功能，以及同認知和人格的關系揭示出來，就有可能對情緒心理學這一獨具特色的心理現象作出解釋。,
 Psychology Of Emotion Research Paper,情緒心理學學術研究論文,,
 Psychology Research Paper,心理學研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
-Psychology of Lying,說謊心理學,,
+Psychology Of Lying,說謊心理學,,
 Public Administration Research Paper,公共行政研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 Public Economics Research Paper,公共經濟學研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 Public Governance,公共治理,,
@@ -1989,8 +1986,7 @@ Radiology Research Paper,放射學研究論文,,AI新增｜來源=TopicTree.csv�
 Ransomware,勒索軟體,勒索軟體 是一種特殊的惡意軟體，又稱勒索病毒，透過惡意加密你的檔案與文件，使你的檔案無法開啟，讓你失去對自己系統或資料的控制，你必須支付金錢給攻擊的背後黑手(駭客)來拿回來系統、文件的控制權。,
 Ransomware Notes,勒索軟體勒索信,,
 Rare-Earth Ore,稀土元素、礦物,,
-Rare-Earth Ore Supply And Demand,稀土元素供需,,
-Rare-Earth Ore Supply and Demand,稀土礦石供需,,AI新增｜日期=2026-10-31｜來源=本次類別結構分析（待核驗）｜理由=為本次使用之既有圖節點提供中文顯示｜目標類別=關鍵礦產供應鏈與出口管制｜狀態=待人工審核
+Rare-Earth Ore Supply And Demand,稀土礦石供需,,
 Real Estate Object,房地產物件,,
 Real Estate Object In Japan,日本房地產物件,,
 Real Estate Research Paper,不動產研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
@@ -2738,7 +2734,6 @@ Web Link,網頁連結,,
 Web Link-URL Encoding,網址－URL編碼,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 Welfare Economics Research Paper,福利經濟學研究論文,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
 West Asia Affairs,西亞相關事務,,AI新增｜來源=TopicTree.csv｜理由=ClassTable缺少對應類別｜狀態=待人工審核
-West Asis Affairs,西亞事務,,
 West Europe Affairs,西歐事務,,
 Wiki Categories,維基分類,,
 Wimbledon Championships,溫布頓網球錦標賽,溫布頓網球錦標賽，中文又常稱作「溫布頓網球公開賽」，是網球運動中歷史最長和最具聲望的公開賽。,
@@ -2887,3 +2882,49 @@ Developing Countries Development Financing Gap,發展中國家發展融資缺口
 Developing Countries Development Financing Gap-Multilateral Development Banks And Concessional Finance,發展中國家發展融資缺口－多邊開發銀行與優惠融資,重點為多邊開發銀行擴貸、增資、優惠貸款、贈款及官方開發融資供給；私人資本動員工具主導者歸下一類。,AI新增｜日期=2026-11-29｜來源=本次類別結構分析｜理由=新增精確中文顯示名稱，便於介面辨識｜狀態=待人工審核
 Developing Countries Development Financing Gap-Private Capital Mobilization And Blended Finance,發展中國家發展融資缺口－私人資本動員與混合融資,重點為透過擔保、風險分攤、混合融資或投資中介，引導私人資本投入發展需求；不包括一般商業投資新聞。,AI新增｜日期=2026-11-29｜來源=本次類別結構分析｜理由=新增精確中文顯示名稱，便於介面辨識｜狀態=待人工審核
 Developing Countries Development Financing Gap-SDG Financing Shortfall,發展中國家發展融資缺口－永續發展目標融資不足,重點為永續發展目標（SDGs）的整體或跨部門資金需求與實際投資差距；若主要討論特定融資工具，改歸相應兄弟類別。,AI新增｜日期=2026-11-29｜來源=本次類別結構分析｜理由=新增精確中文顯示名稱，便於介面辨識｜狀態=待人工審核
+Central Bank Monetary Policy Divergence,央行貨幣政策分歧,跨經濟體政策路徑、政策工具與金融外溢；單一央行例行決策若無跨境比較，優先國別既有分類。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=中文顯示與分類邊界辨識｜目標類別=【全球通膨再升溫與央行貨幣政策分歧】｜狀態=待人工審核
+Central Bank Monetary Policy Divergence-Cross-Border Financial Spillovers,央行貨幣政策分歧－跨境金融外溢效應,分析不同央行政策經由匯率、債券殖利率、資本流動及金融條件產生的跨境影響；排除無貨幣政策關聯的普通市場波動。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=中文顯示與分類邊界辨識｜目標類別=【全球通膨再升溫與央行貨幣政策分歧】｜狀態=待人工審核
+Central Bank Monetary Policy Divergence-Policy Rates And Stances,央行貨幣政策分歧－政策利率與立場,比較各央行升降息、維持利率、前瞻指引及緊縮寬鬆立場；市場價格傳導為主要敘事時歸跨境外溢。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=中文顯示與分類邊界辨識｜目標類別=【全球通膨再升溫與央行貨幣政策分歧】｜狀態=待人工審核
+Global Inflation Resurgence,全球通膨再升溫,以全球或多經濟體物價回升及其成因為主，單一國家物價例行發布仍優先既有國別類別。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=中文顯示與分類邊界辨識｜目標類別=【全球通膨再升溫與央行貨幣政策分歧】｜狀態=待人工審核
+Global Inflation Resurgence And Monetary Policy Divergence,全球通膨再升溫與央行貨幣政策分歧,涵蓋全球物價重新升溫、跨經濟體央行政策分化及其金融傳導；不限定單一年度。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=中文顯示與分類邊界辨識｜目標類別=【全球通膨再升溫與央行貨幣政策分歧】｜狀態=待人工審核
+Global Inflation Resurgence-Headline And Core Inflation Trends,全球通膨再升溫－整體與核心通膨走勢,以整體或核心 CPI、通膨預期、跨國物價差異及預測修正為主；若主要分析成本形成機制，歸通膨成因。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=中文顯示與分類邊界辨識｜目標類別=【全球通膨再升溫與央行貨幣政策分歧】｜狀態=待人工審核
+Global Inflation Resurgence-Inflation Drivers And Cost Pressures,全球通膨再升溫－通膨成因與成本壓力,以能源、食品、關稅、工資、需求與供應衝擊及其價格傳導為主；僅報告 CPI 數值優先走勢類。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=中文顯示與分類邊界辨識｜目標類別=【全球通膨再升溫與央行貨幣政策分歧】｜狀態=待人工審核
+Non-Bank Financial Intermediation,非銀行金融中介,非銀行機構提供信用中介、融資及相關金融活動；不等同於非法影子銀行。,AI新增｜日期=2026-11-30｜來源=本次類別分析｜理由=中文顯示與分類邊界｜狀態=待人工審核｜目標類別=【私募信貸擴張與金融穩定風險】
+Private Credit Expansion And Financial Stability Risks,私募信貸擴張與金融穩定風險,涵蓋私募信貸的市場擴張、風險機制及監理回應；不預設已形成金融危機。,AI新增｜日期=2026-11-30｜來源=本次類別分析｜理由=中文顯示與分類邊界｜狀態=待人工審核｜目標類別=【私募信貸擴張與金融穩定風險】
+Private Credit-Borrower Credit Risk And Defaults,私募信貸－借款人信用風險與違約,借款人償債、違約、非應計貸款、困境重組、PIK與承銷品質；非基金贖回。,AI新增｜日期=2026-11-30｜來源=本次類別分析｜理由=中文顯示與分類邊界｜狀態=待人工審核｜目標類別=【私募信貸擴張與金融穩定風險】
+Private Credit-Financial Interconnectedness And Contagion,私募信貸－金融關聯與風險傳染,銀行、保險、退休基金、資管機構及共同曝險的跨市場傳導；非單一基金贖回。,AI新增｜日期=2026-11-30｜來源=本次類別分析｜理由=中文顯示與分類邊界｜狀態=待人工審核｜目標類別=【私募信貸擴張與金融穩定風險】
+Private Credit-Financial Stability Risks,私募信貸－金融穩定風險,借款人、基金與金融系統層面的脆弱性；市場規模及監管政策本身另分類。,AI新增｜日期=2026-11-30｜來源=本次類別分析｜理由=中文顯示與分類邊界｜狀態=待人工審核｜目標類別=【私募信貸擴張與金融穩定風險】
+Private Credit-Fund Liquidity And Redemption Risk,私募信貸－基金流動性與贖回風險,基金資產負債流動性錯配、贖回限制、現金與流動性管理；非借款人還款。,AI新增｜日期=2026-11-30｜來源=本次類別分析｜理由=中文顯示與分類邊界｜狀態=待人工審核｜目標類別=【私募信貸擴張與金融穩定風險】
+Private Credit-Market Growth And Lending Competition,私募信貸－市場成長與放貸競爭,市場規模、募資、直接放貸、與銀行及公開聯貸競爭；以市場結構為主。,AI新增｜日期=2026-11-30｜來源=本次類別分析｜理由=中文顯示與分類邊界｜狀態=待人工審核｜目標類別=【私募信貸擴張與金融穩定風險】
+Private Credit-Regulation And Supervisory Response,私募信貸－監管與監理因應,監管框架、資料申報、壓力測試、投資者保護與監理政策；不等同於一般風險描述。,AI新增｜日期=2026-11-30｜來源=本次類別分析｜理由=中文顯示與分類邊界｜狀態=待人工審核｜目標類別=【私募信貸擴張與金融穩定風險】
+Private Credit-Valuation And Information Opacity,私募信貸－估值與資訊不透明,公允價值、模型估值、價格差異、延遲減記與資訊不對稱；以衡量與揭露問題為主。,AI新增｜日期=2026-11-30｜來源=本次類別分析｜理由=中文顯示與分類邊界｜狀態=待人工審核｜目標類別=【私募信貸擴張與金融穩定風險】
+AI Infrastructure Debt Financing Boom,人工智慧基礎設施債務融資熱潮,,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供精確繁體中文顯示與必要分類界線｜狀態=待人工審核
+AI Infrastructure Debt Financing Boom-Bank Lending And Private Credit,AI基建債務融資熱潮－銀行貸款與私募信貸,銀行聯貸、私募信貸、建設與設備貸款；主要敘事為貸款來源、承貸條件及專案放款，非以證券化或表外架構設計為主。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供精確繁體中文顯示與必要分類界線｜狀態=待人工審核
+AI Infrastructure Debt Financing Boom-Corporate Bond Financing,AI基建債務融資熱潮－公司債融資,直接公司債的發行、期限、利率、供需與指數影響；不含單純股權增資或以特殊目的公司結構為主的融資。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供精確繁體中文顯示與必要分類界線｜狀態=待人工審核
+AI Infrastructure Debt Financing Boom-Credit And Financial Stability Risks,AI基建債務融資熱潮－信用與金融穩定風險,以AI基建債務為核心的償債、再融資、抵押品、集中曝險與跨市場傳導風險，以及相應監管；不含僅討論AI股票估值的文章。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供精確繁體中文顯示與必要分類界線｜狀態=待人工審核
+AI Infrastructure Debt Financing Boom-Financing Channels And Structures,AI基建債務融資熱潮－融資渠道與架構,,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供精確繁體中文顯示與必要分類界線｜狀態=待人工審核
+AI Infrastructure Debt Financing Boom-Structured Financing And Off-Balance Sheet Obligations,AI基建債務融資熱潮－結構化融資與表外義務,特殊目的公司、合資、租賃、ABS/CMBS、供應商擔保與其他分層融資安排；須有AI基建融資實質連結。租約承諾不等同全部已認列債務。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供精確繁體中文顯示與必要分類界線｜狀態=待人工審核
+Infrastructure Finance,基礎設施融資,,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供精確繁體中文顯示與必要分類界線｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games,2026年愛知名古屋亞洲運動會,,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Athlete Participation And Qualification,2026年愛知名古屋亞洲運動會－選手參與及參賽資格,以選拔、資格、名額、代表團組成及賽前備戰為主，不含實際成績。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Ceremonies And Cultural Exchange,2026年愛知名古屋亞洲運動會－典禮與文化交流,以開閉幕、聖火、文化展演、國際交流與體育推廣活動為主，不含主要以地方經濟或長期社會效益為主的分析。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Community And Economic Impact,2026年愛知名古屋亞洲運動會－社區與經濟影響,以地方觀光、商機、居民生活、社會共融及賽後長期發展效益為主，不含單純賽會支出。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Competition Results And Medals,2026年愛知名古屋亞洲運動會－競賽成績與獎牌,以實際比賽結果、排名、紀錄及獎牌為主，不含僅介紹名單或賽制。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Culture And Legacy,2026年愛知名古屋亞洲運動會－文化與賽會遺產,,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Event Operations And Logistics,2026年愛知名古屋亞洲運動會－賽會營運與後勤,以實際接待、住宿服務、交通、票務、志工、安保及賽會執行為主，不含設施工程或預算決策主軸。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Games Organization,2026年愛知名古屋亞洲運動會－賽會籌辦,,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Governance And Funding,2026年愛知名古屋亞洲運動會－治理與經費,以組織決策、監督、採購、預算、贊助與成本治理為主，不含地方產業受益。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Sports And Competition,2026年愛知名古屋亞洲運動會－運動與競技,,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Sports Programme And Formats,2026年愛知名古屋亞洲運動會－競賽項目與賽制,以項目設置、賽制、賽程安排、分組規則為主，不含賽後成績。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+2026 Aichi-Nagoya Asian Games-Venues And Infrastructure,2026年愛知名古屋亞洲運動會－場館與基礎設施,以競賽場館、選手住宿設施、工程與實體配置為主，不含入住服務與接駁故障。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+Asian Games,亞洲運動會,亞洲區域性綜合運動賽會；不等同奧林匹克運動會或亞洲帕拉運動會。,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+JP Sports And Major Events,日本體育與大型活動,,AI新增｜日期=2026-11-30｜來源=類別結構分析｜理由=提供繁體中文顯示及必要分類邊界｜狀態=待人工審核
+Climate Adaptation,氣候變遷調適,降低氣候危害造成的脆弱性與曝險，與減緩溫室氣體排放區分。,AI新增｜日期=2026-11-30｜來源=本次類別分析（待核驗）｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【極端高溫與全球氣候調適】
+Climate Adaptation-Heat Early Warning And Health Protection,高溫預警與健康防護,熱健康行動計畫、預警、照護、勞工熱危害防護及應變；以介入措施為主。,AI新增｜日期=2026-11-30｜來源=本次類別分析（待核驗）｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【極端高溫與全球氣候調適】
+Climate Adaptation-Policy And Finance,氣候調適政策與資金,國家及國際調適政策、治理、資金、執行與評估；不以減碳為主要內容。,AI新增｜日期=2026-11-30｜來源=本次類別分析（待核驗）｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【極端高溫與全球氣候調適】
+Climate Adaptation-Urban Cooling And Heat Resilience,都市降溫與熱韌性,建成環境、都市林、遮蔭、被動降溫與城市熱韌性；非以臨床照護或預警為主。,AI新增｜日期=2026-11-30｜來源=本次類別分析（待核驗）｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【極端高溫與全球氣候調適】
+Extreme Heat,極端高溫,持續性極端熱事件、氣候趨勢及健康與經濟衝擊。,AI新增｜日期=2026-11-30｜來源=本次類別分析（待核驗）｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【極端高溫與全球氣候調適】
+Extreme Heat And Climate Adaptation,極端高溫與全球氣候調適,檢索型主題入口，兼收極端高溫與全球氣候調適；調適並不限於高溫。,AI新增｜日期=2026-11-30｜來源=本次類別分析（待核驗）｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【極端高溫與全球氣候調適】
+Extreme Heat-Economic And Infrastructure Impacts,高溫經濟與基礎設施衝擊,勞動工時、產業產出、農業、電力、交通及其他經濟／基礎設施損失；非以防護措施為主。,AI新增｜日期=2026-11-30｜來源=本次類別分析（待核驗）｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【極端高溫與全球氣候調適】
+Extreme Heat-Health Impacts And Mortality,高溫健康衝擊與死亡風險,熱相關疾病、超額死亡、脆弱族群及健康負擔；以已發生或估計的健康衝擊為主。,AI新增｜日期=2026-11-30｜來源=本次類別分析（待核驗）｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【極端高溫與全球氣候調適】
+Extreme Heat-Heatwave Trends And Attribution,熱浪趨勢與氣候歸因,熱浪頻率、強度、持續時間、空間分布及人為氣候變遷歸因；非一般日常天氣預報。,AI新增｜日期=2026-11-30｜來源=本次類別分析（待核驗）｜理由=中文顯示及分類邊界辨識｜狀態=待人工審核｜目標類別=【極端高溫與全球氣候調適】

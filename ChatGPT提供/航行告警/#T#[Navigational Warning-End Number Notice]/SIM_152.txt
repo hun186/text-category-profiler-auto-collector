@@ -1,0 +1,1 @@
+SIM-516221 Shanghai Maritime Safety Administration: receiver log — Issuing terminal provides cycle end number for gap checks. Last serial: SIM-SEQ-1064; cycle 19. Serial check only, other warnings are not cancelled.

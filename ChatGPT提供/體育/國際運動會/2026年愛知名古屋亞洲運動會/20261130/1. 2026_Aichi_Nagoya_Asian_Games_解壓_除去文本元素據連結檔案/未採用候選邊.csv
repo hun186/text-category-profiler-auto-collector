@@ -1,0 +1,5 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+階層,Sport Contest,2026 Aichi-Nagoya Asian Games,contains,拒絕,傳遞捷徑,經 Asian Games
+階層,JP Affairs,2026 Aichi-Nagoya Asian Games,contains,拒絕,傳遞捷徑,經 JP Sports And Major Events
+階層,Olympic Games,2026 Aichi-Nagoya Asian Games,contains,拒絕,亞運不是奧運子類,與 Olympic Games 平行
+階層,JP Economics,2026 Aichi-Nagoya Asian Games,contains,拒絕,整屆競賽不屬日本經濟,僅在具體文章分流經濟影響

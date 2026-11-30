@@ -1,0 +1,10 @@
+﻿母類別,子類別,無重複,無替代捷徑,無新增循環
+International Finance,Non-Bank Financial Intermediation,PASS,PASS,PASS
+Non-Bank Financial Intermediation,Private Credit Expansion And Financial Stability Risks,PASS,PASS,PASS
+Private Credit Expansion And Financial Stability Risks,Private Credit-Financial Stability Risks,PASS,PASS,PASS
+Private Credit Expansion And Financial Stability Risks,Private Credit-Market Growth And Lending Competition,PASS,PASS,PASS
+Private Credit Expansion And Financial Stability Risks,Private Credit-Regulation And Supervisory Response,PASS,PASS,PASS
+Private Credit-Financial Stability Risks,Private Credit-Borrower Credit Risk And Defaults,PASS,PASS,PASS
+Private Credit-Financial Stability Risks,Private Credit-Fund Liquidity And Redemption Risk,PASS,PASS,PASS
+Private Credit-Financial Stability Risks,Private Credit-Valuation And Information Opacity,PASS,PASS,PASS
+Private Credit-Financial Stability Risks,Private Credit-Financial Interconnectedness And Contagion,PASS,PASS,PASS

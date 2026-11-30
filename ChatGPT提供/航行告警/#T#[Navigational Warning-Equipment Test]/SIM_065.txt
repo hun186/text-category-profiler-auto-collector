@@ -1,0 +1,4 @@
+SAT RX SIM-164552
+AREA waters off Tianjin Port
+Shipboard echo-sounding equipment undergoing functional testing.
+Avoid interfering with the test craft. Status update; activity or incident not confirmed ended.

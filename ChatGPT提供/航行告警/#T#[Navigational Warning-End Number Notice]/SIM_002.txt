@@ -1,0 +1,5 @@
+Marine safety bulletin | SIM-181795
+Subject: Today's final warning serial has been reconciled. Last serial: SIM-SEQ-0014; cycle 01
+Affected area: receiver log.
+Notice: Serial check only, other warnings are not cancelled. No change to active warning status.
+Status: Notice remains in force; check subsequent updates.

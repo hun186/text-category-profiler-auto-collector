@@ -122,7 +122,7 @@ BY Affairs,BY Security,20221102,,
 BY Diplomacy,CN-BY Relations,20221102,,
 CN Diplomatic Relations,CN-BY Relations,20221102,,
 CN-BY Relations,CN-BY Cooperation,20221102,,
-CN-BY Cooperation,CN–BY Industrial Park Great Stone,20221102,,
+CN-BY Cooperation,CN-BY Industrial Park Great Stone,20221102,,
 CN Affairs,HK Affairs,20210804,,
 CN Affairs,Xinjiang Affairs,20210804,,
 CN Economics,Xinjiang Economics,20220915,,
@@ -138,7 +138,6 @@ International Action About Xinjiang Internment Camps,International Action Agains
 International Action About Xinjiang Internment Camps,International Action Supporting Xinjiang Internment Camps,20230120,,
 International Action Against Xinjiang Internment Camps,US GOV Action Against Xinjiang Internment Camps,20230120,,
 International Action Against Xinjiang Internment Camps,UN Action Against Xinjiang Internment Camps,20230120,,
-CN Economics,Fujian Economics,20230509,,
 Fujian Affairs,Fujian Economics,20230509,,
 Fujian Economics,Fujian Trade,20230509,,
 Fujian Trade,CN FTZ-Fujian,20230509,,
@@ -263,7 +262,6 @@ Strategic Partnership,EURO-AFR Cooperation,20221226,,
 EURO-AFR Cooperation,EURO-AFR Economic Cooperation,20221226,,
 Strategic Partnership,One Belt One Road,20210805,,
 Strategic Partnership,Indo-Pacific Framework,20210805,,
-Strategic Partnership,QUAD,20210805,,
 US Diplomacy,US-JP Relations,20210805,,
 US-JP Relations,US-JP Alliance,20220106,,
 Polar Affairs,Polar Silk Road,20210805,,
@@ -280,7 +278,6 @@ CN Strategy,CN Military,20210809,,
 CN Strategy,CN Economics,20210809,,
 CN Strategy,CN Diplomacy,20210809,,
 CN Strategy,CN MediaW,20210809,,
-CN Strategy,CN Policy For TW,20210809,,
 CN Economics,CN Finance,20210809,,
 Poverty Reduction,CN Poverty Reduction,20210809,,
 CPC Affairs,CPC Propaganda,20210809,,
@@ -385,7 +382,7 @@ CN Military,CN National Defense Operation,20210826,,
 CN Military,CN Military Diplomacy,20210811,,
 CN Military,CN Military Family,20210811,,
 CN Military,CN Military Operation,20210813,,
-CN Military,CN Defense Budget ,20230307,,
+CN Military,CN Defense Budget,20230307,,
 CN Military Operation,CN Military Exercise,20230414,,
 CN Military Exercise,CN Military Exercise To Invade TW,20230414,,
 CN Military Exercise,CN-Foreign Joint Military Exercises,20230414,,
@@ -430,12 +427,8 @@ Cross-Strait Economic Relations,Cross-Strait Trade,20230118,,
 Cross-Strait Trade,Cross-Strait Trade-Semiconductor,20230118,,
 Semiconductor Industry Developement,Cross-Strait Trade-Semiconductor,20230118,,
 FTA,FTZ,20210812,,
-CN Diplomatic Relations,CN-KH Relations,20210812,,
-CN Diplomatic Relations,CN-MM Relations,20221005,,
 CN-MM Relations,CN-MM Cooperation,20221005,,
 The Americas Economics,US Economics,20220914,,
-Asia-Pacific Economics,JP Economics,20220914,,
-Europe Economics,UK Economics,20220914,,
 Europe Economics,RU Economics,20220914,,
 US Strategy,US Economics,20210812,,
 US Economics,US Industrial Development,20220914,,
@@ -583,7 +576,7 @@ Hydrogen Energy Research Paper,Hydrogen Storage Research Paper,20221101,,
 Science And Technology,Psychology,20220711,,
 Psychology,Sport Psychology,20220711,,
 Psychology,Psychology Of Emotion,20221122,,
-Psychology,Psychology of Lying,20221122,,
+Psychology,Psychology Of Lying,20221122,,
 Science And Technology,Medicine,20210823,,
 Medicine,Clinical Report,20220208,,
 Clinical Report,COVID-19 Vaccine Clinical Report,20220919,,
@@ -601,7 +594,6 @@ Health Technology,Additive Manufacturing For Medicine,20220824,,
 Health Technology,Artificial Intelligence For Medicine,20220824,,
 Medicine Research Paper,Medical Optics Research Paper,20221024,,
 Gastroenterology And Hepatology Research Paper,MRP-Hepatology,20220727,,
-Medicine Research Paper,MRP-Oncology,20220727,,
 Medicine Research Paper,Biomedicine Research Paper,20230412,,
 Medicine Research Paper,Traditional Chinese Medicine Research Paper,20230412,,
 MRP-Hepatology,MRP-Hepatology-Liver Fibrosis And Cirrhosis,20220727,,
@@ -729,7 +721,7 @@ Science And Technology,CN Technology,20220915,,
 CN Affairs,CPC Affairs,20210824,,
 Interior Affairs,CN Petitioning,20210824,,
 One Belt One Road,CR Express,20210824,,
-One Belt One Road,CN–BY Industrial Park Great Stone,20221102,,
+One Belt One Road,CN-BY Industrial Park Great Stone,20221102,,
 CN Industrial Development,CN Industrial Investment,20210824,,
 Informative,Transportation,20210824,,
 Transportation,CR Express,20210824,,
@@ -786,8 +778,6 @@ TW Military Unmanned Surface Vehicle,TW Military Unmanned Surface Vehicle Techno
 Military Unmanned Surface Vehicle Technology,TW Military Unmanned Surface Vehicle Technology,20230204,,
 Military Unmanned Surface Vehicle Technology,CN Military Unmanned Surface Vehicle Technology,20230204,,
 CN Military Unmanned Vehicle Technology,CN Military Unmanned Surface Vehicle Technology,20230204,,
-CN Military Unmanned Vehicle Technology,CN Military Unmanned Aerial Vehicle Technology,20230215,,
-CN Military Unmanned Vehicle Technology,CN Military Unmanned Surface Vehicle Technology,20230215,,
 TW Military Unmanned Vehicle Technology,TW Military Unmanned Aerial Vehicle Technology,20230215,,
 TW Military Unmanned Vehicle Technology,TW Military Unmanned Surface Vehicle Technology,20230215,,
 Military Unmanned Surface Vehicle,RU-UA MC-Military Unmanned Surface Vehicle Attack,20230215,,
@@ -837,7 +827,6 @@ CN Industrial Development,Huawei Affairs,20210826,,
 East Europe Affairs,RU Affairs,20210826,,
 RU Affairs,RU Strategy,20210826,,
 Strategy And Security,Security In Space,20210826,,
-Strategic Partnership,G7,20210826,,
 JP Economics,JP Finance,20210826,,
 JP Finance,JP Stock Market,20221012,,
 Europe Affairs,Europe Economics,20210826,,
@@ -860,7 +849,7 @@ Science And Technology,Materials Science,20210830,,
 Energy Technology,Nuclear Power,20210830,,
 Geoscience,Climatology,20210830,,
 Biology,Plant Biology,20210830,,
-Strategy And Security,Climate and Resource Security,20210830,,
+Strategy And Security,Climate And Resource Security,20210830,,
 Climate And Resource Security,Resource Security,20220415,,
 Climate And Resource Security,Climate Security,20220415,,
 Resource Security,Water Resource,20210830,,
@@ -881,9 +870,9 @@ Formal Science,Mathematics,20221104,,
 Formal Science,Logic,20221115,,
 Mathematics,Math-Algebras,20221104,,
 Mathematics,Math-Graph Theory,20221104,,
-Mathematics,Math-Geometry‎,20221104,,
+Mathematics,Math-Geometry,20221104,,
 Mathematics,Math-Statistics,20221104,,
-Mathematics,Math-Mathematical Analysis‎,20221104,,
+Mathematics,Math-Mathematical Analysis,20221104,,
 Military,Military Technology,20210830,,
 Military Technology,Military-Civil Fusion,20210830,,
 Interior Affairs,Community Affairs,20210830,,
@@ -916,9 +905,9 @@ Genetic Engineering,Regulation Of Genetic Engineering,20220914,,
 Public Health,Medicine,20220907,,
 Public Health,Public Health Crisis,20220907,,
 Materials Science,Rare-Earth Ore,20210901,,
-Resource Security,Ore Supply and Demand,20220415,,
-Ore Supply and Demand,Rare-Earth Ore Supply and Demand,20220415,,
-Rare-Earth Ore,Rare-Earth Ore Supply and Demand,20220415,,
+Resource Security,Ore Supply And Demand,20220415,,
+Ore Supply And Demand,Rare-Earth Ore Supply And Demand,20220415,,
+Rare-Earth Ore,Rare-Earth Ore Supply And Demand,20220415,,
 Medicine,Infectious Disease,20220311,,
 Infectious Disease,Critical Infectious Disease,20220907,,
 Infectious Disease,Non-Critical Infectious Disease,20220907,,
@@ -1127,14 +1116,12 @@ NG Security-NG Kidnapping Crisis,Anti-Terrorism-Boko Haram Kidnapping Crisis,202
 NG Security,AIDS IPC In NG,20230316,,
 NG Security,NG Election Violence,20230322,,
 Anti-Terrorism-Boko Haram,Anti-Terrorism-Boko Haram Kidnapping Crisis,20230321,,
-Anti-Terrorism,Anti-Terrorism-Boko Haram,20230308,,
 NG Affairs,NG Human Rights,20230308,,
 NG Human Rights,NG Women Rights,20230308,,
 Women Rights,NG Women Rights,20230308,,
 NG Politics,NG Election,20230308,,
 NG Politics,NG Politics-Political Protest In NG,20230322,,
 NG Election,NG Presidential Election,20230308,,
-NG Security,NG Election Violence,20230322,,
 NG Economics,NG Emigration Wave,20230308,,
 AFR Emigration Wave,NG Emigration Wave,20230315,,
 Africa Affairs,TN Affairs,20230310,,
@@ -1220,7 +1207,7 @@ Sport Contest,Football Racing,20230309,,
 Sport Contest,Tennis Racing,20230315,,
 Sport Contest,Olympic Games,20221006,,
 Horse Racing,Horse Racing Lottery,20221012,,
-Football Racing,Africa Cup of Nations,20221012,,
+Football Racing,Africa Cup Of Nations,20221012,,
 Football Racing,CAF Champions League,20230315,,
 Football Racing,FIFA World Cup,20221012,,
 Football Racing,Football Racing-Personal Story,20230309,,
@@ -1438,7 +1425,6 @@ Tourist Attraction,Tourist Attraction-Klook,20221030,,
 Tourist Attraction,Tourist Attraction-Tripadvisor,20221030,,
 Travel Preparation,COVID-19 IPC In Tourism Industry,20221003,,
 Uncertainty,Hotel Affairs,20210914,,
-Strategic Partnership,AUKUS,20210805,,
 Indo-Pacific Framework,AUKUS,20210915,,
 New-Type Urbanization,Binhai New Area,20210921,,
 New-Type Urbanization,Chengdu-Chongqing Economic Circle,20210921,,
@@ -1528,7 +1514,6 @@ CN-US Confrontation,US Strategy Against CN,20221221,,
 US Strategy Against CN,US Framework Against CN,20221221,,
 US Strategy Against CN,CN-US Tech War,20210923,,
 CN-US Confrontation,US GOV Action Against HK NSL,20221128,,
-CN-US Confrontation,US GOV Action Against Xinjiang Internment Camps,20230120,,
 CN-US Confrontation,CN Human Rights Abuses,20230120,,
 CN-US Cooperation,CN-US Economic Cooperation,20221117,,
 CN-US Cooperation,US-CN Climate Cooperation,20230520,,
@@ -1551,7 +1536,6 @@ One Belt One Road,CLEC,20210804,,
 International Economics,Green Economy,20210928,,
 International Economics,Economic Sanctions,20220414,,
 International Economics,Export Controls,20220414,,
-Environmental Protection,Green Economy,20210928,,
 Green Economy,Green Finance,20210928,,
 Carbon Neutrality,Green Economy,20210928,,
 International Economics,International Trade,20210825,,
@@ -1608,17 +1592,13 @@ Purchase Order,Purchase Order Of Community,20221024,,
 Financial Contract,Facilities Agreement,20220211,,
 Financial Contract,Finance Lease Contract,20220627,,
 Financial Contract,Limited Partnership Agreement,20221115,,
-US Diplomacy,US-AFR Relations,20230520,,
 US Diplomacy,US-CELAC Relations,20230520,,
-US-AFR Relations,US-AFR Economic Relations,20230520,,
 US Economics,US-AFR Economic Relations,20230520,,
 Africa Economics,US-AFR Economic Relations,20230520,,
-US-AFR Economic Relations,US-AFR Economic Cooperation,20230520,,
 US-CELAC Relations,US-CELAC Economic Relations,20230520,,
 US Economics,US-CELAC Economic Relations,20230520,,
 CELAC Economics,US-CELAC Economic Relations,20230520,,
 US-CELAC Economic Relations,US-CELAC Economic Cooperation,20230520,,
-US-AFR Economic Relations,US-AFR Economic Cooperation,20230520,,
 US Diplomacy,US-RU Relations,20211012,,
 US-RU Relations,US-RU Confrontation,20221020,,
 US Diplomacy,US-KOR Relations,20210912,,
@@ -1657,9 +1637,9 @@ Navigational Warning-Navigation Control Zone,Navigational Warning-Cable Avoidanc
 Navigational Warning-Navigation Control Zone,Navigational Warning-Emergency Control Zone,20240306,,
 Navigational Warning-Emergency Event,Navigational Warning-Emergency Control Zone,20240306,,
 Navigational Warning-Navigation Control Zone,Navigational Warning-Rocket Wreckage Falling Zone,20240425,,
-Navigational Warning-Illegal Fishing,Navigational Warning-Fishing in Unauthorized Zone,20240306,,
-Navigational Warning-Fishing in Unauthorized Zone,Navigational Warning-Unauthorized Foreign Fishing,20240306,,
-Navigational Warning-Fishing in Unauthorized Zone,Navigational Warning-Fishery Resource Conservation Zone Avoidance,20240306,,
+Navigational Warning-Illegal Fishing,Navigational Warning-Fishing In Unauthorized Zone,20240306,,
+Navigational Warning-Fishing In Unauthorized Zone,Navigational Warning-Unauthorized Foreign Fishing,20240306,,
+Navigational Warning-Fishing In Unauthorized Zone,Navigational Warning-Fishery Resource Conservation Zone Avoidance,20240306,,
 Navigational Warning-Unauthorized Foreign Fishing,Navigational Warning-Unauthorized Foreign Fishing In KOR Waters,20240306,,
 Navigational Warning-Unauthorized Foreign Fishing,Navigational Warning-Unauthorized Foreign Fishing In JP Waters,20240306,,
 Navigational Warning-Unauthorized Foreign Fishing,Navigational Warning-Unauthorized Foreign Fishing In TW Waters,20240306,,
@@ -1721,7 +1701,6 @@ Impact Of HK NSL On HK Politics,HK National Security Law-Political Prisoner,2023
 HK Emigration Wave,Impact Of HK NSL On HK Emigration Wave,20230314,,
 HK Economics,Impact Of HK NSL On HK Economics,20230120,,
 HK Finance,Impact Of HK NSL On HK Finance,20230120,,
-HK Politics,Impact Of HK NSL On HK Politics,20230120,,
 US GOV Action Against HK NSL,HK Autonomy Act,20221028,,
 HK Native Action About HK NSL,HK Native Action Against HK NSL,20230120,,
 HK Native Action About HK NSL,HK Native Action Supporting HK NSL,20230120,,
@@ -1846,7 +1825,6 @@ COVID-19 IPC,COVID-19 IPC In Logistics Industry,20220712,,
 COVID-19 IPC,COVID-19 Vaccine,20220711,,
 COVID-19 Vaccine,COVID-19 Vaccine Clinical Report,20220919,,
 COVID-19 IPC,COVID-19 IPC-Isolation And Quarantine,20221220,,
-COVID-19 IPC,COVID-19 IPC In Commercial Fishing Industry,20220718,,
 COVID-19 IPC,COVID-19 IPC-Activity,20221229,,
 COVID-19 IPC-Isolation And Quarantine,COVID-19 IPC-Footprint Survey,20220823,,
 COVID-19 IPC-Activity,COVID-19 IPC-Activity Regulation,20221229,,
@@ -2129,7 +2107,7 @@ Spam,Malicious Email Content,20250102,,
 Malicious Email Content,Fraudulent Email,20250102,,
 Malicious Email Content,Ransomware Notes,20250102,,
 Malicious Email Content,Phishing Attack Email Content,20211207,,
-Malicious Email Content,Fraudulent Call for Papers Email Content,20211217,,
+Malicious Email Content,Fraudulent Call For Papers Email Content,20211217,,
 Spam,Spam-Receipt Affairs,20211203,,
 Spam,Spam-Porn,20211206,,
 Spam,Spam-Abnormally Repeated Email Header,20220628,,
@@ -2442,7 +2420,6 @@ BD-Bibliography,BDB-CN Equity Research Report,20230129,,
 BD-Bibliography,BDB-Security,20230214,,
 BD-Bibliography,BDB-Commissioning Report,20230731,,
 BDB-Social Science,BDB-Business And Economics,20230524,,
-BDB-Social Science,BDB-Economics,20220125,,
 BDB-Social Science,BDB-Humanities,20230524,,
 BDB-Social Science,BDB-Politics,20230214,,
 BDB-Social Science,BDB-Military Science,20230214,,
@@ -3014,7 +2991,6 @@ TW Technology Company Development-Capital Market,TW Technology Stocks,20260728,c
 Artificial Intelligence,Artificial Intelligence-Industry And Market,20260728,contains,新增檢索橋接中間節點；由 AI 技術主題轉入產業與市場維度；＠ChatGPT
 Artificial Intelligence-Industry And Market,Artificial Intelligence-Industry And Market-Public Equity,20260728,contains,新增檢索橋接中間節點；由 AI 產業與市場轉入公開股權市場，保留不同國家 AI 股市分支之擴充空間；＠ChatGPT
 Artificial Intelligence-Industry And Market-Public Equity,TW AI Technology Stocks,20260728,contains,新增檢索型主題包含；供 AI 主題向下展開時取得臺灣 AI 科技股相關資訊；＠ChatGPT
-TW Stock Market,TW Technology Stocks,20260728,contains,新增必要中間節點；建立臺灣股市下之科技股直接分類；＠ChatGPT
 US-IR Relations,US-IR Confrontation,20260728,contains,新增必要中間節點；建立美伊關係下的直接對抗層級；＠ChatGPT
 US-IR Confrontation,US-IR Military Confrontation,20260728,contains,新增必要中間節點；建立美伊對抗下的直接軍事對抗層級；＠ChatGPT
 US-IR Military Confrontation,2026 US-Iran War,20260728,contains,新增特定戰爭事件類別；＠ChatGPT
@@ -3156,7 +3132,7 @@ Critical Mineral Economic And Industrial Impacts,Critical Mineral Economic And I
 Critical Mineral Economic And Industrial Impacts,Critical Mineral Economic And Industrial Impacts-Automotive And Energy,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
 Critical Mineral Economic And Industrial Impacts,Critical Mineral Economic And Industrial Impacts-Prices And Trade Flows,20261031,contains,新增底層細緻類別；分辨同層主題界線與標註重心；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
 Export Controls,Critical Mineral Export Controls,20261031,contains,新增結構型交叉父類別；關鍵礦產出口管制是出口管制政策的一種；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
-Ore Supply and Demand,Critical Mineral Supply Chains-Mining Concentration,20261031,contains,新增檢索型主題包含；原礦供需查詢可穩定召回關鍵礦產開採集中度分析；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
+Ore Supply And Demand,Critical Mineral Supply Chains-Mining Concentration,20261031,contains,新增檢索型主題包含；原礦供需查詢可穩定召回關鍵礦產開採集中度分析；目標類別：關鍵礦產供應鏈與出口管制；＠ChatGPT
 Digital Currency,Stablecoin,20261104,contains,新增必要中間節點；在既有數位貨幣分支加入穩定幣主題；目標類別：穩定幣監管與金融穩定；＠ChatGPT
 Stablecoin,Stablecoin-Regulation And Financial Stability,20261104,contains,新增主要層級；聚焦穩定幣監理及金融穩定；目標類別：穩定幣監管與金融穩定；＠ChatGPT
 Stablecoin-Regulation And Financial Stability,Stablecoin-Regulatory Framework,20261104,contains,新增主要層級；按監理制度與金融風險劃分主軸；目標類別：穩定幣監管與金融穩定；＠ChatGPT
@@ -3384,3 +3360,55 @@ Developing Countries Debt Crisis,Developing Countries Debt Crisis-Debt Restructu
 Developing Countries Development Financing Gap,Developing Countries Development Financing Gap-SDG Financing Shortfall,20261129,contains,新增底層細緻類別；重點為永續發展目標（SDGs）的整體或跨部門資金需求與實際投資差距；若主要討論特定融資工具，改歸相應兄弟類別。；目標類別：發展中國家債務危機與發展融資缺口；＠ChatGPT
 Developing Countries Development Financing Gap,Developing Countries Development Financing Gap-Multilateral Development Banks And Concessional Finance,20261129,contains,新增底層細緻類別；重點為多邊開發銀行擴貸、增資、優惠貸款、贈款及官方開發融資供給；私人資本動員工具主導者歸下一類。；目標類別：發展中國家債務危機與發展融資缺口；＠ChatGPT
 Developing Countries Development Financing Gap,Developing Countries Development Financing Gap-Private Capital Mobilization And Blended Finance,20261129,contains,新增底層細緻類別；重點為透過擔保、風險分攤、混合融資或投資中介，引導私人資本投入發展需求；不包括一般商業投資新聞。；目標類別：發展中國家債務危機與發展融資缺口；＠ChatGPT
+International Economics,Global Inflation Resurgence And Monetary Policy Divergence,20261130,contains,新增主要層級；全球總體經濟與貨幣政策交互變化；目標類別：全球通膨再升溫與央行貨幣政策分歧；＠ChatGPT
+Global Inflation Resurgence And Monetary Policy Divergence,Global Inflation Resurgence,20261130,contains,新增主要層級；物價面；目標類別：全球通膨再升溫與央行貨幣政策分歧；＠ChatGPT
+Global Inflation Resurgence And Monetary Policy Divergence,Central Bank Monetary Policy Divergence,20261130,contains,新增主要層級；央行政策面；目標類別：全球通膨再升溫與央行貨幣政策分歧；＠ChatGPT
+International Finance,Central Bank Monetary Policy Divergence,20261130,contains,新增檢索型主題包含；國際金融直接檢索跨國貨幣政策與金融傳導；目標類別：全球通膨再升溫與央行貨幣政策分歧；＠ChatGPT
+Global Inflation Resurgence,Global Inflation Resurgence-Headline And Core Inflation Trends,20261130,contains,新增底層細緻類別；以整體或核心 CPI、通膨預期、跨國物價差異及預測修正為主；若主要分析成本形成機制，歸通膨成因。；目標類別：全球通膨再升溫與央行貨幣政策分歧；＠ChatGPT
+Global Inflation Resurgence,Global Inflation Resurgence-Inflation Drivers And Cost Pressures,20261130,contains,新增底層細緻類別；以能源、食品、關稅、工資、需求與供應衝擊及其價格傳導為主；僅報告 CPI 數值優先走勢類。；目標類別：全球通膨再升溫與央行貨幣政策分歧；＠ChatGPT
+Central Bank Monetary Policy Divergence,Central Bank Monetary Policy Divergence-Policy Rates And Stances,20261130,contains,新增底層細緻類別；比較各央行升降息、維持利率、前瞻指引及緊縮寬鬆立場；市場價格傳導為主要敘事時歸跨境外溢。；目標類別：全球通膨再升溫與央行貨幣政策分歧；＠ChatGPT
+Central Bank Monetary Policy Divergence,Central Bank Monetary Policy Divergence-Cross-Border Financial Spillovers,20261130,contains,新增底層細緻類別；分析不同央行政策經由匯率、債券殖利率、資本流動及金融條件產生的跨境影響；排除無貨幣政策關聯的普通市場波動。；目標類別：全球通膨再升溫與央行貨幣政策分歧；＠ChatGPT
+International Finance,Non-Bank Financial Intermediation,20261130,contains,新增必要中間節點；非銀行金融中介可容納其他非銀行信用活動；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Non-Bank Financial Intermediation,Private Credit Expansion And Financial Stability Risks,20261130,contains,新增主要層級；聚焦私募信貸擴張及穩定風險；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit Expansion And Financial Stability Risks,Private Credit-Financial Stability Risks,20261130,contains,新增必要中間節點；集中風險機制；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit Expansion And Financial Stability Risks,Private Credit-Market Growth And Lending Competition,20261130,contains,新增底層細緻類別；市場結構與放貸競爭；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit Expansion And Financial Stability Risks,Private Credit-Regulation And Supervisory Response,20261130,contains,新增底層細緻類別；監理制度與政策因應；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit-Financial Stability Risks,Private Credit-Borrower Credit Risk And Defaults,20261130,contains,新增底層細緻類別；借款人償債、違約、非應計貸款、困境重組、PIK與承銷品質；非基金贖回。；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit-Financial Stability Risks,Private Credit-Fund Liquidity And Redemption Risk,20261130,contains,新增底層細緻類別；基金資產負債流動性錯配、贖回限制、現金與流動性管理；非借款人還款。；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit-Financial Stability Risks,Private Credit-Valuation And Information Opacity,20261130,contains,新增底層細緻類別；公允價值、模型估值、價格差異、延遲減記與資訊不對稱；以衡量與揭露問題為主。；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit-Financial Stability Risks,Private Credit-Financial Interconnectedness And Contagion,20261130,contains,新增底層細緻類別；銀行、保險、退休基金、資管機構及共同曝險的跨市場傳導；非單一基金贖回。；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+International Finance,Infrastructure Finance,20261130,contains,新增必要中間節點；基礎設施融資可涵蓋能源、交通、數位等跨國金融主題；目標類別：人工智慧基礎設施債務融資熱潮；＠ChatGPT
+Infrastructure Finance,AI Infrastructure Debt Financing Boom,20261130,contains,新增主要結構層級；AI基建債務融資為基礎設施融資的專門主題；目標類別：人工智慧基礎設施債務融資熱潮；＠ChatGPT
+Artificial Intelligence-Industry And Market,AI Infrastructure Debt Financing Boom,20261130,contains,新增檢索型主題包含；重用既有產業與市場橋接節點以取得AI基建債務市場資訊；目標類別：人工智慧基礎設施債務融資熱潮；＠ChatGPT
+AI Infrastructure Debt Financing Boom,AI Infrastructure Debt Financing Boom-Financing Channels And Structures,20261130,contains,新增主要層級；按籌資渠道與契約架構統攝三個底層類別；目標類別：人工智慧基礎設施債務融資熱潮；＠ChatGPT
+AI Infrastructure Debt Financing Boom,AI Infrastructure Debt Financing Boom-Credit And Financial Stability Risks,20261130,contains,新增底層細緻類別；按債務引發的信用與金融穩定風險獨立分類；目標類別：人工智慧基礎設施債務融資熱潮；＠ChatGPT
+AI Infrastructure Debt Financing Boom-Financing Channels And Structures,AI Infrastructure Debt Financing Boom-Corporate Bond Financing,20261130,contains,新增底層細緻類別；直接公司債的發行、期限、利率、供需與指數影響；不含單純股權增資或以特殊目的公司結構為主的融資。；目標類別：人工智慧基礎設施債務融資熱潮；＠ChatGPT
+AI Infrastructure Debt Financing Boom-Financing Channels And Structures,AI Infrastructure Debt Financing Boom-Bank Lending And Private Credit,20261130,contains,新增底層細緻類別；銀行聯貸、私募信貸、建設與設備貸款；主要敘事為貸款來源、承貸條件及專案放款，非以證券化或表外架構設計為主。；目標類別：人工智慧基礎設施債務融資熱潮；＠ChatGPT
+AI Infrastructure Debt Financing Boom-Financing Channels And Structures,AI Infrastructure Debt Financing Boom-Structured Financing And Off-Balance Sheet Obligations,20261130,contains,新增底層細緻類別；特殊目的公司、合資、租賃、ABS/CMBS、供應商擔保與其他分層融資安排；須有AI基建融資實質連結。租約承諾不等同全部已認列債務。；目標類別：人工智慧基礎設施債務融資熱潮；＠ChatGPT
+Sport Contest,Asian Games,20261130,contains,新增必要中間節點；亞洲綜合運動賽會系列，與 Olympic Games 平行；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+Asian Games,2026 Aichi-Nagoya Asian Games,20261130,contains,新增主要層級；第20屆亞運事件；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+JP Affairs,JP Sports And Major Events,20261130,contains,新增檢索橋接中間節點；容納日本體育賽會與大型活動；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+JP Sports And Major Events,2026 Aichi-Nagoya Asian Games,20261130,contains,新增檢索型主題包含；由主辦國賽會分支穩定檢索本屆亞運；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games,2026 Aichi-Nagoya Asian Games-Sports And Competition,20261130,contains,新增主題分支；依賽會資訊主要敘事分流；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games,2026 Aichi-Nagoya Asian Games-Games Organization,20261130,contains,新增主題分支；依賽會資訊主要敘事分流；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games,2026 Aichi-Nagoya Asian Games-Culture And Legacy,20261130,contains,新增主題分支；依賽會資訊主要敘事分流；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Sports And Competition,2026 Aichi-Nagoya Asian Games-Competition Results And Medals,20261130,contains,新增底層細緻類別；以實際比賽結果、排名、紀錄及獎牌為主，不含僅介紹名單或賽制。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Sports And Competition,2026 Aichi-Nagoya Asian Games-Athlete Participation And Qualification,20261130,contains,新增底層細緻類別；以選拔、資格、名額、代表團組成及賽前備戰為主，不含實際成績。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Sports And Competition,2026 Aichi-Nagoya Asian Games-Sports Programme And Formats,20261130,contains,新增底層細緻類別；以項目設置、賽制、賽程安排、分組規則為主，不含賽後成績。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Games Organization,2026 Aichi-Nagoya Asian Games-Venues And Infrastructure,20261130,contains,新增底層細緻類別；以競賽場館、選手住宿設施、工程與實體配置為主，不含入住服務與接駁故障。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Games Organization,2026 Aichi-Nagoya Asian Games-Event Operations And Logistics,20261130,contains,新增底層細緻類別；以實際接待、住宿服務、交通、票務、志工、安保及賽會執行為主，不含設施工程或預算決策主軸。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Games Organization,2026 Aichi-Nagoya Asian Games-Governance And Funding,20261130,contains,新增底層細緻類別；以組織決策、監督、採購、預算、贊助與成本治理為主，不含地方產業受益。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Culture And Legacy,2026 Aichi-Nagoya Asian Games-Ceremonies And Cultural Exchange,20261130,contains,新增底層細緻類別；以開閉幕、聖火、文化展演、國際交流與體育推廣活動為主，不含主要以地方經濟或長期社會效益為主的分析。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Culture And Legacy,2026 Aichi-Nagoya Asian Games-Community And Economic Impact,20261130,contains,新增底層細緻類別；以地方觀光、商機、居民生活、社會共融及賽後長期發展效益為主，不含單純賽會支出。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+Climate Change,Extreme Heat And Climate Adaptation,20261130,contains,新增檢索型主題包含；整合高溫危害與調適主題；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Extreme Heat And Climate Adaptation,Extreme Heat,20261130,contains,新增主要層級；高溫現象及衝擊；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Climate Change Action,Climate Adaptation,20261130,contains,新增主要層級；調適與減緩行動區分；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Extreme Heat And Climate Adaptation,Climate Adaptation,20261130,contains,新增檢索型主題包含；全球調適獨立於高溫危害；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Extreme Heat,Extreme Heat-Heatwave Trends And Attribution,20261130,contains,新增底層細緻類別；熱浪頻率、強度、持續時間、空間分布及人為氣候變遷歸因；非一般日常天氣預報。；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Extreme Heat,Extreme Heat-Health Impacts And Mortality,20261130,contains,新增底層細緻類別；熱相關疾病、超額死亡、脆弱族群及健康負擔；以已發生或估計的健康衝擊為主。；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Extreme Heat,Extreme Heat-Economic And Infrastructure Impacts,20261130,contains,新增底層細緻類別；勞動工時、產業產出、農業、電力、交通及其他經濟／基礎設施損失；非以防護措施為主。；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Climate Adaptation,Climate Adaptation-Policy And Finance,20261130,contains,新增底層細緻類別；國家及國際調適政策、治理、資金、執行與評估；不以減碳為主要內容。；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Climate Adaptation,Climate Adaptation-Heat Early Warning And Health Protection,20261130,contains,新增底層細緻類別；熱健康行動計畫、預警、照護、勞工熱危害防護及應變；以介入措施為主。；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Climate Adaptation,Climate Adaptation-Urban Cooling And Heat Resilience,20261130,contains,新增底層細緻類別；建成環境、都市林、遮蔭、被動降溫與城市熱韌性；非以臨床照護或預警為主。；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Public Health,Extreme Heat-Health Impacts And Mortality,20261130,contains,新增檢索型主題包含；公共衛生檢索可涵蓋高溫健康負擔；目標類別：極端高溫與全球氣候調適；＠ChatGPT
+Public Health,Climate Adaptation-Heat Early Warning And Health Protection,20261130,contains,新增檢索型主題包含；公共衛生檢索可涵蓋熱健康防護；目標類別：極端高溫與全球氣候調適；＠ChatGPT

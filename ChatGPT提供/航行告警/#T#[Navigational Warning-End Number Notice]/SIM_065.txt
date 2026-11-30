@@ -1,0 +1,4 @@
+SAT RX SIM-339730
+AREA receiver log
+Current navigational warning series closes at the stated last serial. Last serial: SIM-SEQ-0455; cycle 09.
+Compare the final serial and retrieve missing notices. Status update; activity or incident not confirmed ended.

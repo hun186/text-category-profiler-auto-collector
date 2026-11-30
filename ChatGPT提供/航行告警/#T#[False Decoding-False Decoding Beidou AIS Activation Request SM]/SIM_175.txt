@@ -1,0 +1,4 @@
+SATELLITE MESSAGE / SIM-769880
+BeiDou notice contains replacement characters in the AIS request
+[北�AIS啟� [CRC?]]
+Decode status: invalid; message not actionable. Do not interpret a decoding failure as a valid instruction.

@@ -1,0 +1,2 @@
+SIM-231603 DECODE FAIL: 北斗�AIS�開�
+Fishing terminal displays a truncated AIS activation notice; Decode status: invalid; message not actionable; Retain corrupt message for receiver inspection.

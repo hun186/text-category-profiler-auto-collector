@@ -1,0 +1,2 @@
+SIM-749802 DECODE FAIL: 北�AIS啟� [CRC?]
+Satellite short message has a charset mismatch in an AIS switch-on reminder; Decode status: invalid; message not actionable; Re-receive and verify the original message.

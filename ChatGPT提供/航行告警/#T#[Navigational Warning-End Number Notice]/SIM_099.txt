@@ -1,0 +1,3 @@
+Notice to mariners SIM-876957
+End serial of the current notice cycle supplied for receiver verification. Last serial: SIM-SEQ-0693; cycle 13; affected sector receiver log. No change to active warning status. Retain the reception log and verify batch completeness. Supplementary reminder; earlier safety instructions remain applicable.
+Issued by Guangdong Maritime Safety Administration.

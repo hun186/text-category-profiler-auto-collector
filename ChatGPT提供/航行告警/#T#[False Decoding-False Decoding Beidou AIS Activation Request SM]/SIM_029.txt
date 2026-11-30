@@ -1,0 +1,3 @@
+RECEIVER LOG SIM-544747 / receiver log
+Decoded fragment: AIS�� 啟動 [DECODE ERR]
+AIS switch-on phrase incomplete after short-message transcoding. Re-receive and verify the original message.

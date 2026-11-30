@@ -1,0 +1,4 @@
+SAT RX SIM-510085
+AREA western East China Sea
+Beacon showing an irregular flash characteristic.
+Do not rely solely on the affected aid. Advance advisory; effective status awaits confirmation.

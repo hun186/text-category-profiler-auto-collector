@@ -1,0 +1,4 @@
+SAT RX SIM-205531
+AREA waters off the Yangtze Estuary
+Recovery signal from monitoring equipment interrupted.
+Retain sighting information and inform the responsible operator. Status update; activity or incident not confirmed ended.

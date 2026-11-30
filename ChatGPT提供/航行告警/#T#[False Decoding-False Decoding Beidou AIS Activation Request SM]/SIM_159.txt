@@ -1,0 +1,4 @@
+SATELLITE MESSAGE / SIM-363051
+BeiDou notice contains replacement characters in the AIS request
+[鍖楁枟 AIS 鍚�]
+Decode status: invalid; message not actionable. Do not interpret a decoding failure as a valid instruction.

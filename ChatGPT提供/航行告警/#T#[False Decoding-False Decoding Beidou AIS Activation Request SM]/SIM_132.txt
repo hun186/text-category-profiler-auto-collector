@@ -1,0 +1,3 @@
+SIM-703120 | SAT RX ERROR | AIS activation request fails message integrity check
+Raw fragment: 北�AIS啟� [CRC?] [RX-17]
+Decode status: invalid; message not actionable. Do not interpret a decoding failure as a valid instruction.

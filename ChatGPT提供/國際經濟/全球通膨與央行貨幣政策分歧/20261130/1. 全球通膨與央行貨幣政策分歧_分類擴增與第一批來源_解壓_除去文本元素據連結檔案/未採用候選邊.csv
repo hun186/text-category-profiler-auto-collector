@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議替代
+階層,International Economics,Global Inflation Resurgence,contains,不採用,經主題節點已有路徑，屬傳遞捷徑,Global Inflation Resurgence And Monetary Policy Divergence
+階層,International Economics,Central Bank Monetary Policy Divergence,contains,不採用,經主題節點或國際金融已有路徑,Global Inflation Resurgence And Monetary Policy Divergence；International Finance
+階層,International Finance,Global Inflation Resurgence And Monetary Policy Divergence,contains,不採用,全球 CPI 與供應成本不完全屬金融，會過度擴展,International Finance → Central Bank Monetary Policy Divergence
+跨分類,US Inflation,Global Inflation Resurgence,contains,不採用,美國通膨不包含全球通膨，國別與全球範圍不同,保留國別分支
+跨分類,US Interest Rate,Central Bank Monetary Policy Divergence,contains,不採用,美國利率不是多國央行政策的上位,保留國別分支

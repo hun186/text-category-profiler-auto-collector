@@ -1,0 +1,4 @@
+RX SIM-809224
+鍖楁枟 AIS 鍚�
+Parser: AIS switch-on phrase incomplete after short-message transcoding. Integrity verification pending.
+Re-receive and verify the original message.

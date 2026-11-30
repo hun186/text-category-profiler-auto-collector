@@ -1,0 +1,2 @@
+SIM-477366 DECODE FAIL: 鍖楁枟 AIS 鍚�
+BeiDou terminal receives a malformed AIS activation request; Decode status: invalid; message not actionable; Do not interpret a decoding failure as a valid instruction.

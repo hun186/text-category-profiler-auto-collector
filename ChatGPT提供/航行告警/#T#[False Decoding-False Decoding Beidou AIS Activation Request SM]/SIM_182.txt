@@ -1,0 +1,4 @@
+RX SIM-483875
+北�AIS啟� [CRC?]
+Parser: Satellite receiver fails to reassemble AIS reminder. Integrity verification pending.
+Retain corrupt message for receiver inspection.

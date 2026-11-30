@@ -1,0 +1,2 @@
+SAT MSG SIM-311002
+receiver log: Current navigational warning series closes at the stated last serial. Last serial: SIM-SEQ-1183; cycle 22. Compare the final serial and retrieve missing notices.

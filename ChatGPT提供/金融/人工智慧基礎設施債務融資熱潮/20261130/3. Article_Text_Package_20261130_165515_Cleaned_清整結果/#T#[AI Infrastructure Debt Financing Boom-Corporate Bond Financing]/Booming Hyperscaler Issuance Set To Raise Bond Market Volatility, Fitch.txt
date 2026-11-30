@@ -1,0 +1,29 @@
+The surge in artificial intelligence (AI)-related debt issuance is increasing concentration risks in the investment-grade corporate bond market, potentially exposing investors to greater volatility and tightening funding conditions for companies across several industries, according to Fitch Ratings.
+
+In its latest report, the global credit rating agency said the non-financial investment-grade corporate bond market is becoming increasingly concentrated in the technology, telecommunications and retail sectors as highly rated hyperscalers turn to debt markets to finance massive capital expenditure (capex) programmes.
+
+Fitch warned that reduced market diversification could raise the overall risk profile of the corporate bond market.
+
+Growing volatility could also lead to tighter financing conditions, particularly if US Treasury yields remain elevated or weakening hyperscaler credit profiles and equity valuations trigger a widening of credit spreads.
+
+Such developments could amplify refinancing risks for companies in sectors with significant upcoming debt maturities, particularly healthcare, technology and utilities.
+
+US Corporate Bond Issuance Surges 33%
+
+According to Fitch estimates, US non-financial investment-grade corporate bond issuance reached US$940 billion in the first 10 months of 2026, an increase of 33% compared with the corresponding period last year.
+
+The sharp increase was largely attributed to a surge in AI-related debt issuance as technology giants accelerate investments in data centres, computing infrastructure and other AI-related capabilities.
+
+Fitch expects significant AI-linked debt issuance to continue over the near term, although fundraising activities could become more sporadic amid uncertainty surrounding investment returns and fluctuating investor appetite.
+
+Global Corporate Capex To Peak At US$3 Trillion In 2027
+
+Despite growing regulatory uncertainty surrounding data centre developments in the US, Fitch does not anticipate a major pullback in capital expenditure in 2027.
+
+The rating agency projects aggregate capital expenditure among a global cohort of Fitch-rated non-financial corporations, including hyperscalers, to peak at approximately US$3 trillion in 2027, following double-digit compound annual growth since 2024.
+
+However, Fitch cautioned that recent developments have weakened the pricing power of leading AI research and development companies, raising questions about the sustainability of current AI investment levels.
+
+The findings underscore the growing influence of AI infrastructure spending on global capital markets, with the financial risks increasingly extending beyond technology companies to the broader corporate debt market.
+
+While the AI investment boom continues to support corporate bond issuance, concerns over investment returns, market concentration and rising borrowing costs could leave the wider bond market more vulnerable to shifts in investor sentiment.

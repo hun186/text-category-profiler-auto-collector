@@ -1,0 +1,4 @@
+NAVIGATIONAL WARNING — SIM-323182
+Jiangsu Maritime Safety Administration
+Area: receiver log
+End serial of the current notice cycle supplied for receiver verification. Last serial: SIM-SEQ-0525; cycle 10. Routine review; changes or cancellation will be issued separately. Vessels concerned: Retain the reception log and verify batch completeness. No change to active warning status.

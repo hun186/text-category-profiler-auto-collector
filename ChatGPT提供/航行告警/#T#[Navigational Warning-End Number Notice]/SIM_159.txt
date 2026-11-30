@@ -1,0 +1,3 @@
+Jiangsu Maritime Safety Administration / Notice SIM-335971
+In receiver log, reconcile received messages against the final serial. Last serial: SIM-SEQ-1113; cycle 20.
+Mariners are advised: compare the final serial and retrieve missing notices. Routine review; changes or cancellation will be issued separately.

@@ -1,0 +1,3 @@
+Liaoning Maritime Safety Administration / Notice SIM-567781
+In receiver log, end serial of the current notice cycle supplied for receiver verification. Last serial: SIM-SEQ-1253; cycle 23.
+Mariners are advised: retain the reception log and verify batch completeness. Supplementary reminder; earlier safety instructions remain applicable.

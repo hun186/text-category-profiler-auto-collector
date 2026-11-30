@@ -1,0 +1,6 @@
+Navigation advisory — SIM-714908
+Situation: Today's final warning serial has been reconciled. Last serial: SIM-SEQ-0854; cycle 16.
+Affected area: receiver log
+Safety instructions: Serial check only, other warnings are not cancelled.
+Additional advice: No change to active warning status.
+Update: Notice remains in force; check subsequent updates.

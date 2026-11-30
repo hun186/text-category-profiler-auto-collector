@@ -1,0 +1,3 @@
+SIM-603286 | SAT RX ERROR | Fishing terminal displays a truncated AIS activation notice
+Raw fragment: 鍖楁枟 AIS 鍚� [RX-08]
+Decode status: invalid; message not actionable. Retain corrupt message for receiver inspection.

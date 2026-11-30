@@ -1,0 +1,3 @@
+SAT MSG SIM-756920
+receiver log: Previous cycle's final serial reconfirmed. Last serial: SIM-SEQ-1155; cycle 21. Serial check only, other warnings are not cancelled.
+Further advice: Compare the final serial and retrieve missing notices.

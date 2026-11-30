@@ -1,0 +1,6 @@
+Navigation advisory — SIM-665857
+Situation: Safety message concerning passage of a foreign naval vessel.
+Affected area: affected offshore waters
+Safety instructions: Maintain ordinary safe passing distance.
+Additional advice: Maintain normal navigational watch.
+Update: Routine review; changes or cancellation will be issued separately.

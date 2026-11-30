@@ -1,0 +1,38 @@
+﻿文本清校摘要｜2. Article_Text_Package_20261130_180106.zip
+範圍：第20屆愛知名古屋亞洲運動會（不含獨立亞洲帕拉運動會）。
+原始分類目錄數量：8
+原始分類 TXT 數量：105（另有根目錄抓取摘要 TXT 1 份，非正文，不計入）
+最終保留分類 TXT 數量：64
+保留並清理數量：19
+保留原文數量：25
+完整移動數量：16
+切割來源檔數量：2
+切割後產生片段數量：4
+重複文本排除數量：23
+正文不足排除數量：4
+抓取失敗排除數量：0
+類別不符排除數量：13
+其他排除數量：3
+排除合計：43；CSV 紀錄：107 列（不含表頭）
+
+各分類清校前後（原始 → 最終）：
+#T#[2026 Aichi-Nagoya Asian Games-Athlete Participation And Qualification]：17 → 7
+#T#[2026 Aichi-Nagoya Asian Games-Ceremonies And Cultural Exchange]：12 → 8
+#T#[2026 Aichi-Nagoya Asian Games-Community And Economic Impact]：9 → 6
+#T#[2026 Aichi-Nagoya Asian Games-Competition Results And Medals]：23 → 14
+#T#[2026 Aichi-Nagoya Asian Games-Event Operations And Logistics]：6 → 12
+#T#[2026 Aichi-Nagoya Asian Games-Governance And Funding]：5 → 7
+#T#[2026 Aichi-Nagoya Asian Games-Sports Programme And Formats]：17 → 5
+#T#[2026 Aichi-Nagoya Asian Games-Venues And Infrastructure]：16 → 5
+
+重要異常與人工注意：
+1. 帕拉運動會為獨立賽會，按現有分類名稱排除僅以該賽會為主題的來源；同時涉及兩賽會但以亞運為主者保留。
+2. 三份台中選手新聞正文存在系統性缺字，全部排除，不擅自重建原文。
+3. 一份原檔名為公益機首登台的文本實為亞運後勤新聞，已移動但保留原檔名；CSV 明示。
+4. 台灣代表隊初次公布與更新名單有實質異動，兩版本不是純重複，保留。
+5. 官方觀眾指南存在開閉幕字樣矛盾，保留來源文字；未獨立核實來源報導或其中數字。
+6. 原始根目錄抓取結果.csv、索引展開結果.csv、抓取摘要.txt 原位元組保留；其統計與原始抓取相對應，並非清校後數量。
+7. 字數定義：Unicode 非空白字元數（含標點），排除檔無輸出，清理後字數填 0。排除重複計數不與其他排除原因重疊。
+8. 語意分類及切割採保守判斷；對同一事件的不同獨立報導保留，非全網來源查證。
+
+品質檢查：所有輸出正文 UTF-8、非空、正規化無完全重複；分類目錄名稱保持原樣；所有 CSV 輸出檔存在；原始 TXT 全數覆蓋；片段命名及正文邊界已查核；打包後另執行 CRC、實際解壓與 SHA-256 檔案比對。

@@ -1,0 +1,1 @@
+SIM-848110 Guangdong Maritime Safety Administration: receiver log — Previous cycle's final serial reconfirmed. Last serial: SIM-SEQ-0035; cycle 01. Serial check only, other warnings are not cancelled.

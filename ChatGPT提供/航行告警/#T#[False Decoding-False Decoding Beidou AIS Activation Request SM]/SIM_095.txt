@@ -1,0 +1,2 @@
+SIM-145256 DECODE FAIL: 鍖楁枟 AIS 鍚�
+BeiDou notice contains replacement characters in the AIS request; Decode status: invalid; message not actionable; Do not interpret a decoding failure as a valid instruction.

@@ -1,0 +1,16 @@
+﻿#母類別,子類別,日期,關係,備註
+Sport Contest,Asian Games,20261130,contains,新增必要中間節點；亞洲綜合運動賽會系列，與 Olympic Games 平行；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+Asian Games,2026 Aichi-Nagoya Asian Games,20261130,contains,新增主要層級；第20屆亞運事件；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+JP Affairs,JP Sports And Major Events,20261130,contains,新增檢索橋接中間節點；容納日本體育賽會與大型活動；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+JP Sports And Major Events,2026 Aichi-Nagoya Asian Games,20261130,contains,新增檢索型主題包含；由主辦國賽會分支穩定檢索本屆亞運；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games,2026 Aichi-Nagoya Asian Games-Sports And Competition,20261130,contains,新增主題分支；依賽會資訊主要敘事分流；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games,2026 Aichi-Nagoya Asian Games-Games Organization,20261130,contains,新增主題分支；依賽會資訊主要敘事分流；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games,2026 Aichi-Nagoya Asian Games-Culture And Legacy,20261130,contains,新增主題分支；依賽會資訊主要敘事分流；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Sports And Competition,2026 Aichi-Nagoya Asian Games-Competition Results And Medals,20261130,contains,新增底層細緻類別；以實際比賽結果、排名、紀錄及獎牌為主，不含僅介紹名單或賽制。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Sports And Competition,2026 Aichi-Nagoya Asian Games-Athlete Participation And Qualification,20261130,contains,新增底層細緻類別；以選拔、資格、名額、代表團組成及賽前備戰為主，不含實際成績。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Sports And Competition,2026 Aichi-Nagoya Asian Games-Sports Programme And Formats,20261130,contains,新增底層細緻類別；以項目設置、賽制、賽程安排、分組規則為主，不含賽後成績。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Games Organization,2026 Aichi-Nagoya Asian Games-Venues And Infrastructure,20261130,contains,新增底層細緻類別；以競賽場館、選手住宿設施、工程與實體配置為主，不含入住服務與接駁故障。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Games Organization,2026 Aichi-Nagoya Asian Games-Event Operations And Logistics,20261130,contains,新增底層細緻類別；以實際接待、住宿服務、交通、票務、志工、安保及賽會執行為主，不含設施工程或預算決策主軸。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Games Organization,2026 Aichi-Nagoya Asian Games-Governance And Funding,20261130,contains,新增底層細緻類別；以組織決策、監督、採購、預算、贊助與成本治理為主，不含地方產業受益。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Culture And Legacy,2026 Aichi-Nagoya Asian Games-Ceremonies And Cultural Exchange,20261130,contains,新增底層細緻類別；以開閉幕、聖火、文化展演、國際交流與體育推廣活動為主，不含主要以地方經濟或長期社會效益為主的分析。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT
+2026 Aichi-Nagoya Asian Games-Culture And Legacy,2026 Aichi-Nagoya Asian Games-Community And Economic Impact,20261130,contains,新增底層細緻類別；以地方觀光、商機、居民生活、社會共融及賽後長期發展效益為主，不含單純賽會支出。；目標類別：2026年愛知名古屋亞洲運動會；＠ChatGPT

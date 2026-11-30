@@ -1,0 +1,3 @@
+Notice to mariners SIM-684258
+Warning transmission log for this watch has closed. Last serial: SIM-SEQ-0434; cycle 08; affected sector receiver log. No change to active warning status. Retain the reception log and verify batch completeness. Supplementary reminder; earlier safety instructions remain applicable.
+Issued by Liaoning Maritime Safety Administration.

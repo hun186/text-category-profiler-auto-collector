@@ -1,0 +1,4 @@
+SAT RX SIM-641540
+AREA receiver log
+Previous cycle's final serial reconfirmed. Last serial: SIM-SEQ-0203; cycle 04.
+Serial check only, other warnings are not cancelled. Status update; activity or incident not confirmed ended.

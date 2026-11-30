@@ -1,0 +1,3 @@
+Notice to mariners SIM-426490
+Today's final warning serial has been reconciled. Last serial: SIM-SEQ-0574; cycle 11; affected sector receiver log. No change to active warning status. Serial check only, other warnings are not cancelled. Notice remains in force; check subsequent updates.
+Issued by Fujian Maritime Safety Administration.

@@ -1,0 +1,2 @@
+SIM-270964 DECODE FAIL: [BAD FRAME] AIS��
+Satellite receiver fails to reassemble AIS reminder; Decode status: invalid; message not actionable; Retain corrupt message for receiver inspection.

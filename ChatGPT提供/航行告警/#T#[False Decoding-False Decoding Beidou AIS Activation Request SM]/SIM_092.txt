@@ -1,0 +1,4 @@
+RX SIM-871652
+[SEG 2 MISSING] A�S
+Parser: AIS activation request fails message integrity check. Integrity verification pending.
+Do not interpret a decoding failure as a valid instruction.

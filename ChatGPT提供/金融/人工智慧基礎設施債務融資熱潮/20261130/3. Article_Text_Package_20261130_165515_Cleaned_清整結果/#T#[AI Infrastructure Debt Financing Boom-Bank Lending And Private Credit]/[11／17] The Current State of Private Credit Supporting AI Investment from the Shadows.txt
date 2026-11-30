@@ -1,0 +1,149 @@
+[11/17] The Current State of Private Credit Supporting AI Investment from the Shadows
+
+The Financial Stability Report released by the Federal Reserve on November 14 provides an independent analysis of AI data center financing. Issuance of bonds related to advanced computing processing exceeded $680 billion by October, accounting for approximately 31% of investment-grade corporate bond issuance. The seven major companies have a combined total of over $3 trillion in off-balance-sheet obligations, such as leases and guarantees. Private credit, where investment firms lend directly to companies, provides the subordinated portion of this financing. The same market holds a large number of loans to software companies, and 2026 has seen a flood of redemption requests due to concerns about business displacement by AI. We will cover the market size and investor composition, the mechanism of data center financing, the pricing of credit as seen in Oracle and CoreWeave, the concentration of software loans and BDC redemptions, the transmission channels to banks, and the involvement of Japanese financial institutions, and explain the potential paths for future developments.
+
+The Scale and Investors of Private Credit
+
+Private credit is a market where investment firms lend directly to companies using funds raised from investors, bypassing banks and public bond markets. It is also called direct lending. It focuses on loans to unlisted mid-sized companies and providing acquisition funds for buyout funds. It has expanded rapidly since the 2010s, when bank lending regulations were tightened.
+
+Market Size (FRB Financial Stability Report)
+
+- Total assets of management entities in 2012: Approximately $350 billion
+
+- Total assets of management entities in 2025: Over $2.6 trillion
+
+- Loans to US companies (end of 2025): Approximately $1.5 trillion
+
+- Percentage of non-financial corporate debt: Approximately 6%
+
+The figure of over $2.6 trillion in total assets refers to private credit management entities, including those overseas. The commonly cited figure of approximately $1.8 trillion is based on assets under management, so the definitions differ. The ratio to US non-financial corporate debt is about 6%, which is a small market when viewed against total debt. On the other hand, the growth of more than sevenfold in 13 years shows that the providers of corporate finance have shifted outside of banks.
+
+Investors in Private Debt Funds
+
+- Pension funds: 42%
+
+- Life insurance: 14%
+
+- Households and non-profit organizations: 23%
+
+The composition of investors shows who bears the losses in this market. Pension funds and life insurance account for the majority, and households and non-profit organizations account for about a quarter. BDCs and interval funds are products with a high proportion of individual investors, and if redemption restrictions occur, it will directly affect households. BDC stands for Business Development Company, which is a form of US fund that lends to mid-sized companies.
+
+The FRB also touches on the expansion of hedge funds. The total assets of hedge funds have increased from $4 trillion in 2012 to $13 trillion in 2026, and leverage in the January-March quarter is at its highest level since 2013. The fact that both private credit and hedge funds are expanding means that the depth of finance outside of banks is increasing.
+
+Rapid Expansion of AI Data Center Debt
+
+A box article in the Financial Stability Report independently analyzes the financing of AI computing infrastructure. The FRB has addressed this area head-on because the scale and structure of the financing have made its connection to the financial system impossible to ignore.
+
+Bonds related to advanced computing
+
+- Issuance through October: Over $680 billion
+
+- Comparison with full-year 2023: Approximately 5 times
+
+- Share of investment-grade corporate bonds: Approximately 31%
+
+- Same share in 2023: Less than 6%
+
+- Public debt outstanding: Over $1.1 trillion
+
+Nearly one in three U.S. investment-grade corporate bond issuances is now AI-related. The ratio, which was less than 6% in 2023, has risen more than fivefold in three years. The investment-grade corporate bond market has pension funds and life insurance companies as its primary buyers. With AI-related issuances concentrated, the portfolios of these investors are also becoming increasingly dependent on AI.
+
+Off-balance sheet obligations (Major 7 companies, pre-discount)
+
+- Pre-commencement leases: Over $1 trillion
+
+- Guarantees and take-or-pay contracts, etc.: Over $2 trillion
+
+Off-balance sheet obligations reach approximately three times the public debt outstanding. Pre-commencement leases are promises to rent data centers that have not yet begun operation. Guarantees and take-or-pay contracts include promises to purchase computing power and guarantees of business partners' debts. Although not recorded as debt for accounting purposes, they can become a substantial burden in that payment obligations remain even if AI demand falls below expectations.
+
+In a speech on November 16, Governor Barr indicated that circular investments among AI companies exceed $100 billion, and that the debt of the major seven companies will exceed $800 billion within the year. The Governor expressed concern that debt on the books alone does not capture the full picture of AI-related credit risk.
+
+Mechanisms of shadow borrowing
+
+Funding for AI data centers is shifting from a model where hyperscalers borrow directly to one distributed among multiple entities. A typical structure follows this flow:
+
+Flow of funding
+
+- Starting point: Hyperscaler long-term leases
+
+- Construction entity: Developers and special purpose vehicles
+
+- Collateral: Lease agreements and GPUs
+
+- Subordination and investment: Private loans, life insurance, BDCs
+
+Hyperscalers enter into long-term lease agreements with data center developers. Developers use these contracts as collateral to borrow construction funds. A structure is also spreading where a special purpose vehicle (SPV) is established as the construction entity, with operating companies participating through equity investments or loans. For hyperscalers, this is a promise to lease rather than a loan, creating a mechanism where it is less likely to appear as debt on their balance sheets.
+
+The high-risk subordinated and equity portions are held by high-yield bond funds, life insurance companies, BDCs, and private debt funds. There are also transactions where GPU manufacturers guarantee the residual value of GPUs to support purchases by AI companies. The Federal Reserve has pointed out that this is a circular financing arrangement combining equity and debt, and in a downturn, losses for major companies could exceed their recorded liabilities.
+
+In its March quarterly report, the BIS referred to this structure as shadow borrowing.
+
+The BIS's point is that connections that are difficult to see during normal times can surface all at once during periods of stress. If an SPV fails to refinance, losses shift to the equity investors or the companies that provided the guarantees. Private credit tends to tighten new lending when the economy worsens, which amplifies the difficulty of refinancing.
+
+Meta's project
+
+- Hyperion (Louisiana) approx. $27 billion
+
+- Partnering investment firm: Blue Owl
+
+- El Paso (Texas) corporate bonds: over $12 billion
+
+- Required yield for El Paso: over 7%
+
+Capacity Global reported on July 24 that a yield of over 7% was required for the El Paso corporate bonds. Although Meta's own creditworthiness is high, a premium has been added for project-specific risks. Investors are beginning to price deals based on the certainty of revenue from individual projects rather than the name of the hyperscaler.
+
+Oracle downgrade and 16% CoreWeave debt
+
+The severity of pricing is clearly evident in companies with lower creditworthiness. On July 9, S&P downgraded Oracle's rating from BBB to BBB minus. This is the lowest investment-grade rating.
+
+Oracle's financial outlook
+
+- FY2027 capital expenditure: $90 billion to $95 billion
+
+- Free cash flow: approx. $42 billion deficit
+
+- Backlog: $638 billion
+
+- Backlog for OpenAI: approx. half
+
+- Leases starting in FY2027–2029: $260 billion
+
+Backlog is a promise of future revenue, but its realization depends on the customer's ability to pay. OpenAI, which accounts for about half of the backlog, is a company that continues to operate at a loss and relies on external funding itself. Oracle's revenue outlook is structured in a way that depends on whether OpenAI's funding continues. The $260 billion lease agreement becomes a fixed burden where payments remain even if demand falls below expectations.
+
+CoreWeave's July-September Quarterly Results (November 11)
+
+- Revenue: $3.66 billion
+
+- 168% increase year-on-year
+
+- Net loss: $709 million
+
+- Backlog: $132.5 billion
+
+- Debt: Approximately $47 billion
+
+CoreWeave is a company that holds large quantities of GPUs and rents out computing power. While revenue is growing more than twofold, net losses continue. Interest payments for the October-December quarter are expected to be between $1.05 billion and $1.15 billion, a scale equivalent to about 30% of quarterly revenue.
+
+CoreWeave's Credit Indicators
+
+- Interest rate on 2032 maturity bonds: 9.625%
+
+- Yield on the same bonds (November 6): Over 16%
+
+- 5-year CDS (November 5): Over 1289bp
+
+- 5-year CDS (November 6): Approximately 1155bp
+
+24/7 Wall St. reported on November 6 that the yield on unsecured corporate bonds maturing in 2032 had exceeded 16%. CNBC, citing Deutsche Bank data, reported that the 5-year CDS exceeded 1289bp on November 5. CDS acts as an insurance premium against corporate bond default, and 1289bp is a level where approximately 13% of the principal is paid annually. While the stock market evaluates revenue growth, the bond market is strongly conscious of the possibility of default.
+
+The company has indicated a policy of not issuing parent company unsecured bonds until 2027 at current yields. It states that funds will be covered by prepayments from customers and procurement from hardware suppliers. Refraining from raising funds in the public market also increases reliance on suppliers and customers.
+
+The economic useful life of a GPU is considered to be about 3 to 5 years. On the other hand, some AI-related corporate bonds have maturities as late as 2049. The mismatch between the period when collateral value depreciates first and the period when debt remains for a long time is a structure that is difficult to surface as long as refinancing is possible. When the funding environment deteriorates, this mismatch becomes a problem all at once.
+
+Estimates of Required Funding
+
+- Morgan Stanley: Up to $800 billion by 2028
+
+- Brookings Institution: $10.3 trillion from 2025 to 2032
+
+Morgan Stanley's estimate is the amount required for asset-backed private credit. The Brookings Institution's September 25 paper is reported to be an estimate of the total amount of AI infrastructure investment in the United States. Although the figures vary greatly depending on the assumptions, there is a consensus that it cannot be covered solely by the cash on hand of hyperscalers and the public market.

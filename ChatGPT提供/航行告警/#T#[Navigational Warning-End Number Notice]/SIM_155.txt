@@ -1,0 +1,6 @@
+Navigation advisory — SIM-988231
+Situation: End serial of the current notice cycle supplied for receiver verification. Last serial: SIM-SEQ-1085; cycle 20.
+Affected area: receiver log
+Safety instructions: Retain the reception log and verify batch completeness.
+Additional advice: No change to active warning status.
+Update: Routine review; changes or cancellation will be issued separately.

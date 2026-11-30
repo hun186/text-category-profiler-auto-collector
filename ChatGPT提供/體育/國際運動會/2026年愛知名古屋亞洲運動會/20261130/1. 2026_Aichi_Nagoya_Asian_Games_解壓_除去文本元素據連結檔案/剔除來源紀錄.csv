@@ -1,0 +1,10 @@
+﻿來源URL,判定,原因
+https://www.cna.com.tw/news/aspt/202610125002.aspx,排除,摘要不足以支持營運底層標籤，保留在剔除紀錄而不強貼標籤
+https://www.afp.com/en/we-dont-want-games-host-japan-losing-money-says-asian-olympic-official,排除,直接開啟回傳404；不計入單篇配額
+https://tsna.com/article/203494,排除,已讀正文主要談2027新賽會及未來制度，不是本屆競賽項目本身
+https://news.sbs.co.kr/english/article.do?cooper=SBSNEWSAMP&news_id=N1008761674,排除,頁面明示AI訓練使用限制，保守排除
+https://www.sportsingapore.gov.sg/media-centre/one-team--one-dream--team-singapore-ready-to-give-their-best-and-inspire-as-one-of-us/,排除,同時涵蓋達卡青奧，無足夠證據確定本屆亞運為主要敘事
+https://news.pts.org.tw/video/21788,重複,與 PTS 826133 同一新聞內容；保留文章候選
+https://www.aichi-nagoya2026.org/category/news/,排除,分類集合不是單篇來源
+https://udn.com/asiangames2026/index,排除,新聞專題首頁不是單篇來源
+https://news.pchome.com.tw/sport/cna/20260422/index-17768574392755318007.html,重複,中央社住宿報導轉載；保留中央社直接網址

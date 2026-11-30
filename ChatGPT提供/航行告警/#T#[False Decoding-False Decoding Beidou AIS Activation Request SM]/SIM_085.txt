@@ -1,0 +1,4 @@
+SATELLITE MESSAGE / SIM-106621
+AIS switch-on phrase incomplete after short-message transcoding
+[[SEG 2 MISSING] A�S]
+Decode status: invalid; message not actionable. Re-receive and verify the original message.
