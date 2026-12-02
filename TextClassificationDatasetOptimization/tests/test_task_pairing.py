@@ -35,7 +35,8 @@ class PairingTests(unittest.TestCase):
                         "索引展開結果.csv": b"index result"}
         self.raw = {"#T#[Old]/raw.txt": b"raw", **self.records}
         self.clean = {"#T#[Old]/clean.txt": b"clean",
-                      "文本清校處理紀錄.csv": b"record", **self.records}
+                      "文本清校處理紀錄.csv": csv_bytes(("原始類別目錄", "原始檔名", "處理動作", "輸出類別目錄", "輸出檔名", "是否切割", "切割片段編號", "是否移動類別"),
+                          [("#T#[Old]", "raw.txt", "保留並清理", "#T#[Old]", "clean.txt", "否", "", "否")]), **self.records}
 
     def preview(self):
         for path, items in zip(self.paths, (self.first, self.raw, self.clean)):
