@@ -70,6 +70,12 @@ def summary_text(report):
     archive, delta = report["Archive"], report["TaxonomyDelta"]
     conflicts = delta["Conflicts"]
     pairing = report.get("TaskPairing", {})
+    coverage = report.get("CleaningCoverage", {})
+    coverage_label = {
+        "COVERAGE_CONSISTENT": "清校紀錄與原始／輸出檔名一致",
+        "COVERAGE_REVIEW_REQUIRED": "發現紀錄與檔案差異",
+        "COVERAGE_UNAVAILABLE": "紀錄缺失、歧義或格式不支援",
+    }.get(coverage.get("Status"), "尚未驗證")
     pairing_label = {
         "CORROBORATED_NOT_VERIFIED": "既有紀錄互相吻合，仍須人工確認",
         "MISMATCH_REVIEW_REQUIRED": "發現配對差異，請檢查選取檔案",
@@ -78,6 +84,7 @@ def summary_text(report):
     lines = [
         "唯讀預覽完成（尚未入庫）",
         f"三階段是否同一任務：{pairing_label}，請勿視為正式核准。",
+        f"清校紀錄覆蓋檢查：{coverage_label}（不代表語意驗證）",
         f"ZIP 內容完整性：{'通過' if archive['PayloadIntegrityVerified'] else '未驗證'}",
         f"第一階段排除連結檔：{len(archive['Stage1']['ExcludeFiles'])} 個",
         f"第二階段：保留 ZIP，不解壓縮（{archive['Stage2']['MemberFiles']} 個成員）",
@@ -102,6 +109,10 @@ def summary_text(report):
     lines.extend(f"一致：{name}" for name in pairing.get("MatchingCrawlerRecords", []))
     lines.extend(json.dumps(item, ensure_ascii=False) for item in pairing.get("Issues", []))
     lines.extend(json.dumps(item, ensure_ascii=False) for item in pairing.get("UnavailableEvidence", []))
+    lines.append("\n【清校紀錄與正文對照】")
+    if "RecordRows" in coverage:
+        lines.append(f"紀錄 {coverage['RecordRows']} 筆；原文 {coverage['RawArticles']} 篇；清整 {coverage['CleanedArticles']} 篇")
+    lines.extend(json.dumps(item, ensure_ascii=False) for item in coverage.get("Issues", []))
     lines.append("\n【分類衝突】")
     lines.extend(json.dumps(item, ensure_ascii=False) for item in conflicts)
     if not conflicts:

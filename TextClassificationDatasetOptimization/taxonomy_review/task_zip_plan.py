@@ -14,6 +14,10 @@ import struct
 import zipfile
 import zlib
 
+from taxonomy_review.cleaning_record_coverage import (
+    MAX_LOG_BYTES, CleaningRecordError, assess_cleaning_coverage,
+)
+
 MAX_ENTRIES = 20000
 MAX_TOTAL_BYTES = 2_000_000_000
 MAX_MEMBER_BYTES = 100_000_000
@@ -268,7 +272,7 @@ def _member_chunks(handle, info, boundary):
 def _verify_members(archive, handle, stage, candidate_names):
     """Stream raw members and verify actual decoded length, CRC and DEFLATE EOF.
 
-    Only explicitly identified candidate CSV bytes are retained in memory.
+    Only bounded candidate CSV, crawler summary and cleaning log bytes are retained.
     Cleaned labelled TXT must decode as UTF-8 and contain nonblank text.
     No content is published or extracted to disk.
     """
@@ -276,6 +280,7 @@ def _verify_members(archive, handle, stage, candidate_names):
     count = 0
     candidates = {}
     crawler_records = {}
+    cleaning_logs = []
     # ZipFile's adjusted central directory start is used only as an upper bound.
     # Python 3.11 is the tested runtime; fail closed on invalid offsets.
     ordered = sorted(archive.infolist(), key=lambda info: info.header_offset)
@@ -301,6 +306,11 @@ def _verify_members(archive, handle, stage, candidate_names):
         record_hash = hashlib.sha256() if record else None
         summary = (bytearray() if record and parts[-1] == "抓取摘要.txt"
                    and info.file_size <= MAX_SUMMARY_BYTES else None)
+        is_cleaning_log = (stage == "Stage3" and not info.is_dir()
+                           and parts[-1] == CLEANING_RECORD and _label(parts) is None)
+        # Retain at most one bounded log. Duplicate logs are ambiguous.
+        log_buffer = (bytearray() if is_cleaning_log and not cleaning_logs
+                      and info.file_size <= MAX_LOG_BYTES else None)
         size = 0
         crc = 0
         for chunk in _member_chunks(handle, info, boundary):
@@ -318,6 +328,8 @@ def _verify_members(archive, handle, stage, candidate_names):
                 record_hash.update(chunk)
             if summary is not None:
                 summary.extend(chunk)
+            if log_buffer is not None:
+                log_buffer.extend(chunk)
             if decoder is not None:
                 text = decoder.decode(chunk)
                 if "\x00" in text:
@@ -345,9 +357,34 @@ def _verify_members(archive, handle, stage, candidate_names):
                 except UnicodeError:
                     evidence["SourceArchiveReferences"] = []
             crawler_records.setdefault(parts[-1], []).append(evidence)
+        if is_cleaning_log:
+            cleaning_logs.append((name, bytes(log_buffer) if log_buffer is not None else None))
         count += 1
     return {"VerifiedMembers": count, "VerifiedUncompressedBytes": total,
-            "CrawlerRecords": crawler_records}, candidates
+            "CrawlerRecords": crawler_records}, candidates, cleaning_logs
+
+
+def _cleaning_coverage(logs, raw, clean):
+    """Coverage diagnostics must not masquerade as ZIP integrity failures."""
+    def members(rows):
+        return ["/".join(p) for p in rows
+                if p[-1].lower().endswith(".txt") and _label(p) is not None]
+
+    if len(logs) != 1:
+        kind = "CLEANING_LOG_MISSING" if not logs else "AMBIGUOUS_CLEANING_LOG"
+    elif logs[0][1] is None:
+        kind = "CLEANING_LOG_EXCEEDS_BUDGET"
+    else:
+        try:
+            result = assess_cleaning_coverage(logs[0][1], members(raw), members(clean))
+            return {**result, "LogPath": logs[0][0]}
+        except CleaningRecordError as exc:
+            return {"Status": "COVERAGE_UNAVAILABLE",
+                    "Issues": [{"Kind": "CLEANING_LOG_OR_MEMBER_FORMAT_UNSUPPORTED",
+                                "Detail": str(exc)}],
+                    "SameTaskVerified": False, "Approved": False, "FilesModified": False}
+    return {"Status": "COVERAGE_UNAVAILABLE", "Issues": [{"Kind": kind}],
+            "SameTaskVerified": False, "Approved": False, "FilesModified": False}
 
 
 def verify_three_stage(stage1, stage2, stage3):
@@ -365,18 +402,22 @@ def verify_three_stage(stage1, stage2, stage3):
                 raise ImportPlanError("regular ZIP inputs required")
             hashes = [_archive_hash(h) for h in handles]
             archives = [stack.enter_context(zipfile.ZipFile(h)) for h in handles]
-            report = _plan_inventory(*[_inventory_open(z) for z in archives])
+            inventories = [_inventory_open(z) for z in archives]
+            report = _plan_inventory(*inventories)
             stats = {}
             candidate_bytes = {}
             names = set(report["Stage1"]["CandidateFiles"])
             for stage, archive, handle, digest in zip(("Stage1", "Stage2", "Stage3"), archives, handles, hashes):
-                verified, captured = _verify_members(archive, handle, stage, names)
+                verified, captured, logs = _verify_members(archive, handle, stage, names)
                 stats[stage] = {"ArchiveSha256": digest, **verified}
                 candidate_bytes.update(captured)
+                if stage == "Stage3":
+                    cleaning_logs = logs
             if set(candidate_bytes) != {name.rsplit("/", 1)[-1] for name in names}:
                 raise ImportPlanError("candidate capture mismatch")
             if hashes != [_archive_hash(h) for h in handles]:
                 raise ImportPlanError("ZIP changed during verification")
+            coverage = _cleaning_coverage(cleaning_logs, inventories[1], inventories[2])
     except (zipfile.BadZipFile, NotImplementedError, RuntimeError, EOFError,
             UnicodeError, zlib.error, struct.error) as exc:
         raise ImportPlanError(f"ZIP payload verification failed: {exc}") from exc
@@ -384,6 +425,7 @@ def verify_three_stage(stage1, stage2, stage3):
         "Mode": "READ_ONLY_ZIP_PAYLOAD_VERIFICATION",
         "PayloadIntegrityVerified": True,
         "ArchiveVerification": stats,
+        "CleaningCoverage": coverage,
         "CandidateSha256": {name: hashlib.sha256(data).hexdigest()
                             for name, data in sorted(candidate_bytes.items())},
     })

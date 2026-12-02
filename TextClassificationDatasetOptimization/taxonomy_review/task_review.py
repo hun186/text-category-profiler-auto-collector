@@ -24,8 +24,9 @@ def preview_task(stage1, stage2, stage3, base_tree=DEFAULT_TREE, base_class=DEFA
     if actual != expected:
         raise ImportPlanError("candidate verification / parser hash mismatch")
     pairing = assess_pairing(archive, stage1, stage2, stage3)
+    coverage = archive["CleaningCoverage"]
     identity = hashlib.sha256(json.dumps(
-        ["ATEI_TASK_PREVIEW_V2", delta["PlanId"], pairing,
+        ["ATEI_TASK_PREVIEW_V3", delta["PlanId"], pairing, coverage,
          {stage: stats["ArchiveSha256"] for stage, stats in
           archive["ArchiveVerification"].items()}],
         sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()
@@ -34,8 +35,10 @@ def preview_task(stage1, stage2, stage3, base_tree=DEFAULT_TREE, base_class=DEFA
         "Mode": "READ_ONLY_THREE_STAGE_TAXONOMY_PREVIEW",
         "Status": ("REVIEW_CONFLICTS" if delta["Conflicts"]
                    else "REVIEW_TASK_PAIRING_MISMATCH" if pairing["Issues"]
+                   else "REVIEW_CLEANING_COVERAGE_REQUIRED" if coverage["Issues"]
                    else "REVIEW_REQUIRED_TASK_PAIRING_UNVERIFIED"),
         "Archive": archive, "TaxonomyDelta": delta, "TaskPairing": pairing,
+        "CleaningCoverage": coverage,
         "SameTaskVerified": False,
         "TaxonomyCompatibilityVerified": False,
         "RequiresBatchConfirmation": True,
