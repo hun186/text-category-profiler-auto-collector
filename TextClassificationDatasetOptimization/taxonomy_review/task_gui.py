@@ -9,6 +9,7 @@ import threading
 
 from taxonomy_review.class_table_metadata import DEFAULT_CSV, DEFAULT_TREE
 from taxonomy_review.task_review import preview_task
+from taxonomy_review.archive_path_preview import DEFAULT_ARCHIVE_ROOT, plan_archive_paths
 
 STAGES = ("1. 分類擴增成果 ZIP", "2. 本機爬文成果 ZIP", "3. ChatGPT 清整成果 ZIP")
 
@@ -22,10 +23,45 @@ def selected_paths(values):
     return paths
 
 
-def run_preview(paths, results):
-    # No Tk calls in the worker thread; only immutable selected paths.
+def archive_settings(root, domain, topic, day):
+    # All blank means taxonomy-only preview. Never guess the operation date.
+    if not any((domain, topic, day)):
+        return None
+    if not all((root, domain, topic, day)):
+        raise ValueError("歸檔預覽需要根目錄、領域、主題及 YYYYMMDD 日期；或將三個欄位全部留空。")
+    return (root, domain, topic, day)
+
+
+def archive_destination_text(report):
+    plan = report.get("ArchiveDestination")
+    if plan is None:
+        return "未設定歸檔位置；本次僅進行分類審核。"
+    if plan.get("Status") == "DESTINATION_REVIEW_REQUIRED":
+        return "歸檔位置需檢查（尚未建立目錄）：\n" + plan["Error"]
+    lines = ["歸檔位置唯讀預覽（尚未建立目錄）", plan["TaskDirectory"], ""]
+    actions = ("解壓並排除連結子目錄", "保留原始 ZIP", "解壓清整成果")
+    for stage, action in zip(plan["Stages"], actions):
+        lines.extend([f"{stage['Stage']}. {action}", stage["Destination"], ""])
+    lines.extend(plan["Warnings"])
+    lines.append("此結果尚未驗證每個解壓目的路徑，也不是正式入庫核准。")
+    return "\n".join(lines)
+
+
+def run_preview(paths, results, settings=None):
+    # No Tk calls in the worker thread; snapshot selected paths and settings.
     try:
-        results.put(("result", preview_task(*paths)))
+        report = preview_task(*paths)
+        if settings is not None:
+            root, domain, topic, day = settings
+            try:
+                destination = plan_archive_paths(*paths, domain, topic, day, archive_root=root)
+                report["ArchiveDestination"] = {"Status": "DESTINATION_PREVIEW", **destination}
+            except (OSError, ValueError) as exc:
+                report["ArchiveDestination"] = {
+                    "Status": "DESTINATION_REVIEW_REQUIRED", "Error": str(exc),
+                    "FilesModified": False, "Approved": False,
+                }
+        results.put(("result", report))
     except Exception as exc:
         results.put(("error", f"{type(exc).__name__}: {exc}"))
 
@@ -93,7 +129,7 @@ class ReviewWindow:
         frame = ttk.Frame(root, padding=12)
         frame.grid(sticky="nsew")
         frame.columnconfigure(1, weight=1)
-        frame.rowconfigure(7, weight=1)
+        frame.rowconfigure(8, weight=1)
         ttk.Label(frame, text="三階段成果匯入", font=("Microsoft JhengHei UI", 14, "bold")).grid(
             row=0, column=0, columnspan=3, sticky="w", pady=(0, 10))
         self.select_buttons = []
@@ -107,8 +143,30 @@ class ReviewWindow:
         baseline = ttk.Label(frame, text=f"目前基準：{DEFAULT_TREE.name} / {DEFAULT_CSV.name}\n"
                             f"{DEFAULT_TREE.parent}", wraplength=700)
         baseline.grid(row=4, column=0, columnspan=3, sticky="w", pady=8)
+        destination = ttk.LabelFrame(frame, text="歸檔位置（選填；僅預覽）", padding=6)
+        destination.grid(row=5, column=0, columnspan=3, sticky="ew", pady=(0, 8))
+        destination.columnconfigure(1, weight=1)
+        self.archive_root = tk.StringVar(master=root, value=str(DEFAULT_ARCHIVE_ROOT))
+        self.domain = tk.StringVar(master=root)
+        self.topic = tk.StringVar(master=root)
+        self.task_date = tk.StringVar(master=root)
+        self.archive_inputs = []
+        ttk.Label(destination, text="根目錄").grid(row=0, column=0, sticky="w")
+        ttk.Entry(destination, textvariable=self.archive_root, state="readonly").grid(
+            row=0, column=1, sticky="ew", padx=4)
+        self.root_button = ttk.Button(destination, text="選擇…", command=self.choose_archive_root)
+        self.root_button.grid(row=0, column=2, sticky="e")
+        fields = ttk.Frame(destination)
+        fields.grid(row=1, column=0, columnspan=3, sticky="ew", pady=(5, 0))
+        for i, (label, value) in enumerate((("領域", self.domain), ("主題", self.topic),
+                                            ("任務日期 YYYYMMDD", self.task_date))):
+            fields.columnconfigure(2*i+1, weight=1)
+            ttk.Label(fields, text=label).grid(row=0, column=2*i, sticky="w", padx=(0, 4))
+            entry = ttk.Entry(fields, textvariable=value, width=12)
+            entry.grid(row=0, column=2*i+1, sticky="ew", padx=(0, 8))
+            self.archive_inputs.append(entry)
         actions = ttk.Frame(frame)
-        actions.grid(row=5, column=0, columnspan=3, sticky="ew")
+        actions.grid(row=6, column=0, columnspan=3, sticky="ew")
         self.start = ttk.Button(actions, text="執行唯讀審核預覽", command=self.begin)
         self.start.pack(side="left")
         self.clear = ttk.Button(actions, text="清除選取", command=self.reset)
@@ -116,13 +174,16 @@ class ReviewWindow:
         self.progress = ttk.Progressbar(actions, mode="indeterminate", length=160)
         self.progress.pack(side="left", padx=8)
         ttk.Label(frame, textvariable=self.status, wraplength=740).grid(
-            row=6, column=0, columnspan=3, sticky="w", pady=8)
+            row=7, column=0, columnspan=3, sticky="w", pady=8)
         notebook = ttk.Notebook(frame)
-        notebook.grid(row=7, column=0, columnspan=3, sticky="nsew")
+        notebook.grid(row=8, column=0, columnspan=3, sticky="nsew")
         self.summary = self.make_text(notebook, "審核摘要", wrap="word")
         self.details = self.make_text(notebook, "完整差異與驗證紀錄", wrap="word")
+        self.destination = self.make_text(notebook, "歸檔位置預覽", wrap="word")
         ttk.Label(frame, text="目前不提供正式寫入、解壓歸檔或 Yes/No 提交。").grid(
-            row=8, column=0, columnspan=3, sticky="w", pady=(8, 0))
+            row=9, column=0, columnspan=3, sticky="w", pady=(8, 0))
+        for var in (self.archive_root, self.domain, self.topic, self.task_date):
+            var.trace_add("write", lambda *_: self.invalidate())
         root.protocol("WM_DELETE_WINDOW", self.close)
 
     def make_text(self, notebook, title, wrap):
@@ -148,6 +209,7 @@ class ReviewWindow:
     def invalidate(self):
         self.set_text(self.summary, "")
         self.set_text(self.details, "")
+        self.set_text(self.destination, "")
         self.status.set("請執行唯讀預覽；先前結果已清除。")
 
     def choose(self, index):
@@ -160,16 +222,28 @@ class ReviewWindow:
             self.paths[index].set(selected)
             self.invalidate()
 
+    def choose_archive_root(self):
+        from tkinter import filedialog
+        if self.busy:
+            return
+        chosen = filedialog.askdirectory(parent=self.root, title="選擇既有歸檔根目錄",
+                                         mustexist=True)
+        if chosen:
+            self.archive_root.set(chosen)
+
     def reset(self):
         if self.busy:
             return
         for path in self.paths:
             path.set("")
+        for var in (self.domain, self.topic, self.task_date):
+            var.set("")
         self.invalidate()
 
     def set_busy(self, busy):
         self.busy = busy
-        for button in [*self.select_buttons, self.start, self.clear]:
+        for button in [*self.select_buttons, self.start, self.clear, self.root_button,
+                       *self.archive_inputs]:
             button.configure(state="disabled" if busy else "normal")
         if busy:
             self.progress.start(15)
@@ -182,12 +256,14 @@ class ReviewWindow:
         self.invalidate()
         try:
             paths = selected_paths([value.get() for value in self.paths])
+            settings = archive_settings(self.archive_root.get(), self.domain.get(),
+                                        self.topic.get(), self.task_date.get())
         except (OSError, ValueError) as exc:
             self.status.set(f"輸入有誤：{exc}")
             return
         self.status.set("正在驗證 ZIP 及分類差異，尚未修改任何資料。")
         self.set_busy(True)
-        threading.Thread(target=run_preview, args=(paths, self.results), daemon=True).start()
+        threading.Thread(target=run_preview, args=(paths, self.results, settings), daemon=True).start()
         self.root.after(80, self.poll)
 
     def poll(self):
@@ -200,7 +276,11 @@ class ReviewWindow:
             if kind == "result":
                 self.set_text(self.summary, summary_text(value))
                 self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
-                self.status.set("唯讀預覽完成；任務配對尚未驗證，沒有正式入庫。")
+                self.set_text(self.destination, archive_destination_text(value))
+                if value.get("ArchiveDestination", {}).get("Status") == "DESTINATION_REVIEW_REQUIRED":
+                    self.status.set("唯讀審核完成；歸檔位置需檢查，沒有正式入庫。")
+                else:
+                    self.status.set("唯讀預覽完成；任務配對尚未驗證，沒有正式入庫。")
             else:
                 self.status.set("預覽失敗，沒有修改資料。")
                 self.set_text(self.summary, value)
