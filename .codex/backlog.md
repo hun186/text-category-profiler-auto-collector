@@ -2,8 +2,8 @@
 | ID | Priority | Status | Acceptance |
 |---|---|---|---|
 | ATEI-001 | P0 | In Progress | Destination port #2 merged 931fcf9 (61/61 tests each Ubuntu/Windows, formal zero findings); source cleanup pending caller/parity audit. |
-| ATEI-002 | P0 | In Progress | #3/#4/#5 merged (ZIP inventory, paired delta, verified ZIP payload; #5 full 93/93 each OS, formal zero findings). Unified in-memory ZIP + paired delta preview pending CI/review. Next actual task pairing and safe staged archive plan. |
+| ATEI-002 | P0 | In Progress | #3/#4/#5 merged (ZIP inventory, paired delta, verified ZIP payload; #5 full 93/93 each OS, formal zero findings). #6 unified preview merged fefe3a0 (100/100 each OS, zero findings). Next actual task pairing and safe staged archive plan. |
 | ATEI-003 | P0 | Accepted | Immutable pair versions, backups, lock/journal, staged validation, crash injection and restore tests before explicit human-confirmed commits. |
 | ATEI-004 | P1 | Accepted | Main system opt-in version exchange and effective paired snapshot; common base, conflict handling and fallback; freeze per-run. Coordinate in main repo. |
-| ATEI-005 | P1 | Accepted | GUI batch Yes/No, select three ZIPs, target topic/date, stage outside corpus, exclude stage 1 link subtrees, keep stage 2 ZIP, extract stage 3; no mandatory text allowlist or per-document approval. |
+| ATEI-005 | P1 | In Progress | User requested early read-only GUI and double-click BAT; implemented pending CI/review, no apply. Later GUI batch Yes/No, select three ZIPs, target topic/date, stage outside corpus, exclude stage 1 link subtrees, keep stage 2 ZIP, extract stage 3; no mandatory text allowlist or per-document approval. |
 | ATEI-006 | P2 | Accepted | Multi-task immutable base and delta review, three-way merge, serialize commits; no silent union/deletion. Start after single-task safety. |
