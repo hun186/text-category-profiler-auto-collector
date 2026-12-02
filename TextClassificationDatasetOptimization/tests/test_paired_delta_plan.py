@@ -115,3 +115,33 @@ class PairedDeltaTests(unittest.TestCase):
         self.put("edges", [("a", "b")])
         with self.assertRaises(plan.MetadataError):
             self.preview()
+
+    def test_exact_legacy_blank_edge_replay(self):
+        self.put("edges", [self.original[0]])
+        r = self.preview()
+        self.assertEqual(r["Status"], "READY_FOR_HUMAN_REVIEW")
+        self.assertEqual(r["IdenticalExistingEdges"], [self.original[0]])
+        self.assertEqual(r["ProposedEdgeAdditions"], [])
+
+    def test_new_blank_relation_still_rejected(self):
+        self.put("edges", [("Old", "New", "20261130", "", "")])
+        with self.assertRaisesRegex(plan.MetadataError, "explicit relation"):
+            self.preview()
+
+    def test_exact_historical_metadata_replay_without_provenance(self):
+        self.put("old_node_metadata", [self.original_meta[0]])
+        r = self.preview()
+        self.assertEqual(r["Status"], "READY_FOR_HUMAN_REVIEW")
+        self.assertIn("Root", r["IdenticalExistingMetadata"])
+        self.assertEqual(r["ProposedMetadataAdditions"], {})
+
+    def test_new_metadata_still_requires_provenance(self):
+        self.put("new_metadata", [("New", "新", "", "historical")])
+        with self.assertRaises(plan.MetadataError):
+            self.preview()
+
+    def test_changed_historical_notes_conflict_without_overwrite(self):
+        self.put("old_node_metadata", [("Root", "根", "", "changed historical")])
+        r = self.preview()
+        self.assertIn("EXISTING_METADATA_DIFFERS_OR_ORPHAN", self.kinds(r))
+        self.assertEqual(r["ProposedMetadataAdditions"], {})

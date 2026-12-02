@@ -126,7 +126,7 @@ def build_delta_plan(candidate_dir, base_tree=DEFAULT_TREE, base_class=DEFAULT_C
         hashes[name] = digest
         loaded[name] = (columns, rows)
     proposed = loaded["edges"][1]
-    _validate_edges(proposed, candidate=True)
+    _validate_edges(proposed)
     old_nodes = _nodes(original)
     conflicts, additions, existing_edges = [], [], []
     by_key = defaultdict(list)
@@ -142,14 +142,17 @@ def build_delta_plan(candidate_dir, base_tree=DEFAULT_TREE, base_class=DEFAULT_C
             conflicts.append({"Kind": "DUPLICATE_CANDIDATE_EDGE", "Edge": row})
             continue
         seen.add(key)
-        if row[0] == row[1]:
-            conflicts.append({"Kind": "SELF_EDGE", "Edge": row})
-        elif key in by_key:
+        # Exact historical replay is a no-op, even for legacy blank relations.
+        if key in by_key:
             if row in by_key[key]:
                 existing_edges.append(row)
             else:
                 conflicts.append({"Kind": "EXISTING_EDGE_METADATA_DIFFERS",
                                   "Proposed": row, "Existing": by_key[key]})
+            continue
+        _validate_edges([row], candidate=True)
+        if row[0] == row[1]:
+            conflicts.append({"Kind": "SELF_EDGE", "Edge": row})
         elif _hierarchy(row) and row[:2] in hierarchy_keys:
             conflicts.append({"Kind": "LEGACY_HIERARCHY_EDGE_EXISTS", "Edge": row})
         else:
@@ -182,18 +185,20 @@ def build_delta_plan(candidate_dir, base_tree=DEFAULT_TREE, base_class=DEFAULT_C
     for role in ("new_metadata", "old_node_metadata"):
         table = _metadata(loaded.get(role, ((), []))[1])
         for label, value in sorted(table.items()):
-            _candidate_note(value["Notes"], label)
             if label in seen_labels:
                 conflicts.append({"Kind": "DUPLICATE_METADATA_PROPOSAL", "Label": label})
                 continue
             seen_labels.add(label)
             if label in base:
-                if value == base[label] and label in final_nodes:
+                # Historical Notes are not subject to new-row provenance rules.
+                if value == base[label]:
                     existing_meta[label] = value
                 else:
                     conflicts.append({"Kind": "EXISTING_METADATA_DIFFERS_OR_ORPHAN",
                                       "Label": label, "Existing": base[label], "Proposed": value})
-            elif label not in (new_nodes if role == "new_metadata" else old_nodes):
+                continue
+            _candidate_note(value["Notes"], label)
+            if label not in (new_nodes if role == "new_metadata" else old_nodes):
                 conflicts.append({"Kind": "METADATA_SCOPE_MISMATCH", "Role": role, "Label": label})
             else:
                 new_meta[label] = value
