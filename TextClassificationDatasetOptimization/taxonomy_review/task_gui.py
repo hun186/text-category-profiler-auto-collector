@@ -33,9 +33,15 @@ def run_preview(paths, results):
 def summary_text(report):
     archive, delta = report["Archive"], report["TaxonomyDelta"]
     conflicts = delta["Conflicts"]
+    pairing = report.get("TaskPairing", {})
+    pairing_label = {
+        "CORROBORATED_NOT_VERIFIED": "既有紀錄互相吻合，仍須人工確認",
+        "MISMATCH_REVIEW_REQUIRED": "發現配對差異，請檢查選取檔案",
+        "INSUFFICIENT_EVIDENCE": "既有紀錄不足，須人工確認",
+    }.get(pairing.get("Status"), "尚未驗證")
     lines = [
         "唯讀預覽完成（尚未入庫）",
-        "三階段是否同一任務：尚未驗證，請勿視為正式核准。",
+        f"三階段是否同一任務：{pairing_label}，請勿視為正式核准。",
         f"ZIP 內容完整性：{'通過' if archive['PayloadIntegrityVerified'] else '未驗證'}",
         f"第一階段排除連結檔：{len(archive['Stage1']['ExcludeFiles'])} 個",
         f"第二階段：保留 ZIP，不解壓縮（{archive['Stage2']['MemberFiles']} 個成員）",
@@ -56,7 +62,11 @@ def summary_text(report):
                  for label, value in delta["ProposedMetadataAdditions"].items())
     lines.append("\n【清整正文分類】")
     lines.extend(archive["Stage3"]["Labels"])
-    lines.append("\n【衝突】")
+    lines.append("\n【任務配對紀錄】")
+    lines.extend(f"一致：{name}" for name in pairing.get("MatchingCrawlerRecords", []))
+    lines.extend(json.dumps(item, ensure_ascii=False) for item in pairing.get("Issues", []))
+    lines.extend(json.dumps(item, ensure_ascii=False) for item in pairing.get("UnavailableEvidence", []))
+    lines.append("\n【分類衝突】")
     lines.extend(json.dumps(item, ensure_ascii=False) for item in conflicts)
     if not conflicts:
         lines.append("未發現本次結構預覽涵蓋的衝突；不代表任務已配對或資料已核准。")
