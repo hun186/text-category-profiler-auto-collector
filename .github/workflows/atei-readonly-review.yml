@@ -16,7 +16,17 @@ jobs:
       run:
         working-directory: TextClassificationDatasetOptimization
     steps:
+      - name: Enable Windows Git long paths
+        if: runner.os == 'Windows'
+        working-directory: .
+        run: git config --global core.longpaths true
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            TextClassificationDatasetOptimization/taxonomy_review
+            TextClassificationDatasetOptimization/tests
+            TextClassificationDatasetOptimization/ChatGPT提問模板
+          sparse-checkout-cone-mode: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
