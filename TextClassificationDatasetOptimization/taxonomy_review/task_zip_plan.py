@@ -26,6 +26,8 @@ RESERVED = re.compile(r"(?i)^(CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])(?:\
 CANDIDATES = {"新增邊.csv", "ClassTable_新增條目.csv",
               "ClassTable_既有節點補充建議.csv", "ClassTable_既有條目修訂建議.csv"}
 CLEANING_RECORD = "文本清校處理紀錄.csv"
+CRAWLER_RECORDS = frozenset(("抓取摘要.txt", "抓取結果.csv", "索引展開結果.csv"))
+MAX_SUMMARY_BYTES = 1_000_000
 
 
 class ImportPlanError(ValueError):
@@ -273,6 +275,7 @@ def _verify_members(archive, handle, stage, candidate_names):
     total = 0
     count = 0
     candidates = {}
+    crawler_records = {}
     # ZipFile's adjusted central directory start is used only as an upper bound.
     # Python 3.11 is the tested runtime; fail closed on invalid offsets.
     ordered = sorted(archive.infolist(), key=lambda info: info.header_offset)
@@ -292,6 +295,12 @@ def _verify_members(archive, handle, stage, candidate_names):
         decoder = codecs.getincrementaldecoder("utf-8-sig")("strict") if check_text else None
         nonblank = False
         collected = bytearray() if capture else None
+        # Evidence comes only from verified non-article report members.
+        record = (stage in ("Stage2", "Stage3") and not info.is_dir()
+                  and parts[-1] in CRAWLER_RECORDS and _label(parts) is None)
+        record_hash = hashlib.sha256() if record else None
+        summary = (bytearray() if record and parts[-1] == "抓取摘要.txt"
+                   and info.file_size <= MAX_SUMMARY_BYTES else None)
         size = 0
         crc = 0
         for chunk in _member_chunks(handle, info, boundary):
@@ -305,6 +314,10 @@ def _verify_members(archive, handle, stage, candidate_names):
                 if size > MAX_CANDIDATE_BYTES:
                     raise ImportPlanError(f"candidate CSV exceeds byte budget: {name}")
                 collected.extend(chunk)
+            if record_hash is not None:
+                record_hash.update(chunk)
+            if summary is not None:
+                summary.extend(chunk)
             if decoder is not None:
                 text = decoder.decode(chunk)
                 if "\x00" in text:
@@ -320,8 +333,21 @@ def _verify_members(archive, handle, stage, candidate_names):
                 raise ImportPlanError(f"empty or invalid cleaned article: {name}")
         if collected is not None:
             candidates[parts[-1]] = bytes(collected)
+        if record_hash is not None:
+            evidence = {"Path": name, "Sha256": record_hash.hexdigest()}
+            if summary is not None:
+                try:
+                    text = summary.decode("utf-8-sig")
+                    evidence["SourceArchiveReferences"] = [
+                        line.partition("：")[2].strip() for line in text.splitlines()
+                        if line.startswith("來源元素據：")
+                    ]
+                except UnicodeError:
+                    evidence["SourceArchiveReferences"] = []
+            crawler_records.setdefault(parts[-1], []).append(evidence)
         count += 1
-    return {"VerifiedMembers": count, "VerifiedUncompressedBytes": total}, candidates
+    return {"VerifiedMembers": count, "VerifiedUncompressedBytes": total,
+            "CrawlerRecords": crawler_records}, candidates
 
 
 def verify_three_stage(stage1, stage2, stage3):
