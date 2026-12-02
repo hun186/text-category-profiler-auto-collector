@@ -6,11 +6,11 @@ import codecs
 from contextlib import ExitStack
 import hashlib
 import json
-import lzma
 import os
 from pathlib import Path
 import re
 import stat
+import struct
 import zipfile
 import zlib
 
@@ -177,8 +177,94 @@ def _archive_hash(handle):
     return digest.hexdigest()
 
 
-def _verify_members(archive, stage, candidate_names):
-    """Stream every member to EOF for zipfile CRC and returned-size checks.
+
+def _read_exact(handle, length):
+    data = handle.read(length)
+    if len(data) != length:
+        raise ImportPlanError("truncated ZIP member data")
+    return data
+
+
+def _member_chunks(handle, info, boundary):
+    """Read raw member bytes, independently checking the DEFLATE end marker.
+
+    Only STORED/DEFLATED and conventional 32-bit local size fields and
+    descriptors are supported. Other formats fail closed.
+    """
+    if info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+        raise ImportPlanError("unsupported ZIP compression method")
+    if info.flag_bits & ~(0x0006 | 0x0008 | 0x0800):
+        raise ImportPlanError("unsupported ZIP flags")
+    offset = info.header_offset
+    if offset < 0 or offset + 30 > boundary:
+        raise ImportPlanError("overlapping ZIP local header")
+    handle.seek(offset)
+    signature, version, flags, method, _, _, crc, compressed, decoded, name_len, extra_len = (
+        struct.unpack("<4s5H3I2H", _read_exact(handle, 30)))
+    if signature != b"PK\x03\x04" or flags != info.flag_bits or method != info.compress_type:
+        raise ImportPlanError("ZIP local header disagrees with central directory")
+    data_start = offset + 30 + name_len + extra_len
+    data_end = data_start + info.compress_size
+    if data_end > boundary:
+        raise ImportPlanError("overlapping ZIP compressed data")
+    filename = _read_exact(handle, name_len).decode("utf-8" if flags & 0x800 else "cp437")
+    if filename != info.orig_filename:
+        raise ImportPlanError("ZIP local filename disagrees with central directory")
+    if compressed == 0xffffffff or decoded == 0xffffffff:
+        raise ImportPlanError("ZIP64 local size fields unsupported")
+    descriptor = bool(flags & 8)
+    if not descriptor and (crc, compressed, decoded) != (info.CRC, info.compress_size, info.file_size):
+        raise ImportPlanError("ZIP local size or CRC disagrees with central directory")
+    if descriptor and any(a not in (0, b) for a, b in
+                          zip((crc, compressed, decoded), (info.CRC, info.compress_size, info.file_size))):
+        raise ImportPlanError("ZIP local descriptor placeholders disagree")
+    handle.seek(data_start)
+    remaining = info.compress_size
+    decoder = zlib.decompressobj(-15) if method == zipfile.ZIP_DEFLATED else None
+    while remaining:
+        data = _read_exact(handle, min(READ_CHUNK, remaining))
+        remaining -= len(data)
+        if decoder is None:
+            yield data
+            continue
+        while data:
+            if decoder.eof:
+                raise ImportPlanError("trailing bytes after DEFLATE stream")
+            output = decoder.decompress(data, READ_CHUNK)
+            tail = decoder.unconsumed_tail
+            if decoder.unused_data:
+                raise ImportPlanError("trailing bytes after DEFLATE stream")
+            if output:
+                yield output
+            if tail == data and not output:
+                raise ImportPlanError("DEFLATE made no progress")
+            data = tail
+    if decoder is not None:
+        # Drain output buffered by the decoder without unbounded flush().
+        while not decoder.eof:
+            output = decoder.decompress(b"", READ_CHUNK)
+            if not output:
+                break
+            yield output
+        if not decoder.eof:
+            raise ImportPlanError("incomplete DEFLATE stream")
+        if decoder.unused_data or decoder.unconsumed_tail:
+            raise ImportPlanError("trailing bytes after DEFLATE stream")
+    if descriptor:
+        # Optional signature; CRC itself may equal the signature. Match both
+        # possible layouts rather than treating a CRC collision as a marker.
+        available = min(16, boundary - data_end)
+        if available < 12:
+            raise ImportPlanError("truncated ZIP data descriptor")
+        handle.seek(data_end)
+        data = _read_exact(handle, available)
+        expected = struct.pack("<III", info.CRC, info.compress_size, info.file_size)
+        if not (data[:12] == expected or data[:16] == b"PK\x07\x08" + expected):
+            raise ImportPlanError("ZIP data descriptor disagrees with central directory")
+
+
+def _verify_members(archive, handle, stage, candidate_names):
+    """Stream raw members and verify actual decoded length, CRC and DEFLATE EOF.
 
     Only explicitly identified candidate CSV bytes are retained in memory.
     Cleaned labelled TXT must decode as UTF-8 and contain nonblank text.
@@ -187,7 +273,13 @@ def _verify_members(archive, stage, candidate_names):
     total = 0
     count = 0
     candidates = {}
-    for info in archive.infolist():
+    # ZipFile's adjusted central directory start is used only as an upper bound.
+    # Python 3.11 is the tested runtime; fail closed on invalid offsets.
+    ordered = sorted(archive.infolist(), key=lambda info: info.header_offset)
+    offsets = [info.header_offset for info in ordered] + [archive.start_dir]
+    if any(a >= b for a, b in zip(offsets, offsets[1:])):
+        raise ImportPlanError("overlapping ZIP member offsets")
+    for info, boundary in zip(ordered, offsets[1:]):
         parts = _parts(info)
         name = "/".join(parts)
         if info.is_dir() and info.file_size != 0:
@@ -201,24 +293,27 @@ def _verify_members(archive, stage, candidate_names):
         nonblank = False
         collected = bytearray() if capture else None
         size = 0
-        with archive.open(info) as member:
-            while chunk := member.read(READ_CHUNK):
-                size += len(chunk)
-                total += len(chunk)
-                if (size > info.file_size or size > MAX_MEMBER_BYTES
-                        or total > MAX_TOTAL_BYTES):
-                    raise ImportPlanError(f"actual uncompressed size exceeds budget: {name}")
-                if collected is not None:
-                    if size > MAX_CANDIDATE_BYTES:
-                        raise ImportPlanError(f"candidate CSV exceeds byte budget: {name}")
-                    collected.extend(chunk)
-                if decoder is not None:
-                    text = decoder.decode(chunk)
-                    if "\x00" in text:
-                        raise ImportPlanError(f"NUL in cleaned article: {name}")
-                    nonblank = nonblank or bool(text.strip())
+        crc = 0
+        for chunk in _member_chunks(handle, info, boundary):
+            crc = zlib.crc32(chunk, crc)
+            size += len(chunk)
+            total += len(chunk)
+            if (size > info.file_size or size > MAX_MEMBER_BYTES
+                    or total > MAX_TOTAL_BYTES):
+                raise ImportPlanError(f"actual uncompressed size exceeds budget: {name}")
+            if collected is not None:
+                if size > MAX_CANDIDATE_BYTES:
+                    raise ImportPlanError(f"candidate CSV exceeds byte budget: {name}")
+                collected.extend(chunk)
+            if decoder is not None:
+                text = decoder.decode(chunk)
+                if "\x00" in text:
+                    raise ImportPlanError(f"NUL in cleaned article: {name}")
+                nonblank = nonblank or bool(text.strip())
         if size != info.file_size:
             raise ImportPlanError(f"uncompressed size mismatch: {name}")
+        if crc != info.CRC:
+            raise ImportPlanError(f"CRC mismatch: {name}")
         if decoder is not None:
             tail = decoder.decode(b"", final=True)
             if "\x00" in tail or not (nonblank or tail.strip()):
@@ -248,8 +343,8 @@ def verify_three_stage(stage1, stage2, stage3):
             stats = {}
             candidate_bytes = {}
             names = set(report["Stage1"]["CandidateFiles"])
-            for stage, archive, digest in zip(("Stage1", "Stage2", "Stage3"), archives, hashes):
-                verified, captured = _verify_members(archive, stage, names)
+            for stage, archive, handle, digest in zip(("Stage1", "Stage2", "Stage3"), archives, handles, hashes):
+                verified, captured = _verify_members(archive, handle, stage, names)
                 stats[stage] = {"ArchiveSha256": digest, **verified}
                 candidate_bytes.update(captured)
             if set(candidate_bytes) != {name.rsplit("/", 1)[-1] for name in names}:
@@ -257,7 +352,7 @@ def verify_three_stage(stage1, stage2, stage3):
             if hashes != [_archive_hash(h) for h in handles]:
                 raise ImportPlanError("ZIP changed during verification")
     except (zipfile.BadZipFile, NotImplementedError, RuntimeError, EOFError,
-            UnicodeError, zlib.error, lzma.LZMAError) as exc:
+            UnicodeError, zlib.error, struct.error) as exc:
         raise ImportPlanError(f"ZIP payload verification failed: {exc}") from exc
     report.update({
         "Mode": "READ_ONLY_ZIP_PAYLOAD_VERIFICATION",

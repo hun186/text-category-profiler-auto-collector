@@ -1,4 +1,6 @@
 import hashlib
+import struct
+import zlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -97,3 +99,70 @@ class ZipPayloadTests(unittest.TestCase):
         with mock.patch.object(plan, "_archive_hash", side_effect=changed):
             with self.assertRaisesRegex(plan.ImportPlanError, "changed during verification"):
                 plan.verify_three_stage(*self.paths)
+
+    def custom_cleaned_archive(self, compressed, declared, *, descriptor=False):
+        """Build a normal central directory around arbitrary raw DEFLATE bytes."""
+        target = self.paths[2]
+        self.write()
+        with zipfile.ZipFile(target) as z:
+            records = [(i.filename, z.read(i)) for i in z.infolist()]
+        local, central = bytearray(), bytearray()
+        for name, body in records:
+            encoded = name.encode("utf-8")
+            offset = len(local)
+            flags = 0x800 | (8 if descriptor else 0)
+            method = 8
+            if name.endswith("clean.txt"):
+                stream, expected = compressed, declared
+            else:
+                comp = zlib.compressobj(wbits=-15)
+                stream, expected = comp.compress(body) + comp.flush(), body
+            crc = zlib.crc32(expected)
+            sizes = (crc, len(stream), len(expected))
+            local.extend(struct.pack("<4s5H3I2H", b"PK\x03\x04", 20, flags, method, 0, 0,
+                                     *( (0, 0, 0) if descriptor else sizes), len(encoded), 0))
+            local.extend(encoded + stream)
+            if descriptor:
+                local.extend(b"PK\x07\x08" + struct.pack("<III", *sizes))
+            central.extend(struct.pack("<4s6H3I5H2I", b"PK\x01\x02", 20, 20, flags,
+                                       method, 0, 0, *sizes, len(encoded), 0, 0, 0, 0, 0, offset))
+            central.extend(encoded)
+        end = struct.pack("<4s4H2IH", b"PK\x05\x06", 0, 0, len(records), len(records),
+                          len(central), len(local), 0)
+        target.write_bytes(local + central + end)
+
+    def deflate(self, content):
+        comp = zlib.compressobj(wbits=-15)
+        return comp.compress(content) + comp.flush()
+
+    def test_deflate_hidden_suffix_past_declared_size(self):
+        self.custom_cleaned_archive(self.deflate(b"hello\x00hidden"), b"hello")
+        with self.assertRaisesRegex(plan.ImportPlanError, "actual uncompressed size"):
+            plan.verify_three_stage(*self.paths)
+
+    def test_deflate_missing_end_marker(self):
+        self.custom_cleaned_archive(self.deflate(b"hello")[:-1], b"hello")
+        with self.assertRaisesRegex(plan.ImportPlanError, "incomplete DEFLATE"):
+            plan.verify_three_stage(*self.paths)
+
+    def test_deflate_trailing_bytes(self):
+        self.custom_cleaned_archive(self.deflate(b"hello") + b"hidden", b"hello")
+        with self.assertRaisesRegex(plan.ImportPlanError, "trailing bytes"):
+            plan.verify_three_stage(*self.paths)
+
+    def test_valid_deflate_and_descriptor_small_chunks(self):
+        body = ("中文正文" * 300).encode("utf-8")
+        for descriptor in (False, True):
+            with self.subTest(descriptor=descriptor):
+                self.custom_cleaned_archive(self.deflate(body), body, descriptor=descriptor)
+                with mock.patch.object(plan, "READ_CHUNK", 7):
+                    report, _ = plan.verify_three_stage(*self.paths)
+                self.assertTrue(report["PayloadIntegrityVerified"])
+
+    def test_unsupported_compression_fails_closed(self):
+        self.write()
+        with zipfile.ZipFile(self.paths[2], "w", compression=zipfile.ZIP_BZIP2) as z:
+            for name, body in self.stage3.items():
+                z.writestr(name, body)
+        with self.assertRaisesRegex(plan.ImportPlanError, "unsupported ZIP compression"):
+            plan.verify_three_stage(*self.paths)
