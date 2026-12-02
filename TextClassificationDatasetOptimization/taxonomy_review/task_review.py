@@ -9,6 +9,7 @@ from pathlib import Path
 from taxonomy_review.class_table_metadata import DEFAULT_CSV, DEFAULT_TREE, MetadataError
 from taxonomy_review.paired_delta_plan import build_delta_plan_from_bytes, INPUT_NAMES
 from taxonomy_review.task_zip_plan import verify_three_stage, ImportPlanError
+from taxonomy_review.task_pairing import assess_pairing
 
 
 def preview_task(stage1, stage2, stage3, base_tree=DEFAULT_TREE, base_class=DEFAULT_CSV):
@@ -22,8 +23,9 @@ def preview_task(stage1, stage2, stage3, base_tree=DEFAULT_TREE, base_class=DEFA
               if role not in ("base_tree", "base_class")}
     if actual != expected:
         raise ImportPlanError("candidate verification / parser hash mismatch")
+    pairing = assess_pairing(archive, stage1, stage2, stage3)
     identity = hashlib.sha256(json.dumps(
-        ["ATEI_TASK_PREVIEW_V1", delta["PlanId"],
+        ["ATEI_TASK_PREVIEW_V2", delta["PlanId"], pairing,
          {stage: stats["ArchiveSha256"] for stage, stats in
           archive["ArchiveVerification"].items()}],
         sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()
@@ -31,8 +33,9 @@ def preview_task(stage1, stage2, stage3, base_tree=DEFAULT_TREE, base_class=DEFA
         "SchemaVersion": 1, "TaskPreviewId": identity,
         "Mode": "READ_ONLY_THREE_STAGE_TAXONOMY_PREVIEW",
         "Status": ("REVIEW_CONFLICTS" if delta["Conflicts"]
+                   else "REVIEW_TASK_PAIRING_MISMATCH" if pairing["Issues"]
                    else "REVIEW_REQUIRED_TASK_PAIRING_UNVERIFIED"),
-        "Archive": archive, "TaxonomyDelta": delta,
+        "Archive": archive, "TaxonomyDelta": delta, "TaskPairing": pairing,
         "SameTaskVerified": False,
         "TaxonomyCompatibilityVerified": False,
         "RequiresBatchConfirmation": True,
