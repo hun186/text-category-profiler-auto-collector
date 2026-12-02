@@ -6,3 +6,5 @@ Read-only ZIP preview from TextClassificationDatasetOptimization: `python -m tax
 Read-only paired additive preview: `python -m taxonomy_review.paired_delta_plan --candidate-dir PATH` from TextClassificationDatasetOptimization; optional custom pair via both --base-tree and --base-class. JSON status advisory; no writes.
 
 Unified read-only entry: `python -m taxonomy_review.task_review --stage1 PATH --stage2 PATH --stage3 PATH` from TextClassificationDatasetOptimization. Optional custom baseline pair. JSON reports task pairing unverified and exact graph-label conflicts; no extraction or writes.
+
+Windows GUI: double-click `TextClassificationDatasetOptimization/Start_ATEI_GUI.bat`. Python 3.11+ with Tkinter required; no pip installation. Select each of three ZIPs and run read-only preview. CI smoke flag creates/destroys actual Tk root without opening files: `Start_ATEI_GUI.bat --smoke-test`.

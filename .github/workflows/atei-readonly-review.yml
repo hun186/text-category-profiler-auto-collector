@@ -31,4 +31,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -v
+      - name: Windows BAT and Tk GUI smoke test
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: Start_ATEI_GUI.bat --smoke-test
       - run: git diff --exit-code
