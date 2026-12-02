@@ -30,6 +30,12 @@ def _read_csv(path, header):
     # Parse and fingerprint the same bytes, not an atomic pair read.
     with path.open("rb") as handle:
         raw = handle.read(MAX_CSV_BYTES + 1)
+    return _parse_csv_bytes(raw, header, str(path))
+
+
+def _parse_csv_bytes(raw, header, source):
+    if not isinstance(raw, bytes):
+        raise MetadataError("CSV payload must be immutable bytes")
     if len(raw) > MAX_CSV_BYTES:
         raise MetadataError("CSV exceeds byte budget")
     try:
@@ -47,7 +53,7 @@ def _read_csv(path, header):
             if len(rows) > MAX_ROWS:
                 raise MetadataError("too many CSV rows")
     except (UnicodeError, csv.Error) as exc:
-        raise MetadataError(f"{path}: invalid CSV") from exc
+        raise MetadataError(f"{source}: invalid CSV") from exc
     return hashlib.sha256(raw).hexdigest(), names, rows
 
 
@@ -110,6 +116,29 @@ def build_delta_plan(candidate_dir, base_tree=DEFAULT_TREE, base_class=DEFAULT_C
     paths = [base_tree, base_class, *present.values()]
     if len({p.resolve() for p in paths}) != len(paths):
         raise MetadataError("baseline and candidate paths must be distinct")
+    candidate_bytes = {}
+    for role, path in present.items():
+        with path.open("rb") as handle:
+            candidate_bytes[INPUT_NAMES[role]] = handle.read(MAX_CSV_BYTES + 1)
+    return build_delta_plan_from_bytes(candidate_bytes, base_tree, base_class)
+
+
+def build_delta_plan_from_bytes(candidate_bytes, base_tree=DEFAULT_TREE,
+                                base_class=DEFAULT_CSV, *, cleaned_labels=None):
+    """Use exact candidate bytes (e.g. verified ZIP members), no temp files.
+
+    Optional cleaned labels are checked against the preview graph, not
+    ClassTable metadata; this is not semantic or final committed validation.
+    """
+    base_tree, base_class = Path(base_tree), Path(base_class)
+    if base_tree.resolve() == base_class.resolve():
+        raise MetadataError("baseline paths must be distinct")
+    if not isinstance(candidate_bytes, dict):
+        raise MetadataError("candidate payloads must be a dictionary")
+    if set(candidate_bytes) - set(INPUT_NAMES.values()):
+        raise MetadataError("unknown candidate CSV name")
+    if INPUT_NAMES["edges"] not in candidate_bytes:
+        raise MetadataError("missing 新增邊.csv")
     bt, _, original = _read_csv(base_tree, TREE_HEADERS)
     bc, _, original_meta = _read_csv(base_class, HEADERS)
     if not original or not original_meta:
@@ -118,13 +147,15 @@ def build_delta_plan(candidate_dir, base_tree=DEFAULT_TREE, base_class=DEFAULT_C
     _validate_edges(original)
     hashes = {"base_tree": bt, "base_class": bc}
     loaded = {}
-    for name, path in present.items():
-        header = TREE_HEADERS if name == "edges" else None if name == "revisions" else HEADERS
-        digest, columns, rows = _read_csv(path, header)
+    for role, filename in INPUT_NAMES.items():
+        if filename not in candidate_bytes:
+            continue
+        header = TREE_HEADERS if role == "edges" else None if role == "revisions" else HEADERS
+        digest, columns, rows = _parse_csv_bytes(candidate_bytes[filename], header, filename)
         if len(rows) > MAX_PROPOSALS:
             raise MetadataError("too many proposals")
-        hashes[name] = digest
-        loaded[name] = (columns, rows)
+        hashes[role] = digest
+        loaded[role] = (columns, rows)
     proposed = loaded["edges"][1]
     _validate_edges(proposed)
     old_nodes = _nodes(original)
@@ -209,6 +240,16 @@ def build_delta_plan(candidate_dir, base_tree=DEFAULT_TREE, base_class=DEFAULT_C
             revisions = {"Columns": columns, "Rows": rows}
             conflicts.append({"Kind": "EXPLICIT_METADATA_REVISION_REVIEW_REQUIRED",
                               "Count": len(rows)})
+    label_check = None
+    if cleaned_labels is not None:
+        labels = set(cleaned_labels)
+        missing = sorted(labels - final_nodes)
+        label_check = {"Scope": "EXACT_TOPIC_TREE_ENDPOINTS_IN_ADDITIVE_PREVIEW",
+                       "CheckedLabels": sorted(labels),
+                       "MissingLabels": missing,
+                       "AllLabelsPresent": not missing}
+        if missing:
+            conflicts.append({"Kind": "CLEANED_LABEL_NOT_IN_PREVIEW_GRAPH", "Labels": missing})
     identity = hashlib.sha256(json.dumps(
         ["ATEI_PAIRED_ADDITIVE_PREVIEW_V1", hashes], sort_keys=True,
         separators=(",", ":")).encode("ascii")).hexdigest()
@@ -224,6 +265,7 @@ def build_delta_plan(candidate_dir, base_tree=DEFAULT_TREE, base_class=DEFAULT_C
         "IdenticalExistingMetadata": existing_meta,
         "NewGraphNodesWithoutMetadata": sorted(new_nodes - base.keys() - new_meta.keys()),
         "ExplicitRevisionReviewOnly": revisions,
+        "CleanedLabelCheck": label_check,
         "Conflicts": conflicts,
         "BaselinePreservationPolicy": "APPEND_ONLY_NO_EXISTING_ROW_REPLACEMENT",
         "Approved": False, "FilesModified": False, "CommittedBaselineVerified": False,
