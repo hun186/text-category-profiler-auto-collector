@@ -1,0 +1,8 @@
+# ATEI ZIP payload verification (ATEI-002)
+
+From TextClassificationDatasetOptimization, use `python -m taxonomy_review.task_zip_plan --stage1 PATH --stage2 PATH --stage3 PATH --verify-payload`. Without the flag, directory-only inventory is unchanged.
+
+- Verification is read-only and streams every archive member (including excluded stage-1 links and raw stage-2 ZIP contents); CRC checks are provided by Python zipfile reading to EOF, with returned byte counts, actual read budgets, compressed input budget, and UTF-8 nonblank/NUL-free checks for cleaned labelled TXT. This does not prove authenticity or semantic relevance.
+- Same opened files are inventoried and verified; SHA-256 before/after detects ordinary input changes, not a guarantee against adversarial concurrent modification. No writes, extraction, publication, or source ZIP changes. Revalidate hashes at subsequent staging/commit. All selected files are required to remain stable during preview.
+- Internal verify_three_stage returns a report and bounded candidate CSV bytes indexed by basename (unique stage-1 names already checked), so the next adapter can parse the exact captured bytes. CLI prints hashes only, not CSV contents. No same-task proof, CSV schema validation, or taxonomy compatibility yet. No training allowlist, no per-document approval; existing stage layout and scanner unchanged.
+- This change is independent of pending #4; follow-up integration of the candidate parser requires its reviewed contract. No edits to the shared backlog/memory in this independent branch to avoid merge conflicts; reconcile current state after both land.
