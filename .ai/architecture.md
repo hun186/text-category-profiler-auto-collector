@@ -21,6 +21,7 @@
 | 唯讀桌面 GUI | Windows 雙擊啟動之多執行緒唯讀預覽介面 | 檔案選擇器與可選歸檔欄位 | 分頁摘要／JSON 預覽（無寫入） | `TextClassificationDatasetOptimization/taxonomy_review/task_gui.py`, `Start_ATEI_GUI.bat` |
 | 隔離暫存與同檔案系統歸檔發布（開發內部） | context-managed 獨立暫存、快照重驗、三階段萃取與核心原子不覆蓋目錄發布 | 三階段 ZIP、雜湊、宣告之訓練掃描根目錄與確認 | 暫存目錄、`.atei-pub-stage.json` 標記與經驗證之任務歸檔目錄 | `TextClassificationDatasetOptimization/taxonomy_review/archive_staging.py`, `archive_publication.py` |
 | 雙表交易、提交、回滾、備份保留、唯讀診斷與完整任務協調（ATEI-003 內部元件） | 內容定址雙表備份 ZIP、純加法候選雙表合成、本機 OS 獨占寫入鎖、雙表／任務交易日誌與獨占備份擁有權、前向提交、保守回滾、跨階段當機復原、唯讀備份盤點、持久保留／確認裁剪與統一唯讀健康診斷 CLI | 經驗證基準雙表、三階段 ZIP 預覽與明確人工確認 | 不可變 `PairVersion`、備份包、鎖租約、`.atei-pair-state.json`／`.atei-task-state.json`／`.atei-backup-retention.json`／`.atei-backup-owner.json` 診斷與受確認協調提交／復原／裁剪 | `TextClassificationDatasetOptimization/taxonomy_review/paired_version_store.py`, `paired_candidate_materialization.py`, `paired_writer_lock.py`, `paired_transaction_journal.py`, `paired_rollback_recovery.py`, `paired_commit_orchestrator.py`, `task_commit_coordinator.py`, `paired_backup_inventory.py`, `paired_backup_retention.py`, `transaction_diagnostics.py` |
+| 不可變雙表快照交換（ATEI-004 產出端） | 唯讀解析已提交雙表（或顯式 opt-in 未初始化相容回退）、隔離原子不覆蓋匯出與消費端唯讀驗證 CLI | canonical 基準目錄或匯出快照目錄 | `snapshot-manifest.json`（`SnapshotId`、`FrozenPerRun=True`）與經驗證 `PairVersion` | `TextClassificationDatasetOptimization/taxonomy_review/paired_snapshot_exchange.py` |
 
 ## 主要資料流
 

@@ -1,10 +1,10 @@
 # Current status
 - Initialization: UNIVERSAL_ACTIVE (COMPLETE; PR #19 merged `7051fed`; selective multi-tier review policy `ADR-0004` from `hun186/ai-project-md-template@9569bb7` merged in PR #25 `eb520fd`)
-- Verified base SHA: b273d2ddd8533a4bc20c32d3d74c8310b8f8862d (main)
-- Current task IDs: ATEI-002 (member destination verification refinement), ATEI-004 & ATEI-006 (read-only/producer foundations), ATEI-003 (internal engines complete; production execution gate awaits human acceptance)
+- Verified base SHA: 7d76a4d7d40a341a0d781227739df0465194651c (main)
+- Current task IDs: ATEI-004 (producer-side snapshot exchange), ATEI-006 (next read-only three-way merge preview), ATEI-002/003 (internal & read-only engines complete; production writes/real-ZIP replay await human acceptance)
 - Focus:
-  - ATEI-003 internal engines, diagnostics CLI, and post-commit/post-recovery retention sync complete on `main` (#14–#18, #21–#24, #26–#28; #28 `b273d2d`, 294 tests/OS, formal clean).
-  - Current PR adds strictly read-only per-member full destination path verification (`archive_path_preview.verify_member_destinations`) and wires it into read-only `task_gui.py` preview.
+  - ATEI-002 per-member full destination path verification (`verify_member_destinations`, wired into read-only GUI) merged #29 `7d76a4d` (297 tests/OS, formal clean).
+  - Current PR adds ATEI-004 producer-side opt-in immutable paired snapshot exchange, atomic no-replace isolated export, and read-only consumer verification (`paired_snapshot_exchange.py`).
   - GUI remains strictly read-only; no live production CSV writes, formal publication GUI, or cross-repo cleanup until separate human acceptance.
-- Next action: Ship `ATEI-002` member destination verification PR, then producer-side `ATEI-004` immutable snapshot exchange and read-only `ATEI-006` three-way merge preview.
-- Updated UTC: 2026-12-03T16:59:00Z
+- Next action: Ship `ATEI-004` snapshot exchange PR, then strictly read-only `ATEI-006` multi-task three-way merge preview engine.
+- Updated UTC: 2026-12-03T17:08:00Z
