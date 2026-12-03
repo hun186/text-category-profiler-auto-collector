@@ -22,6 +22,7 @@ from taxonomy_review.archive_path_preview import _root
 
 STATE_NAME = ".atei-pair-state.json"
 MAX_STATE_BYTES = 32768
+MAX_STATE_REVISION = 10**12
 
 
 class JournalError(ValueError):
@@ -55,13 +56,13 @@ def _state_bytes(body):
 
 def _transaction_id(state, candidate, task, materialization):
     return _digest(["ATEI_PAIR_TRANSACTION_V1", state["BaselineDirectory"],
-                    state["BackupRoot"], state["Generation"],
+                    state["BackupRoot"], state["Generation"], state["Revision"],
                     state["CommittedVersionId"], candidate, task, materialization])
 
 
 def _validate(body, lease):
     keys = {"SchemaVersion", "BaselineDirectory", "BackupRoot", "Generation",
-            "CommittedVersionId", "Pending", "LastResolved"}
+            "CommittedVersionId", "Revision", "Pending", "LastResolved"}
     if not isinstance(body, dict) or set(body) != keys or type(body["SchemaVersion"]) is not int or body["SchemaVersion"] != 1:
         raise JournalError("unsupported journal state schema")
     if body["BaselineDirectory"] != str(lease.directory):
@@ -70,6 +71,13 @@ def _validate(body, lease):
         raise JournalError("invalid backup root")
     if type(body["Generation"]) is not int or not 0 <= body["Generation"] <= 10**12:
         raise JournalError("invalid committed generation")
+    revision = body["Revision"]
+    if type(revision) is not int or not 0 <= revision <= MAX_STATE_REVISION:
+        raise JournalError("invalid journal revision")
+    # Each attempt consumes one prepare and one resolve transition.
+    # Generation advances only on commit; aborts also advance Revision.
+    if revision % 2 != int(body["Pending"] is not None) or body["Generation"] > revision // 2:
+        raise JournalError("inconsistent journal revision")
     _id(body["CommittedVersionId"])
     pending = body["Pending"]
     if pending is not None:
@@ -129,6 +137,9 @@ def _sync_directory(directory):
 
 
 def _write_state(lease, body, expected):
+    next_revision = 0 if expected is None else expected["State"]["Revision"] + 1
+    if body.get("Revision") != next_revision:
+        raise JournalError("journal revision must advance exactly once")
     _validate(body, lease)
     raw = _state_bytes(body)
     if len(raw) > MAX_STATE_BYTES:
@@ -220,7 +231,7 @@ def initialize_journal(lease, backup_root, expected_hashes):
     if load_pair_version(root, pair.version_id) != pair:
         raise JournalError("initial backup differs from live baseline")
     body = {"SchemaVersion": 1, "BaselineDirectory": str(lease.directory),
-            "BackupRoot": str(root), "Generation": 0,
+            "BackupRoot": str(root), "Generation": 0, "Revision": 0,
             "CommittedVersionId": pair.version_id, "Pending": None, "LastResolved": None}
     return _write_state(lease, body, None)
 
@@ -252,10 +263,14 @@ def prepare_transaction(lease, expected_state_id, *, candidate_version_id,
     if candidate == body["CommittedVersionId"]:
         raise JournalError("no-change pair is not a version transition")
     load_pair_version(body["BackupRoot"], candidate)
-    pending = {"TransactionId": _transaction_id(body, candidate, task, materialization),
+    next_body = {**body, "Revision": body["Revision"] + 1}
+    # Leave room for the corresponding resolution even at the revision limit.
+    if next_body["Revision"] >= MAX_STATE_REVISION:
+        raise JournalError("journal revision budget exhausted")
+    pending = {"TransactionId": _transaction_id(next_body, candidate, task, materialization),
                "BaseVersionId": body["CommittedVersionId"], "CandidateVersionId": candidate,
                "TaskPreviewId": task, "MaterializationId": materialization}
-    return _write_state(lease, {**body, "Pending": pending}, record)
+    return _write_state(lease, {**next_body, "Pending": pending}, record)
 
 
 def resolve_transaction(lease, expected_state_id, *, disposition):
@@ -275,7 +290,7 @@ def resolve_transaction(lease, expected_state_id, *, disposition):
                 else "BASE_INTACT_PENDING")
     if _diagnose(lease, body)["Status"] != required:
         raise JournalError("compatibility pair not ready for requested resolution")
-    resolved = {**body, "Pending": None,
+    resolved = {**body, "Revision": body["Revision"] + 1, "Pending": None,
                 "LastResolved": {"TransactionId": pending["TransactionId"],
                                  "Disposition": disposition}}
     if disposition == "COMMITTED":

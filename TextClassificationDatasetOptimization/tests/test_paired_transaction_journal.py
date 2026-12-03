@@ -137,7 +137,7 @@ class JournalTests(unittest.TestCase):
             self.initialize(lease)
             path = self.live / journal.STATE_NAME
             record = json.loads(path.read_text("ascii"))
-            record["State"]["Generation"] = 3
+            record["State"]["BackupRoot"] += "-tampered"
             path.write_text(json.dumps(record), encoding="ascii")
             with self.assertRaisesRegex(journal.JournalError, "checksum"):
                 journal.inspect_journal(lease)
@@ -193,3 +193,53 @@ with pair_writer_lock(sys.argv[1]) as lease:
             with self.assertRaisesRegex(journal.JournalError, "no-change"):
                 journal.prepare_transaction(lease, record["StateId"], candidate_version_id=self.base.version_id,
                                             task_preview_id="a"*64, materialization_id="b"*64)
+
+    def test_aborted_identical_retries_never_reuse_state_or_transaction_id(self):
+        with pair_writer_lock(self.live) as lease:
+            initial = self.initialize(lease)
+            record = initial
+            seen_states = {initial["StateId"]}
+            seen_transactions = set()
+            previous_pending = []
+            for attempt in range(1, 5):
+                pending = self.prepare(lease, record)
+                self.assertEqual(pending["State"]["Revision"], 2 * attempt - 1)
+                self.assertEqual(pending["State"]["Generation"], 0)
+                tx = pending["State"]["Pending"]["TransactionId"]
+                self.assertNotIn(tx, seen_transactions)
+                seen_transactions.add(tx)
+                self.assertNotIn(pending["StateId"], seen_states)
+                seen_states.add(pending["StateId"])
+                for stale in previous_pending:
+                    with self.assertRaisesRegex(journal.JournalError, "stale"):
+                        journal.resolve_transaction(lease, stale, disposition="ABORTED")
+                previous_pending.append(pending["StateId"])
+                record = journal.resolve_transaction(lease, pending["StateId"], disposition="ABORTED")
+                self.assertEqual(record["State"]["Revision"], 2 * attempt)
+                self.assertEqual(record["State"]["Generation"], 0)
+                self.assertNotIn(record["StateId"], seen_states)
+                seen_states.add(record["StateId"])
+            self.assertEqual(len(seen_states), 9)
+
+    def test_retry_after_abort_then_commit_advances_both_counters(self):
+        with pair_writer_lock(self.live) as lease:
+            pending = self.prepare(lease, self.initialize(lease))
+            aborted = journal.resolve_transaction(lease, pending["StateId"], disposition="ABORTED")
+            retry = self.prepare(lease, aborted)
+            self.tree.write_bytes(self.candidate.tree_bytes)
+            self.meta.write_bytes(self.candidate.class_bytes)
+            with self.assertRaisesRegex(journal.JournalError, "stale"):
+                journal.resolve_transaction(lease, pending["StateId"], disposition="COMMITTED")
+            final = journal.resolve_transaction(lease, retry["StateId"], disposition="COMMITTED")
+            self.assertEqual(final["State"]["Revision"], 4)
+            self.assertEqual(final["State"]["Generation"], 1)
+
+    def test_revision_budget_leaves_room_for_resolution(self):
+        with pair_writer_lock(self.live) as lease:
+            record = self.initialize(lease)
+            with patch.object(journal, "MAX_STATE_REVISION", 2):
+                pending = self.prepare(lease, record)
+                aborted = journal.resolve_transaction(lease, pending["StateId"], disposition="ABORTED")
+                with self.assertRaisesRegex(journal.JournalError, "budget exhausted"):
+                    self.prepare(lease, aborted)
+                self.assertEqual(journal.inspect_journal(lease)["StateId"], aborted["StateId"])
