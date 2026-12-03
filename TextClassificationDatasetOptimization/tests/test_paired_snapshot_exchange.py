@@ -227,3 +227,41 @@ class PairedSnapshotExchangeTests(unittest.TestCase):
                 exchange.resolve_effective_snapshot(self.live, allow_uninitialized_fallback=True)
         self.assertTrue(injected)
 
+    def test_verify_frozen_snapshot_accepts_cross_os_provenance_paths_and_rejects_relative(self):
+        for label, baseline_str, backup_str in (
+            ("windows_drive", r"C:\ATEI\baseline", rf"C:\ATEI\backup\pair-{self.base.version_id}.zip"),
+            ("windows_unc", r"\\fileserver\atei\baseline", rf"\\fileserver\atei\backup\pair-{self.base.version_id}.zip"),
+            ("posix", "/srv/atei/baseline", f"/srv/atei/backup/pair-{self.base.version_id}.zip"),
+        ):
+            with self.subTest(label=label):
+                snap_dir = self.exports / f"cross-os-{label}"
+                snap_dir.mkdir()
+                (snap_dir / TREE_NAME).write_bytes(self.base.tree_bytes)
+                (snap_dir / CLASS_NAME).write_bytes(self.base.class_bytes)
+                body = {
+                    "SchemaVersion": 1,
+                    "Kind": "ATEI_IMMUTABLE_PAIRED_SNAPSHOT",
+                    "Source": "COMMITTED_JOURNAL_PAIR",
+                    "BaselineDirectory": baseline_str,
+                    "Generation": 1,
+                    "CommittedStateId": "1" * 64,
+                    "BackupOwnerMarkerId": "2" * 64,
+                    "BackupPath": backup_str,
+                    "VersionId": self.base.version_id,
+                    "Files": {
+                        TREE_NAME: {"Sha256": self.base.tree_sha256, "Bytes": len(self.base.tree_bytes)},
+                        CLASS_NAME: {"Sha256": self.base.class_sha256, "Bytes": len(self.base.class_bytes)},
+                    },
+                    "FrozenPerRun": True,
+                    "Approved": False,
+                }
+                (snap_dir / exchange.SNAPSHOT_MANIFEST_NAME).write_bytes(exchange._manifest_bytes(body))
+                verified, pair = exchange.verify_frozen_snapshot(snap_dir)
+                self.assertTrue(verified["Verified"])
+                self.assertEqual(pair, self.base)
+
+        for bad_path in ("relative/baseline", r"C:relative\baseline", r"\no-drive\baseline"):
+            with self.subTest(bad_path=bad_path):
+                self.assertFalse(exchange._is_provenance_absolute_path(bad_path))
+
+

@@ -23,7 +23,7 @@ import argparse
 import json
 import math
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import tempfile
 
 from taxonomy_review import archive_publication as pub
@@ -54,6 +54,12 @@ def _manifest_bytes(body):
     return journal._canonical({"SnapshotId": journal._digest(body), "Snapshot": body})
 
 
+def _is_provenance_absolute_path(value):
+    if not isinstance(value, str) or not value or any(ord(ch) < 32 for ch in value):
+        return False
+    return PurePosixPath(value).is_absolute() or PureWindowsPath(value).is_absolute()
+
+
 def _validate_manifest_body(body):
     keys = {
         "SchemaVersion", "Kind", "Source", "BaselineDirectory",
@@ -64,8 +70,7 @@ def _validate_manifest_body(body):
             or type(body["SchemaVersion"]) is not int or body["SchemaVersion"] != 1
             or body["Kind"] != "ATEI_IMMUTABLE_PAIRED_SNAPSHOT"
             or body["Source"] not in SOURCES
-            or not isinstance(body["BaselineDirectory"], str)
-            or not Path(body["BaselineDirectory"]).is_absolute()
+            or not _is_provenance_absolute_path(body["BaselineDirectory"])
             or body["FrozenPerRun"] is not True
             or body["Approved"] is not False):
         raise SnapshotExchangeError("unsupported paired snapshot manifest schema")
@@ -75,7 +80,7 @@ def _validate_manifest_body(body):
             raise SnapshotExchangeError("invalid committed generation in snapshot manifest")
         journal._id(body["CommittedStateId"])
         journal._id(body["BackupOwnerMarkerId"])
-        if not isinstance(body["BackupPath"], str) or not Path(body["BackupPath"]).is_absolute():
+        if not _is_provenance_absolute_path(body["BackupPath"]):
             raise SnapshotExchangeError("invalid backup path in snapshot manifest")
     else:
         if any(body[k] is not None for k in (
