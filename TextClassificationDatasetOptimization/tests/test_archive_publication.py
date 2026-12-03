@@ -300,6 +300,37 @@ class ArchivePublicationTests(unittest.TestCase):
                     archive_root=self.archive,
                 )
             self.assertFalse(Path(self.plan["TaskDirectory"]).exists())
+            # Replacing staged["Manifest"] to match rogue payload must still
+            # fail against the immutable ownership marker's ManifestSha256.
+            rebuilt = pub.build_directory_manifest(payload)
+            tampered_manifest = {**staged, "Manifest": rebuilt}
+            with self.assertRaisesRegex(pub.PublicationError, "ownership marker"):
+                pub.publish_staged_directory(
+                    tampered_manifest,
+                    expected_path_preview_id=self.plan["PathPreviewId"],
+                    staging_root=self.scratch,
+                    training_scan_roots=[self.scan],
+                    archive_root=self.archive,
+                )
+            self.assertEqual(list(self.archive.iterdir()), [])
+        finally:
+            self.cleanup_raw(staged)
+        self.assertEqual(list(self.scratch.iterdir()), [])
+
+    def test_tampered_descriptor_destination_cannot_bypass_marker(self):
+        staged = self.stage_raw()
+        try:
+            other_task = self.archive / "金融" / "未審核主題" / "20261203"
+            tampered = {**staged, "Topic": "未審核主題", "TaskDirectory": str(other_task)}
+            with self.assertRaisesRegex(pub.PublicationError, "ownership marker mismatch"):
+                pub.publish_staged_directory(
+                    tampered,
+                    expected_path_preview_id=self.plan["PathPreviewId"],
+                    staging_root=self.scratch,
+                    training_scan_roots=[self.scan],
+                    archive_root=self.archive,
+                )
+            self.assertEqual(list(self.archive.iterdir()), [])
         finally:
             self.cleanup_raw(staged)
         self.assertEqual(list(self.scratch.iterdir()), [])

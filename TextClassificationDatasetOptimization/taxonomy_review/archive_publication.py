@@ -239,13 +239,19 @@ def verify_published_archive(task_dir, expected_manifest):
     }
 
 
-def _marker_body(token, scratch, work, path_preview_id, manifest_sha256):
+def _marker_body(token, scratch, work, *, archive_root, domain, topic, task_date,
+                 task_directory, path_preview_id, manifest_sha256):
     return {
         "SchemaVersion": 1,
         "Kind": "ATEI_PUBLISHABLE_ARCHIVE_STAGE",
         "StagingToken": token,
         "StagingRoot": str(scratch),
         "StagingWorkDir": str(work),
+        "ArchiveRoot": str(archive_root),
+        "Domain": domain,
+        "Topic": topic,
+        "TaskDate": task_date,
+        "TaskDirectory": str(task_directory),
         "PathPreviewId": path_preview_id,
         "ManifestSha256": manifest_sha256,
     }
@@ -271,11 +277,18 @@ def _verify_owned_staging_work(staged, *, staging_root, training_scan_roots,
     if not isinstance(staged, dict):
         raise PublicationError("staged archive descriptor required")
     scratch = staging._isolated_root(staging_root, training_scan_roots, archive_root)
+    dest_root = _root(archive_root)
     token = staged.get("StagingToken")
     if not isinstance(token, str) or not HEX64.fullmatch(token):
         raise PublicationError("valid staging ownership token required")
     path_preview_id = journal._id(staged.get("PathPreviewId"))
     manifest_sha = journal._id(staged.get("ManifestSha256"))
+    domain = _component(staged.get("Domain"))
+    topic = _component(staged.get("Topic"))
+    task_date = _date(staged.get("TaskDate"))
+    task_directory = staged.get("TaskDirectory")
+    if not isinstance(task_directory, str) or str(dest_root) != staged.get("ArchiveRoot"):
+        raise PublicationError("staged destination root disagrees with archive root")
     work = Path(staged.get("StagingWorkDir", ""))
     payload = Path(staged.get("StagedPayloadDir", ""))
     if (not work.is_absolute() or not payload.is_absolute()
@@ -295,7 +308,12 @@ def _verify_owned_staging_work(staged, *, staging_root, training_scan_roots,
     if not _regular(info):
         raise PublicationError("unsafe staging ownership marker")
     raw = _read_plain(marker, MAX_MARKER_BYTES)
-    expected_body = _marker_body(token, scratch, work, path_preview_id, manifest_sha)
+    expected_body = _marker_body(
+        token, scratch, work,
+        archive_root=dest_root, domain=domain, topic=topic, task_date=task_date,
+        task_directory=task_directory, path_preview_id=path_preview_id,
+        manifest_sha256=manifest_sha,
+    )
     try:
         parsed = json.loads(raw.decode("ascii"))
     except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
@@ -310,7 +328,7 @@ def _verify_owned_staging_work(staged, *, staging_root, training_scan_roots,
     else:
         if not entries.issubset({STAGE_MARKER_NAME, "payload"}):
             raise PublicationError("unexpected entries in staging work directory")
-    return scratch, work, payload, marker
+    return scratch, work, payload, marker, parsed
 
 
 def preview_archive_publication(stage1, stage2, stage3, *, domain, topic, task_date,
@@ -434,7 +452,17 @@ def stage_publishable_archive(stage1, stage2, stage3, *, domain, topic, task_dat
         manifest = build_directory_manifest(payload, fsync_files=True)
         token = secrets.token_hex(32)
         _write_stage_marker(
-            work, _marker_body(token, scratch, work, plan["PathPreviewId"], manifest["ManifestSha256"])
+            work,
+            _marker_body(
+                token, scratch, work,
+                archive_root=plan["ArchiveRoot"],
+                domain=plan["Domain"],
+                topic=plan["Topic"],
+                task_date=plan["TaskDate"],
+                task_directory=plan["TaskDirectory"],
+                path_preview_id=plan["PathPreviewId"],
+                manifest_sha256=manifest["ManifestSha256"],
+            ),
         )
         return {
             "SchemaVersion": 1,
@@ -466,7 +494,7 @@ def stage_publishable_archive(stage1, stage2, stage3, *, domain, topic, task_dat
 def cleanup_staged_archive(staged, *, staging_root, training_scan_roots,
                            archive_root=DEFAULT_ARCHIVE_ROOT):
     """Remove an unpublished isolated staging work directory after ownership check."""
-    _, work, _, _ = _verify_owned_staging_work(
+    _, work, _, _, _ = _verify_owned_staging_work(
         staged,
         staging_root=staging_root,
         training_scan_roots=training_scan_roots,
@@ -495,32 +523,36 @@ def publish_staged_directory(staged, *, expected_path_preview_id, staging_root,
 
     Refuses existing task directories (kernel atomic no-replace), casefold
     collisions, symlinks/reparse points, manifest drift, unowned staging dirs,
-    and cross-device renames.
+    destination tampering, and cross-device renames.
     """
     if not isinstance(staged, dict):
         raise PublicationError("staged archive descriptor required")
     if staged.get("PathPreviewId") != journal._id(expected_path_preview_id):
         raise PublicationError("staged archive path preview mismatch")
-    _, work, payload, marker = _verify_owned_staging_work(
+    _, work, payload, marker, marker_body = _verify_owned_staging_work(
         staged,
         staging_root=staging_root,
         training_scan_roots=training_scan_roots,
         archive_root=archive_root,
         require_payload=True,
     )
+    manifest = staged.get("Manifest")
+    if (not isinstance(manifest, dict)
+            or manifest.get("ManifestSha256") != marker_body["ManifestSha256"]):
+        raise PublicationError("staged manifest digest disagrees with ownership marker")
     dest_root = _root(archive_root)
-    if str(dest_root) != staged.get("ArchiveRoot"):
-        raise PublicationError("staged archive root disagrees with destination root")
-    domain = _component(staged["Domain"])
-    topic = _component(staged["Topic"])
-    task_date = _date(staged["TaskDate"])
+    domain = _component(marker_body["Domain"])
+    topic = _component(marker_body["Topic"])
+    task_date = _date(marker_body["TaskDate"])
 
     _require_same_filesystem(payload, dest_root)
-    verify_published_archive(payload, staged["Manifest"])
+    pre_verified = verify_published_archive(payload, manifest)
+    if pre_verified["ManifestSha256"] != marker_body["ManifestSha256"]:
+        raise PublicationError("staged payload digest disagrees with ownership marker")
 
     # Re-validate destination hierarchy before creating any parent directory.
     expected_task_path = _child(_child(_child(dest_root, domain), topic), task_date, final=True)
-    if str(expected_task_path) != staged["TaskDirectory"]:
+    if str(expected_task_path) != marker_body["TaskDirectory"]:
         raise PublicationError("staged task directory disagrees with destination components")
 
     domain_dir = _ensure_plain_child_dir(dest_root, domain)
@@ -532,7 +564,9 @@ def publish_staged_directory(staged, *, expected_path_preview_id, staging_root,
 
     _rename_noreplace(payload, task_path)
     journal._sync_directory(topic_dir)
-    verified = verify_published_archive(task_path, staged["Manifest"])
+    verified = verify_published_archive(task_path, manifest)
+    if verified["ManifestSha256"] != marker_body["ManifestSha256"]:
+        raise PublicationError("published archive digest disagrees with ownership marker")
     if not payload.exists() and marker.exists():
         marker.unlink()
         work.rmdir()
@@ -543,7 +577,7 @@ def publish_staged_directory(staged, *, expected_path_preview_id, staging_root,
         "ManifestSha256": verified["ManifestSha256"],
         "FileCount": verified["FileCount"],
         "TotalBytes": verified["TotalBytes"],
-        "PathPreviewId": staged["PathPreviewId"],
+        "PathPreviewId": marker_body["PathPreviewId"],
         "SameFilesystemVerified": True,
         "AtomicNoReplaceRename": True,
         "PowerLossDurabilityVerified": False,
