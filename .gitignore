@@ -7,6 +7,8 @@
 # ATEI local journal state and interrupted metadata drafts
 .atei-pair-state.json
 .atei-pair-state-*.tmp
+.atei-task-state.json
+.atei-task-state-*.tmp
 
 # ATEI interrupted restore and commit drafts
 .atei-pair-restore-*.tmp
