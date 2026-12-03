@@ -9,6 +9,8 @@
 .atei-pair-state-*.tmp
 .atei-task-state.json
 .atei-task-state-*.tmp
+.atei-backup-retention.json
+.atei-backup-retention-*.tmp
 
 # ATEI interrupted restore and commit drafts
 .atei-pair-restore-*.tmp
