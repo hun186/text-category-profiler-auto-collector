@@ -491,3 +491,120 @@ class PairedBackupRetentionTests(unittest.TestCase):
         self.assertTrue(target.exists())
         self.assertTrue(extra_link.exists())
 
+    def test_shared_backup_root_and_missing_or_swapped_owner_marker_rejected(self):
+        # A second baseline directory cannot share this baseline's backup root.
+        second_live = self.root / "live2"
+        second_live.mkdir()
+        (second_live / TREE_NAME).write_bytes(self.base.tree_bytes)
+        (second_live / CLASS_NAME).write_bytes(self.base.class_bytes)
+        with pair_writer_lock(second_live) as lease2:
+            with self.assertRaisesRegex(journal.JournalError, "owned by another baseline"):
+                journal.initialize_journal(
+                    lease2,
+                    self.backup,
+                    {"base_tree": self.base.tree_sha256, "base_class": self.base.class_sha256},
+                )
+
+        # Advance first baseline so v0 is obsolete, then verify missing/tampered owner
+        # marker blocks preview and prune without deleting v0.
+        self.commit_generation(1)
+        self.commit_generation(2)
+        owner_path = self.backup / journal.BACKUP_OWNER_NAME
+        owner_bytes = owner_path.read_bytes()
+        owner_path.unlink()
+        with pair_writer_lock(self.live) as lease:
+            with self.assertRaisesRegex(
+                    (retention.RetentionError, journal.JournalError), "ownership marker"):
+                retention.preview_backup_pruning(
+                    lease,
+                    expected_pair_state_id=self.pair_state["StateId"],
+                    expected_retention_state_id=self.ret_state["RetentionStateId"],
+                    training_scan_roots=[self.scan], archive_root=self.archive,
+                )
+        self.assertTrue((self.backup / f"pair-{self.versions[0]}.zip").exists())
+
+        # Restore owner marker, take a valid preview, then tamper owner marker mid-prune.
+        owner_path.write_bytes(owner_bytes)
+        with pair_writer_lock(self.live) as lease:
+            preview = retention.preview_backup_pruning(
+                lease,
+                expected_pair_state_id=self.pair_state["StateId"],
+                expected_retention_state_id=self.ret_state["RetentionStateId"],
+                training_scan_roots=[self.scan], archive_root=self.archive,
+            )
+            real_verify = journal.verify_backup_owner
+            calls = 0
+
+            def remove_owner_mid_prune(lease_arg, root_arg):
+                nonlocal calls
+                calls += 1
+                if calls == 3:
+                    owner_path.unlink()
+                return real_verify(lease_arg, root_arg)
+
+            with patch.object(journal, "verify_backup_owner", side_effect=remove_owner_mid_prune):
+                with self.assertRaisesRegex(retention.RetentionError, "ownership marker"):
+                    retention.prune_old_backups(
+                        lease,
+                        expected_pair_state_id=self.pair_state["StateId"],
+                        expected_retention_state_id=self.ret_state["RetentionStateId"],
+                        training_scan_roots=[self.scan], archive_root=self.archive,
+                        human_confirmation=confirm_prune(preview),
+                    )
+        self.assertEqual(calls, 3)
+        self.assertTrue((self.backup / f"pair-{self.versions[0]}.zip").exists())
+
+    def test_ledger_byte_budget_exceeded_blocks_before_any_unlink(self):
+        # Reproduce a valid ledger near MAX_RETENTION_BYTES (many previously pruned
+        # versions + 5 active committed versions) where pruning 3 obsolete backups
+        # would overflow MAX_RETENTION_BYTES; fail closed before unlinking anything.
+        for index in range(1, 5):
+            self.commit_generation(index)
+        with pair_writer_lock(self.live) as lease:
+            cur = retention.inspect_retention_policy(lease)
+            body = dict(cur["State"])
+            # Construct a valid ledger with 390 previously pruned IDs plus the 5
+            # committed generations (~64 KB, within MAX_RETENTION_BYTES), so adding
+            # 3 more IDs + LastPrune overflows MAX_RETENTION_BYTES (65536).
+            synthetic_pruned = [f"{i:064x}" for i in range(1, 391)]
+            synthetic_history = [
+                {"Generation": i, "VersionId": vid}
+                for i, vid in enumerate(synthetic_pruned)
+            ] + [
+                {"Generation": 391 + idx, "VersionId": entry["VersionId"]}
+                for idx, entry in enumerate(body["CommittedHistory"])
+            ]
+            # Align pair journal generation to match the synthetic latest generation.
+            pair_cur = journal._read_state(lease)
+            pair_body = dict(pair_cur["State"])
+            pair_body["Generation"] = synthetic_history[-1]["Generation"]
+            pair_body["Revision"] = pair_body["Generation"] * 2
+            (self.live / journal.STATE_NAME).write_bytes(journal._state_bytes(pair_body))
+            new_pair_state = journal._read_state(lease)
+
+            near_full_body = {
+                **body,
+                "Revision": body["Revision"] + 1,
+                "CommittedHistory": synthetic_history,
+                "PrunedVersionIds": sorted(synthetic_pruned),
+                "LastPrune": None,
+            }
+            raw = retention._state_bytes(near_full_body)
+            # Confirm the starting ledger itself is valid and fits under MAX_RETENTION_BYTES,
+            # while adding 3 deleted versions + LastPrune overflows MAX_RETENTION_BYTES.
+            self.assertLessEqual(len(raw), retention.MAX_RETENTION_BYTES)
+            (self.live / retention.RETENTION_STATE_NAME).write_bytes(raw)
+            near_full = retention.inspect_retention_policy(lease)
+
+            with self.assertRaisesRegex(retention.RetentionError, "exceeds byte budget"):
+                retention.preview_backup_pruning(
+                    lease,
+                    expected_pair_state_id=new_pair_state["StateId"],
+                    expected_retention_state_id=near_full["RetentionStateId"],
+                    training_scan_roots=[self.scan], archive_root=self.archive,
+                )
+        # All 5 real backup files remain untouched on disk.
+        for vid in self.versions:
+            self.assertTrue((self.backup / f"pair-{vid}.zip").exists())
+
+

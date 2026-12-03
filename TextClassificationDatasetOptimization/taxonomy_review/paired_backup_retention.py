@@ -220,6 +220,45 @@ def _sha256_regular_file(path, *, limit):
     return digest.hexdigest()
 
 
+def _require_backup_owner(lease, backup_root):
+    try:
+        return journal.verify_backup_owner(lease, backup_root)
+    except journal.JournalError as exc:
+        raise RetentionError(str(exc)) from exc
+
+
+def _build_pruned_body(ret_body, *, deleted_versions, prune_preview_id, protected_count):
+    updated_pruned = _validate_id_list(
+        [*ret_body["PrunedVersionIds"], *deleted_versions], "PrunedVersionIds"
+    )
+    return {
+        **ret_body,
+        "Revision": ret_body["Revision"] + 1,
+        "PrunedVersionIds": updated_pruned,
+        "LastPrune": {
+            "PrunePreviewId": prune_preview_id,
+            "DeletedVersions": sorted(deleted_versions),
+            "RetainedProtectedCount": protected_count,
+        },
+    }
+
+
+def _validate_planned_prune_state(lease, ret_body, *, deleted_versions,
+                                  prune_preview_id, protected_count):
+    planned = _build_pruned_body(
+        ret_body,
+        deleted_versions=deleted_versions,
+        prune_preview_id=prune_preview_id,
+        protected_count=protected_count,
+    )
+    if planned["Revision"] > MAX_RETENTION_REVISION:
+        raise RetentionError("retention revision budget exhausted")
+    _validate_body(planned, lease)
+    if len(_state_bytes(planned)) > MAX_RETENTION_BYTES:
+        raise RetentionError("retention state exceeds byte budget")
+    return planned
+
+
 def initialize_retention_policy(lease, *, expected_pair_state_id,
                                 retain=store.DEFAULT_RETAIN_COMPLETE_VERSIONS,
                                 pinned_version_ids=()):
@@ -234,6 +273,7 @@ def initialize_retention_policy(lease, *, expected_pair_state_id,
     backup_root = _root(pair_body["BackupRoot"]).resolve(strict=True)
     if str(backup_root) != pair_body["BackupRoot"]:
         raise RetentionError("backup root identity changed")
+    _require_backup_owner(lease, backup_root)
     committed_vid = pair_body["CommittedVersionId"]
     store.load_pair_version(backup_root, committed_vid)
     for vid in pinned:
@@ -268,6 +308,7 @@ def record_committed_version(lease, *, expected_pair_state_id, expected_retentio
     backup_root = _root(ret_body["BackupRoot"]).resolve(strict=True)
     if str(backup_root) != ret_body["BackupRoot"]:
         raise RetentionError("backup root identity changed")
+    _require_backup_owner(lease, backup_root)
     gen = pair_body["Generation"]
     vid = pair_body["CommittedVersionId"]
     store.load_pair_version(backup_root, vid)
@@ -314,6 +355,7 @@ def pin_backup_version(lease, *, expected_retention_state_id, version_id):
     backup_root = _root(body["BackupRoot"]).resolve(strict=True)
     if str(backup_root) != body["BackupRoot"]:
         raise RetentionError("backup root identity changed")
+    _require_backup_owner(lease, backup_root)
     store.load_pair_version(backup_root, vid)
     if vid in body["PinnedVersionIds"]:
         return retention
@@ -384,6 +426,7 @@ def _build_prune_preview(lease, *, expected_pair_state_id, expected_retention_st
     ).resolve(strict=True)
     if str(backup_root) != ret_body["BackupRoot"]:
         raise RetentionError("backup root identity changed")
+    owner = _require_backup_owner(lease, backup_root)
 
     protected = _compute_protected_versions(ret_body, pair_body["CommittedVersionId"])
     inventory = inv.inspect_backup_inventory(
@@ -391,6 +434,8 @@ def _build_prune_preview(lease, *, expected_pair_state_id, expected_retention_st
         protected_version_ids=protected,
         retain=ret_body["RetainCompleteVersions"],
     )
+    if _require_backup_owner(lease, backup_root) != owner:
+        raise RetentionError("backup owner marker changed during inventory inspection")
     if inventory["ProtectedVersionsNotVerified"]:
         raise RetentionError(
             "protected backup version missing or failed verification; refusing prune"
@@ -420,11 +465,15 @@ def _build_prune_preview(lease, *, expected_pair_state_id, expected_retention_st
         path = backup_root / f"pair-{vid}.zip"
         prune_file_hashes[vid] = _sha256_regular_file(path, limit=file_limit)
 
+    unrecognized = [
+        name for name in inventory["UnrecognizedEntries"] if name != journal.BACKUP_OWNER_NAME
+    ]
     proposal = {
         "SchemaVersion": 1,
         "Mode": "READ_ONLY_BACKUP_PRUNE_PREVIEW",
         "BaselineDirectory": ret_body["BaselineDirectory"],
         "BackupRoot": str(backup_root),
+        "BackupOwnerMarkerId": owner["OwnerMarkerId"],
         "PairStateId": pair_record["StateId"],
         "RetentionStateId": retention["RetentionStateId"],
         "CurrentGeneration": pair_body["Generation"],
@@ -436,20 +485,28 @@ def _build_prune_preview(lease, *, expected_pair_state_id, expected_retention_st
         "PruneFileSha256": prune_file_hashes,
         "UntrackedVerifiedVersions": untracked_verified,
         "InventoryIssues": list(inventory["Issues"]),
-        "UnrecognizedEntries": list(inventory["UnrecognizedEntries"]),
+        "UnrecognizedEntries": unrecognized,
         "Action": "PRUNE_OLD_COMMITTED_BACKUPS",
         "Approved": False,
         "FilesDeleted": False,
         "RetentionPruned": False,
     }
     proposal["PrunePreviewId"] = journal._digest(["ATEI_BACKUP_PRUNE_PREVIEW_V1", proposal])
-    return pair_record, retention, backup_root, proposal
+    if prune_candidates:
+        _validate_planned_prune_state(
+            lease,
+            ret_body,
+            deleted_versions=prune_candidates,
+            prune_preview_id=proposal["PrunePreviewId"],
+            protected_count=len(protected),
+        )
+    return pair_record, retention, backup_root, owner, proposal
 
 
 def preview_backup_pruning(lease, *, expected_pair_state_id, expected_retention_state_id,
                            training_scan_roots, archive_root=DEFAULT_ARCHIVE_ROOT):
     """Strictly read-only pruning preview; writes or deletes nothing."""
-    _, _, _, proposal = _build_prune_preview(
+    _, _, _, _, proposal = _build_prune_preview(
         lease,
         expected_pair_state_id=expected_pair_state_id,
         expected_retention_state_id=expected_retention_state_id,
@@ -466,10 +523,12 @@ def prune_old_backups(lease, *, expected_pair_state_id, expected_retention_state
 
     Only backups in `VersionsToPrune` (verified, recorded in this baseline's
     `CommittedHistory`, not current, not within `RetainCompleteVersions`, and
-    not pinned) may be removed. Every protected backup is verified before and
-    after deletion. Unrecognized and untracked files are never touched.
+    not pinned) may be removed. Exclusive backup-root ownership and the
+    resulting serialized retention ledger size are verified before any unlink.
+    Every protected backup is verified before and after deletion. Unrecognized
+    and untracked files are never touched.
     """
-    pair_record, retention, backup_root, proposal = _build_prune_preview(
+    pair_record, retention, backup_root, owner, proposal = _build_prune_preview(
         lease,
         expected_pair_state_id=expected_pair_state_id,
         expected_retention_state_id=expected_retention_state_id,
@@ -503,6 +562,15 @@ def prune_old_backups(lease, *, expected_pair_state_id, expected_retention_state
             "Approved": False,
         }
 
+    ret_body = retention["State"]
+    planned_body = _validate_planned_prune_state(
+        lease,
+        ret_body,
+        deleted_versions=to_prune,
+        prune_preview_id=proposal["PrunePreviewId"],
+        protected_count=len(proposal["ProtectedVersionIds"]),
+    )
+
     file_limit = 2 * store.MAX_CSV_BYTES + store.MAX_MANIFEST_BYTES + 4096
     root_stat = backup_root.lstat()
     if (not stat.S_ISDIR(root_stat.st_mode)
@@ -519,6 +587,8 @@ def prune_old_backups(lease, *, expected_pair_state_id, expected_retention_state
                     or getattr(cur_root_stat, "st_file_attributes", 0) & 0x400
                     or not os.path.samestat(root_stat, cur_root_stat)):
                 raise RetentionError("backup root identity changed during pruning")
+            if _require_backup_owner(lease, backup_root) != owner:
+                raise RetentionError("backup owner marker changed during pruning")
             path = backup_root / f"pair-{vid}.zip"
             if path.parent != backup_root:
                 raise RetentionError("invalid backup target path")
@@ -532,47 +602,19 @@ def prune_old_backups(lease, *, expected_pair_state_id, expected_retention_state
         if deleted:
             try:
                 journal._sync_directory(backup_root)
-                ret_body = retention["State"]
-                updated_pruned = _validate_id_list(
-                    [*ret_body["PrunedVersionIds"], *deleted], "PrunedVersionIds"
+                partial_body = _build_pruned_body(
+                    ret_body,
+                    deleted_versions=deleted,
+                    prune_preview_id=proposal["PrunePreviewId"],
+                    protected_count=len(proposal["ProtectedVersionIds"]),
                 )
-                _write_state(
-                    lease,
-                    {
-                        **ret_body,
-                        "Revision": ret_body["Revision"] + 1,
-                        "PrunedVersionIds": updated_pruned,
-                        "LastPrune": {
-                            "PrunePreviewId": proposal["PrunePreviewId"],
-                            "DeletedVersions": sorted(deleted),
-                            "RetainedProtectedCount": len(proposal["ProtectedVersionIds"]),
-                        },
-                    },
-                    retention,
-                )
+                _write_state(lease, partial_body, retention)
             except Exception:
                 pass
         raise
 
     journal._sync_directory(backup_root)
-    ret_body = retention["State"]
-    updated_pruned = _validate_id_list(
-        [*ret_body["PrunedVersionIds"], *deleted], "PrunedVersionIds"
-    )
-    updated_state = _write_state(
-        lease,
-        {
-            **ret_body,
-            "Revision": ret_body["Revision"] + 1,
-            "PrunedVersionIds": updated_pruned,
-            "LastPrune": {
-                "PrunePreviewId": proposal["PrunePreviewId"],
-                "DeletedVersions": sorted(deleted),
-                "RetainedProtectedCount": len(proposal["ProtectedVersionIds"]),
-            },
-        },
-        retention,
-    )
+    updated_state = _write_state(lease, planned_body, retention)
     post_inv = inv.inspect_backup_inventory(
         backup_root,
         protected_version_ids=proposal["ProtectedVersionIds"],
