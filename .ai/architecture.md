@@ -20,7 +20,7 @@
 | 統一唯讀入口與歸檔路徑預覽 | 串接 ZIP 驗證、雙表差異、配對、清校覆蓋與安全目標路徑預覽 | 三階段 ZIP、基準雙表、可選目標參數 | `TaskPreviewId` 報告與 `PathPreviewId` | `TextClassificationDatasetOptimization/taxonomy_review/task_review.py`, `archive_path_preview.py` |
 | 唯讀桌面 GUI | Windows 雙擊啟動之多執行緒唯讀預覽介面 | 檔案選擇器與可選歸檔欄位 | 分頁摘要／JSON 預覽（無寫入） | `TextClassificationDatasetOptimization/taxonomy_review/task_gui.py`, `Start_ATEI_GUI.bat` |
 | 隔離暫存與同檔案系統歸檔發布（開發內部） | context-managed 獨立暫存、快照重驗、三階段萃取與核心原子不覆蓋目錄發布 | 三階段 ZIP、雜湊、宣告之訓練掃描根目錄與確認 | 暫存目錄、`.atei-pub-stage.json` 標記與經驗證之任務歸檔目錄 | `TextClassificationDatasetOptimization/taxonomy_review/archive_staging.py`, `archive_publication.py` |
-| 雙表交易、提交、回滾與完整任務協調（ATEI-003 內部元件） | 內容定址雙表備份 ZIP、純加法候選雙表合成、本機 OS 獨占寫入鎖、雙表／任務交易日誌、前向提交、保守回滾與跨階段當機復原 | 經驗證基準雙表、三階段 ZIP 預覽與明確人工確認 | 不可變 `PairVersion`、備份包、鎖租約、`.atei-pair-state.json`／`.atei-task-state.json` 診斷與受確認協調提交／復原 | `TextClassificationDatasetOptimization/taxonomy_review/paired_version_store.py`, `paired_candidate_materialization.py`, `paired_writer_lock.py`, `paired_transaction_journal.py`, `paired_rollback_recovery.py`, `paired_commit_orchestrator.py`, `task_commit_coordinator.py` |
+| 雙表交易、提交、回滾、備份保留與完整任務協調（ATEI-003 內部元件） | 內容定址雙表備份 ZIP、純加法候選雙表合成、本機 OS 獨占寫入鎖、雙表／任務交易日誌、前向提交、保守回滾、跨階段當機復原、唯讀備份盤點與持久保留／確認裁剪 | 經驗證基準雙表、三階段 ZIP 預覽與明確人工確認 | 不可變 `PairVersion`、備份包、鎖租約、`.atei-pair-state.json`／`.atei-task-state.json`／`.atei-backup-retention.json` 診斷與受確認協調提交／復原／裁剪 | `TextClassificationDatasetOptimization/taxonomy_review/paired_version_store.py`, `paired_candidate_materialization.py`, `paired_writer_lock.py`, `paired_transaction_journal.py`, `paired_rollback_recovery.py`, `paired_commit_orchestrator.py`, `task_commit_coordinator.py`, `paired_backup_inventory.py`, `paired_backup_retention.py` |
 
 ## 主要資料流
 

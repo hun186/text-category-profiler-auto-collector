@@ -21,7 +21,9 @@ from taxonomy_review.paired_version_store import (
 from taxonomy_review.archive_path_preview import _root
 
 STATE_NAME = ".atei-pair-state.json"
+BACKUP_OWNER_NAME = ".atei-backup-owner.json"
 MAX_STATE_BYTES = 32768
+MAX_OWNER_BYTES = 4096
 MAX_STATE_REVISION = 10**12
 
 
@@ -166,13 +168,91 @@ def _write_state(lease, body, expected):
         temp.unlink(missing_ok=True)
 
 
+def _owner_bytes(owner):
+    return _canonical({"OwnerMarkerId": _digest(owner), "Owner": owner})
+
+
+def _verify_backup_owner_path(baseline_directory, root):
+    resolved = _root(root).resolve(strict=True)
+    path = resolved / BACKUP_OWNER_NAME
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        raise JournalError("backup root lacks exclusive ownership marker") from None
+    if not _regular(info):
+        raise JournalError("backup owner marker must be a plain single-link file")
+    raw = _read_plain(path, MAX_OWNER_BYTES)
+    try:
+        record = json.loads(raw.decode("ascii"))
+        if not isinstance(record, dict) or set(record) != {"OwnerMarkerId", "Owner"}:
+            raise JournalError("invalid backup owner marker envelope")
+        owner = record["Owner"]
+        keys = {"SchemaVersion", "Kind", "BaselineDirectory", "BackupRoot"}
+        if (not isinstance(owner, dict) or set(owner) != keys
+                or type(owner["SchemaVersion"]) is not int or owner["SchemaVersion"] != 1
+                or owner["Kind"] != "ATEI_BACKUP_ROOT_OWNER"
+                or not isinstance(owner["BaselineDirectory"], str)
+                or not isinstance(owner["BackupRoot"], str)):
+            raise JournalError("unsupported backup owner marker schema")
+        if raw != _owner_bytes(owner):
+            raise JournalError("backup owner marker checksum or canonical format mismatch")
+    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+        raise JournalError("invalid backup owner marker encoding or syntax") from exc
+    if owner["BackupRoot"] != str(resolved):
+        raise JournalError("backup owner marker belongs to another backup root")
+    if owner["BaselineDirectory"] != baseline_directory:
+        raise JournalError("backup root is owned by another baseline directory")
+    return record
+
+
+def verify_backup_owner(lease, backup_root):
+    """Verify backup_root has an intact exclusive ownership marker for lease.directory."""
+    _lease(lease)
+    resolved = _root(backup_root).resolve(strict=True)
+    if str(resolved) != str(backup_root):
+        raise JournalError("backup root identity changed")
+    return _verify_backup_owner_path(str(lease.directory), resolved)
+
+
+def _claim_backup_owner(lease, root):
+    _lease(lease)
+    resolved = _root(root).resolve(strict=True)
+    dest = resolved / BACKUP_OWNER_NAME
+    if os.path.lexists(dest):
+        return _verify_backup_owner_path(str(lease.directory), resolved)
+    owner = {
+        "SchemaVersion": 1,
+        "Kind": "ATEI_BACKUP_ROOT_OWNER",
+        "BaselineDirectory": str(lease.directory),
+        "BackupRoot": str(resolved),
+    }
+    raw = _owner_bytes(owner)
+    if len(raw) > MAX_OWNER_BYTES:
+        raise JournalError("backup owner marker exceeds byte budget")
+    with tempfile.TemporaryDirectory(prefix=".atei-owner-", dir=resolved) as tmp:
+        draft = Path(tmp) / "owner.json"
+        with draft.open("xb") as handle:
+            handle.write(raw)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            # Atomic no-clobber claim; concurrent baselines fail closed on read-back.
+            os.link(draft, dest)
+        except FileExistsError:
+            pass
+    _sync_directory(resolved)
+    return _verify_backup_owner_path(str(lease.directory), resolved)
+
+
 def _load_versions(body):
     root = _root(body["BackupRoot"])
-    if str(root.resolve(strict=True)) != body["BackupRoot"]:
+    resolved = root.resolve(strict=True)
+    if str(resolved) != body["BackupRoot"]:
         raise JournalError("backup root identity changed")
-    base = load_pair_version(root, body["CommittedVersionId"])
+    _verify_backup_owner_path(body["BaselineDirectory"], resolved)
+    base = load_pair_version(resolved, body["CommittedVersionId"])
     pending = body["Pending"]
-    candidate = load_pair_version(root, pending["CandidateVersionId"]) if pending else None
+    candidate = load_pair_version(resolved, pending["CandidateVersionId"]) if pending else None
     return base, candidate
 
 
@@ -230,6 +310,7 @@ def initialize_journal(lease, backup_root, expected_hashes):
                                        lease.directory / CLASS_NAME, expected_hashes)
     if load_pair_version(root, pair.version_id) != pair:
         raise JournalError("initial backup differs from live baseline")
+    _claim_backup_owner(lease, root)
     body = {"SchemaVersion": 1, "BaselineDirectory": str(lease.directory),
             "BackupRoot": str(root), "Generation": 0, "Revision": 0,
             "CommittedVersionId": pair.version_id, "Pending": None, "LastResolved": None}
