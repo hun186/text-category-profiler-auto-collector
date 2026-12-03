@@ -1,5 +1,5 @@
 # Current status
-- Initialization: MIGRATION_CANDIDATE (upgrading legacy framework to hun186/ai-project-md-template @ 1dd93d6c16e86a407ca971a283ded0902761d99f; pending L5 Codex runtime & L6 human approval)
+- Initialization: MIGRATION_CANDIDATE (upgrading legacy framework to hun186/ai-project-md-template @ 2d568174d0b1a5d5202ce8ccb842b89568a15655; pending L5 Codex runtime & L6 human approval)
 - Verified base SHA: 5be9cbd4bc616dcb5ae1ce57a6529b99737e97a2 (main, #17 & #18 merged)
 - Current task IDs: ATEI-003 (active), framework-migration (candidate PR #19)
 - Focus:

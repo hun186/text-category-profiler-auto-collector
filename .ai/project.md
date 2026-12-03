@@ -6,7 +6,7 @@
 
 - AI 框架來源：`hun186/ai-project-md-template`
 - 框架狀態：`MIGRATION_CANDIDATE`（候選遷移分支，待 L1–L6 驗收與人工核准完成正式切換及煙霧測試後改為 `UNIVERSAL_ACTIVE`）
-- 擬導入框架 Commit SHA：`1dd93d6c16e86a407ca971a283ded0902761d99f`
+- 擬導入框架 Commit SHA：`2d568174d0b1a5d5202ce8ccb842b89568a15655`
 - 已導入框架 Commit SHA：`待核准切換（正式切換前不冒充正式已採用狀態）`
 - 初始化狀態：`MIGRATION_CANDIDATE`
 - 最後查證日期：`2026-12-03`

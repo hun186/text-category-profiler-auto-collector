@@ -4,7 +4,7 @@
   - Target: `hun186/text-category-profiler-auto-collector`
   - Baseline: `main` @ `b86fb4163163b21533dc47bf641bc4002f588c69`
   - Candidate branch: `chore/ai-framework-migration` (tested working tree with `.codex/` removed and `.ai/` + platform entries active; final candidate commit SHA recorded in report)
-  - Spec version: `v1` (2026-12-03, per `.ai/UPGRADE_VERIFICATION.md` from `hun186/ai-project-md-template@1dd93d6c16e86a407ca971a283ded0902761d99f`)
+  - Spec version: `v1` (2026-12-03, per `.ai/UPGRADE_VERIFICATION.md` from `hun186/ai-project-md-template@2d568174d0b1a5d5202ce8ccb842b89568a15655`)
 - **Necessary platforms and rationale**:
   - **Antigravity (Gemini)** — active migration/takeover platform in this VM (tested via independent clean read-only `research` subagents).
   - **Codex** — original legacy `.codex/` platform (REQUIRED for L5 before L6 cutover; **not available in this VM**, therefore marked `UNVERIFIED / PREPARED_PENDING_RUNTIME`).

@@ -1,7 +1,7 @@
 # Upgrade acceptance report
 
 - **Target repo / production branch / baseline SHA**: `hun186/text-category-profiler-auto-collector` / `main` / `5be9cbd4bc616dcb5ae1ce57a6529b99737e97a2` (#17 & #18 merged; reconciled from initial `b86fb41`)
-- **Source template SHA / tested candidate SHA / report version**: `hun186/ai-project-md-template` `main` @ `1dd93d6c16e86a407ca971a283ded0902761d99f` / candidate branch `chore/ai-framework-migration` (PR #19 HEAD) / `v2` (2026-12-03, post-#17/#18 reconciliation)
+- **Source template SHA / tested candidate SHA / report version**: `hun186/ai-project-md-template` `main` @ `2d568174d0b1a5d5202ce8ccb842b89568a15655` / candidate branch `chore/ai-framework-migration` (PR #19 HEAD) / `v2` (2026-12-03, post-#17/#18 reconciliation)
 - **Independent evaluator and actual session evidence / limitations**:
   - 3 independent clean baseline `research` subagent sessions (`8b715630`, `81897056`, `44baf64e`) + 4 independent clean candidate sessions on v1 + refreshed clean candidate verification on v2 (`5be9cbd`).
   - **Runtime limitation**: This VM does not have a Codex runtime; therefore original-platform Codex L5 cold-start verification (`T-05`) remains **UNVERIFIED** (`PREPARED_PENDING_RUNTIME`).

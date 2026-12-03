@@ -5,7 +5,7 @@
 - **Updated UTC**: `2026-12-03T05:12:00Z`
 - **Base branch / SHA**: `main` @ `5be9cbd4bc616dcb5ae1ce57a6529b99737e97a2` (#17 & #18 merged)
 - **Candidate branch / PR**: `chore/ai-framework-migration` / Draft PR #19
-- **Source template SHA**: `hun186/ai-project-md-template` `main` @ `1dd93d6c16e86a407ca971a283ded0902761d99f`
+- **Source template SHA**: `hun186/ai-project-md-template` `main` @ `2d568174d0b1a5d5202ce8ccb842b89568a15655`
 - **Completed work**:
   - Reconciled `chore/ai-framework-migration` with latest `main` @ `5be9cbd` (incorporating PR #17 `paired_transaction_journal.py` and PR #18 `paired_rollback_recovery.py` plus all 12 legacy framework files including `.codex/atei-pair-rollback-recovery.md`).
   - Zero concurrent open PRs touching legacy `.codex/` remain (only PR #1 remains open, unrelated to `.codex/`).

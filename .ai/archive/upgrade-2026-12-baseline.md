@@ -1,7 +1,7 @@
 # Upgrade baseline
 
 - **Target repository / production branch / baseline SHA**: `hun186/text-category-profiler-auto-collector` / `main` / `b86fb4163163b21533dc47bf641bc4002f588c69`
-- **Source template SHA**: `hun186/ai-project-md-template` `main` @ `1dd93d6c16e86a407ca971a283ded0902761d99f` (read-only; `template/.ai/UPGRADE.md` verified present)
+- **Source template SHA**: `hun186/ai-project-md-template` `main` @ `2d568174d0b1a5d5202ce8ccb842b89568a15655` (read-only; `template/.ai/UPGRADE.md` verified present)
 - **Existing agent surfaces / versions / configurations / tools / permissions**:
   - Root entrypoint: `AGENTS.md` (Codex legacy layout)
   - Legacy memory/docs directory: `.codex/` (10 Markdown files)
