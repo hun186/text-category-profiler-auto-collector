@@ -163,9 +163,13 @@ def stage_task_archives(stage1, stage2, stage3, *, domain, topic, task_date,
                    for v in expected_archive_hashes.values())):
         raise StagingError("all three reviewed archive SHA-256 hashes required")
     hashes = dict(expected_archive_hashes)
-    sources = zp._input_paths(stage1, stage2, stage3)
+    # The destination preview intentionally preserves selected source spelling
+    # and basenames. Windows resolve() can expand short path aliases/change
+    # spelling; validate distinct real sources separately from naming.
+    selected = tuple(Path(p).absolute() for p in (stage1, stage2, stage3))
+    sources = zp._input_paths(*selected)
     root = _isolated_root(staging_root, training_scan_roots, archive_root)
-    plan = plan_archive_paths(*sources, domain, topic, task_date, archive_root=archive_root)
+    plan = plan_archive_paths(*selected, domain, topic, task_date, archive_root=archive_root)
     if plan["PathPreviewId"] != expected_path_preview_id:
         raise StagingError("destination preview changed")
     with tempfile.TemporaryDirectory(prefix="atei-stage-", dir=root) as temporary:
@@ -174,8 +178,8 @@ def stage_task_archives(stage1, stage2, stage3, *, domain, topic, task_date,
         for n, source in enumerate(sources, 1):
             folder = work / f"input-{n}"
             folder.mkdir()
-            snapshot = folder / source.name
-            _validate_destination((source.name,), folder)
+            snapshot = folder / selected[n - 1].name
+            _validate_destination((snapshot.name,), folder)
             _copy_snapshot(source, snapshot, hashes[f"Stage{n}"])
             snapshots.append(snapshot)
         report, _ = zp.verify_three_stage(*snapshots)

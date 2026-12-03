@@ -141,3 +141,25 @@ class ArchiveStagingTests(unittest.TestCase):
             with self.stage():
                 self.fail("unexpected materialization")
         self.assertEqual(list(self.scratch.iterdir()), [])
+
+    def test_resolved_source_spelling_does_not_change_reviewed_destination(self):
+        # Model Windows short-name expansion / alias resolution independently
+        # of runner filesystem configuration.
+        actual = self.base / "resolved-source.zip"
+        actual.write_bytes(self.sources[0].read_bytes())
+        original = staging.zp._input_paths
+        calls = 0
+
+        def resolve(*paths):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                return [actual.resolve(), self.sources[1].resolve(), self.sources[2].resolve()]
+            return original(*paths)
+
+        with patch.object(staging.zp, "_input_paths", side_effect=resolve):
+            with self.stage() as report:
+                self.assertEqual(report["PathPreviewId"], self.plan["PathPreviewId"])
+                self.assertEqual(Path(report["Stages"][0]["StagedPath"]).name,
+                                 Path(self.plan["Stages"][0]["Destination"]).name)
+        self.assertEqual(list(self.scratch.iterdir()), [])
