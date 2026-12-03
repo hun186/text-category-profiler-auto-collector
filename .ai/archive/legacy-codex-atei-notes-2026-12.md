@@ -7,3 +7,5 @@
 - **PR #10 (`atei-archive-path-preview.md`)**：原於 #9 合併（`55b551a`, 114/114）與 #8 更新期間以獨立唯讀引擎開發，避免與 #8 共享檔衝突；後已合併（`5c25471`, 132/132）。
 - **PR #11 (`atei-integrated-coverage.md`)**：#8 (`4d1a6f4`, 121/OS) 與 #9 (`55b551a`, 114/OS) 合併後整合清校覆蓋率至 `task_review`（`TaskPreviewId` v3），已合併（`de1d32b`, 139/OS）。
 - **PR #12 (`atei-gui-archive-preview.md`)**：#10 (`5c25471`) 與 #11 (`de1d32b`) 整合後於既有 GUI 揭露歸檔目標預覽，已合併（`affc578`, 144/OS + Windows BAT/Tk smoke）。
+- **PR #17 (`memory.md` / `contracts.md`)**：初版 204/204 per OS，正式審查發現 P2 ABA 過期狀態重用問題；修正為獨立單調遞增 `Revision` 與 `TransactionId` 並補 3 項回歸測試後以 207/207 per OS、formal clean 合併（`70cbe84`）。
+- **PR #18 (`atei-pair-rollback-recovery.md`)**：相依於 #17，初版 218 tests PASS，正式審查發現 P1（archive-status 斷言不足以作為覆寫授權）；分離唯讀復原預覽（`RecoveryPreviewId`）與明確人工確認並補 2 項回歸測試後，以 HEAD `b7a8aac`（220 tests PASS、formal clean）合併至 `main`（`5be9cbd`）。

@@ -10,7 +10,7 @@
 - 已導入框架 Commit SHA：`待核准切換（正式切換前不冒充正式已採用狀態）`
 - 初始化狀態：`MIGRATION_CANDIDATE`
 - 最後查證日期：`2026-12-03`
-- 查證基準：`hun186/text-category-profiler-auto-collector` `main` @ `b86fb4163163b21533dc47bf641bc4002f588c69`
+- 查證基準：`hun186/text-category-profiler-auto-collector` `main` @ `5be9cbd4bc616dcb5ae1ce57a6529b99737e97a2`（#17 / #18 已合併）
 - 維護責任：`hun186`
 
 ## 一句話目的
@@ -51,7 +51,7 @@
 | 路徑 | 責任 | 何時優先查看 |
 | --- | --- | --- |
 | `TextClassificationDatasetOptimization/taxonomy_review/` | ATEI 唯讀審核、ZIP 驗證、雙表增量、清校對照、路徑預覽、隔離暫存、備份、候選合成、寫入鎖與 GUI | 任何 ATEI 功能開發與除錯 |
-| `TextClassificationDatasetOptimization/tests/` | ATEI 單元測試套件（基準 `b86fb41` 共 192 項測試） | 執行測試與新增回歸測試 |
+| `TextClassificationDatasetOptimization/tests/` | ATEI 單元測試套件（基準 `5be9cbd` 共 220 項測試） | 執行測試與新增回歸測試 |
 | `TextClassificationDatasetOptimization/ChatGPT提問模板/` | 既有提詞模板與成對基準表 `2-1.TopicTree_old.csv`、`2-2.ClassTable_old.csv`（現階段僅唯讀） | 查詢基準表結構與契約（禁止未授權修改） |
 | `TextClassificationDatasetOptimization/Start_ATEI_GUI.bat` | Windows 雙擊 GUI 啟動器與 `--smoke-test` 入口 | GUI 啟動與 Windows smoke 測試 |
 | `TextClassificationDatasetOptimization/README_ATEI.md` | ATEI 工具使用說明 | 確認使用者面向操作描述 |
@@ -103,7 +103,7 @@
 
 - [ ] 歷史真實完整 ZIP 重播測試與 Windows 使用者本機 GUI 實機驗收尚未完成。
 - [ ] `hun186/text-category-profiler` 上游重複來源清理待 parity/caller audit 後驗收。
-- [ ] 開啟中之併行 PR #17（`feat/atei-pair-transaction-journal`）與 PR #1（`fix/windows-bat-venv-diagnostics-20261031`）需於正式切換前調解或獨立處置。
+- [ ] 開啟中之 PR #1（`fix/windows-bat-venv-diagnostics-20261031`）待獨立處置（PR #17 與 PR #18 已合併並完成對齊）。
 
 ## 維護規則
 

@@ -29,6 +29,8 @@
 | --- | --- | --- | --- | --- |
 | KI-003 | Windows 下 lexical 與 resolved 來源路徑不一致導致 `PathPreviewId` 變動（#13 初版 2 failures / 3 errors）；改為預覽與快照保留選取的絕對路徑拼法，讀取時另行解析不同實際檔案 | 補 alias 回歸測試，Ubuntu/Windows 各 155 tests PASS | 2026-12-02 | PR #13 (`3cdc0cc`) |
 | KI-004 | `ZipExtFile` 可能依宣告大小截斷實際解碼輸出（#5 Review P2）；改為獨立驗證完整 STORED/DEFLATED raw stream 與實際 CRC | Ubuntu/Windows 各 93 tests PASS，formal zero findings | 2026-12-02 | PR #5 (`e966033d`) |
+| KI-005 | Journal 重複 abort/retry 可能引發 ABA 過期 `StateId`/`TransactionId` 重用（#17 Review P2）；改由獨立單調遞增 `Revision` 綁定所有轉換與 `TransactionId` | 補 3 項回歸測試，Ubuntu/Windows 各 207 tests PASS，formal zero findings | 2026-12-03 | PR #17 (`70cbe84`) |
+| KI-006 | 復原 API 僅依賴 archive-status 斷言不足以作為覆寫授權（#18 Review P1）；分離唯讀復原預覽（`RecoveryPreviewId`）與綁定實測狀態之明確人工確認 | 補 2 項未確認／過期確認回歸測試，220 tests PASS，formal zero findings | 2026-12-03 | PR #18 (`5be9cbd`) |
 
 ## 維護規則
 

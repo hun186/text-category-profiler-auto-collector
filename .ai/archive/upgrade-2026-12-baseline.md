@@ -35,15 +35,16 @@
 | OBL-13 | `.codex/atei-cleaning-record-coverage.md` | rule/memory | On-demand / ATEI-002 | 20261130 cleaning log 86 rows / 7 action types, exact case comparison, #8 review retry history. | `.codex/atei-cleaning-record-coverage.md` @ `b86fb41` | `.ai/contracts.md`, `.ai/archive/legacy-codex-atei-notes-2026-12.md` | Consolidated & archived; legacy removed in candidate |
 | OBL-14 | `.codex/atei-integrated-coverage.md` | rule/memory | On-demand / ATEI-002 | Integrated coverage `TaskPreviewId` v3 from same verified ZIP handles, unavailable diagnostics, #8/#9/#11 history. | `.codex/atei-integrated-coverage.md` @ `b86fb41` | `.ai/contracts.md`, `.ai/archive/legacy-codex-atei-notes-2026-12.md` | Consolidated & archived; legacy removed in candidate |
 | OBL-15 | `.codex/atei-archive-path-preview.md` | rule/memory | On-demand / ATEI-002 | Default `ChatGPT提供`, 1./2./3. naming, Windows/date/symlink/no-overwrite checks, `PathPreviewId`. | `.codex/atei-archive-path-preview.md` @ `b86fb41` | `.ai/contracts.md`, `.ai/archive/legacy-codex-atei-notes-2026-12.md` | Consolidated & archived; legacy removed in candidate |
-| OBL-16 | `.codex/atei-gui-archive-preview.md` | rule/memory | On-demand / ATEI-005 | Optional GUI root/domain/topic/date (no guessed date), frozen worker inputs, error isolation, #10/#11/#12 history. | `.codex/atei-gui-archive-preview.md` @ `b86fb41` | `.ai/contracts.md`, `.ai/archive/legacy-codex-atei-notes-2026-12.md` | Consolidated & archived; legacy removed in candidate |
+| OBL-16 | `.codex/atei-gui-archive-preview.md` | rule/memory | On-demand / ATEI-005 | Optional GUI root/domain/topic/date (no guessed date), frozen worker inputs, error isolation, #10/#11/#12 history. | `.codex/atei-gui-archive-preview.md` @ `5be9cbd` | `.ai/contracts.md`, `.ai/archive/legacy-codex-atei-notes-2026-12.md` | Consolidated & archived; legacy removed in candidate |
+| OBL-17 | `.codex/atei-pair-rollback-recovery.md` + #17 deltas in `.codex/{contracts,memory,backlog,project}.md` | rule/memory | On-demand / ATEI-003 | Pair-only transaction journal v1 (`.atei-pair-state.json`, independent monotonic `Revision`, ABA fix) & conservative pair-only rollback recovery (`RecoveryPreviewId` + mandatory explicit human confirmation, subprocess `os._exit` retry). | `70cbe84` (#17) & `5be9cbd` (#18) | `.ai/contracts.md`, `.ai/architecture.md`, `.ai/memory.md`, `.ai/status.md`, `.ai/backlog.md`, `.ai/known_issues.md` (KI-005/KI-006), `.ai/evidence.md`, `.ai/archive/legacy-codex-atei-notes-2026-12.md` | Reconciled & consolidated; legacy removed in candidate |
 
 - **Required item denominators by kind**:
-  - Files inventoried: 11/11 (1 root `AGENTS.md` + 10 `.codex/*.md`)
-  - Obligations mapped: 16/16 (`OBL-01`..`OBL-16`) — 100% disposition coverage
+  - Files inventoried: 12/12 (1 root `AGENTS.md` + 11 `.codex/*.md`, reconciled against `main` @ `5be9cbd4bc616dcb5ae1ce57a6529b99737e97a2`)
+  - Obligations mapped: 17/17 (`OBL-01`..`OBL-17`) — 100% disposition coverage
 - **Existing defects, unknowns, secrets redacted**:
-  - Minor doc lag in baseline `b86fb41`: `.codex/memory.md` and `.codex/backlog.md` still wrote "writer lock pending CI/review" even though PR #16 (`b86fb41`) had just merged. Clarified in `.ai/status.md` & `.ai/backlog.md` based on verified `git log`.
+  - Original baseline `b86fb41` (#16) was superseded during migration by #17 (`70cbe84`) and #18 (`5be9cbd`); candidate was reconciled against `5be9cbd` with all #17/#18 contracts, memory, and test suites preserved (220/220 tests PASS).
   - No secrets or private article payloads found in any framework files.
 - **Recovery baseline and concurrent changes**:
-  - Recovery baseline: `main` @ `b86fb4163163b21533dc47bf641bc4002f588c69` (untouched).
-  - **Concurrent PR #17** (`feat/atei-pair-transaction-journal`, OPEN): modifies `.codex/{backlog,contracts,memory,project}.md` and adds `paired_transaction_journal.py`. Must be reconciled before L6 formal cutover/retirement.
-  - **Concurrent PR #1** (`fix/windows-bat-venv-diagnostics-20261031`, OPEN): does not modify `.codex/`.
+  - Recovery baseline: `main` @ `5be9cbd4bc616dcb5ae1ce57a6529b99737e97a2` (untouched).
+  - **PR #17** (`70cbe84`) & **PR #18** (`5be9cbd`): Both merged into `main` and fully reconciled into candidate PR #19 (`chore/ai-framework-migration`). Zero open concurrent PRs touching `.codex/` remain.
+  - **PR #1** (`fix/windows-bat-venv-diagnostics-20261031`, OPEN): does not modify `.codex/`.
