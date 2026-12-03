@@ -1,7 +1,8 @@
 # Memory
 ## Current Focus
-ATEI-003 local cooperative writer lock, pending CI/formal review. Next durable journal, committed pointer, recovery and publication transaction. GUI remains read-only.
+ATEI-003 pair-only journal and committed pointer diagnostics pending CI/formal review. Next recovery execution, approved write orchestration and archive publication coordination. GUI remains read-only.
 ## Recent Outcomes
+- #16 merged b86fb4163163b21533dc47bf641bc4002f588c69 (HEAD c2e0390, 192 tests each OS, actual subprocess lock/termination tests PASS, GUI smoke PASS, formal zero findings).
 - #15 merged 1d55b94bd01f2395e743ad15c36cc2a49de0c6d9 (HEAD 71e97a7, 179 tests each OS, GUI smoke PASS, formal zero findings).
 - #14 merged 91b3ccb7efd6a1efb7c35fa40a907c40f72788f9 (HEAD 6028b25, 167 tests each OS, GUI smoke PASS, formal zero findings).
 - #13 merged 3cdc0cc2db2ad8ebafebeeb96752d6a672df1bce (HEAD f8c3cd4, 155 tests each OS, Windows GUI smoke PASS, formal zero findings).
@@ -17,3 +18,5 @@ ATEI-003 local cooperative writer lock, pending CI/formal review. Next durable j
 - Materialization uses shared pure paired-byte preview, exact complete report comparison (legacy PlanId alone does not bind cleaned labels), no conflicts, original bytes retained as prefix, append only new rows, strict reparse and replay-noop validation. Candidate ID binds base/version/full report; not approval, no live or backup writes. No selective approval, old revision edits, hierarchy shortcut-specific validation, committed pointer or transaction yet. Synthetic tests, actual archive replay pending.
 
 - Writer lock: one stable .atei-pair-writer.lock per canonical baseline directory, OS flock (POSIX) / byte-range locking (Windows), fail-fast or bounded wait 0–60s. No unlink/truncate; lock released on close/process death. Capture and recheck reviewed hashes under active lease, reject cross-directory and hard-linked baseline files. Actual child-process contention/forced termination tests plus synthetic stale review update. Cooperating local writers only; no journal, cross-host lock, noncooperating edit protection, or power-loss guarantee. No GUI apply or formal CSV writes.
+
+- Journal v1 atomically replaces one canonical checksum-checked sidecar under writer lease, verified base/candidate backup IDs, pending task/materialization IDs and committed generation pointer. State CAS rejects stale/second intent. Exact live bytes diagnose base intact, candidate intact, mixed/missing known or unknown external edits. Only resolve metadata after matching complete old/new pair; no production CSV writes or recovery yet; internal metadata APIs not authorization. Actual child os._exit after first synthetic fixture edit tested. File fsync, POSIX directory fsync; not verified power-loss durability. No publication, GUI apply, committed-task proof or main consumer yet.
