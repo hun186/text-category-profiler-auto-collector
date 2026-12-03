@@ -440,7 +440,7 @@ class PairedBackupRetentionTests(unittest.TestCase):
             def tamper_second_hash(path, *, limit):
                 nonlocal calls
                 calls += 1
-                if calls == 2 and Path(path) == target:
+                if calls == 2 and Path(path).name == target.name:
                     target.write_bytes(b"replaced mid-prune")
                 return real_hash(path, limit=limit)
 
@@ -453,6 +453,7 @@ class PairedBackupRetentionTests(unittest.TestCase):
                         training_scan_roots=[self.scan], archive_root=self.archive,
                         human_confirmation=confirm_prune(preview),
                     )
+        self.assertEqual(calls, 2)
         self.assertEqual(target.read_bytes(), b"replaced mid-prune")
 
     def test_mid_prune_hardlink_stops_before_unlink(self):
@@ -473,7 +474,7 @@ class PairedBackupRetentionTests(unittest.TestCase):
             def hardlink_second_hash(path, *, limit):
                 nonlocal calls
                 calls += 1
-                if calls == 2 and Path(path) == target:
+                if calls == 2 and Path(path).name == target.name:
                     os.link(target, extra_link)
                 return real_hash(path, limit=limit)
 
@@ -486,6 +487,7 @@ class PairedBackupRetentionTests(unittest.TestCase):
                         training_scan_roots=[self.scan], archive_root=self.archive,
                         human_confirmation=confirm_prune(preview),
                     )
+        self.assertEqual(calls, 2)
         self.assertTrue(target.exists())
         self.assertTrue(extra_link.exists())
 
