@@ -8,5 +8,6 @@
 .atei-pair-state.json
 .atei-pair-state-*.tmp
 
-# ATEI interrupted restore drafts
+# ATEI interrupted restore and commit drafts
 .atei-pair-restore-*.tmp
+.atei-pair-commit-*.tmp
