@@ -464,12 +464,15 @@ def stage_publishable_archive(stage1, stage2, stage3, *, domain, topic, task_dat
                 manifest_sha256=manifest["ManifestSha256"],
             ),
         )
+        work_info = work.lstat()
         return {
             "SchemaVersion": 1,
             "Mode": "ISOLATED_SAME_FS_PUBLISHABLE_STAGING",
             "StagingRoot": str(scratch),
             "StagingWorkDir": str(work),
             "StagedPayloadDir": str(payload),
+            "StagingWorkDev": work_info.st_dev,
+            "StagingWorkIno": work_info.st_ino,
             "StagingToken": token,
             "ArchiveRoot": plan["ArchiveRoot"],
             "Domain": plan["Domain"],
@@ -493,15 +496,21 @@ def stage_publishable_archive(stage1, stage2, stage3, *, domain, topic, task_dat
 
 def cleanup_staged_archive(staged, *, staging_root, training_scan_roots,
                            archive_root=DEFAULT_ARCHIVE_ROOT):
-    """Remove an unpublished isolated staging work directory after ownership check."""
-    _, work, _, _, _ = _verify_owned_staging_work(
+    """Remove an unpublished isolated staging work directory after ownership check.
+
+    Deletes `payload` before unlinking the ownership marker so any interruption
+    during recursive payload removal preserves verifiable ownership evidence.
+    """
+    _, work, payload, marker, _ = _verify_owned_staging_work(
         staged,
         staging_root=staging_root,
         training_scan_roots=training_scan_roots,
         archive_root=archive_root,
         require_payload=True,
     )
-    shutil.rmtree(work)
+    shutil.rmtree(payload)
+    marker.unlink()
+    work.rmdir()
 
 
 def _ensure_plain_child_dir(parent, name):

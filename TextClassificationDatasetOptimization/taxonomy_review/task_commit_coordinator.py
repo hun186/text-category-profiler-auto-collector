@@ -76,6 +76,8 @@ def _task_tx_id(baseline_dir, prepared_revision, active_fields):
         active_fields["ArchiveRoot"],
         active_fields["TaskDirectory"],
         active_fields["StagingWorkDir"],
+        active_fields["StagingWorkDev"],
+        active_fields["StagingWorkIno"],
         active_fields["StagingToken"],
         active_fields["ManifestSha256"],
     ])
@@ -88,8 +90,9 @@ def _validate_active(active, baseline_dir, current_revision):
         "TaskCommitPreviewId", "PairStateId", "PairTransactionId",
         "BaseVersionId", "CandidateVersionId", "ArchiveRoot", "Domain",
         "Topic", "TaskDate", "TaskDirectory", "StagingRoot",
-        "StagingWorkDir", "StagedPayloadDir", "StagingToken",
-        "ManifestSha256", "FileCount", "TotalBytes",
+        "StagingWorkDir", "StagedPayloadDir", "StagingWorkDev",
+        "StagingWorkIno", "StagingToken", "ManifestSha256",
+        "FileCount", "TotalBytes",
     }
     if not isinstance(active, dict) or set(active) != keys:
         raise TaskCommitError("invalid active task transaction schema")
@@ -123,6 +126,9 @@ def _validate_active(active, baseline_dir, current_revision):
     expected_task_dir = str(Path(active["ArchiveRoot"]) / domain / topic / task_date)
     if active["TaskDirectory"] != expected_task_dir:
         raise TaskCommitError("active task directory disagrees with destination components")
+    if (type(active["StagingWorkDev"]) is not int or active["StagingWorkDev"] < 0
+            or type(active["StagingWorkIno"]) is not int or active["StagingWorkIno"] < 0):
+        raise TaskCommitError("invalid active staging directory identity")
     if (type(active["FileCount"]) is not int or active["FileCount"] < 0
             or type(active["TotalBytes"]) is not int or active["TotalBytes"] < 0):
         raise TaskCommitError("invalid active task manifest counts")
@@ -483,6 +489,8 @@ def commit_task(lease, stage1, stage2, stage3, *,
             "StagingRoot": staged["StagingRoot"],
             "StagingWorkDir": staged["StagingWorkDir"],
             "StagedPayloadDir": staged["StagedPayloadDir"],
+            "StagingWorkDev": staged["StagingWorkDev"],
+            "StagingWorkIno": staged["StagingWorkIno"],
             "StagingToken": staged["StagingToken"],
             "ManifestSha256": staged["ManifestSha256"],
             "FileCount": staged["Manifest"]["FileCount"],
@@ -773,38 +781,86 @@ def _descriptor_from_active(active):
     }
 
 
+def _verify_empty_post_marker_workdir(active, *, staging_root, training_scan_roots,
+                                      archive_root):
+    """Verify an empty leftover staging wrapper after marker.unlink() interruption.
+
+    Requires independent staging_root isolation, exact journal-recorded path,
+    exact directory device/inode identity (so recreated/unrelated directories
+    are rejected), and strictly empty contents (only `rmdir()` is ever used).
+    """
+    scratch = staging._isolated_root(staging_root, training_scan_roots, archive_root)
+    work = Path(active["StagingWorkDir"])
+    if (not work.is_absolute() or not work.name.startswith("atei-pub-stage-")
+            or work.parent != scratch):
+        raise pub.PublicationError("staged work directory is outside validated staging root")
+    pub._real_directory(work)
+    if work.resolve(strict=True).parent != scratch.resolve(strict=True):
+        raise pub.PublicationError("resolved staged work directory escaped staging root")
+    info = work.lstat()
+    if (info.st_dev != active["StagingWorkDev"]
+            or info.st_ino != active["StagingWorkIno"]):
+        raise TaskCommitError("staging work directory identity changed")
+    if list(work.iterdir()):
+        raise pub.PublicationError("missing staging ownership marker")
+    return work
+
+
 def _verify_staging_before_recovery(active, *, staging_root, training_scan_roots,
                                     archive_root, require_payload):
     work = Path(active["StagingWorkDir"])
     if not work.exists():
-        return False
+        return None
+    marker = work / pub.STAGE_MARKER_NAME
+    if not os.path.lexists(marker):
+        # Restartable boundary: marker was already unlinked before rmdir().
+        _verify_empty_post_marker_workdir(
+            active,
+            staging_root=staging_root,
+            training_scan_roots=training_scan_roots,
+            archive_root=archive_root,
+        )
+        return "EMPTY_AFTER_MARKER_UNLINK"
     descriptor = _descriptor_from_active(active)
-    _, _, payload, _, _ = pub._verify_owned_staging_work(
+    _, verified_work, payload, _, _ = pub._verify_owned_staging_work(
         descriptor,
+        staging_root=staging_root,
+        training_scan_roots=training_scan_roots,
+        archive_root=archive_root,
+        require_payload=False,
+    )
+    info = verified_work.lstat()
+    if (info.st_dev != active["StagingWorkDev"]
+            or info.st_ino != active["StagingWorkIno"]):
+        raise TaskCommitError("staging work directory identity changed")
+    if not require_payload and payload.exists():
+        raise TaskCommitError("unexpected staged payload still present after archive publication")
+    return "MARKER_PRESENT"
+
+
+def _cleanup_staging_for_recovery(active, *, staging_root, training_scan_roots,
+                                  archive_root, require_payload):
+    import shutil
+    work = Path(active["StagingWorkDir"])
+    if not work.exists():
+        return False
+    state = _verify_staging_before_recovery(
+        active,
         staging_root=staging_root,
         training_scan_roots=training_scan_roots,
         archive_root=archive_root,
         require_payload=require_payload,
     )
-    if not require_payload and payload.exists():
-        raise TaskCommitError("unexpected staged payload still present after archive publication")
-    return True
-
-
-def _cleanup_staging_for_recovery(active, *, staging_root, training_scan_roots,
-                                  archive_root, require_payload):
-    work = Path(active["StagingWorkDir"])
-    if not work.exists():
-        return False
-    descriptor = _descriptor_from_active(active)
-    if require_payload:
-        pub.cleanup_staged_archive(
-            descriptor,
+    if state == "EMPTY_AFTER_MARKER_UNLINK":
+        verified_work = _verify_empty_post_marker_workdir(
+            active,
             staging_root=staging_root,
             training_scan_roots=training_scan_roots,
             archive_root=archive_root,
         )
+        verified_work.rmdir()
         return True
+    descriptor = _descriptor_from_active(active)
     _, verified_work, payload, marker, _ = pub._verify_owned_staging_work(
         descriptor,
         staging_root=staging_root,
@@ -812,7 +868,10 @@ def _cleanup_staging_for_recovery(active, *, staging_root, training_scan_roots,
         archive_root=archive_root,
         require_payload=False,
     )
-    if payload.exists():
+    if require_payload and payload.exists():
+        # Delete payload BEFORE unlinking marker so interruption preserves ownership evidence.
+        shutil.rmtree(payload)
+    elif not require_payload and payload.exists():
         raise TaskCommitError("unexpected staged payload still present after archive publication")
     if marker.exists():
         marker.unlink()

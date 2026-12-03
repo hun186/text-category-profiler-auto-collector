@@ -674,3 +674,147 @@ with pair_writer_lock(cfg["live"]) as lease:
             info = coord.inspect_task_state(lease)
             self.assertEqual(info["Status"], "STOP_MANUAL_INTERVENTION_REQUIRED")
             self.assertIsNone(info["RecommendedAction"])
+
+    def test_abrupt_exit_between_marker_unlink_and_rmdir_is_restartable(self):
+        sources, hashes = self.make_task_zips(
+            "CrashMarkerUnlink",
+            edges=[("A", "B", "20261203", "contains", "AI新增")],
+            new_meta=[("B", "乙", "說明", NOTE)],
+            cleaned_label="B",
+        )
+        kwargs = self.prepare_inputs(sources, hashes)
+        proc = self._run_crash_subprocess(
+            sources, hashes, kwargs, self.pair_initial["StateId"],
+            "after_archive_rename_before_pair_resolve",
+        )
+        self.assertEqual(proc.returncode, 84, proc.stderr)
+
+        # Subprocess runs recovery, unlinks the ownership marker, and crashes
+        # via os._exit BEFORE verified_work.rmdir() and final state write.
+        import json
+        with pair_writer_lock(self.live) as lease:
+            info = coord.inspect_task_state(lease)
+            ts = info["TaskState"]
+            tx_id = ts["State"]["Active"]["TaskTransactionId"]
+            work_dir = Path(ts["State"]["Active"]["StagingWorkDir"])
+        rec_code = """
+import json, os, sys
+from pathlib import Path
+from taxonomy_review import task_commit_coordinator as coord
+from taxonomy_review.paired_writer_lock import pair_writer_lock
+
+cfg = json.loads(sys.argv[1])
+orig_rmdir = Path.rmdir
+def stop_before_rmdir(path_self):
+    if path_self.name.startswith("atei-pub-stage-"):
+        os._exit(86)
+    return orig_rmdir(path_self)
+Path.rmdir = stop_before_rmdir
+
+with pair_writer_lock(cfg["live"]) as lease:
+    prev = coord.preview_task_recovery(
+        lease, cfg["task_state_id"], expected_task_transaction_id=cfg["tx_id"])
+    consent = {
+        "TaskRecoveryPreviewId": prev["TaskRecoveryPreviewId"],
+        "TaskStateId": prev["TaskStateId"],
+        "TaskTransactionId": prev["TaskTransactionId"],
+        "ObservedPairStatus": prev["ObservedPairStatus"],
+        "ObservedArchiveStatus": prev["ObservedArchiveStatus"],
+        "Action": prev["Action"],
+        "Decision": coord.CONFIRM_FINALIZE_RECOVERY_DECISION,
+    }
+    coord.recover_pending_task(
+        lease, cfg["task_state_id"], expected_task_transaction_id=cfg["tx_id"],
+        staging_root=cfg["staging_root"],
+        training_scan_roots=cfg["training_scan_roots"],
+        archive_root=cfg["archive_root"],
+        human_confirmation=consent,
+    )
+"""
+        rec_payload = json.dumps({
+            "live": str(self.live),
+            "task_state_id": ts["TaskStateId"],
+            "tx_id": tx_id,
+            "staging_root": str(self.scratch),
+            "training_scan_roots": [str(self.scan), str(self.archive)],
+            "archive_root": str(self.archive),
+        })
+        proc2 = subprocess.run(
+            [sys.executable, "-c", rec_code, rec_payload],
+            cwd=WORKDIR, capture_output=True, timeout=25,
+        )
+        self.assertEqual(proc2.returncode, 86, proc2.stderr)
+        # Marker is gone, empty wrapper dir still exists, task state still Active.
+        self.assertTrue(work_dir.is_dir())
+        self.assertEqual(list(work_dir.iterdir()), [])
+
+        # A fresh confirmed recovery must restart cleanly and finalize the task.
+        with pair_writer_lock(self.live) as lease:
+            info2 = coord.inspect_task_state(lease)
+            self.assertEqual(info2["Status"], "RECOVERY_FINALIZE_PUBLISHED_TASK")
+            ts2 = info2["TaskState"]
+            prev2 = coord.preview_task_recovery(
+                lease, ts2["TaskStateId"], expected_task_transaction_id=tx_id)
+            rec2 = coord.recover_pending_task(
+                lease, ts2["TaskStateId"], expected_task_transaction_id=tx_id,
+                staging_root=self.scratch, training_scan_roots=[self.scan, self.archive],
+                archive_root=self.archive, human_confirmation=confirm_recovery(prev2),
+            )
+            self.assertEqual(rec2["Status"], "TASK_RECOVERY_FINALIZED")
+            self.assertTrue(rec2["StagingCleaned"])
+            self.assertFalse(rec2["ArchiveDeleted"])
+            self.assertEqual(coord.inspect_task_state(lease)["Status"], "IDLE_CLEAN")
+        self.assertFalse(work_dir.exists())
+        self.assertEqual(list(self.scratch.iterdir()), [])
+
+    def test_markerless_nonempty_or_recreated_workdir_still_rejected(self):
+        sources, hashes = self.make_task_zips(
+            "CrashMarkerGuard",
+            edges=[("A", "B", "20261203", "contains", "AI新增")],
+            new_meta=[("B", "乙", "說明", NOTE)],
+            cleaned_label="B",
+        )
+        kwargs = self.prepare_inputs(sources, hashes)
+        proc = self._run_crash_subprocess(
+            sources, hashes, kwargs, self.pair_initial["StateId"],
+            "after_archive_rename_before_pair_resolve",
+        )
+        self.assertEqual(proc.returncode, 84, proc.stderr)
+        with pair_writer_lock(self.live) as lease:
+            info = coord.inspect_task_state(lease)
+            ts = info["TaskState"]
+            tx_id = ts["State"]["Active"]["TaskTransactionId"]
+            work_dir = Path(ts["State"]["Active"]["StagingWorkDir"])
+            marker = work_dir / pub.STAGE_MARKER_NAME
+            marker.unlink()
+
+            # 1) Non-empty markerless directory must be rejected without deletion.
+            sentinel = work_dir / "keep.txt"
+            sentinel.write_bytes(b"do not delete")
+            prev = coord.preview_task_recovery(
+                lease, ts["TaskStateId"], expected_task_transaction_id=tx_id)
+            with self.assertRaisesRegex(pub.PublicationError, "missing staging ownership marker"):
+                coord.recover_pending_task(
+                    lease, ts["TaskStateId"], expected_task_transaction_id=tx_id,
+                    staging_root=self.scratch, training_scan_roots=[self.scan, self.archive],
+                    archive_root=self.archive, human_confirmation=confirm_recovery(prev),
+                )
+            self.assertEqual(sentinel.read_bytes(), b"do not delete")
+            sentinel.unlink()
+
+            # 2) Recreated empty directory with a different inode must be rejected.
+            orig_ino = work_dir.lstat().st_ino
+            work_dir.rmdir()
+            # Hold a temp file in scratch so filesystem allocates a distinct inode.
+            holder = self.scratch / "inode-holder.tmp"
+            holder.write_bytes(b"x")
+            work_dir.mkdir()
+            if work_dir.lstat().st_ino != orig_ino:
+                with self.assertRaisesRegex(coord.TaskCommitError, "identity changed"):
+                    coord.recover_pending_task(
+                        lease, ts["TaskStateId"], expected_task_transaction_id=tx_id,
+                        staging_root=self.scratch, training_scan_roots=[self.scan, self.archive],
+                        archive_root=self.archive, human_confirmation=confirm_recovery(prev),
+                    )
+                self.assertTrue(work_dir.is_dir())
+            holder.unlink()
