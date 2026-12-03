@@ -92,6 +92,21 @@ class ArchivePublicationTests(unittest.TestCase):
         args.update(overrides)
         return pub.publish_task_archives(*self.sources, **args)
 
+    def stage_raw(self):
+        return pub.stage_publishable_archive(
+            *self.sources, domain="金融", topic="主題", task_date="20261203",
+            expected_archive_hashes=self.hashes,
+            expected_path_preview_id=self.plan["PathPreviewId"],
+            staging_root=self.scratch, training_scan_roots=[self.scan],
+            archive_root=self.archive,
+        )
+
+    def cleanup_raw(self, staged):
+        pub.cleanup_staged_archive(
+            staged, staging_root=self.scratch,
+            training_scan_roots=[self.scan], archive_root=self.archive,
+        )
+
     def test_preview_is_strictly_read_only(self):
         result = self.preview()
         self.assertEqual(result["Mode"], "READ_ONLY_ARCHIVE_PUBLICATION_PREVIEW")
@@ -111,6 +126,7 @@ class ArchivePublicationTests(unittest.TestCase):
         self.assertEqual(result["Status"], "ARCHIVE_PUBLICATION_COMPLETE")
         self.assertTrue(result["Published"])
         self.assertTrue(result["Verified"])
+        self.assertTrue(result["AtomicNoReplaceRename"])
         self.assertTrue(result["ConfirmationMatched"])
         self.assertFalse(result["BaselineFilesModified"])
         self.assertFalse(result["Approved"])
@@ -170,22 +186,49 @@ class ArchivePublicationTests(unittest.TestCase):
 
         # Also test late race right before publish_staged_directory on an empty dir.
         task_dir.rmdir()
-        staged = pub.stage_publishable_archive(
-            *self.sources, domain="金融", topic="主題", task_date="20261203",
-            expected_archive_hashes=self.hashes,
-            expected_path_preview_id=self.plan["PathPreviewId"],
-            staging_root=self.scratch, training_scan_roots=[self.scan],
-            archive_root=self.archive,
-        )
+        staged = self.stage_raw()
         task_dir.mkdir(parents=True)
         try:
             with self.assertRaisesRegex(ArchivePathError, "already exists"):
                 pub.publish_staged_directory(
-                    staged, expected_path_preview_id=self.plan["PathPreviewId"])
+                    staged,
+                    expected_path_preview_id=self.plan["PathPreviewId"],
+                    staging_root=self.scratch,
+                    training_scan_roots=[self.scan],
+                    archive_root=self.archive,
+                )
             self.assertEqual(list(task_dir.iterdir()), [])
         finally:
-            pub.cleanup_staged_archive(staged)
+            self.cleanup_raw(staged)
         self.assertEqual(list(self.scratch.iterdir()), [])
+
+    def test_toctou_race_empty_destination_before_real_rename_never_replaced(self):
+        # Create an empty destination directory AFTER all lexists() checks,
+        # immediately before invoking the kernel no-replace rename.
+        preview = self.preview()
+        real_rename = pub._rename_noreplace
+        created_inode = {}
+
+        def race_create_empty_dest(src, dst):
+            Path(dst).mkdir()
+            created_inode["stat"] = Path(dst).lstat()
+            return real_rename(src, dst)
+
+        with patch.object(pub, "_rename_noreplace", side_effect=race_create_empty_dest):
+            with self.assertRaisesRegex(pub.PublicationError, "already exists"):
+                self.publish(human_confirmation=confirm_from(preview))
+
+        task_dir = Path(self.plan["TaskDirectory"])
+        self.assertTrue(task_dir.is_dir())
+        self.assertEqual(list(task_dir.iterdir()), [])
+        if os.name == "posix":
+            self.assertEqual(task_dir.lstat().st_ino, created_inode["stat"].st_ino)
+        self.assertEqual(list(self.scratch.iterdir()), [])
+
+    def test_unsupported_platform_or_fs_for_noreplace_fails_closed(self):
+        with patch.object(pub.os, "name", "posix"), patch.object(pub.sys, "platform", "unknownos"):
+            with self.assertRaisesRegex(pub.PublicationError, "unsupported"):
+                pub._rename_noreplace(self.scratch, self.archive / "x")
 
     def test_casefold_collision_and_symlink_destination_rejected(self):
         (self.archive / "Finance").mkdir()
@@ -226,8 +269,10 @@ class ArchivePublicationTests(unittest.TestCase):
 
         preview = self.preview()
         with patch.object(
-                pub.os, "rename",
-                side_effect=OSError(errno.EXDEV, "Invalid cross-device link")):
+                pub, "_rename_noreplace",
+                side_effect=pub.PublicationError(
+                    "cross-device archive rename is not atomic; refusing non-atomic copy"
+                )):
             with self.assertRaisesRegex(pub.PublicationError, "cross-device"):
                 self.publish(human_confirmation=confirm_from(preview))
         self.assertFalse(Path(self.plan["TaskDirectory"]).exists())
@@ -242,44 +287,76 @@ class ArchivePublicationTests(unittest.TestCase):
         self.assertEqual(list(self.archive.iterdir()), [])
 
     def test_tampered_staged_payload_detected_before_rename(self):
-        staged = pub.stage_publishable_archive(
-            *self.sources, domain="金融", topic="主題", task_date="20261203",
-            expected_archive_hashes=self.hashes,
-            expected_path_preview_id=self.plan["PathPreviewId"],
-            staging_root=self.scratch, training_scan_roots=[self.scan],
-            archive_root=self.archive,
-        )
+        staged = self.stage_raw()
         try:
             payload = Path(staged["StagedPayloadDir"])
             (payload / "rogue.txt").write_bytes(b"injected")
             with self.assertRaisesRegex(pub.PublicationError, "manifest mismatch"):
                 pub.publish_staged_directory(
-                    staged, expected_path_preview_id=self.plan["PathPreviewId"])
+                    staged,
+                    expected_path_preview_id=self.plan["PathPreviewId"],
+                    staging_root=self.scratch,
+                    training_scan_roots=[self.scan],
+                    archive_root=self.archive,
+                )
             self.assertFalse(Path(self.plan["TaskDirectory"]).exists())
         finally:
-            pub.cleanup_staged_archive(staged)
+            self.cleanup_raw(staged)
         self.assertEqual(list(self.scratch.iterdir()), [])
 
-    def test_forged_staging_work_dir_rejected_without_touching_unrelated_dir(self):
-        unrelated = self.base / "keep_me"
-        unrelated.mkdir()
-        sentinel = unrelated / "important.txt"
-        sentinel.write_bytes(b"keep")
-        forged = {
-            "StagingWorkDir": str(unrelated),
-            "StagedPayloadDir": str(unrelated / "payload"),
-            "ArchiveRoot": str(self.archive),
-            "Domain": "金融", "Topic": "主題", "TaskDate": "20261203",
-            "TaskDirectory": self.plan["TaskDirectory"],
-            "PathPreviewId": self.plan["PathPreviewId"],
-            "Manifest": {"ManifestSha256": "0" * 64, "Directories": [], "Files": []},
-        }
-        with self.assertRaisesRegex(pub.PublicationError, "invalid staged archive work"):
-            pub.cleanup_staged_archive(forged)
-        with self.assertRaisesRegex(pub.PublicationError, "invalid staged archive work"):
-            pub.publish_staged_directory(
-                forged, expected_path_preview_id=self.plan["PathPreviewId"])
-        self.assertEqual(sentinel.read_bytes(), b"keep")
+    def test_forged_staging_work_dir_rejected_without_touching_unrelated_dirs(self):
+        # 1) Unrelated dir outside staging_root whose name starts with atei-pub-stage-
+        outside = self.base / "atei-pub-stage-unrelated"
+        outside.mkdir()
+        outside_sentinel = outside / "important.txt"
+        outside_sentinel.write_bytes(b"keep-outside")
+
+        # 2) Unowned dir inside staging_root with matching prefix but no marker/payload
+        inside_unowned = self.scratch / "atei-pub-stage-unowned"
+        inside_unowned.mkdir()
+        inside_sentinel = inside_unowned / "keep.txt"
+        inside_sentinel.write_bytes(b"keep-inside")
+
+        for target in (outside, inside_unowned):
+            forged = {
+                "StagingRoot": str(self.scratch),
+                "StagingWorkDir": str(target),
+                "StagedPayloadDir": str(target / "payload"),
+                "StagingToken": "a" * 64,
+                "ArchiveRoot": str(self.archive),
+                "Domain": "金融", "Topic": "主題", "TaskDate": "20261203",
+                "TaskDirectory": self.plan["TaskDirectory"],
+                "PathPreviewId": self.plan["PathPreviewId"],
+                "ManifestSha256": "b" * 64,
+                "Manifest": {"ManifestSha256": "b" * 64, "Directories": [], "Files": []},
+            }
+            with self.subTest(target=target):
+                with self.assertRaises(pub.PublicationError):
+                    self.cleanup_raw(forged)
+                with self.assertRaises(pub.PublicationError):
+                    pub.publish_staged_directory(
+                        forged,
+                        expected_path_preview_id=self.plan["PathPreviewId"],
+                        staging_root=self.scratch,
+                        training_scan_roots=[self.scan],
+                        archive_root=self.archive,
+                    )
+        self.assertEqual(outside_sentinel.read_bytes(), b"keep-outside")
+        self.assertEqual(inside_sentinel.read_bytes(), b"keep-inside")
+
+        # 3) Real staged work dir with wrong StagingToken or extra unexpected entry
+        staged = self.stage_raw()
+        try:
+            bad_token = {**staged, "StagingToken": "0" * 64}
+            with self.assertRaisesRegex(pub.PublicationError, "ownership marker mismatch"):
+                self.cleanup_raw(bad_token)
+            extra = Path(staged["StagingWorkDir"]) / "extra.txt"
+            extra.write_bytes(b"unexpected")
+            with self.assertRaisesRegex(pub.PublicationError, "unexpected entries"):
+                self.cleanup_raw(staged)
+            extra.unlink()
+        finally:
+            self.cleanup_raw(staged)
 
     def test_overlap_with_scan_roots_or_archive_root_rejected(self):
         for overrides in (

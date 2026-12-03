@@ -3,7 +3,9 @@
 Stages verified three-stage task archives completely outside all declared
 training scan roots, repository, and archive root, then publishes the complete
 task directory into `<archive_root>/<domain>/<topic>/<YYYYMMDD>` via a single
-same-filesystem no-clobber directory rename (`os.rename`).
+same-filesystem kernel atomic no-replace directory rename (Linux `renameat2`
+with `RENAME_NOREPLACE`, macOS `renamex_np` with `RENAME_EXCL`, Windows
+`os.rename` / `MoveFileW`; unsupported platforms/filesystems fail closed).
 
 No GUI/CLI apply, taxonomy CSV writes, backup pruning, or production archive
 mutations here. Separate read-only preview and explicit human confirmation are
@@ -14,13 +16,17 @@ verified.
 """
 from __future__ import annotations
 
+import ctypes
 import errno
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 import stat
+import sys
 import tempfile
 
 from taxonomy_review import archive_staging as staging
@@ -30,10 +36,17 @@ from taxonomy_review.archive_path_preview import (
     DEFAULT_ARCHIVE_ROOT, _child, _component, _date, _real_directory, _root,
     plan_archive_paths,
 )
+from taxonomy_review.paired_version_store import _read_plain
 from taxonomy_review.paired_writer_lock import _regular
 
 CONFIRM_DECISION = "CONFIRM_PUBLISH_THREE_STAGE_ARCHIVE"
+STAGE_MARKER_NAME = ".atei-pub-stage.json"
+MAX_MARKER_BYTES = 8192
 HEX64 = re.compile(r"[0-9a-f]{64}")
+
+_LINUX_AT_FDCWD = -100
+_LINUX_RENAME_NOREPLACE = 1
+_DARWIN_RENAME_EXCL = 0x00000004
 
 
 class PublicationError(ValueError):
@@ -56,6 +69,80 @@ def _require_same_filesystem(path_a, path_b):
         raise PublicationError(
             "staging root and archive root must share one filesystem for atomic publication"
         )
+
+
+def _rename_noreplace(src, dst):
+    """Atomically rename directory `src` to nonexistent `dst`; never replace.
+
+    Fails closed on unsupported operating systems or filesystems.
+    """
+    if os.name == "nt":
+        # Windows os.rename maps to MoveFileW without MOVEFILE_REPLACE_EXISTING,
+        # which fails atomically with FileExistsError if dst already exists.
+        try:
+            os.rename(src, dst)
+        except FileExistsError as exc:
+            raise PublicationError(f"task date already exists; no overwrite: {dst}") from exc
+        except OSError as exc:
+            if exc.errno == errno.EXDEV or getattr(exc, "winerror", None) == 17:
+                raise PublicationError(
+                    "cross-device archive rename is not atomic; refusing non-atomic copy"
+                ) from exc
+            if exc.errno in (errno.EEXIST, errno.ENOTEMPTY):
+                raise PublicationError(f"task date already exists; no overwrite: {dst}") from exc
+            raise
+        return
+
+    if sys.platform == "linux":
+        libc = ctypes.CDLL(None, use_errno=True)
+        func = getattr(libc, "renameat2", None)
+        if func is None:
+            raise PublicationError(
+                "filesystem or OS does not support atomic no-replace directory rename"
+            )
+        func.argtypes = [
+            ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint,
+        ]
+        func.restype = ctypes.c_int
+        ctypes.set_errno(0)
+        rc = func(
+            _LINUX_AT_FDCWD, os.fsencode(src),
+            _LINUX_AT_FDCWD, os.fsencode(dst),
+            _LINUX_RENAME_NOREPLACE,
+        )
+        if rc == 0:
+            return
+        err = ctypes.get_errno()
+    elif sys.platform == "darwin":
+        libc = ctypes.CDLL(None, use_errno=True)
+        func = getattr(libc, "renamex_np", None)
+        if func is None:
+            raise PublicationError(
+                "filesystem or OS does not support atomic no-replace directory rename"
+            )
+        func.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+        func.restype = ctypes.c_int
+        ctypes.set_errno(0)
+        rc = func(os.fsencode(src), os.fsencode(dst), _DARWIN_RENAME_EXCL)
+        if rc == 0:
+            return
+        err = ctypes.get_errno()
+    else:
+        raise PublicationError(
+            "atomic no-replace directory rename is unsupported on this platform"
+        )
+
+    if err in (errno.EEXIST, errno.ENOTEMPTY):
+        raise PublicationError(f"task date already exists; no overwrite: {dst}")
+    if err == errno.EXDEV:
+        raise PublicationError(
+            "cross-device archive rename is not atomic; refusing non-atomic copy"
+        )
+    if err in (errno.EINVAL, errno.ENOSYS, errno.EOPNOTSUPP, getattr(errno, "ENOTSUP", errno.EOPNOTSUPP)):
+        raise PublicationError(
+            "filesystem or OS does not support atomic no-replace directory rename"
+        )
+    raise OSError(err, os.strerror(err), str(src), None, str(dst))
 
 
 def _fsync_regular_file(path):
@@ -152,6 +239,80 @@ def verify_published_archive(task_dir, expected_manifest):
     }
 
 
+def _marker_body(token, scratch, work, path_preview_id, manifest_sha256):
+    return {
+        "SchemaVersion": 1,
+        "Kind": "ATEI_PUBLISHABLE_ARCHIVE_STAGE",
+        "StagingToken": token,
+        "StagingRoot": str(scratch),
+        "StagingWorkDir": str(work),
+        "PathPreviewId": path_preview_id,
+        "ManifestSha256": manifest_sha256,
+    }
+
+
+def _write_stage_marker(work, body):
+    raw = journal._canonical(body)
+    if len(raw) > MAX_MARKER_BYTES:
+        raise PublicationError("stage ownership marker exceeds byte budget")
+    marker = work / STAGE_MARKER_NAME
+    with marker.open("xb") as handle:
+        handle.write(raw)
+        handle.flush()
+        os.fsync(handle.fileno())
+    journal._sync_directory(work)
+    return marker
+
+
+def _verify_owned_staging_work(staged, *, staging_root, training_scan_roots,
+                               archive_root=DEFAULT_ARCHIVE_ROOT,
+                               require_payload=True):
+    """Independently validate isolated staging root and engine ownership marker."""
+    if not isinstance(staged, dict):
+        raise PublicationError("staged archive descriptor required")
+    scratch = staging._isolated_root(staging_root, training_scan_roots, archive_root)
+    token = staged.get("StagingToken")
+    if not isinstance(token, str) or not HEX64.fullmatch(token):
+        raise PublicationError("valid staging ownership token required")
+    path_preview_id = journal._id(staged.get("PathPreviewId"))
+    manifest_sha = journal._id(staged.get("ManifestSha256"))
+    work = Path(staged.get("StagingWorkDir", ""))
+    payload = Path(staged.get("StagedPayloadDir", ""))
+    if (not work.is_absolute() or not payload.is_absolute()
+            or not work.name.startswith("atei-pub-stage-")
+            or payload.name != "payload"
+            or payload.parent != work
+            or work.parent != scratch):
+        raise PublicationError("staged work directory is outside validated staging root")
+    _real_directory(work)
+    if work.resolve(strict=True).parent != scratch.resolve(strict=True):
+        raise PublicationError("resolved staged work directory escaped staging root")
+    marker = work / STAGE_MARKER_NAME
+    try:
+        info = marker.lstat()
+    except FileNotFoundError:
+        raise PublicationError("missing staging ownership marker") from None
+    if not _regular(info):
+        raise PublicationError("unsafe staging ownership marker")
+    raw = _read_plain(marker, MAX_MARKER_BYTES)
+    expected_body = _marker_body(token, scratch, work, path_preview_id, manifest_sha)
+    try:
+        parsed = json.loads(raw.decode("ascii"))
+    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+        raise PublicationError("invalid staging ownership marker") from exc
+    if parsed != expected_body or raw != journal._canonical(expected_body):
+        raise PublicationError("staging ownership marker mismatch")
+    entries = {entry.name for entry in work.iterdir()}
+    if require_payload:
+        _real_directory(payload)
+        if entries != {STAGE_MARKER_NAME, "payload"}:
+            raise PublicationError("unexpected entries in staging work directory")
+    else:
+        if not entries.issubset({STAGE_MARKER_NAME, "payload"}):
+            raise PublicationError("unexpected entries in staging work directory")
+    return scratch, work, payload, marker
+
+
 def preview_archive_publication(stage1, stage2, stage3, *, domain, topic, task_date,
                                 expected_archive_hashes, expected_path_preview_id,
                                 expected_task_preview_id, staging_root,
@@ -216,7 +377,9 @@ def stage_publishable_archive(stage1, stage2, stage3, *, domain, topic, task_dat
 
     Unlike `archive_staging.stage_task_archives`, the staged payload directory
     persists until published or explicitly cleaned up by the caller/coordinator.
-    Any failure during staging removes the temporary work directory cleanly.
+    An ownership marker binds the work directory to the validated staging root
+    and an engine-generated nonce. Any failure during staging removes the
+    temporary work directory cleanly.
     """
     hashes = _validate_hashes(expected_archive_hashes)
     path_preview_id = journal._id(expected_path_preview_id)
@@ -269,11 +432,17 @@ def stage_publishable_archive(stage1, stage2, stage3, *, domain, topic, task_dat
         for folder in input_dirs:
             shutil.rmtree(folder)
         manifest = build_directory_manifest(payload, fsync_files=True)
+        token = secrets.token_hex(32)
+        _write_stage_marker(
+            work, _marker_body(token, scratch, work, plan["PathPreviewId"], manifest["ManifestSha256"])
+        )
         return {
             "SchemaVersion": 1,
             "Mode": "ISOLATED_SAME_FS_PUBLISHABLE_STAGING",
+            "StagingRoot": str(scratch),
             "StagingWorkDir": str(work),
             "StagedPayloadDir": str(payload),
+            "StagingToken": token,
             "ArchiveRoot": plan["ArchiveRoot"],
             "Domain": plan["Domain"],
             "Topic": plan["Topic"],
@@ -294,22 +463,17 @@ def stage_publishable_archive(stage1, stage2, stage3, *, domain, topic, task_dat
         raise
 
 
-def _validate_staging_paths(staged):
-    work = Path(staged["StagingWorkDir"])
-    payload = Path(staged["StagedPayloadDir"])
-    if (not work.name.startswith("atei-pub-stage-")
-            or payload.name != "payload"
-            or payload.parent != work):
-        raise PublicationError("invalid staged archive work directory layout")
-    return work, payload
-
-
-def cleanup_staged_archive(staged):
-    """Remove an unpublished isolated staging work directory safely."""
-    work, _ = _validate_staging_paths(staged)
-    if work.exists():
-        _real_directory(work)
-        shutil.rmtree(work)
+def cleanup_staged_archive(staged, *, staging_root, training_scan_roots,
+                           archive_root=DEFAULT_ARCHIVE_ROOT):
+    """Remove an unpublished isolated staging work directory after ownership check."""
+    _, work, _, _ = _verify_owned_staging_work(
+        staged,
+        staging_root=staging_root,
+        training_scan_roots=training_scan_roots,
+        archive_root=archive_root,
+        require_payload=True,
+    )
+    shutil.rmtree(work)
 
 
 def _ensure_plain_child_dir(parent, name):
@@ -325,26 +489,32 @@ def _ensure_plain_child_dir(parent, name):
     return child
 
 
-def publish_staged_directory(staged, *, expected_path_preview_id):
+def publish_staged_directory(staged, *, expected_path_preview_id, staging_root,
+                             training_scan_roots, archive_root=DEFAULT_ARCHIVE_ROOT):
     """Atomically rename a verified staged payload dir into its final task path.
 
-    Refuses existing task directories (no-clobber), casefold collisions,
-    symlinks/reparse points, manifest drift, and cross-device renames.
+    Refuses existing task directories (kernel atomic no-replace), casefold
+    collisions, symlinks/reparse points, manifest drift, unowned staging dirs,
+    and cross-device renames.
     """
     if not isinstance(staged, dict):
         raise PublicationError("staged archive descriptor required")
     if staged.get("PathPreviewId") != journal._id(expected_path_preview_id):
         raise PublicationError("staged archive path preview mismatch")
-    work, payload = _validate_staging_paths(staged)
-    dest_root = _root(staged["ArchiveRoot"])
+    _, work, payload, marker = _verify_owned_staging_work(
+        staged,
+        staging_root=staging_root,
+        training_scan_roots=training_scan_roots,
+        archive_root=archive_root,
+        require_payload=True,
+    )
+    dest_root = _root(archive_root)
+    if str(dest_root) != staged.get("ArchiveRoot"):
+        raise PublicationError("staged archive root disagrees with destination root")
     domain = _component(staged["Domain"])
     topic = _component(staged["Topic"])
     task_date = _date(staged["TaskDate"])
 
-    _real_directory(work)
-    _real_directory(payload)
-    if [p.name for p in work.iterdir()] != ["payload"]:
-        raise PublicationError("unexpected entries in staging work directory")
     _require_same_filesystem(payload, dest_root)
     verify_published_archive(payload, staged["Manifest"])
 
@@ -360,21 +530,11 @@ def publish_staged_directory(staged, *, expected_path_preview_id):
     if os.path.lexists(task_path):
         raise PublicationError(f"task date already exists; no overwrite: {task_path}")
 
-    try:
-        os.rename(payload, task_path)
-    except FileExistsError as exc:
-        raise PublicationError(f"task date already exists; no overwrite: {task_path}") from exc
-    except OSError as exc:
-        if exc.errno == errno.EXDEV:
-            raise PublicationError(
-                "cross-device archive rename is not atomic; refusing non-atomic copy"
-            ) from exc
-        if exc.errno in (errno.EEXIST, errno.ENOTEMPTY):
-            raise PublicationError(f"task date already exists; no overwrite: {task_path}") from exc
-        raise
+    _rename_noreplace(payload, task_path)
     journal._sync_directory(topic_dir)
     verified = verify_published_archive(task_path, staged["Manifest"])
-    if work.exists() and not payload.exists():
+    if not payload.exists() and marker.exists():
+        marker.unlink()
         work.rmdir()
     return {
         "Published": True,
@@ -385,6 +545,7 @@ def publish_staged_directory(staged, *, expected_path_preview_id):
         "TotalBytes": verified["TotalBytes"],
         "PathPreviewId": staged["PathPreviewId"],
         "SameFilesystemVerified": True,
+        "AtomicNoReplaceRename": True,
         "PowerLossDurabilityVerified": False,
         "TrainingManifestRequired": False,
     }
@@ -436,11 +597,21 @@ def publish_task_archives(stage1, stage2, stage3, *, domain, topic, task_date,
     )
     try:
         published = publish_staged_directory(
-            staged, expected_path_preview_id=expected_path_preview_id)
+            staged,
+            expected_path_preview_id=expected_path_preview_id,
+            staging_root=staging_root,
+            training_scan_roots=training_scan_roots,
+            archive_root=archive_root,
+        )
     except BaseException:
         # Only remove the unpublished staging directory; never touch archive_root.
         if Path(staged["StagedPayloadDir"]).exists():
-            cleanup_staged_archive(staged)
+            cleanup_staged_archive(
+                staged,
+                staging_root=staging_root,
+                training_scan_roots=training_scan_roots,
+                archive_root=archive_root,
+            )
         raise
     return {
         "Status": "ARCHIVE_PUBLICATION_COMPLETE",
