@@ -52,6 +52,13 @@ class RollbackTests(unittest.TestCase):
     def rollback(self, lease, **overrides):
         opts = dict(expected_transaction_id=self.tx, pair_only_no_publication=True)
         opts.update(overrides)
+        if "human_confirmation" not in opts:
+            proposal = recovery.preview_pair_rollback(lease, self.pending["StateId"], **opts)
+            opts["human_confirmation"] = {
+                "RecoveryPreviewId": proposal["RecoveryPreviewId"],
+                "StateId": proposal["StateId"], "TransactionId": proposal["TransactionId"],
+                "Decision": "CONFIRM_ROLLBACK_TO_COMMITTED_PAIR",
+            }
         return recovery.rollback_pending_pair(lease, self.pending["StateId"], **opts)
 
     def assert_restored(self, lease):
@@ -145,8 +152,13 @@ def stop_after_first(*args, **kwargs):
     os._exit(79)
 recovery._replace_known_file = stop_after_first
 with pair_writer_lock(sys.argv[1]) as lease:
+    proposal = recovery.preview_pair_rollback(lease, sys.argv[2], expected_transaction_id=sys.argv[3],
+                                              pair_only_no_publication=True)
+    confirmation = {"RecoveryPreviewId": proposal["RecoveryPreviewId"],
+                    "StateId": proposal["StateId"], "TransactionId": proposal["TransactionId"],
+                    "Decision": "CONFIRM_ROLLBACK_TO_COMMITTED_PAIR"}
     recovery.rollback_pending_pair(lease, sys.argv[2], expected_transaction_id=sys.argv[3],
-                                   pair_only_no_publication=True)
+                                   pair_only_no_publication=True, human_confirmation=confirmation)
 """
         proc = subprocess.run([sys.executable, "-c", code, str(self.live), self.pending["StateId"], self.tx],
                               cwd=WORKDIR, capture_output=True, timeout=20)
@@ -180,4 +192,33 @@ with pair_writer_lock(sys.argv[1]) as lease:
             self.rollback(lease)
             with self.assertRaisesRegex(journal.JournalError, "stale"):
                 self.rollback(lease)
+            self.assert_restored(lease)
+
+    def test_unconfirmed_requests_leave_both_files_and_journal_unchanged(self):
+        self.tree.write_bytes(self.new.tree_bytes)
+        self.meta.unlink()
+        with pair_writer_lock(self.live) as lease:
+            before = journal.inspect_journal(lease)
+            for consent in (None, True, {}, {"Decision": "CONFIRM_ROLLBACK_TO_COMMITTED_PAIR"}):
+                with self.subTest(consent=consent), self.assertRaisesRegex(recovery.RecoveryError, "human confirmation"):
+                    self.rollback(lease, human_confirmation=consent)
+                self.assertEqual(self.tree.read_bytes(), self.new.tree_bytes)
+                self.assertFalse(self.meta.exists())
+                self.assertEqual(journal.inspect_journal(lease), before)
+
+    def test_confirmation_bound_to_observed_file_state(self):
+        self.tree.write_bytes(self.new.tree_bytes)
+        with pair_writer_lock(self.live) as lease:
+            proposal = recovery.preview_pair_rollback(lease, self.pending["StateId"],
+                        expected_transaction_id=self.tx, pair_only_no_publication=True)
+            consent = {"RecoveryPreviewId": proposal["RecoveryPreviewId"],
+                       "StateId": proposal["StateId"], "TransactionId": self.tx,
+                       "Decision": "CONFIRM_ROLLBACK_TO_COMMITTED_PAIR"}
+            self.meta.write_bytes(self.new.class_bytes)
+            with self.assertRaisesRegex(recovery.RecoveryError, "human confirmation"):
+                self.rollback(lease, human_confirmation=consent)
+            self.assertEqual(self.tree.read_bytes(), self.new.tree_bytes)
+            self.assertEqual(self.meta.read_bytes(), self.new.class_bytes)
+            self.assertEqual(journal.inspect_journal(lease)["StateId"], self.pending["StateId"])
+            self.rollback(lease)
             self.assert_restored(lease)

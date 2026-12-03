@@ -9,6 +9,7 @@ durability is not verified.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 from pathlib import Path
 import stat
@@ -78,15 +79,45 @@ def _replace_known_file(lease, index, desired, expected_live, record, base, cand
         draft.unlink(missing_ok=True)
 
 
-def rollback_pending_pair(lease, expected_state_id, *, expected_transaction_id,
+def preview_pair_rollback(lease, expected_state_id, *, expected_transaction_id,
                           pair_only_no_publication=False):
+    """Read-only recovery proposal; no consent is inferred from a preview."""
+    if pair_only_no_publication is not True:
+        raise RecoveryError("pair-only rollback requires confirmed no archive publication")
+    record = journal._expected(lease, expected_state_id)
+    body, pending = record["State"], record["State"]["Pending"]
+    if pending is None:
+        raise RecoveryError("no pending pair transaction")
+    if pending["TransactionId"] != journal._id(expected_transaction_id):
+        raise RecoveryError("stale transaction identity")
+    base, candidate = journal._load_versions(body)
+    diagnosis = journal._diagnose(lease, body)
+    if diagnosis["Status"] not in KNOWN:
+        raise RecoveryError("unknown compatibility content; refusing rollback")
+    live = _snapshot(lease, record, base, candidate)
+    desired = (base.tree_bytes, base.class_bytes)
+    proposal = {
+        "StateId": record["StateId"], "TransactionId": pending["TransactionId"],
+        "CommittedVersionId": base.version_id,
+        "ObservedFiles": {name: None if value is None else hashlib.sha256(value).hexdigest()
+                          for name, value in zip(NAMES, live)},
+        "FilesToRestore": [name for name, value, old in zip(NAMES, live, desired) if value != old],
+        "Action": "ROLLBACK_TO_COMMITTED_PAIR", "PairOnlyNoPublication": True,
+    }
+    proposal["RecoveryPreviewId"] = journal._digest(["ATEI_ROLLBACK_PREVIEW_V1", proposal])
+    return proposal
+
+
+def rollback_pending_pair(lease, expected_state_id, *, expected_transaction_id,
+                          pair_only_no_publication=False, human_confirmation=None):
     """Restore exact committed backup bytes and mark the pending pair aborted.
 
-    Explicit pair-only assertion required; this is NOT evidence that a task
-    was never published and NOT a substitute for future human confirmation.
-    The journal remains pending throughout all compatibility writes. If
-    interrupted, repeat with the same state/transaction ID after diagnosis.
-    No auto-overwrite of unknown bytes, no forward commit, no backup pruning.
+    Explicit pair-only assertion and separate human decision required.
+    The trusted caller must collect the actual operator decision after
+    presenting the proposal. This local contract does not authenticate a
+    person or prove archive status. The journal remains pending throughout
+    compatibility writes. After interruption, preview again and obtain fresh
+    confirmation for the observed file state. No forward commit or pruning.
     """
     if pair_only_no_publication is not True:
         raise RecoveryError("pair-only rollback requires confirmed no archive publication")
@@ -101,6 +132,18 @@ def rollback_pending_pair(lease, expected_state_id, *, expected_transaction_id,
     if diagnosis["Status"] not in KNOWN:
         raise RecoveryError("unknown compatibility content; refusing rollback")
     live = _snapshot(lease, record, base, candidate)
+    proposal = preview_pair_rollback(lease, expected_state_id,
+                                     expected_transaction_id=expected_transaction_id,
+                                     pair_only_no_publication=pair_only_no_publication)
+    required = {"RecoveryPreviewId": proposal["RecoveryPreviewId"],
+                "StateId": record["StateId"], "TransactionId": pending["TransactionId"],
+                "Decision": "CONFIRM_ROLLBACK_TO_COMMITTED_PAIR"}
+    if not isinstance(human_confirmation, dict) or human_confirmation != required:
+        raise RecoveryError("explicit human confirmation for current recovery preview required")
+    if _snapshot(lease, record, base, candidate) != live or proposal["ObservedFiles"] != {
+            name: None if value is None else hashlib.sha256(value).hexdigest()
+            for name, value in zip(NAMES, live)}:
+        raise RecoveryError("compatibility files changed since recovery confirmation")
     restored = []
     for index, desired in enumerate((base.tree_bytes, base.class_bytes)):
         if live[index] == desired:
@@ -113,5 +156,6 @@ def rollback_pending_pair(lease, expected_state_id, *, expected_transaction_id,
     return {"Status": "PAIR_ROLLBACK_COMPLETE", "State": result,
             "TransactionId": pending["TransactionId"],
             "RestoredFiles": restored, "CommittedVersionId": base.version_id,
+            "RecoveryPreviewId": proposal["RecoveryPreviewId"], "ConfirmationMatched": True,
             "ArchivePublicationCheckedByEngine": False, "ArchiveFilesModified": False,
             "PowerLossDurabilityVerified": False, "Approved": False}
