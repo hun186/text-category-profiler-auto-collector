@@ -5,12 +5,11 @@
 ## Metadata
 
 - AI 框架來源：`hun186/ai-project-md-template`
-- 框架狀態：`MIGRATION_CANDIDATE`（候選遷移分支，待 L1–L6 驗收與人工核准完成正式切換及煙霧測試後改為 `UNIVERSAL_ACTIVE`）
-- 擬導入框架 Commit SHA：`2d568174d0b1a5d5202ce8ccb842b89568a15655`
-- 已導入框架 Commit SHA：`待核准切換（正式切換前不冒充正式已採用狀態）`
-- 初始化狀態：`MIGRATION_CANDIDATE`
+- 框架狀態：`UNIVERSAL_ACTIVE`（已完成一次性跨平台遷移、L1–L6 驗收、人工核准、正式切換 PR #19 `7051fed` 與 `main` 最終煙霧驗證）
+- 已導入框架 Commit SHA：`2d568174d0b1a5d5202ce8ccb842b89568a15655`
+- 初始化狀態：`COMPLETE`
 - 最後查證日期：`2026-12-03`
-- 查證基準：`hun186/text-category-profiler-auto-collector` `main` @ `5be9cbd4bc616dcb5ae1ce57a6529b99737e97a2`（#17 / #18 已合併）
+- 查證基準：`hun186/text-category-profiler-auto-collector` `main` @ `7051fedf5c6fd2bdcb479b43e110f647dd90a583`
 - 維護責任：`hun186`
 
 ## 一句話目的
