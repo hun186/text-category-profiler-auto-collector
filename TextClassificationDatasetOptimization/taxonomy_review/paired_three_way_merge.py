@@ -173,7 +173,7 @@ def preview_three_way_merge(base, tasks, *, max_tasks=MAX_MERGE_TASKS):
 
     # Cross-task edge analysis (preserving serialized task order).
     edge_by_key = {}       # (parent, child, relation) -> (row, [task_ids])
-    edge_by_pair = {}      # (parent, child) -> (relation, task_id)
+    pair_relations = defaultdict(list)  # (parent, child) -> [(relation, task_id)]
     node_fold_owner = dict(base_node_fold)
     node_source_task = {node: "<BASE>" for node in base_nodes}
     merged_edges = []
@@ -201,17 +201,6 @@ def preview_three_way_merge(base, tasks, *, max_tasks=MAX_MERGE_TASKS):
 
             pair_key = (row[0], row[1])
             key = delta._key(row)
-            if pair_key in edge_by_pair and edge_by_pair[pair_key][0] != row[3]:
-                conflicts.append({
-                    "Kind": "CROSS_TASK_EDGE_RELATION_CONFLICT",
-                    "Parent": row[0],
-                    "Child": row[1],
-                    "Relation": row[3],
-                    "ConflictingRelation": edge_by_pair[pair_key][0],
-                    "TaskId": tid,
-                    "OtherTaskId": edge_by_pair[pair_key][1],
-                })
-                continue
             if key in edge_by_key:
                 prev_row, owners = edge_by_key[key]
                 if prev_row != row:
@@ -227,8 +216,25 @@ def preview_three_way_merge(base, tasks, *, max_tasks=MAX_MERGE_TASKS):
                     })
                 else:
                     owners.append(tid)
+                    pair_relations[pair_key].append((row[3], tid))
                 continue
-            edge_by_pair[pair_key] = (row[3], tid)
+            cross_task_other = next(
+                ((rel, other_tid) for rel, other_tid in pair_relations[pair_key]
+                 if other_tid != tid and rel != row[3]),
+                None,
+            )
+            if cross_task_other is not None:
+                conflicts.append({
+                    "Kind": "CROSS_TASK_EDGE_RELATION_CONFLICT",
+                    "Parent": row[0],
+                    "Child": row[1],
+                    "Relation": row[3],
+                    "ConflictingRelation": cross_task_other[0],
+                    "TaskId": tid,
+                    "OtherTaskId": cross_task_other[1],
+                })
+                continue
+            pair_relations[pair_key].append((row[3], tid))
             edge_by_key[key] = (row, [tid])
             merged_edges.append(row)
 

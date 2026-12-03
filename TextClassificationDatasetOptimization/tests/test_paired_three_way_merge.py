@@ -219,3 +219,23 @@ class PairedThreeWayMergeTests(unittest.TestCase):
             )
         with self.assertRaisesRegex(merge.ThreeWayMergeError, "at least 2 tasks"):
             merge.preview_three_way_merge(self.base, [{"TaskId": "only", "CandidateBytes": t1}])
+
+    def test_within_task_multi_relation_edges_merge_cleanly_with_disjoint_task(self):
+        t1 = make_candidates([
+            ("A", "B", "20261203", "contains", "AI新增"),
+            ("A", "B", "20261203", "related", "AI新增"),
+        ])
+        t2 = make_candidates([("B", "C", "20261203", "contains", "AI新增")])
+        report, merged = merge.preview_three_way_merge(
+            self.base,
+            [
+                {"TaskId": "t1", "CandidateBytes": t1},
+                {"TaskId": "t2", "CandidateBytes": t2},
+            ],
+        )
+        self.assertEqual(report["Status"], "MERGE_READY_FOR_HUMAN_REVIEW")
+        self.assertEqual(report["Conflicts"], [])
+        self.assertEqual(report["AddedRows"], {"TopicTree": 3, "ClassTable": 0})
+        self.assertTrue(report["SequentialCommitEquivalenceVerified"])
+        self.assertIsNotNone(merged)
+
