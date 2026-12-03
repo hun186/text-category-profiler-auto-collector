@@ -184,3 +184,46 @@ class PairedSnapshotExchangeTests(unittest.TestCase):
             code2 = exchange.main(["--verify-snapshot", exported["SnapshotDirectory"]])
         self.assertEqual(code2, 0)
         self.assertTrue(json.loads(out2.getvalue())["Verified"])
+
+    def test_concurrent_init_during_fallback_read_refuses_pending_candidate(self):
+        cand = store.make_pair_version(
+            csv_bytes(TREE_HEADERS, [("Root", "N0", "", "", "old"),
+                                     ("N0", "N1", "20261203", "contains", "AI新增")]),
+            csv_bytes(HEADERS, [("Root", "根", "", "old")]),
+        )
+        store.save_pair_version(
+            self.base, backup_root=self.backup,
+            training_scan_roots=[self.scan], archive_root=self.archive,
+        )
+        store.save_pair_version(
+            cand, backup_root=self.backup,
+            training_scan_roots=[self.scan], archive_root=self.archive,
+        )
+        real_read = exchange._read_uninitialized_pair
+        injected = False
+
+        def writer_initializes_and_writes_pending_before_read(directory):
+            nonlocal injected
+            injected = True
+            with pair_writer_lock(directory) as lease:
+                state = journal.initialize_journal(
+                    lease, self.backup,
+                    {"base_tree": self.base.tree_sha256, "base_class": self.base.class_sha256},
+                )
+                journal.prepare_transaction(
+                    lease, state["StateId"],
+                    candidate_version_id=cand.version_id,
+                    task_preview_id="a" * 64, materialization_id="b" * 64,
+                )
+                (directory / TREE_NAME).write_bytes(cand.tree_bytes)
+                # Writer still holds its lease while fallback reads the pending candidate.
+                return real_read(directory)
+
+        with patch.object(
+            exchange, "_read_uninitialized_pair",
+            side_effect=writer_initializes_and_writes_pending_before_read,
+        ):
+            with self.assertRaisesRegex(exchange.SnapshotExchangeError, "appeared during fallback read"):
+                exchange.resolve_effective_snapshot(self.live, allow_uninitialized_fallback=True)
+        self.assertTrue(injected)
+

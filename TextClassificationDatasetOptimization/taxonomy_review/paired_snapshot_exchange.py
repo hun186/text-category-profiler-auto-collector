@@ -172,6 +172,10 @@ def resolve_effective_snapshot(baseline_dir=DEFAULT_TREE.parent, *,
                 "baseline journal not initialized; explicit allow_uninitialized_fallback=True required"
             )
         pair = _read_uninitialized_pair(directory)
+        if any(os.path.lexists(directory / name) for name in diag.SIDECARS):
+            raise SnapshotExchangeError(
+                "writer lock or journal sidecar appeared during fallback read; retry"
+            )
         return _build_descriptor(
             source="UNINITIALIZED_COMPATIBILITY_FALLBACK",
             baseline_dir=directory,
@@ -197,6 +201,15 @@ def resolve_effective_snapshot(baseline_dir=DEFAULT_TREE.parent, *,
                         "baseline journal not initialized; explicit allow_uninitialized_fallback=True required"
                     )
                 pair = _read_uninitialized_pair(directory)
+                lease.check()
+                if any(
+                    os.path.lexists(directory / name)
+                    for name in diag.SIDECARS
+                    if name != LOCK_NAME
+                ):
+                    raise SnapshotExchangeError(
+                        "journal sidecar appeared during fallback read; retry"
+                    )
                 return _build_descriptor(
                     source="UNINITIALIZED_COMPATIBILITY_FALLBACK",
                     baseline_dir=directory,
