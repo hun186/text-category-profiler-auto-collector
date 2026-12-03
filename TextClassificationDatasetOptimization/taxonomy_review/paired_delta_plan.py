@@ -133,14 +133,24 @@ def build_delta_plan_from_bytes(candidate_bytes, base_tree=DEFAULT_TREE,
     base_tree, base_class = Path(base_tree), Path(base_class)
     if base_tree.resolve() == base_class.resolve():
         raise MetadataError("baseline paths must be distinct")
+    with base_tree.open("rb") as handle:
+        tree_bytes = handle.read(MAX_CSV_BYTES + 1)
+    with base_class.open("rb") as handle:
+        class_bytes = handle.read(MAX_CSV_BYTES + 1)
+    return build_delta_plan_from_pair_bytes(candidate_bytes, tree_bytes, class_bytes,
+                                            cleaned_labels=cleaned_labels)
+
+
+def build_delta_plan_from_pair_bytes(candidate_bytes, tree_bytes, class_bytes, *, cleaned_labels=None):
+    """Shared pure preview on exact immutable baseline and candidate bytes."""
     if not isinstance(candidate_bytes, dict):
         raise MetadataError("candidate payloads must be a dictionary")
     if set(candidate_bytes) - set(INPUT_NAMES.values()):
         raise MetadataError("unknown candidate CSV name")
     if INPUT_NAMES["edges"] not in candidate_bytes:
         raise MetadataError("missing 新增邊.csv")
-    bt, _, original = _read_csv(base_tree, TREE_HEADERS)
-    bc, _, original_meta = _read_csv(base_class, HEADERS)
+    bt, _, original = _parse_csv_bytes(tree_bytes, TREE_HEADERS, "baseline TopicTree")
+    bc, _, original_meta = _parse_csv_bytes(class_bytes, HEADERS, "baseline ClassTable")
     if not original or not original_meta:
         raise MetadataError("empty baseline table")
     base = _metadata(original_meta)
