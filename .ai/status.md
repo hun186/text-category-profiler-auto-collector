@@ -1,10 +1,10 @@
 # Current status
 - Initialization: UNIVERSAL_ACTIVE (COMPLETE; PR #19 merged `7051fed`; selective multi-tier review policy `ADR-0004` from `hun186/ai-project-md-template@9569bb7` merged in PR #25 `eb520fd`)
-- Verified base SHA: e9dde50425c61f3d1601e8405a659150b5a4d7b2 (main)
-- Current task IDs: ATEI-003 (active — internal engines & diagnostics complete; production execution gate awaits human acceptance)
+- Verified base SHA: b273d2ddd8533a4bc20c32d3d74c8310b8f8862d (main)
+- Current task IDs: ATEI-002 (member destination verification refinement), ATEI-004 & ATEI-006 (read-only/producer foundations), ATEI-003 (internal engines complete; production execution gate awaits human acceptance)
 - Focus:
-  - ATEI-003 internal engines & read-only diagnostics on `main`: forward pair commit (#21 `9042e51`), same-FS archive publication (#22 `9cb62f7`), coordinated full-task commit & crash recovery (#23 `a62bc9e`), read-only backup inventory (#24 `59da067`), durable retention ledger & confirmed pruning (#26 `51f2cff`), and strictly read-only unified transaction/backup diagnostics CLI (#27 `e9dde50`, 291 tests/OS, formal clean).
-  - Current PR adds best-effort post-commit & post-recovery retention-ledger synchronization in `task_commit_coordinator.py` when `.atei-backup-retention.json` is initialized.
+  - ATEI-003 internal engines, diagnostics CLI, and post-commit/post-recovery retention sync complete on `main` (#14–#18, #21–#24, #26–#28; #28 `b273d2d`, 294 tests/OS, formal clean).
+  - Current PR adds strictly read-only per-member full destination path verification (`archive_path_preview.verify_member_destinations`) and wires it into read-only `task_gui.py` preview.
   - GUI remains strictly read-only; no live production CSV writes, formal publication GUI, or cross-repo cleanup until separate human acceptance.
-- Next action: Ship retention-sync PR, then pause for human acceptance decisions (real historical ZIP replay, Windows user GUI verification, and authorization/scope before enabling any production write/apply CLI or GUI).
-- Updated UTC: 2026-12-03T15:48:00Z
+- Next action: Ship `ATEI-002` member destination verification PR, then producer-side `ATEI-004` immutable snapshot exchange and read-only `ATEI-006` three-way merge preview.
+- Updated UTC: 2026-12-03T16:59:00Z
