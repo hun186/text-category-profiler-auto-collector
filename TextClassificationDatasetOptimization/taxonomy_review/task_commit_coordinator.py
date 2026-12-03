@@ -584,6 +584,7 @@ def commit_task(lease, stage1, stage2, stage3, *,
         },
         current_task_state,
     )
+    retention_sync = _sync_retention_after_commit(lease, final_pair_state)
     return {
         "Status": "TASK_COMMIT_COMPLETE",
         "Mode": mode,
@@ -591,6 +592,7 @@ def commit_task(lease, stage1, stage2, stage3, *,
         "PairTransactionId": pair_tx_id,
         "TaskState": final_task_state,
         "PairState": final_pair_state,
+        "RetentionSync": retention_sync,
         "BaseVersionId": base.version_id,
         "CommittedVersionId": candidate.version_id,
         "Generation": final_pair_state["State"]["Generation"],
@@ -605,6 +607,47 @@ def commit_task(lease, stage1, stage2, stage3, *,
         "TrainingManifestRequired": False,
         "Approved": False,
     }
+
+
+def _sync_retention_after_commit(lease, final_pair_state):
+    """Best-effort retention-history sync after a durable task commit.
+
+    Never fails or rolls back an already-committed task. If no retention ledger
+    is initialized, performs no write. If initialized and valid, appends the
+    committed `(Generation, VersionId)` under the active `PairWriterLease`.
+    """
+    from taxonomy_review import paired_backup_retention as retention
+
+    if not os.path.lexists(lease.directory / retention.RETENTION_STATE_NAME):
+        return {
+            "Initialized": False,
+            "Attempted": False,
+            "Synchronized": False,
+            "RetentionState": None,
+            "Error": None,
+        }
+    try:
+        current = retention.inspect_retention_policy(lease)
+        updated = retention.record_committed_version(
+            lease,
+            expected_pair_state_id=final_pair_state["StateId"],
+            expected_retention_state_id=current["RetentionStateId"],
+        )
+        return {
+            "Initialized": True,
+            "Attempted": True,
+            "Synchronized": True,
+            "RetentionState": updated,
+            "Error": None,
+        }
+    except (ValueError, OSError) as exc:
+        return {
+            "Initialized": True,
+            "Attempted": True,
+            "Synchronized": False,
+            "RetentionState": None,
+            "Error": f"{type(exc).__name__}: {exc}",
+        }
 
 
 def _inspect_observed_archive(active):
@@ -1021,12 +1064,14 @@ def recover_pending_task(lease, expected_task_state_id, *, expected_task_transac
         },
         task_record,
     )
+    retention_sync = _sync_retention_after_commit(lease, final_pair)
     return {
         "Status": "TASK_RECOVERY_FINALIZED",
         "Action": action,
         "TaskTransactionId": active["TaskTransactionId"],
         "TaskState": final_task,
         "PairState": final_pair,
+        "RetentionSync": retention_sync,
         "RestoredBaselineFiles": [],
         "StagingCleaned": staging_cleaned,
         "ArchiveDeleted": False,

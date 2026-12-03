@@ -818,3 +818,159 @@ with pair_writer_lock(cfg["live"]) as lease:
                     )
                 self.assertTrue(work_dir.is_dir())
             holder.unlink()
+
+    def test_commit_and_archive_only_auto_sync_initialized_retention_ledger(self):
+        from taxonomy_review import paired_backup_retention as retention
+        from taxonomy_review import transaction_diagnostics as diag
+
+        with pair_writer_lock(self.live) as lease:
+            retention.initialize_retention_policy(
+                lease, expected_pair_state_id=self.pair_initial["StateId"], retain=2
+            )
+
+        # 1) TAXONOMY_AND_ARCHIVE (Gen 0 -> Gen 1) auto-syncs retention ledger.
+        s1, h1 = self.make_task_zips(
+            "Sync1",
+            edges=[("A", "B", "20261203", "contains", "AI新增")],
+            new_meta=[("B", "乙", "說明B", NOTE)],
+            cleaned_label="B",
+        )
+        kw1 = self.prepare_inputs(s1, h1, day="20261201")
+        with pair_writer_lock(self.live) as lease:
+            p1 = coord.preview_task_commit(
+                lease, *s1, expected_pair_state_id=self.pair_initial["StateId"], **kw1
+            )
+            r1 = coord.commit_task(
+                lease, *s1, expected_pair_state_id=self.pair_initial["StateId"],
+                human_confirmation=confirm_commit(p1), **kw1
+            )
+        self.assertTrue(r1["RetentionSync"]["Initialized"])
+        self.assertTrue(r1["RetentionSync"]["Synchronized"])
+        self.assertIsNone(r1["RetentionSync"]["Error"])
+        rev_after_g1 = r1["RetentionSync"]["RetentionState"]["State"]["Revision"]
+        d1 = diag.diagnose_baseline_state(
+            self.live, training_scan_roots=[self.scan, self.archive], archive_root=self.archive,
+        )
+        self.assertEqual(d1["OverallStatus"], "HEALTHY_IDLE")
+
+        # 2) ARCHIVE_ONLY keeps generation and retention revision unchanged.
+        s2, h2 = self.make_task_zips("SyncArchiveOnly", edges=[], new_meta=[], cleaned_label="B")
+        kw2 = self.prepare_inputs(s2, h2, day="20261202")
+        with pair_writer_lock(self.live) as lease:
+            p2 = coord.preview_task_commit(
+                lease, *s2,
+                expected_pair_state_id=r1["PairState"]["StateId"],
+                expected_task_state_id=r1["TaskState"]["TaskStateId"],
+                **kw2,
+            )
+            r2 = coord.commit_task(
+                lease, *s2,
+                expected_pair_state_id=r1["PairState"]["StateId"],
+                expected_task_state_id=r1["TaskState"]["TaskStateId"],
+                human_confirmation=confirm_commit(p2),
+                **kw2,
+            )
+        self.assertTrue(r2["RetentionSync"]["Synchronized"])
+        self.assertEqual(r2["RetentionSync"]["RetentionState"]["State"]["Revision"], rev_after_g1)
+
+        # 3) Second TAXONOMY_AND_ARCHIVE (Gen 1 -> Gen 2) brings 3 versions with retain=2.
+        s3, h3 = self.make_task_zips(
+            "Sync3",
+            edges=[("B", "C", "20261203", "contains", "AI新增")],
+            new_meta=[("C", "丙", "說明C", NOTE)],
+            cleaned_label="C",
+        )
+        kw3 = self.prepare_inputs(s3, h3, day="20261203")
+        with pair_writer_lock(self.live) as lease:
+            p3 = coord.preview_task_commit(
+                lease, *s3,
+                expected_pair_state_id=r2["PairState"]["StateId"],
+                expected_task_state_id=r2["TaskState"]["TaskStateId"],
+                **kw3,
+            )
+            r3 = coord.commit_task(
+                lease, *s3,
+                expected_pair_state_id=r2["PairState"]["StateId"],
+                expected_task_state_id=r2["TaskState"]["TaskStateId"],
+                human_confirmation=confirm_commit(p3),
+                **kw3,
+            )
+        self.assertTrue(r3["RetentionSync"]["Synchronized"])
+        d3 = diag.diagnose_baseline_state(
+            self.live, training_scan_roots=[self.scan, self.archive], archive_root=self.archive,
+        )
+        self.assertEqual(d3["OverallStatus"], "HEALTHY_PRUNE_ADVISORY")
+        self.assertEqual(d3["PruneAdvisory"]["VersionsToPrune"], [self.base.version_id])
+
+    def test_finalize_recovery_auto_syncs_initialized_retention_ledger(self):
+        from taxonomy_review import paired_backup_retention as retention
+        from taxonomy_review import transaction_diagnostics as diag
+
+        with pair_writer_lock(self.live) as lease:
+            retention.initialize_retention_policy(
+                lease, expected_pair_state_id=self.pair_initial["StateId"], retain=2
+            )
+        sources, hashes = self.make_task_zips(
+            "CrashSync",
+            edges=[("A", "B", "20261203", "contains", "AI新增")],
+            new_meta=[("B", "乙", "說明", NOTE)],
+            cleaned_label="B",
+        )
+        kwargs = self.prepare_inputs(sources, hashes)
+        proc = self._run_crash_subprocess(
+            sources, hashes, kwargs, self.pair_initial["StateId"],
+            "after_archive_rename_before_pair_resolve",
+        )
+        self.assertEqual(proc.returncode, 84, proc.stderr)
+        with pair_writer_lock(self.live) as lease:
+            info = coord.inspect_task_state(lease)
+            ts = info["TaskState"]
+            tx_id = ts["State"]["Active"]["TaskTransactionId"]
+            rec_prev = coord.preview_task_recovery(
+                lease, ts["TaskStateId"], expected_task_transaction_id=tx_id)
+            rec = coord.recover_pending_task(
+                lease, ts["TaskStateId"], expected_task_transaction_id=tx_id,
+                staging_root=self.scratch, training_scan_roots=[self.scan, self.archive],
+                archive_root=self.archive, human_confirmation=confirm_recovery(rec_prev),
+            )
+        self.assertEqual(rec["Status"], "TASK_RECOVERY_FINALIZED")
+        self.assertTrue(rec["RetentionSync"]["Initialized"])
+        self.assertTrue(rec["RetentionSync"]["Synchronized"])
+        d = diag.diagnose_baseline_state(
+            self.live, training_scan_roots=[self.scan, self.archive], archive_root=self.archive,
+        )
+        self.assertEqual(d["OverallStatus"], "HEALTHY_IDLE")
+
+    def test_corrupt_retention_ledger_does_not_fail_committed_task_and_surfaces_error(self):
+        from taxonomy_review import paired_backup_retention as retention
+        from taxonomy_review import transaction_diagnostics as diag
+
+        with pair_writer_lock(self.live) as lease:
+            retention.initialize_retention_policy(
+                lease, expected_pair_state_id=self.pair_initial["StateId"], retain=2
+            )
+        (self.live / retention.RETENTION_STATE_NAME).write_bytes(b"{corrupt-retention")
+        sources, hashes = self.make_task_zips(
+            "CorruptRet",
+            edges=[("A", "B", "20261203", "contains", "AI新增")],
+            new_meta=[("B", "乙", "說明", NOTE)],
+            cleaned_label="B",
+        )
+        kwargs = self.prepare_inputs(sources, hashes)
+        with pair_writer_lock(self.live) as lease:
+            prev = coord.preview_task_commit(
+                lease, *sources, expected_pair_state_id=self.pair_initial["StateId"], **kwargs
+            )
+            res = coord.commit_task(
+                lease, *sources, expected_pair_state_id=self.pair_initial["StateId"],
+                human_confirmation=confirm_commit(prev), **kwargs
+            )
+        self.assertEqual(res["Status"], "TASK_COMMIT_COMPLETE")
+        self.assertEqual(res["Generation"], 1)
+        self.assertTrue(res["RetentionSync"]["Initialized"])
+        self.assertTrue(res["RetentionSync"]["Attempted"])
+        self.assertFalse(res["RetentionSync"]["Synchronized"])
+        self.assertIn("RetentionError", res["RetentionSync"]["Error"])
+        d = diag.diagnose_baseline_state(self.live)
+        self.assertEqual(d["OverallStatus"], "INTEGRITY_STOP")
+
