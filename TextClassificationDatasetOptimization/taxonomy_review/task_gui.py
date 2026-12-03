@@ -9,7 +9,9 @@ import threading
 
 from taxonomy_review.class_table_metadata import DEFAULT_CSV, DEFAULT_TREE
 from taxonomy_review.task_review import preview_task
-from taxonomy_review.archive_path_preview import DEFAULT_ARCHIVE_ROOT, plan_archive_paths
+from taxonomy_review.archive_path_preview import (
+    DEFAULT_ARCHIVE_ROOT, plan_archive_paths, verify_member_destinations,
+)
 
 STAGES = ("1. 分類擴增成果 ZIP", "2. 本機爬文成果 ZIP", "3. ChatGPT 清整成果 ZIP")
 
@@ -42,8 +44,19 @@ def archive_destination_text(report):
     actions = ("解壓並排除連結子目錄", "保留原始 ZIP", "解壓清整成果")
     for stage, action in zip(plan["Stages"], actions):
         lines.extend([f"{stage['Stage']}. {action}", stage["Destination"], ""])
+    summary = plan.get("MemberSummary")
+    if plan.get("MemberDestinationPathsVerified") and isinstance(summary, dict):
+        lines.append(
+            f"成員目的路徑唯讀檢查通過：Stage 1 保留 {summary['Stage1KeptFiles']} 檔"
+            f"（排除 {summary['Stage1ExcludedFiles']} 檔）、"
+            f"Stage 3 解壓 {summary['Stage3ExtractedFiles']} 檔、"
+            f"最長路徑 {summary['MaxDestinationUtf16Units']} UTF-16 units。"
+        )
     lines.extend(plan["Warnings"])
-    lines.append("此結果尚未驗證每個解壓目的路徑，也不是正式入庫核准。")
+    if plan.get("MemberDestinationPathsVerified"):
+        lines.append("此結果為唯讀路徑驗證，尚未建立目錄，也不是正式入庫核准。")
+    else:
+        lines.append("此結果尚未驗證每個解壓目的路徑，也不是正式入庫核准。")
     return "\n".join(lines)
 
 
@@ -54,7 +67,24 @@ def run_preview(paths, results, settings=None):
         if settings is not None:
             root, domain, topic, day = settings
             try:
-                destination = plan_archive_paths(*paths, domain, topic, day, archive_root=root)
+                archive = report.get("Archive") if isinstance(report, dict) else None
+                verification = (
+                    archive.get("ArchiveVerification") if isinstance(archive, dict) else None
+                )
+                if (isinstance(verification, dict)
+                        and set(verification) == {"Stage1", "Stage2", "Stage3"}
+                        and all(isinstance(verification[k], dict)
+                                and "ArchiveSha256" in verification[k]
+                                for k in ("Stage1", "Stage2", "Stage3"))):
+                    hashes = {k: verification[k]["ArchiveSha256"] for k in ("Stage1", "Stage2", "Stage3")}
+                    destination = verify_member_destinations(
+                        *paths, domain, topic, day,
+                        archive_root=root,
+                        expected_archive_hashes=hashes,
+                        zip_payload_verified=bool(archive.get("PayloadIntegrityVerified")),
+                    )
+                else:
+                    destination = plan_archive_paths(*paths, domain, topic, day, archive_root=root)
                 report["ArchiveDestination"] = {"Status": "DESTINATION_PREVIEW", **destination}
             except (OSError, ValueError) as exc:
                 report["ArchiveDestination"] = {

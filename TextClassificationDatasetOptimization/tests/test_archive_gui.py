@@ -66,3 +66,45 @@ class ArchiveGuiTests(unittest.TestCase):
                 task_gui.run_preview(("a", "b", "c"), q, ("root", "金融", "主題", "20261130"))
         planner.assert_not_called()
         self.assertEqual(q.get_nowait()[0], "error")
+
+    def test_verified_archive_runs_member_destination_verification(self):
+        import hashlib
+        import zipfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            root = base / "ChatGPT提供"
+            root.mkdir()
+            s1, s2, s3 = base / "1. T.zip", base / "2. T.zip", base / "3. T.zip"
+            with zipfile.ZipFile(s1, "w") as zf:
+                zf.writestr("新增邊.csv", b"#\xe6\xaf\x8d\xe9\xa1\x9e\xe5\x88\xa5,\xe5\xad\x90\xe9\xa1\x9e\xe5\x88\xa5,\xe6\x97\xa5\xe6\x9c\x9f,\xe9\x97\x9c\xe4\xbf\x82,\xe5\x82\x99\xe8\xa8\xbb\r\nA,B,20261203,contains,AI\xe6\x96\xb0\xe5\xa2\x9e\r\n")
+                zf.writestr("文本元素據連結檔案/#T#[B]/link.txt", b"excluded")
+            with zipfile.ZipFile(s2, "w") as zf:
+                zf.writestr("#T#[B]/raw.txt", b"raw")
+            with zipfile.ZipFile(s3, "w") as zf:
+                zf.writestr("#T#[B]/clean.txt", b"clean")
+                zf.writestr("文本清校處理紀錄.csv", b"log")
+            hashes = {
+                f"Stage{i}": {"ArchiveSha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+                for i, p in enumerate((s1, s2, s3), 1)
+            }
+            fake_report = {
+                "Approved": False,
+                "Archive": {
+                    "PayloadIntegrityVerified": True,
+                    "ArchiveVerification": hashes,
+                },
+            }
+            q = Queue()
+            with patch.object(task_gui, "preview_task", return_value=fake_report):
+                task_gui.run_preview((s1, s2, s3), q, (str(root), "金融", "主題", "20261203"))
+            kind, report = q.get_nowait()
+            self.assertEqual(kind, "result")
+            dest = report["ArchiveDestination"]
+            self.assertEqual(dest["Status"], "DESTINATION_PREVIEW")
+            self.assertTrue(dest["MemberDestinationPathsVerified"])
+            self.assertTrue(dest["SourceHashesBound"])
+            self.assertTrue(dest["ZipPayloadVerified"])
+            self.assertFalse(dest["FilesModified"])
+            self.assertIn("成員目的路徑唯讀檢查通過", task_gui.archive_destination_text(report))
+
