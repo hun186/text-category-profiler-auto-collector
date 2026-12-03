@@ -173,7 +173,7 @@ def preview_three_way_merge(base, tasks, *, max_tasks=MAX_MERGE_TASKS):
 
     # Cross-task edge analysis (preserving serialized task order).
     edge_by_key = {}       # (parent, child, relation) -> (row, [task_ids])
-    pair_relations = defaultdict(list)  # (parent, child) -> [(relation, task_id)]
+    pair_task_relations = defaultdict(lambda: defaultdict(set))  # (parent, child) -> {tid: {rel}}
     node_fold_owner = dict(base_node_fold)
     node_source_task = {node: "<BASE>" for node in base_nodes}
     merged_edges = []
@@ -200,6 +200,7 @@ def preview_three_way_merge(base, tasks, *, max_tasks=MAX_MERGE_TASKS):
                     node_source_task[label] = tid
 
             pair_key = (row[0], row[1])
+            pair_task_relations[pair_key][tid].add(row[3])
             key = delta._key(row)
             if key in edge_by_key:
                 prev_row, owners = edge_by_key[key]
@@ -216,27 +217,28 @@ def preview_three_way_merge(base, tasks, *, max_tasks=MAX_MERGE_TASKS):
                     })
                 else:
                     owners.append(tid)
-                    pair_relations[pair_key].append((row[3], tid))
                 continue
-            cross_task_other = next(
-                ((rel, other_tid) for rel, other_tid in pair_relations[pair_key]
-                 if other_tid != tid and rel != row[3]),
-                None,
-            )
-            if cross_task_other is not None:
-                conflicts.append({
-                    "Kind": "CROSS_TASK_EDGE_RELATION_CONFLICT",
-                    "Parent": row[0],
-                    "Child": row[1],
-                    "Relation": row[3],
-                    "ConflictingRelation": cross_task_other[0],
-                    "TaskId": tid,
-                    "OtherTaskId": cross_task_other[1],
-                })
-                continue
-            pair_relations[pair_key].append((row[3], tid))
             edge_by_key[key] = (row, [tid])
             merged_edges.append(row)
+
+    # Order-independent cross-task relation check: if multiple tasks touch the same
+    # (parent, child) endpoints, every such task must propose the exact same relation set.
+    for (parent, child), rels_by_task in sorted(pair_task_relations.items()):
+        if len(rels_by_task) < 2:
+            continue
+        task_items = list(rels_by_task.items())
+        first_tid, first_rels = task_items[0]
+        for other_tid, other_rels in task_items[1:]:
+            if other_rels != first_rels:
+                conflicts.append({
+                    "Kind": "CROSS_TASK_EDGE_RELATION_CONFLICT",
+                    "Parent": parent,
+                    "Child": child,
+                    "TaskId": other_tid,
+                    "Relations": sorted(other_rels),
+                    "OtherTaskId": first_tid,
+                    "ConflictingRelations": sorted(first_rels),
+                })
 
     for (prev_row, owners) in edge_by_key.values():
         if len(owners) > 1:

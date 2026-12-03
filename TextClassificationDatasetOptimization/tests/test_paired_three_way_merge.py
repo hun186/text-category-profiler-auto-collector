@@ -239,3 +239,18 @@ class PairedThreeWayMergeTests(unittest.TestCase):
         self.assertTrue(report["SequentialCommitEquivalenceVerified"])
         self.assertIsNotNone(merged)
 
+        # Partial subset relation mismatch must block identically in BOTH task orders.
+        t_only_contains = make_candidates([("A", "B", "20261203", "contains", "AI新增")])
+        for order in (
+            [{"TaskId": "t1", "CandidateBytes": t1}, {"TaskId": "t_sub", "CandidateBytes": t_only_contains}],
+            [{"TaskId": "t_sub", "CandidateBytes": t_only_contains}, {"TaskId": "t1", "CandidateBytes": t1}],
+        ):
+            with self.subTest(order=[x["TaskId"] for x in order]):
+                rep_sub, merged_sub = merge.preview_three_way_merge(self.base, order)
+                self.assertEqual(rep_sub["Status"], "MERGE_CONFLICTS_BLOCKED")
+                self.assertIsNone(merged_sub)
+                self.assertTrue(
+                    any(c["Kind"] == "CROSS_TASK_EDGE_RELATION_CONFLICT" for c in rep_sub["Conflicts"])
+                )
+
+
