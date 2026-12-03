@@ -45,5 +45,5 @@
   ```
 
 ## PR 與合併閘門
-- 所有 PR 須滿足：最新 HEAD CI（`.github/workflows/atei-readonly-review.yml`）通過、正式 Codex Review 通過、必要核准通過，且不得繞過分支保護。
+- 所有 PR 須滿足：最新 HEAD CI（`.github/workflows/atei-readonly-review.yml`）通過、依 `.ai/DELIVERY.md` 多層次獨立審查規則完成審查（Tier 1 優先正式 Codex Review；外部配額耗盡／不可用時，僅一般低風險 PR 允許 Tier 2 備援：最新 HEAD 完整 Hosted CI + 獨立乾淨上下文對抗式子代理人審查，嚴禁偽裝並於回報建議可選強化如 Codex GitHub Bot；高風險 PR 不得降級）、必要核准通過，且不得繞過分支保護。
 - 詳見 `.ai/DELIVERY.md` 與 `.ai/project.md` 專案專屬安全閘門；資料寫入與跨 repo 清除另行驗收。

@@ -7,9 +7,10 @@
 - AI 框架來源：`hun186/ai-project-md-template`
 - 框架狀態：`UNIVERSAL_ACTIVE`（已完成一次性跨平台遷移、L1–L6 驗收、人工核准、正式切換 PR #19 `7051fed` 與 `main` 最終煙霧驗證）
 - 已導入框架 Commit SHA：`2d568174d0b1a5d5202ce8ccb842b89568a15655`
+- 選擇性框架更新：`2026-12-03` 採用 `hun186/ai-project-md-template@9569bb775f3c543e5ef1f16660a80601a4105e08`（`.ai/CORE.md`、`.ai/DELIVERY.md` 多層次獨立審查規範，見 `ADR-0004`）
 - 初始化狀態：`COMPLETE`
 - 最後查證日期：`2026-12-03`
-- 查證基準：`hun186/text-category-profiler-auto-collector` `main` @ `7051fedf5c6fd2bdcb479b43e110f647dd90a583`
+- 查證基準：`hun186/text-category-profiler-auto-collector` `main` @ `a62bc9e7a5d53e4639c29607aee24e05b1a57615`
 - 維護責任：`hun186`
 
 ## 一句話目的
@@ -50,7 +51,7 @@
 | 路徑 | 責任 | 何時優先查看 |
 | --- | --- | --- |
 | `TextClassificationDatasetOptimization/taxonomy_review/` | ATEI 唯讀審核、ZIP 驗證、雙表增量、清校對照、路徑預覽、隔離暫存、備份、候選合成、寫入鎖與 GUI | 任何 ATEI 功能開發與除錯 |
-| `TextClassificationDatasetOptimization/tests/` | ATEI 單元測試套件（基準 `5be9cbd` 共 220 項測試） | 執行測試與新增回歸測試 |
+| `TextClassificationDatasetOptimization/tests/` | ATEI 單元測試套件（基準 `a62bc9e` 共 263 項測試） | 執行測試與新增回歸測試 |
 | `TextClassificationDatasetOptimization/ChatGPT提問模板/` | 既有提詞模板與成對基準表 `2-1.TopicTree_old.csv`、`2-2.ClassTable_old.csv`（現階段僅唯讀） | 查詢基準表結構與契約（禁止未授權修改） |
 | `TextClassificationDatasetOptimization/Start_ATEI_GUI.bat` | Windows 雙擊 GUI 啟動器與 `--smoke-test` 入口 | GUI 啟動與 Windows smoke 測試 |
 | `TextClassificationDatasetOptimization/README_ATEI.md` | ATEI 工具使用說明 | 確認使用者面向操作描述 |
@@ -95,7 +96,7 @@
 - **職責邊界**：本專案負責資料擴增、正文取得、清校與候選分類審核；模型訓練／推論及正式分類使用屬於 `hun186/text-category-profiler`。
 - **既有資產與資料保護**：保留既有提詞、爬文工具、資料與未合併分支；不把 AI 結果或 Notes 當成正式批准；不得提交私人文章、憑證或本機資料。
 - **成對提詞基準表唯讀閘門**：`TextClassificationDatasetOptimization/ChatGPT提問模板/2-1.TopicTree_old.csv` 與 `2-2.ClassTable_old.csv` 是成對關鍵資產。現階段僅允許唯讀；任何更新實作必須先有雙表版本、備份、復原、鎖與明確人工確認，不允許自行覆蓋或刪除歷史。
-- **PR 與合併保護**：所有 PR 須最新 HEAD CI、正式 Codex Review 與必要核准通過；不得繞過保護。資料寫入與跨 repo 清除另行驗收。
+- **PR 與合併保護**：所有 PR 須最新 HEAD CI、依 `.ai/DELIVERY.md` 多層次獨立審查規則完成審查（Tier 1 優先正式 Codex Review；外部配額耗盡／不可用時，僅一般低風險 PR 允許 Tier 2 備援：最新 HEAD 完整 Hosted CI + 獨立乾淨上下文對抗式子代理人審查，嚴禁偽裝並於回報建議可選強化如 Codex GitHub Bot；高風險 PR 不得降級）與必要核准通過；不得繞過保護。資料寫入與跨 repo 清除另行驗收。
 - **歸檔不變條件**：維持 `ChatGPT提供/<domain>/<topic>/<YYYYMMDD>/` 結構；Stage 1 排除整個連結容器與 `#T#[label]` 連結子樹；Stage 2 原樣保留原始 ZIP；Stage 3 批次確認後解壓清整 TXT；無強制 `TrainingManifest` 或逐篇審核；不復活過期大小寫變體。
 
 ## 待確認事項
