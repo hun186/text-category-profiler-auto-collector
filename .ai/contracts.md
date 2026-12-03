@@ -105,5 +105,11 @@
 - `paired_snapshot_exchange` (`resolve_effective_snapshot`, `export_frozen_snapshot`, `verify_frozen_snapshot`, and strictly read-only CLI `python -m taxonomy_review.paired_snapshot_exchange`): resolves a frozen-per-run `PairVersion` with canonical `snapshot-manifest.json` (`SnapshotId`, `Source` in `COMMITTED_JOURNAL_PAIR` | `UNINITIALIZED_COMPATIBILITY_FALLBACK`, `VersionId`, exact file SHA-256/byte lengths, `FrozenPerRun: true`, `Approved: false`).
 - Strictly refuses pending, active-task, diverged, or unowned baselines; uninitialized compatibility CSV fallback requires explicit `allow_uninitialized_fallback=True` (never creates `.atei-pair-writer.lock`). Export writes only inside an isolated `export_root` outside `training_scan_roots`, `archive_root`, and `REPO_ROOT`, using kernel atomic no-replace directory rename (`_rename_noreplace`) and pre/post consumer verification.
 
+## Multi-task three-way paired taxonomy merge preview (ATEI-006 read-only engine)
+- `paired_three_way_merge.preview_three_way_merge`: strictly read-only, in-memory three-way merge analysis for 2..32 tasks against one immutable common base `PairVersion` (`FilesModified: false`, `SilentResolutionAllowed: false`, `Approved: false`).
+- Blocks with `MERGE_CONFLICTS_BLOCKED` (and `None` merged candidate) on any per-task conflict, cross-task edge attribute/relation mismatch, ClassTable metadata conflict, case-insensitive node/label collision, new-node metadata coverage asymmetry, or combined hierarchy cycle. Explicitly discloses byte-for-byte identical shared additions in `SharedIdenticalEdgeAdditions` and `SharedIdenticalMetadataAdditions`.
+- When conflict-free (`MERGE_READY_FOR_HUMAN_REVIEW`), verifies both exact replay no-op for every input task (`ReplayNoOpVerified: true`) and byte-for-byte equivalence with sequential step-by-step `materialize_candidate_pair` execution in `SerializedTaskOrder` (`SequentialCommitEquivalenceVerified: true`).
+
+
 
 

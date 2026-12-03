@@ -9,16 +9,16 @@ See `.ai/status.md`.
 
 依 .ai/CORE.md，每次專案任務開始固定載入本節，不因當前任務表面相關性而跳過。
 
-1. **ATEI-002 Per-member archive destination path verification (#29 merged `7d76a4d`, HEAD `5957b8a`, 297 tests/OS, formal zero findings)**：新增唯讀 `archive_path_preview.verify_member_destinations` 並串接唯讀 GUI；逐檔驗證 Stage 1 排除連結子樹後與 Stage 3 解壓成員完整路徑（含 Windows 保留裝置名 `CON .txt`、大小寫／檔名目錄碰撞、`>240` 長路徑警告與來源雜湊前後一致性）。
-2. **ATEI-003 Coordinator retention sync (#28 `b273d2d`, 294/OS) & Read-only unified diagnostics CLI (#27 `e9dde50`, 291/OS, formal zero findings)**：提交／`FINALIZE_PUBLISHED_TASK` 復原後於同租約非破壞式同步保留帳本（`RetentionSync`）；`transaction_diagnostics.py` 以不帶 `O_CREAT` 唯讀診斷全套交易與備份健康度（已實測於真實 `ChatGPT提問模板/` 零寫入）。
-3. **ATEI-003 Durable paired-backup retention ledger, exclusive ownership & confirmed pruning (#26 merged `51f2cff`, HEAD `2a641e7`, 285 tests/OS, formal zero findings)**：維護 `.atei-backup-retention.json`、原子 no-clobber 獨占擁有權標記 `.atei-backup-owner.json`（Codex P1 補強）及刪除前最終帳本位元組上限檢查（Codex P2 補強）。
-4. **ATEI-003 Bounded read-only backup inventory (#24 `59da067`, 274/OS) & Multi-tier independent review policy (#25 `eb520fd`, `ADR-0004`, formal zero findings)**：完成有界唯讀備份盤點，並選擇性導入 `hun186/ai-project-md-template@9569bb7` 三級獨立審查規則（Tier 1 Codex 優先、Tier 2 僅低風險配額耗盡備援並建議 Codex GitHub Bot、Tier 3 高風險不降級）。
-5. **ATEI-003 Coordinated full-task commit (#23 `a62bc9e`), same-FS archive publication (#22 `9cb62f7`) & pair forward commit (#21 `9042e51`, formal zero findings)**：單一 `PairWriterLease` 與 `.atei-task-state.json` 整合雙表更新與核心原子不覆蓋目錄更名發布，通過 5 階段與 `marker.unlink()`→`rmdir()` 子程序 `os._exit` 中斷重試測試。
-6. **ATEI-003 Rollback, journal, writer lock, materialization & content-addressed backup (#14–#18 merged, formal zero findings)**：持久 `.atei-pair-writer.lock`（不 unlink/truncate）、`.atei-pair-state.json`（checksum + `StateId` CAS + 單調 `Revision`）、保守回滾（`RecoveryPreviewId` 綁定實測雜湊）、純加法候選合成與隔離 STORED ZIP 備份（原子 no-clobber hardlink）。
+1. **ATEI-004 Producer-side immutable paired snapshot exchange (#30 merged `bb82f21`, HEAD `716409f`, 303 tests/OS, formal zero findings)**：新增 `paired_snapshot_exchange.py` 與唯讀 CLI，支援唯讀解析已提交雙表或顯式 opt-in 未初始化相容回退（經 Codex P2 補強讀取後複查 sidecar 防並發初始化競態）、隔離原子不覆蓋匯出及跨 OS 來源路徑驗證（經 Codex P2 補強 Windows/POSIX 雙向驗證）。
+2. **ATEI-002 Per-member archive destination path verification (#29 merged `7d76a4d`, HEAD `5957b8a`, 297 tests/OS, formal zero findings)**：新增唯讀 `archive_path_preview.verify_member_destinations` 並串接唯讀 GUI；逐檔驗證 Stage 1 排除連結子樹後與 Stage 3 解壓成員完整路徑、保留裝置名、大小寫／檔名目錄碰撞與長路徑警告。
+3. **ATEI-003 Coordinator retention sync (#28 `b273d2d`, 294/OS) & Read-only unified diagnostics CLI (#27 `e9dde50`, 291/OS, formal zero findings)**：提交／`FINALIZE_PUBLISHED_TASK` 復原後同租約非破壞式同步保留帳本（`RetentionSync`）；`transaction_diagnostics.py` 不帶 `O_CREAT` 唯讀診斷全套交易與備份健康度（已實測於真實 `ChatGPT提問模板/` 零寫入）。
+4. **ATEI-003 Durable backup retention ledger, exclusive ownership & confirmed pruning (#26 `51f2cff`, 285/OS) & Inventory (#24 `59da067`, 274/OS, formal zero findings)**：維護 `.atei-backup-retention.json`、原子 no-clobber 獨占擁有權 `.atei-backup-owner.json`（Codex P1）與刪除前位元組上限驗證（Codex P2）。
+5. **Framework multi-tier independent review policy (#25 `eb520fd`, `ADR-0004`, formal zero findings)**：選擇性導入 `hun186/ai-project-md-template@9569bb7` 三級獨立審查規則（Tier 1 Codex 優先、Tier 2 僅低風險配額耗盡備援並建議 Codex GitHub Bot、Tier 3 高風險不降級）。
+6. **ATEI-003 Core transaction engines (#14–#18, #21–#23 merged, all formal clean)**：完成內容定址備份、純加法合成、本機 OS 鎖、雙表／任務交易日誌、保守回滾、前向提交、隔離同 FS 核心原子不覆蓋歸檔發布與跨階段子程序 `os._exit` 當機復原。
 7. **ATEI-002 Isolated temporary staging & Windows path-alias lesson (#13 merged `3cdc0cc`, 155/OS, formal zero findings)**：context-managed 暫存排除所有宣告之訓練掃描根／repo／歸檔根。教訓：Windows lexical vs resolved 路徑差異會改變 `PathPreviewId`，預覽與快照須保留使用者選取的絕對路徑拼法，讀取時另行解析實際檔案。
 8. **ATEI-001/002/005 Read-only foundation & Windows GUI (#2–#12 merged, all formal clean)**：完成唯讀候選審核移植（`#2`）、ZIP 盤點與 raw stream/CRC payload 驗證（`#3`–`#5`）、統一預覽 `task_review`（`#6`）、配對證據與清校覆蓋率（`#8`–`#9`, `#11`）、歸檔路徑預覽與 Windows 唯讀 GUI（`#7`, `#10`, `#12`）。主系統 `#386` 已合併，上游來源清理待 parity/caller audit。
 9. **User-confirmed three-stage archive policy (2026-12-02)**：Stage 1 排除整個連結容器與 `#T#[label]` 連結子樹；Stage 2 原樣保留原始 ZIP；Stage 3 批次確認後解壓清整 TXT；無強制 `TrainingManifest` 或逐篇審核；維持既有掃描器（主系統接受 labelled TXT、AI2、SQL3）；不復活過期大小寫變體。
-10. **Pending acceptance gaps**：歷史真實完整 ZIP 重播測試、本機 Windows 使用者實機 GUI 驗收、可移植斷電耐久性驗證，以及正式資料寫入／GUI 執行整合閘門（須另行人工驗收）仍待完成。
+10. **Pending acceptance gaps**：歷史真實完整 ZIP 重播測試、本機 Windows 使用者實機 GUI 驗收、可移植斷電耐久性驗證，以及正式資料寫入／GUI 執行整合閘門與跨 repo `ATEI-001`/`ATEI-004` 消費端整合（須另行人工驗收）仍待完成。
 
 ## Open Handoffs
 See `.ai/handoff.md`.
