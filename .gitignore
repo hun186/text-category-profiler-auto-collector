@@ -3,3 +3,7 @@
 
 # ATEI persistent local writer lock (do not delete to release)
 .atei-pair-writer.lock
+
+# ATEI local journal state and interrupted metadata drafts
+.atei-pair-state.json
+.atei-pair-state-*.tmp
