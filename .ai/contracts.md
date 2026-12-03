@@ -101,4 +101,9 @@
 - `archive_path_preview.verify_member_destinations`: strictly read-only verification of every extracted Stage 1 (`KeepFiles` only, excluding `文本元素據連結檔案/` and `#T#[label]` subtrees) and Stage 3 member's full destination path under `ChatGPT提供/<domain>/<topic>/<YYYYMMDD>/`, plus Stage 2 unextracted ZIP target.
 - Validates Windows reserved device stems (including trailing spaces before extensions like `CON .txt`), disallowed characters, `#T#[` absence in Stage 1 kept destinations, casefold and file/directory prefix collisions, 32,767 UTF-16 ceiling, >240 UTF-16 long-path warnings (`LONG_PATH_SUPPORT_REQUIRED_FOR_MEMBER_DESTINATIONS`), and source archive SHA-256 stability before/after scanning (`MemberDestinationPreviewId`). Wired into read-only `task_gui.run_preview` when `preview_task` supplies verified archive hashes; creates zero files or directories.
 
+## Producer-side immutable paired snapshot exchange (ATEI-004 opt-in contract)
+- `paired_snapshot_exchange` (`resolve_effective_snapshot`, `export_frozen_snapshot`, `verify_frozen_snapshot`, and strictly read-only CLI `python -m taxonomy_review.paired_snapshot_exchange`): resolves a frozen-per-run `PairVersion` with canonical `snapshot-manifest.json` (`SnapshotId`, `Source` in `COMMITTED_JOURNAL_PAIR` | `UNINITIALIZED_COMPATIBILITY_FALLBACK`, `VersionId`, exact file SHA-256/byte lengths, `FrozenPerRun: true`, `Approved: false`).
+- Strictly refuses pending, active-task, diverged, or unowned baselines; uninitialized compatibility CSV fallback requires explicit `allow_uninitialized_fallback=True` (never creates `.atei-pair-writer.lock`). Export writes only inside an isolated `export_root` outside `training_scan_roots`, `archive_root`, and `REPO_ROOT`, using kernel atomic no-replace directory rename (`_rename_noreplace`) and pre/post consumer verification.
+
+
 
