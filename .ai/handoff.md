@@ -15,4 +15,8 @@
 - Historical real ZIP replay, full user-machine Windows GUI execution, and power-loss durability remain unverified. See `.ai/evidence.md`, KI-001. Do not perform real data writes on this authorization.
 - One-time framework migration is COMPLETE (`UNIVERSAL_ACTIVE`); temporary private L5 mirror was detached; no framework work undertaken.
 
+## ATEI-002 / KI-001 — historical input preflight
+- Verified original three ZIPs in isolated Linux sandbox using independent stdlib CRC and record/identity comparisons; raw ZIP blob `4f60a401224481f1fd15c2aef832a5b7baa86be1` matches main historical archive. 3/3 crawler records identical; 55/55 raw and 52/52 cleaned identities covered.
+- New replay receipt helper uses the existing production preview engine, requires explicit baseline pair, and verifies before/after and engine fingerprints. Synthetic regressions in this PR; production engine replay on original inputs with verified intended historical baseline not yet executed. User-machine Windows GUI and power-loss verification remain open. No private ZIP/CSV bytes or article content added.
+
 Verify remote refs before resuming; this checkpoint records observed state, not an atomic claim.

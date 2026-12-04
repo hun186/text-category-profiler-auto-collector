@@ -36,6 +36,11 @@
   ```
   可選 `--edges PATH`（僅在使用預設提詞 ClassTable 時預設指向提詞 TopicTree；自訂基準須明示圖路徑）。Ollama 維持明確 opt-in；evidence snapshot 模式可離線執行。
 
+## 歷史任務唯讀重播（KI-001）
+- 使用 `python -B -m taxonomy_review.historical_replay --stage1 PATH --stage2 PATH --stage3 PATH --base-tree PATH --base-class PATH`，五個輸入皆明示；如無當時基準，須將所用版本與歷史基準區分。
+- 以正式 `preview_task` 引擎產生精簡、不含原文或候選列的回執；比較輸入前後及引擎的 SHA-256。退出碼 0 僅代表完成重播，衝突、配對及覆蓋率須分別判讀；不構成任何批准或正式資料寫入。
+- 真實資料留在使用者本機／隔離沙箱；不放進 CI fixture 或 Git。合成 fixture 測試不替代真實 ZIP 重播。
+  
 ## Windows 桌面 GUI
 - 雙擊 `TextClassificationDatasetOptimization/Start_ATEI_GUI.bat`（cwd 固定為腳本所在目錄；需 Python 3.11+ 與 Tkinter，不自動安裝 pip 依賴）。
 - 依序選取三個 ZIP（並可選填歸檔根目錄／domain／topic／日期 `YYYYMMDD`）執行唯讀預覽。
