@@ -5,6 +5,7 @@
 - ATEI-002: #39 historical split-format fix merged `09dd9b4825acb722c834662f5e82de760ec432f2`; post-merge CI 47282252224 successful. Original historical replay evidence retained.
 - Windows scraper #1 merged `0fc43635b56a14bd60a1efe25ed756015b9c4aee`; post-merge CI 47285086603 successful.
 - Docs-only checkpoint `f5f5079652cd4821dcfe5757d067ec4b48a798bd` push CI 47308421340 PASS. ADAE-006 partial real legacy-data acceptance: two original Stage2/3 pairs, 37 original V12 records and one real legacy body sample; no native V14 three-stage task available in inspected Library.
+- ADAE-006: three actual offline Stage2 runs passed expected behavior, 0 network attempts; actual legacy 095705 three-stage replay completed with one expected mixed-format attribution conflict. Historical KPI accepts new reports and excludes old ones. Native V14 triple and local Windows still pending. Prior checkpoint push CI 47309167979 PASS.
 - Next: actual new V14 source ZIP → Stage2 → Stage3 read-only ATEI acceptance with user-provided originals and actual local Windows GUI. Do not treat synthetic pipeline or archived-report KPI as real source/semantic verification.
 - Scope: no formal data writes, deployment, cross-repo changes, security-policy change or framework migration. Prior PR #36 approval provenance and real power-loss acceptance remain separately unverified.
 - Updated UTC: 2026-12-04
