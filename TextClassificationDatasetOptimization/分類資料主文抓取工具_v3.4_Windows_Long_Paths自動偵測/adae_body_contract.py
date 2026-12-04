@@ -57,8 +57,13 @@ def parse_record(text: str) -> BodyRecord:
             raise ValueError("ADAE: invalid section order or unframed content")
         if _one(head, ("記錄類型", "Record type")) not in ("單篇來源", "single source"):
             raise ValueError("ADAE: framed body requires single-source A record")
+        if len([line for line in head if re.fullmatch(r"#T#\[[^\r\n]+\]", line)]) != 1:
+            raise ValueError("ADAE: missing or repeated category label")
+        _one(head, ("原文標題", "來源標題（原文）", "來源標題(原文)", "Source title"))
+        _one(head, ("原文連結", "原文／索引連結", "原文/索引連結", "原文或索引連結", "Original or index URL"))
         service = _one(head, ("AI服務", "AI service"))
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .+_-]{0,79}", service):
+        if (not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9 .+_-]{0,78}[A-Za-z0-9+])?", service)
+                or "  " in service or service.casefold() == "unrecorded") :
             raise ValueError("ADAE: invalid service")
         state = _one(head, ("正文狀態", "Body status"))
         retrieved = _one(head, ("正文取得", "Body retrieved"))
