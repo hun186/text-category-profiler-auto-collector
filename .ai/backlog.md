@@ -12,5 +12,5 @@
 | ADAE-002 | P1 | Done (Code delivery) | Read-only Stage1/2 reported member byte-hash audit merged in #45, no semantic derivation/identity/approval claim. |
 | ADAE-003 | P1 | Done (Code delivery) | ATEI advisory GUI source audit and per-task URL reuse KPI merged in #45. |
 | ADAE-004 | P1 | Done (Code delivery) | Optional Windows scraper GUI, UTF-8 subprocess output, isolated run directories merged in #45; hosted smoke PASS, user-machine use pending. |
-| ADAE-005 | P1 | Done (Code delivery) | Historical report-only KPI and AI source counts merged #46; both P2 fixes and CI/Codex PASS; main push check pending at checkpoint. |
-| ADAE-006 | P0 | Ready | Actual new V14 three-stage ZIP acceptance with original paired baselines and local Windows GUI. Keep synthetic vs actual data evidence separate; read-only; no formal writes. |
+| ADAE-005 | P1 | Done (Code delivery) | Historical report-only KPI and AI source counts merged #46; both P2 fixes and CI/Codex PASS; main push CI 47308099270 and docs-only 47308421340 PASS. |
+| ADAE-006 | P0 | In Progress | Partial actual legacy-data acceptance: two real Stage2/3 pairs, 37 V12 records, one real legacy body and derived V14 fixture tested with exact parser. Actual new V14 three-stage ZIP acceptance with original paired baselines and local Windows GUI pending. Keep synthetic vs actual data evidence separate; read-only; no formal writes. |
