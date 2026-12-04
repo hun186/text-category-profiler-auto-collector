@@ -1042,6 +1042,13 @@ def render_kpi_markdown(report):
         lines.extend(["", "## 備註與掃描警示"])
         lines.extend(f"- {w}" for w in report["Warnings"])
 
+    if report.get("ByAIService"):
+        lines.extend(["", "## AI 服務來源（Stage 1 原始候選列，自述）",
+                      "| AI 服務 | 候選邊 | 新增 metadata 候選 |",
+                      "| --- | ---: | ---: |"])
+        for item in report["ByAIService"]:
+            lines.append(f"| {_md_cell(item['AIService'])} | {item['ArchivedEdgeProposals']} | {item['ArchivedNewMetadataProposals']} |")
+        lines.append("Unrecorded 表示未記錄或不可解析；不代表核准、正式新增或正文產製者。")
     lines.append("\n> 本報表為唯讀掃描／統計結果，未修改任何正式基準表或歸檔資料。")
     return "\n".join(lines) + "\n"
 
@@ -1168,6 +1175,23 @@ def render_kpi_html(report, *, title="ATEI 資料擴增與分類演進 KPI 統�
             "<th>領域</th><th>路徑</th><th class='num'>清整正文篇數</th><th class='num'>涵蓋分類數</th>"
             f"</tr></thead><tbody>{legacy_rows}</tbody></table></div>"
             "</section>"
+        )
+
+    ai_section = ""
+    if report.get("ByAIService"):
+        ai_rows = "".join(
+            "<tr>"
+            f"<td>{html.escape(str(item['AIService']))}</td>"
+            f"<td class='num'>{int(item['ArchivedEdgeProposals'])}</td>"
+            f"<td class='num'>{int(item['ArchivedNewMetadataProposals'])}</td></tr>"
+            for item in report["ByAIService"]
+        )
+        ai_section = (
+            "<section><h2>AI 服務來源（Stage 1 原始候選列，自述）</h2>"
+            "<p>Unrecorded 表示未記錄或不可解析；不代表核准、正式新增或正文產製者。</p>"
+            "<div class='table-wrap'><table><thead><tr><th>AI 服務</th>"
+            "<th>候選邊</th><th>新增 metadata 候選</th></tr></thead>"
+            f"<tbody>{ai_rows}</tbody></table></div></section>"
         )
 
     warnings_section = ""
@@ -1314,6 +1338,7 @@ def render_kpi_html(report, *, title="ATEI 資料擴增與分類演進 KPI 統�
   </section>
 
   {legacy_section}
+  {ai_section}
   {warnings_section}
   <footer>ATEI 唯讀 KPI 統計報表 — 可直接使用瀏覽器列印 (Ctrl+P) 另存 PDF 供簡報使用。</footer>
 </div>
