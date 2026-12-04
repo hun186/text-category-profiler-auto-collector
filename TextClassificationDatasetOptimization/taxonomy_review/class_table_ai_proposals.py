@@ -38,6 +38,8 @@ from taxonomy_review.class_table_metadata import (
     topic_nodes,
 )
 
+from taxonomy_review.ai_service import validate_service
+
 NOTE_KINDS = ("AI新增", "AI補充")
 NOTE_FIELDS = ("日期", "來源", "理由", "狀態")
 PENDING_REVIEW = "待人工審核"
@@ -46,17 +48,28 @@ PENDING_REVIEW = "待人工審核"
 def parse_provenance(note: str, label: str) -> tuple[str, dict[str, str]]:
     """Parse the documented Notes format without accepting fake approvals."""
     parts = note.split("｜")
-    if len(parts) != 5 or parts[0] not in NOTE_KINDS:
-        raise MetadataError(
-            f"{label!r}: Notes must start with AI新增 or AI補充 and contain "
-            "日期｜來源｜理由｜狀態"
-        )
+    if not parts or parts[0] not in NOTE_KINDS:
+        raise MetadataError(f"{label!r}: Notes must start with AI新增 or AI補充")
+    # Preserve the mandatory legacy ordering; accept V12 topic before/after status,
+    # and the optional V13 service immediately after the operation kind.
+    keys = tuple(part.partition("=")[0] for part in parts[1:])
+    allowed = (
+        NOTE_FIELDS,
+        ("日期", "來源", "理由", "目標類別", "狀態"),
+        (*NOTE_FIELDS, "目標類別"),
+    )
+    if keys and keys[0] == "AI服務":
+        valid = keys[1:] in allowed
+    else:
+        valid = keys in allowed
+    if not valid:
+        raise MetadataError(f"{label!r}: invalid Notes fields or order")
     fields: dict[str, str] = {}
-    for expected, part in zip(NOTE_FIELDS, parts[1:]):
+    for expected, part in zip(keys, parts[1:]):
         key, separator, value = part.partition("=")
         if not separator or key != expected or not value.strip():
             raise MetadataError(f"{label!r}: invalid or missing Notes field {expected}")
-        fields[key] = value.strip()
+        fields[key] = validate_service(value) if key == "AI服務" else value.strip()
     try:
         parsed = date.fromisoformat(fields["日期"])
     except ValueError as exc:
