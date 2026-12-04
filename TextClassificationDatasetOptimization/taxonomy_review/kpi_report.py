@@ -44,6 +44,7 @@ import sys
 import tempfile
 import time
 
+from taxonomy_review import adae_history
 from taxonomy_review import archive_staging as staging
 from taxonomy_review import paired_delta_plan as delta_plan
 from taxonomy_review import paired_writer_lock as writer_lock
@@ -222,7 +223,9 @@ def _proposal_service_counts(rows, *, edge):
     return dict(sorted(counts.items()))
 
 
-def _scan_task_directory(task_dir, archive_root, budget, warnings):
+def _scan_task_directory(task_dir, archive_root, budget, warnings, history_budget=None):
+    if history_budget is None:
+        history_budget = {"archives": 0, "bytes": 0}
     rel = task_dir.relative_to(archive_root)
     domain = rel.parts[0]
     task_date = rel.parts[-1]
@@ -271,6 +274,7 @@ def _scan_task_directory(task_dir, archive_root, budget, warnings):
         cat_source = "NONE"
 
     has_stage2_zip = False
+    stage2_zips = []
     cleaned_articles = 0
     covered_labels = set()
     try:
@@ -290,12 +294,17 @@ def _scan_task_directory(task_dir, archive_root, budget, warnings):
             continue
         if kind == "REG" and entry.name.startswith("2.") and entry.name.lower().endswith(".zip"):
             has_stage2_zip = True
+            stage2_zips.append(path)
         elif kind == "DIR" and entry.name.startswith("3."):
             art_count, lbls = _count_labelled_txt_under(path, budget, warnings)
             cleaned_articles += art_count
             covered_labels.update(lbls)
 
+    history = (adae_history.read_archived_report(stage2_zips[0], history_budget)
+               if len(stage2_zips) == 1 else adae_history.unavailable(
+                   "AMBIGUOUS_STAGE2_ARCHIVES" if stage2_zips else "NO_ARCHIVED_STAGE2"))
     return {
+        "ADAEHistory": history,
         "TaskDate": task_date,
         "Month": month,
         "Domain": domain,
@@ -323,6 +332,7 @@ def _scan_archive_root(archive_root, warnings):
         raise KpiReportError(f"archive_root must be a plain directory: {root}")
 
     budget = [0]
+    history_budget = {"archives": 0, "bytes": 0}
     tasks = []
     undated_legacy = []
     stack = [root]
@@ -378,7 +388,7 @@ def _scan_archive_root(archive_root, warnings):
 
         for subdir in reversed(plain_subdirs):
             if _is_valid_date_name(subdir.name) and subdir != root:
-                tasks.append(_scan_task_directory(subdir, root, budget, warnings))
+                tasks.append(_scan_task_directory(subdir, root, budget, warnings, history_budget))
             else:
                 stack.append(subdir)
 
@@ -749,6 +759,7 @@ def _merge_tasks_with_ledger(scanned_tasks, ledger_doc, warnings):
                     "Source": "LEDGER+ARCHIVE",
                     "TaskDirectory": scanned["TaskDirectory"],
                     "ArchiveCleanedArticles": scanned["CleanedArticles"],
+                    "ADAEHistory": scanned.get("ADAEHistory", adae_history.unavailable("NO_ARCHIVED_STAGE2")),
                     "ArchivedEdgeProposalsByAIService": scanned.get("ArchivedEdgeProposalsByAIService", {}),
                     "ArchivedNewMetadataProposalsByAIService": scanned.get("ArchivedNewMetadataProposalsByAIService", {}),
                     "LedgerSequence": entry["Sequence"],
@@ -904,6 +915,7 @@ def build_kpi_report(
         "Approved": False,
         "ByAIService": [{"AIService": name, **counts} for name, counts in sorted(by_ai.items())],
         "AIServiceScope": "ARCHIVED_STAGE1_PROPOSAL_ROWS_SELF_REPORTED_NOT_APPROVED",
+        "ADAEHistory": adae_history.aggregate(tasks),
         "ArchiveRoot": str(archive_root) if archive_root is not None else None,
         "LedgerPath": str(ledger_path) if ledger_path is not None else None,
         "Totals": totals,
@@ -930,8 +942,10 @@ def render_kpi_csv(report):
         "每次新增類別數", "每次新增邊數", "每次清整正文篇數", "清整涵蓋分類數",
         "累積任務數", "累積新增類別數", "累積清整正文篇數",
         "資料來源", "類別數來源", "歸檔目錄",
+        "ADAE紀錄狀態", "紀錄唯一網址", "紀錄正文重用網址", "紀錄爬蟲工作網址", "紀錄未抓取網址",
     ])
     for task in report.get("Tasks", []):
+        history = task.get("ADAEHistory", adae_history.unavailable("NO_ARCHIVED_STAGE2"))
         writer.writerow([
             _safe_csv_cell(task["TaskDate"]),
             _safe_csv_cell(task["Month"]),
@@ -947,12 +961,27 @@ def render_kpi_csv(report):
             _safe_csv_cell(task["Source"]),
             _safe_csv_cell(task["CategoryCountSource"]),
             _safe_csv_cell(task["TaskDirectory"]),
+            history.get("Reason", history["Status"]), history.get("ReportedUniqueUrls", ""),
+            history.get("ReportedReusedUrls", ""), history.get("ReportedCrawlerUrls", ""),
+            history.get("ReportedNotFetchedUrls", ""),
         ])
     return buf.getvalue().encode("utf-8-sig")
 
 
 def _md_cell(value):
     return str(value).replace("|", "\\|").replace("\r", " ").replace("\n", " ")
+
+
+def _history_summary(report):
+    h = report.get("ADAEHistory", adae_history.aggregate([]))
+    total = h["Totals"]
+    rate = total["ReuseRatePct"]
+    return (f"有 ADAE 紀錄的任務 {h['TasksWithReports']} 次；無可用紀錄 {h['TasksWithoutReports']} 次；"
+            f"任務內唯一網址累計 {total['ReportedUniqueUrls']}；正文重用 {total['ReportedReusedUrls']}；"
+            f"爬蟲工作 {total['ReportedCrawlerUrls']}；未抓取 {total['ReportedNotFetchedUrls']}；"
+            f"重用率 {'無資料' if rate is None else f'{rate:.2f}%'}。"
+            "僅依歸檔 Stage 2 抓取紀錄統計，未重新驗證來源或正文雜湊；同一網址跨任務可重複計入，"
+            "不是 HTTP 次數或 AI 服務成功率。")
 
 
 def render_kpi_markdown(report):
@@ -1049,6 +1078,19 @@ def render_kpi_markdown(report):
         for item in report["ByAIService"]:
             lines.append(f"| {_md_cell(item['AIService'])} | {item['ArchivedEdgeProposals']} | {item['ArchivedNewMetadataProposals']} |")
         lines.append("Unrecorded 表示未記錄或不可解析；不代表核准、正式新增或正文產製者。")
+    h = report.get("ADAEHistory")
+    if h is not None:
+        lines.extend(["", "## ADAE 歷史正文取得統計（歸檔紀錄）", _history_summary(report),
+                      "", "| 月份 | 唯一網址 | 重用 | 爬蟲工作 | 未抓取 | 重用率 |",
+                      "| --- | ---: | ---: | ---: | ---: | ---: |"])
+        for item in h["ByMonth"]:
+            rate = item["ReuseRatePct"]
+            rate_text = "無資料" if rate is None else f"{rate:.2f}%"
+            lines.append(f"| {item['Month']} | {item['ReportedUniqueUrls']} | {item['ReportedReusedUrls']} | {item['ReportedCrawlerUrls']} | {item['ReportedNotFetchedUrls']} | {rate_text} |")
+        lines.extend(["", "| 正文來源 AI（自述） | 重用網址數 |", "| --- | ---: |"])
+        for item in h["ByAIService"]:
+            lines.append(f"| {_md_cell(item['AIService'])} | {item['ReportedReusedUrls']} |")
+        lines.append("紀錄狀態：" + "、".join(f"{k}={v}" for k, v in h["TaskEvidenceStatusCounts"].items()))
     lines.append("\n> 本報表為唯讀掃描／統計結果，未修改任何正式基準表或歸檔資料。")
     return "\n".join(lines) + "\n"
 
@@ -1194,6 +1236,26 @@ def render_kpi_html(report, *, title="ATEI 資料擴增與分類演進 KPI 統�
             f"<tbody>{ai_rows}</tbody></table></div></section>"
         )
 
+    history_section = ""
+    if report.get("ADAEHistory") is not None:
+        h = report["ADAEHistory"]
+        month_rows_history = "".join(
+            "<tr>" + "".join(f"<td>{html.escape(str(value))}</td>" for value in (
+                m["Month"], m["ReportedUniqueUrls"], m["ReportedReusedUrls"],
+                m["ReportedCrawlerUrls"], m["ReportedNotFetchedUrls"],
+                "無資料" if m["ReuseRatePct"] is None else f"{m['ReuseRatePct']:.2f}%")) + "</tr>"
+            for m in h["ByMonth"])
+        service_rows = "".join(
+            f"<tr><td>{html.escape(item['AIService'])}</td><td>{item['ReportedReusedUrls']}</td></tr>"
+            for item in h["ByAIService"])
+        history_section = (
+            "<section><h2>ADAE 歷史正文取得統計（歸檔紀錄）</h2>"
+            f"<p>{html.escape(_history_summary(report))}</p>"
+            "<table><thead><tr><th>月份</th><th>唯一網址</th><th>重用</th><th>爬蟲工作</th><th>未抓取</th><th>重用率</th></tr></thead>"
+            f"<tbody>{month_rows_history}</tbody></table>"
+            "<table><thead><tr><th>正文來源 AI（自述）</th><th>重用網址數</th></tr></thead>"
+            f"<tbody>{service_rows}</tbody></table>"
+            f"<p>紀錄狀態：{html.escape(str(h['TaskEvidenceStatusCounts']))}</p></section>")
     warnings_section = ""
     if report.get("Warnings"):
         warn_items = "".join(f"<li>{html.escape(str(w))}</li>" for w in report["Warnings"])
@@ -1339,6 +1401,7 @@ def render_kpi_html(report, *, title="ATEI 資料擴增與分類演進 KPI 統�
 
   {legacy_section}
   {ai_section}
+  {history_section}
   {warnings_section}
   <footer>ATEI 唯讀 KPI 統計報表 — 可直接使用瀏覽器列印 (Ctrl+P) 另存 PDF 供簡報使用。</footer>
 </div>
@@ -1541,6 +1604,26 @@ def open_kpi_window(
             ],
             dpi_scale,
         )
+
+    h = report.get("ADAEHistory")
+    if h is not None:
+        _build_treeview_tab(
+            notebook, "ADAE 歷史（紀錄統計）",
+            (("month", "月份", 100, "center"), ("urls", "唯一網址", 100, "e"),
+             ("reuse", "重用", 90, "e"), ("crawl", "爬蟲工作", 100, "e"),
+             ("skip", "未抓取", 90, "e"), ("rate", "重用率", 100, "e")),
+            [(m["Month"], m["ReportedUniqueUrls"], m["ReportedReusedUrls"],
+              m["ReportedCrawlerUrls"], m["ReportedNotFetchedUrls"],
+              "無資料" if m["ReuseRatePct"] is None else f"{m['ReuseRatePct']:.2f}%")
+             for m in h["ByMonth"]], dpi_scale)
+        _build_treeview_tab(
+            notebook, "ADAE 正文來源 AI（自述）",
+            (("service", "AI 服務", 240, "w"), ("reuse", "重用網址數", 150, "e")),
+            [(m["AIService"], m["ReportedReusedUrls"]) for m in h["ByAIService"]], dpi_scale)
+        _build_treeview_tab(
+            notebook, "ADAE 紀錄可用性（未驗證雜湊）",
+            (("status", "紀錄狀態", 400, "w"), ("tasks", "任務數", 100, "e")),
+            list(h["TaskEvidenceStatusCounts"].items()), dpi_scale)
 
     # Raw Markdown Tab (selectable & copyable).
     md_pane = ttk.Frame(notebook, padding=6)
