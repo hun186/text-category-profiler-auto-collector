@@ -557,6 +557,30 @@ def scaled_px(value, scale):
     return max(1, int(round(value * scale)))
 
 
+def apply_scaled_window_bounds(win, width, height, min_width, min_height, scale):
+    """Apply DPI-scaled initial geometry and minsize capped to fit the display."""
+    target_w = scaled_px(width, scale)
+    target_h = scaled_px(height, scale)
+    min_w = scaled_px(min_width, scale)
+    min_h = scaled_px(min_height, scale)
+    try:
+        screen_w = int(win.winfo_screenwidth())
+        screen_h = int(win.winfo_screenheight())
+    except Exception:
+        screen_w = screen_h = 0
+    if screen_w > 0 and screen_h > 0:
+        # Leave margin for taskbar and window decorations so panels stay onscreen.
+        max_w = max(320, int(screen_w * 0.92))
+        max_h = max(240, int(screen_h * 0.88))
+        target_w = min(target_w, max_w)
+        target_h = min(target_h, max_h)
+        min_w = min(min_w, target_w)
+        min_h = min(min_h, target_h)
+    win.geometry(f"{target_w}x{target_h}")
+    win.minsize(min_w, min_h)
+    return (target_w, target_h, min_w, min_h)
+
+
 def configure_hidpi_ui(root):
     """Configure crisp Windows ClearType UI fonts on Tk/ttk and return the active DPI scale."""
     scale = get_dpi_scale(root)
@@ -605,8 +629,7 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
     win = tk.Toplevel(parent)
     dpi_scale = get_dpi_scale(win)
     win.title("ATEI 分類拓撲可視化 — 唯讀預覽")
-    win.geometry(f"{scaled_px(1120, dpi_scale)}x{scaled_px(780, dpi_scale)}")
-    win.minsize(scaled_px(820, dpi_scale), scaled_px(560, dpi_scale))
+    apply_scaled_window_bounds(win, 1120, 780, 820, 560, dpi_scale)
     win.columnconfigure(0, weight=1)
     win.rowconfigure(2, weight=1)
 

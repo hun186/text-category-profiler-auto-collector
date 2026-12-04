@@ -14,6 +14,7 @@ from taxonomy_review.archive_path_preview import (
 )
 from taxonomy_review.kpi_report import open_kpi_window
 from taxonomy_review.taxonomy_topology_view import (
+    apply_scaled_window_bounds,
     configure_hidpi_ui,
     configure_readonly_copyable_text,
     enable_windows_dpi_awareness,
@@ -174,8 +175,7 @@ class ReviewWindow:
         self.paths = [tk.StringVar(master=root) for _ in STAGES]
         self.status = tk.StringVar(master=root, value="請選取三個 ZIP，再執行唯讀預覽。")
         root.title("ATEI 智慧分類審核工具 — 唯讀預覽")
-        root.geometry(f"{scaled_px(1080, self.dpi_scale)}x{scaled_px(740, self.dpi_scale)}")
-        root.minsize(scaled_px(760, self.dpi_scale), scaled_px(520, self.dpi_scale))
+        apply_scaled_window_bounds(root, 1080, 740, 760, 520, self.dpi_scale)
         root.columnconfigure(0, weight=1)
         root.rowconfigure(0, weight=1)
         frame = ttk.Frame(root, padding=12)

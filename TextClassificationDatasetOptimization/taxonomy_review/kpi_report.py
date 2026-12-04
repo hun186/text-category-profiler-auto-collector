@@ -51,7 +51,7 @@ from taxonomy_review.class_table_metadata import (
     DEFAULT_CSV, DEFAULT_TREE, HEADERS, MetadataError,
 )
 from taxonomy_review.taxonomy_topology_view import (
-    configure_readonly_copyable_text, get_dpi_scale, scaled_px,
+    apply_scaled_window_bounds, configure_readonly_copyable_text, get_dpi_scale,
 )
 
 LEDGER_FILENAME = "atei-kpi-history.json"
@@ -1070,8 +1070,7 @@ def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFA
     win = tk.Toplevel(parent)
     dpi_scale = get_dpi_scale(win)
     win.title("ATEI KPI 歷史統計報表 — 唯讀")
-    win.geometry(f"{scaled_px(1040, dpi_scale)}x{scaled_px(720, dpi_scale)}")
-    win.minsize(scaled_px(780, dpi_scale), scaled_px(520, dpi_scale))
+    apply_scaled_window_bounds(win, 1040, 720, 780, 520, dpi_scale)
     win.columnconfigure(0, weight=1)
     win.rowconfigure(1, weight=1)
 

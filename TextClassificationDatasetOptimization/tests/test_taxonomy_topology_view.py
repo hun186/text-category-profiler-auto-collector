@@ -291,6 +291,23 @@ class TaxonomyTopologyViewTests(unittest.TestCase):
         self.assertEqual(ttv.get_dpi_scale(object()), 1.0)
         self.assertEqual(ttv.scaled_px(1080, 1.5), 1620)
 
+        # 2.0x DPI on a 1920x1080 display must cap both geometry and minsize to fit onscreen.
+        recorded = {}
+
+        class FakeScreenWin:
+            def winfo_screenwidth(self): return 1920
+            def winfo_screenheight(self): return 1080
+            def geometry(self, spec): recorded["geometry"] = spec
+            def minsize(self, w, h): recorded["minsize"] = (w, h)
+
+        tw, th, mw, mh = ttv.apply_scaled_window_bounds(FakeScreenWin(), 1120, 780, 820, 560, 2.0)
+        self.assertLessEqual(tw, 1920)
+        self.assertLessEqual(th, 1080)
+        self.assertLessEqual(mw, tw)
+        self.assertLessEqual(mh, th)
+        self.assertEqual(recorded["geometry"], f"{tw}x{th}")
+        self.assertEqual(recorded["minsize"], (mw, mh))
+
 
 if __name__ == "__main__":
     unittest.main()
