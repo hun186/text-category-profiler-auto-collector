@@ -1,0 +1,28 @@
+name: ADAE isolated source-only acceptance handoff
+on:
+  push:
+    branches:
+      - tmp/adae-006-source-only-20261204
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            TextClassificationDatasetOptimization/taxonomy_review
+            TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測
+          sparse-checkout-cone-mode: true
+      - name: Package Python source only
+        uses: actions/upload-artifact@v4
+        with:
+          name: adae-006-source-only
+          path: |
+            TextClassificationDatasetOptimization/taxonomy_review/*.py
+            TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測/*.py
+            TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測/requirements*.txt
+          if-no-files-found: error
+          retention-days: 1
