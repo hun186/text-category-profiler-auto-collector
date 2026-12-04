@@ -13,7 +13,7 @@
 
 處理方式
 --------
-- 單篇來源會直接下載並抽取正文。
+- 單篇來源預設智慧取得：若 Stage 1 已有可解析正文候選，優先沿用；缺少、過短、衝突或部分正文才交給爬蟲。明確受限不抓取。
 - Bing News 搜尋集合會解析 RSS 與搜尋頁 HTML，合併可取得的候選文章並去重。
 - 搜尋頁本身不會被當成正文保存。
 - 展開後的每篇候選文章會逐一下載，清除廣告、導覽列、推薦區與頁尾等雜訊。
@@ -179,3 +179,15 @@ Windows 一鍵啟動：Python 環境建立失敗的處理方式
   set ARTICLE_SCRAPER_NO_PAUSE=1
   call run_scraper.bat --setup-only
 
+
+
+ADAE-1.0 / V14 智慧正文取得
+--------------------------
+A 類使用固定 BODY_START/BODY_END 與 SUMMARY_START/SUMMARY_END 標記（每個完整 ASCII 標記各一行，詳 V14 提詞）。V14 格式錯誤在讀取輸入時明確失敗，不退回舊格式猜測。歷史中文／英文 A 類僅在正文及摘要邊界唯一且已取得正文時重用，仍視為待清校候選。B1/B2 原索引流程維持。
+
+預設拖曳 BAT 即使用 adaptive。進階 CLI：
+  --body-mode adaptive    智慧取得（預設）
+  --body-mode recrawl     強制重新爬取（仍遵守限制）
+  --body-mode reuse-only  僅重用，不展開搜尋索引、不連網抓取
+
+Stage 2 輸出仍為 #T#[label] 正文 TXT、抓取結果.csv、索引展開結果.csv、抓取摘要.txt。抓取結果.csv 追加正文取得方式、重用來源元素據檔與 SHA256、正文來源AI（若可信記錄）、正文SHA256 與正文決策；不改原有欄位及 ZIP 命名。Stage1Reuse 只表示取得候選正文，並不表示乾淨、完整、分類正確或已核准。所有正文一律經 Stage 3 複查，Stage 1 的來源索引仍不得直接入訓練資料。原始 Stage 1 ZIP 不修改。
