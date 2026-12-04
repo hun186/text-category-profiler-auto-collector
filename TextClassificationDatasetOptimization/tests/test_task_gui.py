@@ -47,3 +47,63 @@ class GuiAdapterTests(unittest.TestCase):
         self.assertIn("尚未驗證", value)
         self.assertIn("MISSING_LABEL", value)
         self.assertIn("Root", value)
+
+    def test_set_text_keeps_widget_normal_for_selection_and_copy(self):
+        events = []
+
+        class FakeText:
+            def configure(self, **kwargs):
+                events.append(("configure", kwargs))
+
+            def delete(self, start, end):
+                events.append(("delete", start, end))
+
+            def insert(self, index, value):
+                events.append(("insert", index, value))
+
+        task_gui.ReviewWindow.set_text(FakeText(), "hello")
+        self.assertEqual(
+            events,
+            [
+                ("configure", {"state": "normal"}),
+                ("delete", "1.0", "end"),
+                ("insert", "1.0", "hello"),
+            ],
+        )
+
+    def test_show_topology_and_copy_current_tab_guards(self):
+        win = object.__new__(task_gui.ReviewWindow)
+        win.busy = False
+        win.last_report = None
+        win.root = object()
+
+        with patch.object(task_gui, "open_topology_window") as opener:
+            win.show_topology()
+            opener.assert_not_called()
+            win.last_report = {"TaxonomyDelta": {}}
+            win.busy = True
+            win.show_topology()
+            opener.assert_not_called()
+            win.busy = False
+            win.show_topology()
+            opener.assert_called_once_with(win.root, win.last_report)
+
+        copied = []
+        status_updates = []
+
+        class FakeNotebook:
+            def select(self):
+                return "pane-1"
+
+        class FakeStatus:
+            def set(self, value):
+                status_updates.append(value)
+
+        win.notebook = FakeNotebook()
+        win._copy_tab_callbacks = {"pane-1": lambda: copied.append("copied")}
+        win.status = FakeStatus()
+        win.copy_current_tab()
+        self.assertEqual(copied, ["copied"])
+        self.assertEqual(len(status_updates), 1)
+        self.assertIn("剪貼簿", status_updates[0])
+

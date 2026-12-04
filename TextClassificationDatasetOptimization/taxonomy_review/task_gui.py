@@ -12,6 +12,9 @@ from taxonomy_review.task_review import preview_task
 from taxonomy_review.archive_path_preview import (
     DEFAULT_ARCHIVE_ROOT, plan_archive_paths, verify_member_destinations,
 )
+from taxonomy_review.taxonomy_topology_view import (
+    configure_readonly_copyable_text, open_topology_window,
+)
 
 STAGES = ("1. 分類擴增成果 ZIP", "2. 本機爬文成果 ZIP", "3. ChatGPT 清整成果 ZIP")
 
@@ -159,6 +162,8 @@ class ReviewWindow:
         self.root = root
         self.tk = tk
         self.busy = False
+        self.last_report = None
+        self._copy_tab_callbacks = {}
         self.results = Queue()
         self.paths = [tk.StringVar(master=root) for _ in STAGES]
         self.status = tk.StringVar(master=root, value="請選取三個 ZIP，再執行唯讀預覽。")
@@ -212,17 +217,28 @@ class ReviewWindow:
         self.start.pack(side="left")
         self.clear = ttk.Button(actions, text="清除選取", command=self.reset)
         self.clear.pack(side="left", padx=8)
+        self.topology_button = ttk.Button(
+            actions, text="檢視分類拓撲圖", command=self.show_topology, state="disabled",
+        )
+        self.topology_button.pack(side="left", padx=(0, 8))
+        self.copy_tab_button = ttk.Button(
+            actions, text="複製目前分頁", command=self.copy_current_tab,
+        )
+        self.copy_tab_button.pack(side="left", padx=(0, 8))
         self.progress = ttk.Progressbar(actions, mode="indeterminate", length=160)
         self.progress.pack(side="left", padx=8)
         ttk.Label(frame, textvariable=self.status, wraplength=740).grid(
             row=7, column=0, columnspan=3, sticky="w", pady=8)
         notebook = ttk.Notebook(frame)
         notebook.grid(row=8, column=0, columnspan=3, sticky="nsew")
+        self.notebook = notebook
         self.summary = self.make_text(notebook, "審核摘要", wrap="word")
         self.details = self.make_text(notebook, "完整差異與驗證紀錄", wrap="word")
         self.destination = self.make_text(notebook, "歸檔位置預覽", wrap="word")
-        ttk.Label(frame, text="目前不提供正式寫入、解壓歸檔或 Yes/No 提交。").grid(
-            row=9, column=0, columnspan=3, sticky="w", pady=(8, 0))
+        ttk.Label(
+            frame,
+            text="目前不提供正式寫入、解壓歸檔或 Yes/No 提交；文字區可拖曳選取並以 Ctrl+C 或右鍵複製。",
+        ).grid(row=9, column=0, columnspan=3, sticky="w", pady=(8, 0))
         for var in (self.archive_root, self.domain, self.topic, self.task_date):
             var.trace_add("write", lambda *_: self.invalidate())
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -232,12 +248,14 @@ class ReviewWindow:
         pane = ttk.Frame(notebook)
         pane.columnconfigure(0, weight=1)
         pane.rowconfigure(0, weight=1)
-        widget = self.tk.Text(pane, wrap=wrap, state="disabled")
+        widget = self.tk.Text(pane, wrap=wrap)
+        copy_all = configure_readonly_copyable_text(widget, self.root)
         bar = ttk.Scrollbar(pane, orient="vertical", command=widget.yview)
         widget.configure(yscrollcommand=bar.set)
         widget.grid(row=0, column=0, sticky="nsew")
         bar.grid(row=0, column=1, sticky="ns")
         notebook.add(pane, text=title)
+        self._copy_tab_callbacks[str(pane)] = copy_all
         return widget
 
     @staticmethod
@@ -245,9 +263,10 @@ class ReviewWindow:
         widget.configure(state="normal")
         widget.delete("1.0", "end")
         widget.insert("1.0", value)
-        widget.configure(state="disabled")
 
     def invalidate(self):
+        self.last_report = None
+        self.topology_button.configure(state="disabled")
         self.set_text(self.summary, "")
         self.set_text(self.details, "")
         self.set_text(self.destination, "")
@@ -281,11 +300,28 @@ class ReviewWindow:
             var.set("")
         self.invalidate()
 
+    def show_topology(self):
+        if self.busy or self.last_report is None:
+            return
+        open_topology_window(self.root, self.last_report)
+
+    def copy_current_tab(self):
+        if self.busy:
+            return
+        selected_tab = self.notebook.select()
+        callback = self._copy_tab_callbacks.get(str(selected_tab))
+        if callback is not None:
+            callback()
+            self.status.set("已複製目前分頁全文至剪貼簿（亦可直接拖曳選取片段後 Ctrl+C 或右鍵複製）。")
+
     def set_busy(self, busy):
         self.busy = busy
         for button in [*self.select_buttons, self.start, self.clear, self.root_button,
-                       *self.archive_inputs]:
+                       self.copy_tab_button, *self.archive_inputs]:
             button.configure(state="disabled" if busy else "normal")
+        self.topology_button.configure(
+            state="normal" if (not busy and self.last_report is not None) else "disabled"
+        )
         if busy:
             self.progress.start(15)
         else:
@@ -315,6 +351,7 @@ class ReviewWindow:
             return
         try:
             if kind == "result":
+                self.last_report = value
                 self.set_text(self.summary, summary_text(value))
                 self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
                 self.set_text(self.destination, archive_destination_text(value))
@@ -323,6 +360,7 @@ class ReviewWindow:
                 else:
                     self.status.set("唯讀預覽完成；任務配對尚未驗證，沒有正式入庫。")
             else:
+                self.last_report = None
                 self.status.set("預覽失敗，沒有修改資料。")
                 self.set_text(self.summary, value)
         finally:
