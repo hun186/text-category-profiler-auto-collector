@@ -1,8 +1,11 @@
 import tempfile
+import os
+import sys
+import zipfile
 from pathlib import Path
 import unittest
 from unittest.mock import patch
-from adae_launcher_gui import prepare_run
+from adae_launcher_gui import prepare_run, start_scraper
 
 
 class ADAELauncherTests(unittest.TestCase):
@@ -24,6 +27,36 @@ class ADAELauncherTests(unittest.TestCase):
                 roots.add(root)
             self.assertEqual(len(roots), 3)
             self.assertTrue(source.exists())
+
+    def test_redirected_child_utf8_with_incompatible_parent_encoding(self):
+        with tempfile.TemporaryDirectory() as td:
+            log = Path(td) / "child.log"
+            with patch.dict(os.environ, {"PYTHONIOENCODING": "cp1252:strict", "PYTHONUTF8": "0"}):
+                with log.open("wb") as handle:
+                    child = start_scraper([sys.executable, "-c", "print(chr(20013)+chr(25991))"], handle)
+                    self.assertEqual(child.wait(timeout=30), 0)
+                self.assertEqual(os.environ["PYTHONIOENCODING"], "cp1252:strict")
+            self.assertEqual(log.read_text(encoding="utf-8").strip(), "中文")
+
+    def test_actual_scraper_dry_run_redirected_utf8(self):
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "中文來源.zip"
+            record = ("#T#[Data Centers]\n"
+                      "來源標題（原文）：測試文章\n"
+                      "原文／索引連結：https://example.invalid/article\n")
+            with zipfile.ZipFile(source, "w") as zf:
+                zf.writestr("source.txt", record)
+            command, root, output = prepare_run(source, "reuse-only", dry=True)
+            log = root / "launcher.log"
+            with patch.dict(os.environ, {"PYTHONIOENCODING": "cp1252:strict", "PYTHONUTF8": "0"}):
+                with log.open("wb") as handle:
+                    child = start_scraper(command, handle)
+                    rc = child.wait(timeout=60)
+            text = log.read_text(encoding="utf-8")
+            self.assertEqual(rc, 0, text)
+            self.assertTrue(any("\u4e00" <= c <= "\u9fff" for c in text), text)
+            self.assertNotIn("UnicodeEncodeError", text)
+            self.assertFalse(output.exists())
 
     def test_invalid_source_or_mode_no_directory_created(self):
         with tempfile.TemporaryDirectory() as td:
