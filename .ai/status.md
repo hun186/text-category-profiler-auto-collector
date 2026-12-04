@@ -1,9 +1,10 @@
 # Current status
 - Initialization: UNIVERSAL_ACTIVE (COMPLETE; PR #19 merged `7051fed`; selective multi-tier review policy `ADR-0004` from `hun186/ai-project-md-template@9569bb7` merged in PR #25 `eb520fd`)
-- Verified base SHA: 586b2d0 (main, PR #35 merged, CI `47268500178` PASS, 328/328 per OS, Codex 0 findings)
-- Current task IDs: ATEI-003 / ATEI-005 (Tier 3 High-Risk PR #36: user-authorized GUI formal execution enablement while keeping read-only preview intact)
+- Verified base SHA: `ebfece930e1c38c4be9b85819dbdd41a69212474` (main, PR #36 merged 2026-12-04T05:37:31Z; post-merge CI 47275249504 both OS success)
+- Current task IDs: existing Windows scraper PR #1; ATEI-003 / ATEI-005 acceptance reconciliation.
 - Focus:
-  - PR #35 (`586b2d0`) merged: zero-disk-write loopback in-memory browser preview for HTML topology & KPI executive HTML (`open_html_in_browser`, `render_kpi_html`) plus pixel-aligned `ttk.Treeview` tabs in `open_kpi_window`.
-  - Current PR #36 (Tier 3 High-Risk — MUST pass Hosted CI + Tier 1 formal Codex Review + explicit human merge approval): adds `gui_execution_service.py` and GUI `"正式執行入庫…"` / `"交易診斷／復原"` wired to `task_commit_coordinator`, checkbox-gated two-phase confirmation modal, one-time zero-CSV-edit baseline initialization, isolated same-drive runtime root (`backups/`, `staging/`, `kpi_ledger/`), best-effort KPI ledger sync, and background-threaded guided crash recovery while keeping `"執行唯讀審核預覽"` 100% read-only.
-- Next action: Verify Hosted CI + Tier 1 formal Codex Review (0 findings) on PR #36, then wait for explicit human confirmation before merging.
-- Updated UTC: 2026-12-04T04:55:00Z
+  - PR #1 synchronized without force onto current main; original three-file scope preserved. Old HEAD `9c5b63b` Windows checkout failed on long historical corpus paths. Latest HEAD `fd13c799d674373c62b8e2c03fadf918a700c0af` enables Windows long paths, sparse checkout of scraper subtree and read-only workflow contents permissions. Hosted Windows bootstrap (7 tests) and ATEI Ubuntu/Windows jobs succeeded (337 tests reported each, Windows one skipped). Latest independent reviews and applicable security/branch gates must be checked before merging.
+  - PR #36 GUI formal execution code is MERGED (`ebfece9`), latest HEAD `74e5c64` CI and Tier 1 Codex Code Review passed; both historical P2 threads resolved after confirming repairs and tests. Exact explicit high-risk merge approval not found in accessible evidence during this reconciliation; ADR-0005 acceptance is not inferred from merge status. No formal data operation or new high-risk authorization inferred.
+  - Remaining ATEI-002/003/005 acceptance: real historical three-stage ZIP replay, user Windows full-path/full GUI acceptance, power-loss durability scope. ATEI-001/004 cross-repo work remains outside this task's authorization.
+- Next action: verify latest PR #1 HEAD/base, review/security, full required CI, branch rules and scope; fix valid findings or merge only if all gates demonstrably satisfied. Keep real data unchanged.
+- Updated UTC: 2026-12-04
