@@ -18,7 +18,7 @@ See `.ai/status.md`.
 7. **ATEI-002 Isolated temporary staging & Windows path-alias lesson (#13 merged `3cdc0cc`, 155/OS, formal zero findings)**：context-managed 暫存排除所有宣告之訓練掃描根／repo／歸檔根。教訓：Windows lexical vs resolved 路徑差異會改變 `PathPreviewId`，預覽與快照須保留使用者選取的絕對路徑拼法，讀取時另行解析實際檔案。
 8. **ATEI-001/002/005 Read-only foundation & Windows GUI (#2–#12 merged, all formal clean)**：完成唯讀候選審核移植（`#2`）、ZIP 盤點與 raw stream/CRC payload 驗證（`#3`–`#5`）、統一預覽 `task_review`（`#6`）、配對證據與清校覆蓋率（`#8`–`#9`, `#11`）、歸檔路徑預覽與 Windows 唯讀 GUI（`#7`, `#10`, `#12`）。使用者已於 Windows 實測 `Start_ATEI_GUI.bat`（真實多母類別 DAG 任務），並於 2026-12-03 明確授權啟用 GUI 正式執行入庫（保留預覽功能）。
 9. **User-confirmed three-stage archive policy (2026-12-02)**：Stage 1 排除整個連結容器與 `#T#[label]` 連結子樹；Stage 2 原樣保留原始 ZIP；Stage 3 批次確認後解壓清整 TXT；無強制 `TrainingManifest` 或逐篇審核；維持既有掃描器（主系統接受 labelled TXT、AI2、SQL3）；不復活過期大小寫變體。
-10. **Pending acceptance gaps**：Tier 3 高風險 GUI 正式執行 PR #36 待 Hosted CI、Tier 1 Codex Review 與人工確認合併；歷史真實完整 ZIP 自動化重播、可移植斷電耐久性驗證，以及跨 repo `ATEI-001`/`ATEI-004` 消費端整合仍待後續驗收。
+10. **Pending acceptance gaps**：Tier 3 GUI 正式執行 PR #36 已合併 `ebfece9`，最新 HEAD `74e5c64` Hosted CI（Ubuntu 337 passed，Windows 336 passed + 1 skipped）、正式 Codex Code Review 與 main CI 通過；兩個舊 P2 threads 已依實際修正／測試證據結清。可取得的紀錄尚未確認明確人工合併核准，不能據此認定 ADR-0005 Accepted 或授權正式資料寫入；既有 PR #1 同步 main 後修正 Windows checkout 長路徑失敗（最新 HEAD `fd13c79` Hosted bootstrap 7 tests PASS，正式複審待確認）；歷史真實完整 ZIP 自動化重播、可移植斷電耐久性驗證，以及跨 repo `ATEI-001`/`ATEI-004` 消費端整合仍待後續驗收。
 
 ## Open Handoffs
 See `.ai/handoff.md`.
