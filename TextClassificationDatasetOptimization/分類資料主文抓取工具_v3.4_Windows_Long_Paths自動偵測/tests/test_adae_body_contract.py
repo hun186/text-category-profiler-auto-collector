@@ -62,6 +62,59 @@ class BodyContractTests(unittest.TestCase):
             self.assertEqual(choose_body(records, mode=mode, min_chars=5, blocked=lambda _: False), (None, reason))
 
 
+class Stage1InputBudgetTests(unittest.TestCase):
+    def test_aggregate_preflight_rejects_before_decompression(self):
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "oversized.zip"
+            record = framed("a" * 4096).encode("utf-8")
+            with zipfile.ZipFile(source, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                for i in range(4):
+                    zf.writestr(f"record{i}.txt", record)
+            self.assertLess(source.stat().st_size, len(record))
+            with patch.object(scraper, "MAX_STAGE1_TXT_BYTES", len(record) * 3), patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("must reject before decompressing")):
+                with self.assertRaisesRegex(ValueError, "累計"):
+                    scraper.read_entries(source)
+
+    def test_member_count_preflight_rejects_before_decompression(self):
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "many.zip"
+            with zipfile.ZipFile(source, "w") as zf:
+                zf.writestr("record.txt", framed())
+                zf.writestr("other.csv", "metadata")
+            with patch.object(scraper, "MAX_STAGE1_MEMBERS", 1), patch.object(zipfile.ZipFile, "open", side_effect=AssertionError("must reject before decompressing")):
+                with self.assertRaisesRegex(ValueError, "成員數"):
+                    scraper.read_entries(source)
+
+    def test_exact_total_budget_is_accepted(self):
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "exact.zip"
+            record = framed().encode("utf-8")
+            with zipfile.ZipFile(source, "w") as zf:
+                zf.writestr("record.txt", record)
+            with patch.object(scraper, "MAX_STAGE1_TXT_BYTES", len(record)):
+                self.assertEqual(len(scraper.read_entries(source)), 1)
+
+    def test_every_mode_rejects_before_output_cleanup_or_network(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source, out = root / "oversized.zip", root / "out"
+            out.mkdir()
+            sentinel = out / "keep.txt"
+            sentinel.write_text("keep", encoding="utf-8")
+            with zipfile.ZipFile(source, "w") as zf:
+                zf.writestr("record.txt", framed())
+            for mode in ("adaptive", "recrawl", "reuse-only"):
+                for dry in ([], ["--dry-run"]):
+                    args = ["scrape_articles.py", "--input-zip", str(source),
+                            "--output-dir", str(out), "--log-dir", str(root / "logs"),
+                            "--output-zip", str(root / "output.zip"), "--clean-output",
+                            "--body-mode", mode, *dry]
+                    with patch.object(sys, "argv", args), patch.object(scraper, "MAX_STAGE1_TXT_BYTES", 1), patch.object(scraper, "fetch_one", side_effect=AssertionError("network")), patch.object(scraper, "fetch_index_one", side_effect=AssertionError("network")):
+                        with self.assertRaisesRegex(ValueError, "累計"):
+                            scraper.main()
+                    self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
+
+
 class ScraperReuseIntegrationTests(unittest.TestCase):
     def run_case(self, records, mode, expected_fetches):
         with tempfile.TemporaryDirectory() as td:
