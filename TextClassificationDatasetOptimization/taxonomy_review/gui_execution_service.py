@@ -259,23 +259,83 @@ def diagnose_for_gui(
 
 
 def format_diagnostics_text(report):
+    pair_j = report.get("PairJournal") or {}
+    task_c = report.get("TaskCoordinator") or {}
+    ret = report.get("BackupRetention") or {}
+    owner = report.get("BackupOwner") or {}
+    sidecars = report.get("SidecarsPresent") or {}
+
+    overall = report.get("OverallStatus", "未知")
+    backup_root = pair_j.get("BackupRoot") or owner.get("BackupRoot") or "（尚未初始化）"
+    if overall == "LOCK_BUSY":
+        lock_status = "鎖定忙碌中 (LOCK_BUSY)"
+    elif sidecars.get(".atei-pair-writer.lock"):
+        lock_status = "已建立鎖檔（目前閒置）"
+    else:
+        lock_status = "尚未建立鎖檔（未初始化唯讀狀態）"
+
+    pair_status = pair_j.get("Status") or "尚未初始化"
+    task_status = task_c.get("Status") or "尚未初始化"
+    if not ret or not ret.get("Initialized"):
+        ret_status = "尚未初始化"
+    elif not ret.get("Valid", True):
+        ret_status = "保留帳本異常"
+    elif ret.get("SynchronizedWithCommittedGeneration"):
+        ret_status = (
+            f"已同步（保留上限 {ret.get('RetainCompleteVersions', '?')} 版，"
+            f"已紀錄 {ret.get('HistoryLength', '?')} 筆）"
+        )
+    else:
+        ret_status = "待與最新雙表世代同步"
+
     lines = [
-        f"整體狀態：{report['OverallStatus']}",
-        f"基準目錄：{report['BaselineDirectory']}",
-        f"備份目錄：{report.get('BackupRoot') or '（尚未初始化）'}",
-        f"鎖定狀態：{report.get('Lock', {}).get('Status', '未知')}",
-        f"雙表狀態：{report.get('PairJournal', {}).get('Status', '未知')}",
-        f"任務協調狀態：{report.get('TaskCoordinator', {}).get('Status', '未知')}",
-        f"保留帳本狀態：{report.get('BackupRetention', {}).get('Status', '未知')}",
+        f"整體狀態：{overall}",
+        f"基準目錄：{report.get('BaselineDirectory', '未知')}",
+        f"已綁定備份目錄：{backup_root}",
+        f"鎖定狀態：{lock_status}",
+        f"雙表狀態：{pair_status}",
+        f"任務協調狀態：{task_status}",
+        f"保留帳本狀態：{ret_status}",
     ]
-    if report.get("RecommendedActions"):
+    rec_action = report.get("RecommendedAction")
+    if rec_action:
         lines.append("\n【建議處置】")
-        lines.extend(f"- {item}" for item in report["RecommendedActions"])
-    if report.get("BlockingIssues"):
+        lines.append(f"- {rec_action}")
+    errors = report.get("Errors") or []
+    if errors:
         lines.append("\n【阻擋或異常項目】")
-        lines.extend(f"- {item}" for item in report["BlockingIssues"])
+        for item in errors:
+            if isinstance(item, dict):
+                lines.append(
+                    f"- [{item.get('Stage', '?')}] {item.get('ErrorType', 'Error')}: {item.get('Message', '')}"
+                )
+            else:
+                lines.append(f"- {item}")
     lines.append("\n（本診斷完全唯讀，未建立鎖檔亦未修改任何資料。）")
     return "\n".join(lines)
+
+
+def _format_health_errors(health):
+    errors = health.get("Errors") or []
+    parts = []
+    for item in errors:
+        if isinstance(item, dict):
+            parts.append(f"[{item.get('Stage', '?')}] {item.get('ErrorType', 'Error')}: {item.get('Message', '')}")
+        else:
+            parts.append(str(item))
+    return "\n".join(parts) or str(health.get("OverallStatus", "UNKNOWN"))
+
+
+def _verify_bound_backup_root(recorded_backup, expected_backup_root):
+    if not recorded_backup:
+        raise GuiExecutionError("基準表交易日誌缺少已綁定的備份目錄，無法執行寫入。")
+    if Path(recorded_backup).resolve() != Path(expected_backup_root).resolve():
+        raise GuiExecutionError(
+            "所選隔離目錄的備份路徑與基準表交易日誌已綁定的備份目錄不一致：\n"
+            f"已綁定備份目錄：{recorded_backup}\n"
+            f"目前選擇對應目錄：{expected_backup_root}\n"
+            "請選回原隔離目錄（其 backups 子目錄須與已綁定路徑一致）。"
+        )
 
 
 def prepare_gui_commit_plan(
@@ -338,17 +398,12 @@ def prepare_gui_commit_plan(
             "ArchiveRoot": str(arch),
         }
     if overall not in ("HEALTHY_IDLE", "HEALTHY_PRUNE_ADVISORY", "RETENTION_SYNC_REQUIRED"):
-        issues = "\n".join(health.get("BlockingIssues", [])) or overall
-        raise GuiExecutionError(f"基準表交易狀態不允許直接寫入（{overall}）：\n{issues}")
-
-    recorded_backup = health.get("BackupRoot")
-    if recorded_backup and Path(recorded_backup).resolve() != paths["BackupRoot"].resolve():
         raise GuiExecutionError(
-            "所選隔離目錄的備份路徑與基準表交易日誌已綁定的備份目錄不一致：\n"
-            f"已綁定備份目錄：{recorded_backup}\n"
-            f"目前選擇對應目錄：{paths['BackupRoot']}\n"
-            "請選回原隔離目錄（其 backups 子目錄須與已綁定路徑一致）。"
+            f"基準表交易狀態不允許直接寫入（{overall}）：\n{_format_health_errors(health)}"
         )
+
+    recorded_backup = (health.get("PairJournal") or {}).get("BackupRoot")
+    _verify_bound_backup_root(recorded_backup, paths["BackupRoot"])
 
     staging_root = paths["StagingRoot"]
     if not staging_root.exists():
@@ -381,6 +436,7 @@ def prepare_gui_commit_plan(
     try:
         with pair_writer_lock(base_dir, timeout=LOCK_TIMEOUT_SECONDS) as lease:
             pair_info = journal.inspect_journal(lease)
+            _verify_bound_backup_root(pair_info["State"].get("BackupRoot"), paths["BackupRoot"])
             task_info = coord.inspect_task_state(lease)
             task_record = task_info["TaskState"]
             expected_task_state_id = task_record["TaskStateId"] if task_record is not None else None

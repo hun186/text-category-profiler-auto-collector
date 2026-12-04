@@ -495,10 +495,10 @@ class ReviewWindow:
         from tkinter import messagebox
         try:
             report = exec_svc.diagnose_for_gui(archive_root=self.archive_root.get())
+            text = exec_svc.format_diagnostics_text(report)
         except Exception as exc:
             messagebox.showerror("交易診斷失敗", f"無法執行唯讀診斷：{exc}", parent=self.root)
             return
-        text = exec_svc.format_diagnostics_text(report)
         self.set_text(self.summary, text)
         self.set_text(self.details, json.dumps(report, ensure_ascii=False, indent=2))
         self.status.set(f"唯讀交易健康診斷完成：{report['OverallStatus']}（未建立鎖檔或修改任何資料）。")

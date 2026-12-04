@@ -310,6 +310,50 @@ class GuiExecutionServiceTests(unittest.TestCase):
         health = exec_svc.diagnose_for_gui(baseline_dir=self.live, archive_root=self.archive)
         self.assertEqual(health["OverallStatus"], "HEALTHY_IDLE")
 
+    def test_format_diagnostics_text_handles_null_sections_and_shows_bound_backup_root(self):
+        # Uninitialized baseline returns None for PairJournal / TaskCoordinator / BackupRetention.
+        uninit = exec_svc.diagnose_for_gui(baseline_dir=self.live, archive_root=self.archive)
+        self.assertIsNone(uninit["PairJournal"])
+        self.assertIsNone(uninit["TaskCoordinator"])
+        self.assertIsNone(uninit["BackupRetention"])
+        text = exec_svc.format_diagnostics_text(uninit)
+        self.assertIn("UNINITIALIZED_READ_ONLY_BASELINE", text)
+        self.assertIn("尚未初始化", text)
+        self.assertEqual(sorted(p.name for p in self.live.iterdir()), sorted([TREE_NAME, CLASS_NAME]))
+
+        # After initialization, bound backup root and synchronized retention summary must appear.
+        exec_svc.initialize_baseline_runtime(
+            self.runtime, baseline_dir=self.live, archive_root=self.archive, confirmed=True
+        )
+        healthy = exec_svc.diagnose_for_gui(baseline_dir=self.live, archive_root=self.archive)
+        healthy_text = exec_svc.format_diagnostics_text(healthy)
+        self.assertIn(str((self.runtime / "backups").resolve()), healthy_text)
+        self.assertIn("已同步", healthy_text)
+
+    def test_switched_runtime_root_with_staging_dir_is_rejected_before_confirmation(self):
+        exec_svc.initialize_baseline_runtime(
+            self.runtime, baseline_dir=self.live, archive_root=self.archive, confirmed=True
+        )
+        switched_runtime = self.root / "SwitchedRuntime"
+        for sub in ("backups", "staging", "kpi_ledger"):
+            (switched_runtime / sub).mkdir(parents=True)
+        s1, s2, s3 = self._make_task_zips(
+            "Switched",
+            edges=[("Energy", "Hydro", "20261204", "contains", NOTE)],
+            new_meta=[("Hydro", "水力", "水力發電", NOTE)],
+            cleaned_label="Hydro",
+        )
+        with self.assertRaises(exec_svc.GuiExecutionError) as ctx:
+            exec_svc.prepare_gui_commit_plan(
+                s1, s2, s3,
+                domain="能源安全", topic="水力", task_date="20261204",
+                runtime_root=switched_runtime,
+                archive_root=self.archive,
+                baseline_dir=self.live,
+            )
+        self.assertIn("已綁定的備份目錄不一致", str(ctx.exception))
+        self.assertEqual(list(self.archive.iterdir()), [])
+
 
 if __name__ == "__main__":
     unittest.main()
