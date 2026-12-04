@@ -7,12 +7,25 @@ on:
       - ".github/workflows/windows-scraper-bootstrap.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   windows-bootstrap:
     runs-on: windows-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: "TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測"
     steps:
+      - name: Enable Windows Git long paths
+        working-directory: .
+        run: git config --global core.longpaths true
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測
+          sparse-checkout-cone-mode: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -20,9 +33,8 @@ jobs:
         shell: cmd
         env:
           ARTICLE_SCRAPER_NO_PAUSE: "1"
-        run: call "TextClassificationDatasetOptimization\分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測\run_scraper.bat" --setup-only
+        run: call run_scraper.bat --setup-only
       - name: Run existing regression tests with bootstrapped environment
         shell: cmd
         run: |
-          cd /d "TextClassificationDatasetOptimization\分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測"
           .venv\Scripts\python.exe -m unittest discover -s tests -v
