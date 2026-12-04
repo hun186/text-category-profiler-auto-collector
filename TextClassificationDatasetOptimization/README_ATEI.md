@@ -26,3 +26,13 @@ python -B -m taxonomy_review.historical_replay ^
 請換成實際原始檔案路徑。工具使用現有正式唯讀預覽引擎，核對五個輸入之前後及引擎 SHA-256，輸出不包含來源路徑、分類名稱、原文、候選列或清校明細的 JSON 摘要。退出碼 0 代表產生重播回執，**不代表無衝突、分類正確、任務身分驗證或入庫核准**；應檢查 EngineStatus、TaxonomyConflictCount、PairingStatus、CleaningCoverageStatus 及對應問題數。退出碼 2 表示未能產生有效回執。詳細診斷請以既有 `python -B -m taxonomy_review.task_review` 與相同五個引數在本機查閱。
 
 不要把私有語料、完整分類表或含私有明細的報告提交 GitHub。這個驗收入口不初始化交易、不建立備份、不入庫、不執行復原，也不宣稱驗證斷電耐久性。
+
+
+### V13 多 AI 來源識別
+
+新版提詞為 `ChatGPT提問模板/2-0_綜合任務指示_TopicTree核心_中文優先與說明選填_ClassTable候選_v13_20261204.md`；V12 仍保留。TopicTree 邊備註用 `；＠Claude` 等實際 AI 服務，ClassTable Notes 用 `AI新增｜AI服務=Claude｜日期=…｜來源=…｜理由=…｜目標類別=…｜狀態=待人工審核`（修訂使用 AI補充）。舊格式及目標類別在狀態後的歷史格式仍可讀取，不追溯猜填。新候選中只要任一新增邊或 metadata 宣告 AI 服務，其餘新候選必須一致標註；全部未標註的舊格式仍可審閱，已存在且完全相同的歷史列不參與本次檢查。若舊版尚未入庫候選只有邊的＠ChatGPT 而 Notes 無 AI服務，因無法可靠區分新版漏填，列為待複查，不自動猜填。KPI JSON `ByAIService` 統計歸檔 Stage 1 原始候選邊與新增 metadata 列，`Unrecorded` 表示未記錄或不可解析，不等同 `Unknown AI` 的明確自述；不推論清整正文由哪個 AI 產製，也不代表核准或正式新增數。既有帳本及正式資料不變。
+
+
+### ADAE 正文來源位元組核對（唯讀）
+
+對含 ADAE 欄位的 Stage 2 結果，以 `python -m taxonomy_review.adae_provenance_audit --stage1 原始來源包.zip --stage2 正文包.zip` 核對原始來源成員與輸出正文的 SHA256、報告列與實際正文覆蓋、類別目錄及同一網址取得方式。從兩個 ZIP 的實際位元組計算雜湊，重複／不安全路徑與無法驗證的 ZIP 結構拒絕處理；不解壓或修改輸入。輸出 JSON 分別統計 URL 數及檔案／報告列數，避免跨類別重用造成 URL 數重複計算。舊版缺少 ADAE 欄位時回報 UNAVAILABLE，不能視為通過。BYTE_HASHES_MATCH 只表示所記錄的成員雜湊及覆蓋一致，不代表來源身分、原文完整性、語意分類、正文確實由原始成員擷取或人工核准。此為獨立的診斷入口，不修改既有正式交易閘門或預覽識別碼。

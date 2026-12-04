@@ -208,6 +208,20 @@ def _find_stage1_csvs(task_dir, budget, warnings):
     return edge_files, class_files
 
 
+def _proposal_service_counts(rows, *, edge):
+    """Count raw archived proposals, never infer an unrecorded service."""
+    from taxonomy_review.ai_service import edge_service
+    from taxonomy_review.class_table_ai_proposals import parse_provenance
+    counts = defaultdict(int)
+    for row in rows:
+        try:
+            service = edge_service(row[4]) if edge else parse_provenance(row[3], row[0])[1].get("AI服務")
+        except MetadataError:
+            service = None
+        counts[service or "Unrecorded"] += 1
+    return dict(sorted(counts.items()))
+
+
 def _scan_task_directory(task_dir, archive_root, budget, warnings):
     rel = task_dir.relative_to(archive_root)
     domain = rel.parts[0]
@@ -218,6 +232,8 @@ def _scan_task_directory(task_dir, archive_root, budget, warnings):
     edge_files, class_files = _find_stage1_csvs(task_dir, budget, warnings)
     added_edges = 0
     edge_child_labels = []
+    edge_service_counts = {}
+    metadata_service_counts = {}
     edges_parsed = False
     if edge_files:
         if len(edge_files) > 1:
@@ -225,6 +241,7 @@ def _scan_task_directory(task_dir, archive_root, budget, warnings):
         try:
             _, _, rows = delta_plan._read_csv(edge_files[0], delta_plan.TREE_HEADERS)
             added_edges = len(rows)
+            edge_service_counts = _proposal_service_counts(rows, edge=True)
             edge_child_labels = sorted({row[1].strip() for row in rows if row[1].strip()})
             edges_parsed = True
         except (OSError, MetadataError) as exc:
@@ -238,6 +255,7 @@ def _scan_task_directory(task_dir, archive_root, budget, warnings):
         try:
             _, _, rows = delta_plan._read_csv(class_files[0], HEADERS)
             class_labels = sorted({row[0].strip() for row in rows if row[0].strip()})
+            metadata_service_counts = _proposal_service_counts(rows, edge=False)
             class_parsed = True
         except (OSError, MetadataError) as exc:
             warnings.append(f"無法解析 {class_files[0]}: {exc}")
@@ -285,6 +303,8 @@ def _scan_task_directory(task_dir, archive_root, budget, warnings):
         "AddedEdges": added_edges,
         "AddedNewCategories": added_new_categories,
         "CategoryCountSource": cat_source,
+        "ArchivedEdgeProposalsByAIService": edge_service_counts,
+        "ArchivedNewMetadataProposalsByAIService": metadata_service_counts,
         "CleanedArticles": cleaned_articles,
         "CoveredLabels": sorted(covered_labels),
         "CoveredLabelCount": len(covered_labels),
@@ -729,6 +749,8 @@ def _merge_tasks_with_ledger(scanned_tasks, ledger_doc, warnings):
                     "Source": "LEDGER+ARCHIVE",
                     "TaskDirectory": scanned["TaskDirectory"],
                     "ArchiveCleanedArticles": scanned["CleanedArticles"],
+                    "ArchivedEdgeProposalsByAIService": scanned.get("ArchivedEdgeProposalsByAIService", {}),
+                    "ArchivedNewMetadataProposalsByAIService": scanned.get("ArchivedNewMetadataProposalsByAIService", {}),
                     "LedgerSequence": entry["Sequence"],
                     "PairVersionId": entry["PairVersionId"],
                     "TaskPreviewId": entry["TaskPreviewId"],
@@ -869,10 +891,19 @@ def build_kpi_report(
         "TotalBaselineClassTableEntries": baseline["TotalBaselineClassTableEntries"],
     }
 
+    by_ai = defaultdict(lambda: {"ArchivedEdgeProposals": 0, "ArchivedNewMetadataProposals": 0})
+    for task in tasks:
+        for name, count in task.get("ArchivedEdgeProposalsByAIService", {}).items():
+            by_ai[name]["ArchivedEdgeProposals"] += count
+        for name, count in task.get("ArchivedNewMetadataProposalsByAIService", {}).items():
+            by_ai[name]["ArchivedNewMetadataProposals"] += count
+
     return {
         "SchemaVersion": 1,
         "FilesModified": False,
         "Approved": False,
+        "ByAIService": [{"AIService": name, **counts} for name, counts in sorted(by_ai.items())],
+        "AIServiceScope": "ARCHIVED_STAGE1_PROPOSAL_ROWS_SELF_REPORTED_NOT_APPROVED",
         "ArchiveRoot": str(archive_root) if archive_root is not None else None,
         "LedgerPath": str(ledger_path) if ledger_path is not None else None,
         "Totals": totals,
@@ -1011,6 +1042,13 @@ def render_kpi_markdown(report):
         lines.extend(["", "## 備註與掃描警示"])
         lines.extend(f"- {w}" for w in report["Warnings"])
 
+    if report.get("ByAIService"):
+        lines.extend(["", "## AI 服務來源（Stage 1 原始候選列，自述）",
+                      "| AI 服務 | 候選邊 | 新增 metadata 候選 |",
+                      "| --- | ---: | ---: |"])
+        for item in report["ByAIService"]:
+            lines.append(f"| {_md_cell(item['AIService'])} | {item['ArchivedEdgeProposals']} | {item['ArchivedNewMetadataProposals']} |")
+        lines.append("Unrecorded 表示未記錄或不可解析；不代表核准、正式新增或正文產製者。")
     lines.append("\n> 本報表為唯讀掃描／統計結果，未修改任何正式基準表或歸檔資料。")
     return "\n".join(lines) + "\n"
 
@@ -1137,6 +1175,23 @@ def render_kpi_html(report, *, title="ATEI 資料擴增與分類演進 KPI 統�
             "<th>領域</th><th>路徑</th><th class='num'>清整正文篇數</th><th class='num'>涵蓋分類數</th>"
             f"</tr></thead><tbody>{legacy_rows}</tbody></table></div>"
             "</section>"
+        )
+
+    ai_section = ""
+    if report.get("ByAIService"):
+        ai_rows = "".join(
+            "<tr>"
+            f"<td>{html.escape(str(item['AIService']))}</td>"
+            f"<td class='num'>{int(item['ArchivedEdgeProposals'])}</td>"
+            f"<td class='num'>{int(item['ArchivedNewMetadataProposals'])}</td></tr>"
+            for item in report["ByAIService"]
+        )
+        ai_section = (
+            "<section><h2>AI 服務來源（Stage 1 原始候選列，自述）</h2>"
+            "<p>Unrecorded 表示未記錄或不可解析；不代表核准、正式新增或正文產製者。</p>"
+            "<div class='table-wrap'><table><thead><tr><th>AI 服務</th>"
+            "<th>候選邊</th><th>新增 metadata 候選</th></tr></thead>"
+            f"<tbody>{ai_rows}</tbody></table></div></section>"
         )
 
     warnings_section = ""
@@ -1283,6 +1338,7 @@ def render_kpi_html(report, *, title="ATEI 資料擴增與分類演進 KPI 統�
   </section>
 
   {legacy_section}
+  {ai_section}
   {warnings_section}
   <footer>ATEI 唯讀 KPI 統計報表 — 可直接使用瀏覽器列印 (Ctrl+P) 另存 PDF 供簡報使用。</footer>
 </div>
