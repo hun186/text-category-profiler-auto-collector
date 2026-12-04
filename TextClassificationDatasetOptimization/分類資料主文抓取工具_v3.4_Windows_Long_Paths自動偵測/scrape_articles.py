@@ -41,6 +41,8 @@ from pypdf import PdfReader
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from adae_body_contract import BodyRecord, MAX_RECORD_BYTES, parse_record, choose_body, body_sha256
+
 try:
     import trafilatura  # type: ignore
 except Exception:
@@ -114,6 +116,8 @@ class Entry:
     source_type: str
     published: str
     index_kind: str = ""
+    body_record: Optional[BodyRecord] = None
+    source_sha256: str = ""
 
 
 @dataclass(frozen=True)
@@ -256,7 +260,15 @@ def read_entries(input_zip: Path) -> list[Entry]:
         for member in zf.namelist():
             if not member.lower().endswith(".txt"):
                 continue
-            text = decode_text(zf.read(member))
+            info = zf.getinfo(member)
+            if info.file_size > MAX_RECORD_BYTES:
+                raise ValueError(f"來源 TXT 超過大小限制：{member}")
+            raw = zf.read(info)
+            text = decode_text(raw)
+            if not text.lstrip("\ufeff").startswith("#T#["):
+                continue
+            record = parse_record(text)
+            text = record.header
             m = re.search(r"^#T#\[(.*?)\]\s*$", text, re.M)
             if not m:
                 continue
@@ -286,6 +298,8 @@ def read_entries(input_zip: Path) -> list[Entry]:
                 source_type=source_type,
                 published=parse_any_field(text, "發布時間", "Publication date"),
                 index_kind=detect_index_kind(url, source_type),
+                body_record=record,
+                source_sha256=hashlib.sha256(raw).hexdigest(),
             ))
     if not entries:
         raise ValueError(
@@ -1054,6 +1068,7 @@ RESULT_FIELDS = [
     "序號", "狀態", "來源方式", "類別", "原文標題", "網域", "原文連結",
     "索引標題", "索引連結", "搜尋順位", "來源元素據檔", "最終網址",
     "HTTP狀態", "內容型態", "擷取方法", "正文字元數", "輸出檔", "錯誤",
+    "正文取得方式", "重用來源元素據檔", "重用來源SHA256", "正文來源AI", "正文SHA256", "正文決策",
 ]
 
 
@@ -1115,6 +1130,8 @@ def main() -> int:
         "--skip-search-index", action="store_true",
         help="不展開搜尋結果集合，只處理單篇來源",
     )
+    parser.add_argument("--body-mode", choices=("adaptive", "recrawl", "reuse-only"), default="adaptive",
+                        help="智慧重用（預設）／強制重爬／僅使用既有正文（不連網）")
     parser.add_argument("--ignore-robots", action="store_true", help="僅在已取得授權時使用")
     parser.add_argument("--dry-run", action="store_true", help="只檢查資料格式，不連線")
     parser.add_argument("--clean-output", action="store_true", help="先清空既有正文輸出")
@@ -1170,12 +1187,15 @@ def main() -> int:
     ).resolve()
     log_dir = args.log_dir.resolve()
 
+    entries = read_entries(input_zip)
+    if args.body_mode == "reuse-only":
+        args.skip_search_index = True
+
     if args.clean_output and output_dir.exists():
         shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     log_dir.mkdir(parents=True, exist_ok=True)
 
-    entries = read_entries(input_zip)
     write_source_manifest(entries, log_dir / "來源清單.csv")
 
     categories = Counter(e.category for e in entries)
@@ -1376,6 +1396,28 @@ def main() -> int:
         retained_tasks = capped_tasks
 
     unique_article_urls = sorted({task.url for task in retained_tasks})
+    direct_by_url = defaultdict(list)
+    for entry in direct_entries:
+        if entry.body_record is not None:
+            direct_by_url[canonicalize_article_url(entry.url) or entry.url].append(entry)
+    body_decisions = {}
+    for url in unique_article_urls:
+        candidates = direct_by_url[url]
+        record, reason = choose_body([e.body_record for e in candidates], mode=args.body_mode,
+                                     min_chars=args.min_chars, blocked=looks_blocked)
+        chosen = next((e for e in candidates if record is not None and e.body_record is record), None)
+        body_decisions[url] = (chosen, reason)
+
+    def acquire(url):
+        chosen, reason = body_decisions[url]
+        if chosen is not None:
+            return FetchResult(url=url, ok=True, body=chosen.body_record.body,
+                               method="Stage1Reuse", content_type="text/plain", final_url=url)
+        if reason == "ACCESS_RESTRICTED" or args.body_mode == "reuse-only":
+            return FetchResult(url=url, ok=False, method="ADAE", error=reason)
+        return fetch_one(url, timeout=timeout, max_bytes=args.max_mb * 1024 * 1024,
+                         min_chars=args.min_chars, per_domain_delay=args.per_domain_delay,
+                         respect_robots=respect_robots)
     print(
         f"索引展開後共 {len(article_tasks)} 筆文章工作；"
         f"去重移除 {duplicate_count} 筆、類別上限移除 {capped_count} 筆；"
@@ -1424,15 +1466,7 @@ def main() -> int:
 
         with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
             futures = {
-                pool.submit(
-                    fetch_one,
-                    url,
-                    timeout=timeout,
-                    max_bytes=args.max_mb * 1024 * 1024,
-                    min_chars=args.min_chars,
-                    per_domain_delay=args.per_domain_delay,
-                    respect_robots=respect_robots,
-                ): url
+                pool.submit(acquire, url): url
                 for url in unique_article_urls
             }
             completed = 0
@@ -1471,6 +1505,12 @@ def main() -> int:
                         "HTTP狀態": result.status_code if result.status_code is not None else "",
                         "內容型態": result.content_type,
                         "擷取方法": result.method,
+                        "正文取得方式": "Stage1Reuse" if result.method == "Stage1Reuse" else ("NotFetched" if result.method == "ADAE" else "Stage2Crawler"),
+                        "重用來源元素據檔": body_decisions[url][0].source_member if body_decisions[url][0] else "",
+                        "重用來源SHA256": body_decisions[url][0].source_sha256 if body_decisions[url][0] else "",
+                        "正文來源AI": body_decisions[url][0].body_record.service if body_decisions[url][0] else "",
+                        "正文SHA256": body_sha256(result.body.strip() + "\n") if result.ok else "",
+                        "正文決策": body_decisions[url][1],
                         "正文字元數": len(result.body) if result.ok else 0,
                         "輸出檔": str(rel_path) if result.ok else "",
                         "錯誤": result.error,
@@ -1518,6 +1558,8 @@ def main() -> int:
         f"類別數量上限移除：{capped_count}",
         f"實際文章工作：{len(retained_tasks)}",
         f"不重複文章網址：{len(unique_article_urls)}",
+        f"正文取得模式：{args.body_mode}",
+        f"重用正文網址：{sum(chosen is not None for chosen, _ in body_decisions.values())}",
         f"成功輸出：{success}",
         f"失敗／受限：{failed}",
         "",
@@ -1544,7 +1586,7 @@ def main() -> int:
         f"- 網址去重範圍：{args.dedupe_scope}。",
         "- Bing News 索引優先以 RSS 展開，失敗時再解析搜尋頁 HTML。",
         "- 搜尋結果頁本身不會被存成訓練正文。",
-        "- 每份成功 TXT 僅含清理後主文；類別由所在的 #T#[類別] 目錄表示。",
+        "- 每份成功 TXT 僅含正文候選，仍須 Stage 3 清校；類別由所在的 #T#[類別] 目錄表示。",
         "- #T#[正式類別 label] 目錄名稱永不截斷、雜湊或自動替換；路徑過長時只縮短文章檔名。",
         "- 若類別 label 本身含 Windows 不合法字元或單一目錄元件過長，程式會明確報錯而不是偷改類別名。",
         "- 未繞過登入、付費牆、CAPTCHA、robots.txt 或網站封鎖。",
