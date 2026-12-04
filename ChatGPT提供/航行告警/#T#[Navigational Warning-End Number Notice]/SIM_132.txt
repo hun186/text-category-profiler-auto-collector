@@ -1,0 +1,2 @@
+SAT MSG SIM-301731
+receiver log: Check for missing warnings in the current batch. Last serial: SIM-SEQ-0924; cycle 17. Compare the final serial and retrieve missing notices.

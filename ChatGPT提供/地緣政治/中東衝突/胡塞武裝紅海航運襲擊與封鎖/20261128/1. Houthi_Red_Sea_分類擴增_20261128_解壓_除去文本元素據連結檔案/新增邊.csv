@@ -1,0 +1,18 @@
+﻿#母類別,子類別,日期,關係,備註
+Middle East Affairs,YM Affairs,20261128,contains,新增必要中間節點；延續國別事務結構；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+YM Affairs,Houthi Movement,20261128,contains,新增必要中間節點；容納葉門胡塞武裝各類主題；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Movement,Houthi Red Sea Shipping Attacks And Blockade,20261128,contains,新增主要層級；武裝組織相關持續性航運危機；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Red Sea Shipping Attacks And Blockade,Houthi Red Sea Shipping Attacks And Blockade-Attacks On Shipping And Blockade Declarations,20261128,contains,新增底層細緻類別；以商船遭襲、海上威脅及封鎖聲明為主；不代表承認封鎖合法，也不蒐集操作性攻擊細節。；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Red Sea Shipping Attacks And Blockade,Houthi Red Sea Shipping Attacks And Blockade-International Military Response And Naval Protection,20261128,contains,新增底層細緻類別；以外部軍事回應、護航及海上安全任務為主；不以單純胡塞襲擊報導為主。；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Red Sea Shipping Attacks And Blockade,Houthi Red Sea Shipping Attacks And Blockade-Shipping And Trade Disruption,20261128,contains,新增底層細緻類別；以航線、運力、運費、供應鏈及貿易影響為主；非以軍事行動為主。；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Red Sea Shipping Attacks And Blockade,Houthi Red Sea Shipping Attacks And Blockade-Ceasefire And Diplomatic Mediation,20261128,contains,新增底層細緻類別；以談判、斡旋、停火協議與停火相關敵對行動變化為主；不以單方擴大封鎖為主。；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Houthi Red Sea Shipping Attacks And Blockade,Houthi Red Sea Shipping Attacks And Blockade-International Law And Institutional Response,20261128,contains,新增底層細緻類別；以國際法、決議及國際組織制度性回應為主；區別於雙邊談判或實際軍事行動。；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Strategy And Security,Maritime Security,20261128,contains,新增檢索橋接中間節點；建立一般海上安全分支；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Maritime Security,Houthi Red Sea Shipping Attacks And Blockade-Attacks On Shipping And Blockade Declarations,20261128,contains,新增檢索型主題包含；海上安全威脅；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Maritime Security,Houthi Red Sea Shipping Attacks And Blockade-International Military Response And Naval Protection,20261128,contains,新增檢索型主題包含；海上安全維護；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Military,Houthi Red Sea Shipping Attacks And Blockade-International Military Response And Naval Protection,20261128,contains,新增結構型交叉父類別；國際軍事回應與護航任務；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Maritime Industry,Maritime Trade Disruptions,20261128,contains,新增檢索橋接中間節點；海運產業中斷；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+International Trade,Maritime Trade Disruptions,20261128,contains,新增結構型交叉父類別；海運貿易中斷；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Maritime Trade Disruptions,Houthi Red Sea Shipping Attacks And Blockade-Shipping And Trade Disruption,20261128,contains,新增結構型交叉父類別；紅海危機的商業航運與貿易影響；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+Diplomacy,Houthi Red Sea Shipping Attacks And Blockade-Ceasefire And Diplomatic Mediation,20261128,contains,新增檢索型主題包含；紅海危機停火及斡旋；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT
+International Maritime Law,Houthi Red Sea Shipping Attacks And Blockade-International Law And Institutional Response,20261128,contains,新增檢索型主題包含；航行權及海事制度回應；目標類別：胡塞武裝紅海航運襲擊與封鎖；＠ChatGPT

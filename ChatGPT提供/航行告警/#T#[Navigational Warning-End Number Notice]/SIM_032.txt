@@ -1,0 +1,1 @@
+FLEET RELAY SIM-242256: Issuing terminal provides cycle end number for gap checks. Last serial: SIM-SEQ-0224; cycle 04; receiver log; Serial check only, other warnings are not cancelled. No change to active warning status.

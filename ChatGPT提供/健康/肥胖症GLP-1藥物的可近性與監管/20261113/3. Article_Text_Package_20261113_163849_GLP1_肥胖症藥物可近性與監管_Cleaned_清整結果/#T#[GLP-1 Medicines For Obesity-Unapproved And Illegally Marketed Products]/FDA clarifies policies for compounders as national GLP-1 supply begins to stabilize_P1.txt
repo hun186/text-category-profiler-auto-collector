@@ -1,0 +1,46 @@
+[4/1/2026] FDA reminds compounders certain conditions must be met for compounded drugs to qualify for the exemptions under sections 503A and 503B of the FD&C Act, including the highlights below.
+
+Under section 503A:
+- The drug product is compounded for an individual patient based on receipt of a prescription.
+- The compounder does not compound, regularly or in inordinate amounts, any that are essentially copies of a commercially available drug product.
+
+As stated in guidance, the agency intends to consider a compounded drug product to be essentially a copy of a commercially available drug product if:
+- the compounded drug product has the same active pharmaceutical ingredient(s) (API) as the commercially available drug product in the same, similar or an easily substitutable strength, and
+- the commercially available drug product can be used by the same route of administration (regardless of how it is labeled) prescribed for the compounded drug product.
+
+This is unless a prescriber determines and documents the compounded drug product contains a change that produces a significant difference from the commercially available drug product for an identified individual patient.
+
+FDA intends to consider a compounded drug product to be essentially a copy of a commercially available drug product if:
+- the compounded drug product contains the same APIs as two or more commercially available drug products in the same, similar or easily substitutable strength and
+- the commercially available drug product can be used (regardless of how it is labeled) by the same route of administration prescribed for the compounded drug product, unless there is documentation of a prescriber determination of a significant difference.
+
+For example, FDA may consider a compounded drug product that combines semaglutide API and another API, such as vitamin B12 (cyanocobalamin), to be essentially a copy of a commercially available drug product when the:
+- drug products are used by the same route of administration – the compounded drug product is given the same way as the commercially available drug products, such as an injectable
+- drug products are the same, similar or easily substitutable strength – the amounts of semaglutide and vitamin B12 in the compounded drug product are within 10% of the strengths of the respective commercially available drug products.
+
+FDA has stated, at this time, it does not intend to take action against a compounder for compounding a drug product that is essentially a copy of a commercially available drug product regularly or in inordinate amounts if the compounder fills four or fewer prescriptions of that compounded drug product during a calendar month.
+
+Under section 503B:
+- Outsourcing facilities are restricted from compounding drugs using bulk drug substances (or API) unless:
+- the bulk drug substance appears on a list identifying bulk drug substances for which there is a clinical need, which is referred to as the 503B bulks list or
+- the drug compounded from the bulk drug substance is on FDA’s drug shortage list at the time of compounding, distribution and dispensing.
+
+Tirzepatide and semaglutide do not currently appear on the 503B bulks list or on FDA’s drug shortage list.
+
+[4/28/2025] On April 24, 2025, the district court denied the plaintiffs’ preliminary injunction motion in Outsourcing Facilities Association v. FDA, 4:25-cv-00174 (N.D. Tex.) regarding compounded semaglutide. Therefore, consistent with FDA’s March 10, 2025, update:
+- For a state-licensed pharmacy or physician compounding, dispensing or distributing semaglutide injection products under section 503A of the FD&C Act, the period of enforcement discretion (described below) has ended.
+- For outsourcing facilities compounding, distributing or dispensing semaglutide injection products under section 503B, FDA does not intend to take action for violations of the FD&C Act arising from conditions that depend on semaglutide injection products’ inclusion on FDA’s drug shortage list until May 22, 2025.
+
+FDA may still take action regarding violations of any other statutory or regulatory requirements, such as to address findings that a product may be of substandard quality or otherwise unsafe.
+
+[3-10-25] FDA is providing the following timeline updates for compounders:
+
+Tirzepatide: On March 5, 2025, the district court denied the plaintiffs’ preliminary injunction motion in Outsourcing Facilities Association v. FDA, 4:24-cv-00953 (N.D. Tex.). Therefore, consistent with FDA’s February 11, 2025 update:
+- For a state-licensed pharmacy or physician compounding under section 503A of the FD&C Act, the period of enforcement discretion described below has ended.
+- For outsourcing facilities under section 503B, FDA does not intend to take action against compounders for violations of the FD&C Act arising from conditions that depend on tirzepatide injection products’ inclusion on FDA’s drug shortage list until March 19, 2025.
+
+Semaglutide: The timeframes during which the agency does not intend to take action against compounders for violations of the FD&C Act arising from conditions that depend on semaglutide injection products’ inclusion on FDA’s drug shortage list are:
+- For a state-licensed pharmacy or physician compounding under section 503A of the FD&C Act, until April 22, 2025, or until the date of the district court’s decision on the plaintiffs’ forthcoming preliminary injunction motion in Outsourcing Facilities Association (OFA) v. FDA, 4:25-cv-00174 (N.D. Tex.), whichever is later.
+- For outsourcing facilities under section 503B of the FD&C Act, until May 22, 2025, or until the date of the district court’s decision on the plaintiffs’ forthcoming preliminary injunction motion in OFA v. FDA, 4:25-cv-00174, whichever is later.
+
+FDA may still take action regarding violations of any other statutory or regulatory requirements, such as to address findings that a product may be of substandard quality or otherwise unsafe.

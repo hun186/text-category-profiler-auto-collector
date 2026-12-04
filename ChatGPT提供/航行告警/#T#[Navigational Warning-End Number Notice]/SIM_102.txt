@@ -1,0 +1,6 @@
+Navigation advisory — SIM-330111
+Situation: Warning transmission log for this watch has closed. Last serial: SIM-SEQ-0714; cycle 13.
+Affected area: receiver log
+Safety instructions: Retain the reception log and verify batch completeness.
+Additional advice: No change to active warning status.
+Update: Supplementary reminder; earlier safety instructions remain applicable.

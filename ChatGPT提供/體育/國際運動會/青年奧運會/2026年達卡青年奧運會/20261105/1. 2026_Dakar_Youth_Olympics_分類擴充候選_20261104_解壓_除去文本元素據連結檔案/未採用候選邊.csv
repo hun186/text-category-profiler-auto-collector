@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,建議替代方式
+捷徑,Olympic Games,2026 Dakar Youth Olympic Games,contains,不採用,經 Youth Olympic Games 已可到達目標，避免重複祖先捷徑,Olympic Games → Youth Olympic Games → 2026 Dakar Youth Olympic Games
+捷徑,Africa Affairs,2026 Dakar Youth Olympic Games,contains,不採用,由 SN Affairs 及 SN Sports And Major Events 檢索即可，避免跨越橋接,Africa Affairs → SN Affairs → SN Sports And Major Events → 2026 Dakar Youth Olympic Games
+維度混淆,Education And Academia,2026 Dakar Youth Olympic Games-Culture And Olympic Education,contains,不採用,僅因奧運教育相關不足以直接跨維度作父類別；本次不建立臨時捷徑,以事件專題的 Youth Engagement And Legacy 既有路徑檢索
+維度混淆,Africa Economics,2026 Dakar Youth Olympic Games-Community And Economic Impact,contains,不採用,非洲總體經濟與單一賽會社會影響不構成直接上下位,透過 Africa Affairs 的主辦國體育賽會橋接
+未定義關係,International Relations,2026 Dakar Youth Olympic Games,related_to,不採用,未定義且過度寬泛的語意關係，不允許建立,省略

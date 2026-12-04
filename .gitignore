@@ -1,2 +1,18 @@
 # Python
 .venv/
+
+# ATEI persistent local writer lock (do not delete to release)
+.atei-pair-writer.lock
+
+# ATEI local journal state and interrupted metadata drafts
+.atei-pair-state.json
+.atei-pair-state-*.tmp
+.atei-task-state.json
+.atei-task-state-*.tmp
+.atei-backup-retention.json
+.atei-backup-retention-*.tmp
+.atei-backup-owner.json
+
+# ATEI interrupted restore and commit drafts
+.atei-pair-restore-*.tmp
+.atei-pair-commit-*.tmp

@@ -1,0 +1,37 @@
+Private credit is expanding beyond institutional investors into wealth-management and broader retail channels. This report examines how that shift can amplify liquidity, valuation, leverage, governance, and investor-protection risks — and outlines policy responses to support more resilient growth.
+At a Glance
+The report:
+- Explains how retail access changes how private-credit risks are distributed, monitored, and managed.
+- Examines liquidity mismatches, valuation opacity, concentration, leverage, and interconnected exposures.
+- Assesses how covenant-lite lending and permissive documentation can weaken creditor protections.
+- Identifies policy priorities in investor safeguards, transparency, liquidity management, cross-border oversight, and emerging structures such as NAV lending.
+This report examines how private credit’s defining features — lliquidity, opacity, and customized contracts — interact with retail liquidity structures, valuation practices, and evolving distribution models, creating potential risks for investors and the broader financial system. It builds on the structural analysis in Private Credit: Market Structure, Fund Design, and Retail Access. It is the third report in our series on how the growth of private markets is reshaping capital markets. The first report, Understanding the Growth of Private Markets, examines the growth of private markets, their risks, and their implications for investors, policymakers, intermediaries, and the investment profession.
+How Is Private Credit Expanding to Retail Investors?
+Private credit was once concentrated among pension funds, insurers, and other institutional investors. It is now increasingly reaching individuals through semiliquid funds, nontraded business development companies, feeder structures, digital platforms, and regulated long-term investment vehicles.
+This expansion broadens access but also changes how risk is transmitted. Private credit is built around assets that are typically illiquid, difficult to value, and governed by bespoke contracts. Retail-oriented vehicles may add expectations of periodic liquidity and more frequent valuation that do not always align with those underlying characteristics. The result is not the elimination of private-credit risk, but its transformation.
+Who Is This Report For?
+The report is intended primarily for regulators, policymakers, and industry bodies, while also offering insights for investment professionals. It identifies risks that may be created or amplified by broader retail participation and sets out policy priorities to support responsible market development and investor protection.
+What Risks Does the Report Examine?
+The report focuses on four areas:
+Liquidity mismatch. Retail-oriented funds may offer periodic redemptions while holding loans that cannot be readily sold. In stressed markets, this can increase redemption pressure and lead to gating, withdrawal restrictions, or forced asset sales.
+Valuation opacity. Private loans are often valued using models rather than frequent market transactions. This can delay recognition of deteriorating credit quality and create the appearance of smoother returns.
+Concentration, leverage, and interconnectedness. Exposures may be concentrated among borrowers, managers, private-equity sponsors, and financing providers. Layered leverage and links between private-credit funds, sponsors, and banks can increase the transmission of stress.
+Creditor protections. Covenant-lite lending and permissive documentation can reduce lenders’ ability to intervene early and increase uncertainty around restructuring and recovery outcomes.
+Where Are Creditor Protections and Regulation Falling Short?
+Traditional creditor protections have weakened as covenant-lite structures and more permissive documentation have become more common. These developments give borrowers and sponsors greater flexibility but can also reduce lenders’ ability to respond to deteriorating conditions before formal default. Moreover,regulation has not fully kept pace with changes in market structure and distribution. Gaps remain in valuation standards, liquidity-risk management, disclosure, cross-border oversight, and the monitoring of newer structures such as NAV-based lending and tokenized credit vehicles.
+What Are the Report’s Recommended Policy Priorities?
+The report proposes four priorities:
+- Strengthen investor safeguards through suitability standards, clearer disclosures, and investor education.
+- Improve valuation and fee transparency.
+- Improve liquidity-risk management, data sharing, and cross-border coordination.
+- Address emerging risks associated with leverage, securitization, NAV-based lending, and sponsor conflicts of interest.
+The objective is not to restrict innovation, but to align broader access with appropriate safeguards.
+Why Does the Retail Shift Matter?
+The expansion of private credit into wealth-management and other retail channels is more than a change in distribution. It tests whether market structures and regulatory frameworks designed largely for institutional investors can adapt to a broader investor base.
+If managed effectively, retail access can broaden participation in income-generating assets and support capital formation. If liquidity, valuation, governance, and disclosure practices are poorly aligned with the underlying assets, however, wider participation could amplify vulnerabilities during periods of market stress.
+Sustainable growth will depend on strengthening transparency, governance, investor protections, and oversight as the market evolves.
+Key Takeaways
+- Retail access can amplify existing liquidity and valuation risks.
+- Covenant-lite lending can weaken creditor protections.
+- Regulatory gaps remain in valuation, liquidity, cross-border oversight, and emerging structures.
+- Stronger safeguards and transparency can support more resilient growth.

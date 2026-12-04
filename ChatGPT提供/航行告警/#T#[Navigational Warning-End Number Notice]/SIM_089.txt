@@ -1,0 +1,1 @@
+FLEET RELAY SIM-879759: Current navigational warning series closes at the stated last serial. Last serial: SIM-SEQ-0623; cycle 12; receiver log; Compare the final serial and retrieve missing notices. No change to active warning status.

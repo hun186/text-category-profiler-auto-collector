@@ -1,0 +1,5 @@
+Marine safety bulletin | SIM-115607
+Subject: Reconcile received messages against the final serial. Last serial: SIM-SEQ-0105; cycle 02
+Affected area: receiver log.
+Notice: Compare the final serial and retrieve missing notices. No change to active warning status.
+Status: Advance advisory; effective status awaits confirmation.

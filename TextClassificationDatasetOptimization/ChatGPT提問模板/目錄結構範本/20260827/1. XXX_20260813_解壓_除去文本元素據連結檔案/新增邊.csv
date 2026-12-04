@@ -1,0 +1,11 @@
+﻿#母類別,子類別,日期,關係,備註
+CN Economics,CN Real Estate Crisis And Weak Domestic Demand,202610011653,contains,新增主要層級；建立中國房地產危機與內需疲弱複合經濟主題，作為房市危機與內需疲弱兩條穩定分支的共同語意錨點；目標類別：中國房地產危機與內需疲弱；＠ChatGPT
+CN Real Estate Crisis And Weak Domestic Demand,CN Real Estate Crisis,202610011653,contains,新增必要中間節點；以中國房地產危機作為房企財務壓力與住宅市場調整的穩定語意錨點；目標類別：中國房地產危機與內需疲弱；＠ChatGPT
+CN Real Estate Crisis And Weak Domestic Demand,CN Weak Domestic Demand,202610011653,contains,新增必要中間節點；以中國內需疲弱作為居民消費與總體需求不足的穩定語意錨點；目標類別：中國房地產危機與內需疲弱；＠ChatGPT
+CN Real Estate Crisis,CN Real Estate Crisis-Developer Debt And Restructuring,202610011653,contains,新增底層細緻類別；依房企資產負債表與債務處置主軸區分違約、流動性、清盤及債務重組；目標類別：中國房地產危機與內需疲弱；＠ChatGPT
+CN Real Estate Crisis,CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery,202610011653,contains,新增底層細緻類別；依住宅市場運行主軸涵蓋銷售、價格、庫存、施工與預售交付；目標類別：中國房地產危機與內需疲弱；＠ChatGPT
+CN Weak Domestic Demand,CN Weak Domestic Demand-Household Consumption Confidence And Savings,202610011653,contains,新增底層細緻類別；聚焦居民端消費支出、消費信心、收入預期與預防性儲蓄等需求機制；目標類別：中國房地產危機與內需疲弱；＠ChatGPT
+CN Weak Domestic Demand,CN Weak Domestic Demand-Aggregate Demand And Investment Weakness,202610011653,contains,新增底層細緻類別；聚焦總體內需、固定與民間投資、需求缺口及其對成長與價格的壓力；目標類別：中國房地產危機與內需疲弱；＠ChatGPT
+CN Real Estate Industry,CN Real Estate Crisis,202610011653,contains,新增結構型交叉父類別；將房地產危機直接納入既有中國房地產業分支，補充產業維度之直接上下位關係；目標類別：中國房地產危機與內需疲弱；＠ChatGPT
+CN Finance,CN Real Estate Crisis-Developer Debt And Restructuring,202610011653,contains,新增結構型交叉父類別；將房企債務與重組葉節點納入既有中國金融分支，補充公司債務與金融風險維度；目標類別：中國房地產危機與內需疲弱；＠ChatGPT
+CN Income And Consumption,CN Weak Domestic Demand-Household Consumption Confidence And Savings,202610011653,contains,新增結構型交叉父類別；將居民消費、信心與儲蓄葉節點納入既有中國收入與消費分支；目標類別：中國房地產危機與內需疲弱；＠ChatGPT

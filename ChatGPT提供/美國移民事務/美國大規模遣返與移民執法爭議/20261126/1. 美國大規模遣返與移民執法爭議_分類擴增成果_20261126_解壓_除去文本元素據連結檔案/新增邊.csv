@@ -1,0 +1,17 @@
+﻿#母類別,子類別,日期,關係,備註
+US Affairs,US Immigration Affairs,20261126,contains,新增必要中間節點；建立美國移民事務長期主題；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Immigration Affairs,US Immigration Enforcement,20261126,contains,新增主要層級；區分移民執法與一般移民事務；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Immigration Enforcement,US Mass Deportation And Immigration Enforcement,20261126,contains,新增主要層級；聚焦大規模遣返與相關執法及爭議；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Mass Deportation And Immigration Enforcement,US Mass Deportation And Immigration Enforcement-Policy And Operations,20261126,contains,新增必要中間節點；區隔政策與執行及法律與社會回應；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Mass Deportation And Immigration Enforcement,US Mass Deportation And Immigration Enforcement-Legal And Social Response,20261126,contains,新增必要中間節點；區隔政策與執行及法律與社會回應；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Mass Deportation And Immigration Enforcement-Policy And Operations,US Mass Deportation And Immigration Enforcement-Policy And Administrative Measures,20261126,contains,新增底層細緻類別；以行政命令、政策適用範圍、執法優先順序、資源與制度調整為主；不以個別逮捕或裁判為主。；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Mass Deportation And Immigration Enforcement-Policy And Operations,US Mass Deportation And Immigration Enforcement-Arrests And Detention Operations,20261126,contains,新增底層細緻類別；以移民執法的拘捕、查緝及拘留設施運作為主；拘留待遇或家庭傷害為主時歸人權類。；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Mass Deportation And Immigration Enforcement-Policy And Operations,US Mass Deportation And Immigration Enforcement-Deportation And Third Country Transfers,20261126,contains,新增底層細緻類別；以實際遣返、接收國安排、跨國轉送及遣返規模為主；裁判或合法性為主時歸司法類。；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Mass Deportation And Immigration Enforcement-Legal And Social Response,US Mass Deportation And Immigration Enforcement-Judicial Review And Due Process,20261126,contains,新增底層細緻類別；以司法裁判、法律挑戰及正當程序為主；聯邦與地方權限衝突為主時歸政府與公眾回應類。；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Mass Deportation And Immigration Enforcement-Legal And Social Response,US Mass Deportation And Immigration Enforcement-Human Rights And Family Impact,20261126,contains,新增底層細緻類別；以拘留待遇、人身安全、家庭分離、歧視及人道影響為主；不預設每件執法必然違法。；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Mass Deportation And Immigration Enforcement-Legal And Social Response,US Mass Deportation And Immigration Enforcement-Federal State Local And Public Response,20261126,contains,新增底層細緻類別；以聯邦與州地方合作或衝突、庇護城市、抗議、地方社群與政治回應為主；法院對個人權利的審查歸司法類。；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+Interior Affairs,US Immigration Affairs,20261126,contains,新增檢索型主題包含；以國別移民事務作為內政議題穩定橋接，避免直接跨至大規模遣返事件；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+Public Governance,US Mass Deportation And Immigration Enforcement-Policy And Administrative Measures,20261126,contains,新增檢索型主題包含；移民行政措施屬治理政策議題，限定於政策葉而非所有遣返影響；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+Judiciary,US Mass Deportation And Immigration Enforcement-Judicial Review And Due Process,20261126,contains,新增檢索型主題包含；司法審查細項本身即是具體國別司法議題，不連至整個執法事件；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+Human Rights,US Mass Deportation And Immigration Enforcement-Human Rights And Family Impact,20261126,contains,新增檢索型主題包含；限定執法中的權利及家庭影響，非全部執法文本；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT
+US Politics,US Mass Deportation And Immigration Enforcement-Federal State Local And Public Response,20261126,contains,新增檢索型主題包含；州與聯邦權限、庇護城市、公眾政治動員為穩定政治議題；目標類別：美國大規模遣返與移民執法爭議；＠ChatGPT

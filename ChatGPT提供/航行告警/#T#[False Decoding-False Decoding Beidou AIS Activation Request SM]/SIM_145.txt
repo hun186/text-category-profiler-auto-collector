@@ -1,0 +1,4 @@
+RX SIM-851031
+BD/A�S/ON? [TRUNC]
+Parser: BeiDou terminal receives a malformed AIS activation request. Integrity verification pending.
+Do not interpret a decoding failure as a valid instruction.

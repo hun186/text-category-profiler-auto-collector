@@ -1,0 +1,3 @@
+SIM-941364 | SAT RX ERROR | Received AIS reminder contains mixed encoding
+Raw fragment: [BAD FRAME] AIS�� [RX-14]
+Decode status: invalid; message not actionable. Re-receive and verify the original message.

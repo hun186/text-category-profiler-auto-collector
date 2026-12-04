@@ -1,0 +1,4 @@
+RX SIM-795181
+[SEG 2 MISSING] A�S
+Parser: Fishing terminal displays a truncated AIS activation notice. Integrity verification pending.
+Retain corrupt message for receiver inspection.

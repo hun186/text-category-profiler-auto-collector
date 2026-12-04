@@ -1,0 +1,3 @@
+SIM-438055 | SAT RX ERROR | BeiDou terminal receives a malformed AIS activation request
+Raw fragment: 北斗短報� AIS 開� [RX-22]
+Decode status: invalid; message not actionable. Do not interpret a decoding failure as a valid instruction.

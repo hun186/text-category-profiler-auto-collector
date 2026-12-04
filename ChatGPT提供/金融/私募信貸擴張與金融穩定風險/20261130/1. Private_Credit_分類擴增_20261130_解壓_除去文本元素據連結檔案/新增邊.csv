@@ -1,0 +1,10 @@
+﻿#母類別,子類別,日期,關係,備註
+International Finance,Non-Bank Financial Intermediation,20261130,contains,新增必要中間節點；非銀行金融中介可容納其他非銀行信用活動；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Non-Bank Financial Intermediation,Private Credit Expansion And Financial Stability Risks,20261130,contains,新增主要層級；聚焦私募信貸擴張及穩定風險；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit Expansion And Financial Stability Risks,Private Credit-Financial Stability Risks,20261130,contains,新增必要中間節點；集中風險機制；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit Expansion And Financial Stability Risks,Private Credit-Market Growth And Lending Competition,20261130,contains,新增底層細緻類別；市場結構與放貸競爭；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit Expansion And Financial Stability Risks,Private Credit-Regulation And Supervisory Response,20261130,contains,新增底層細緻類別；監理制度與政策因應；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit-Financial Stability Risks,Private Credit-Borrower Credit Risk And Defaults,20261130,contains,新增底層細緻類別；借款人償債、違約、非應計貸款、困境重組、PIK與承銷品質；非基金贖回。；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit-Financial Stability Risks,Private Credit-Fund Liquidity And Redemption Risk,20261130,contains,新增底層細緻類別；基金資產負債流動性錯配、贖回限制、現金與流動性管理；非借款人還款。；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit-Financial Stability Risks,Private Credit-Valuation And Information Opacity,20261130,contains,新增底層細緻類別；公允價值、模型估值、價格差異、延遲減記與資訊不對稱；以衡量與揭露問題為主。；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT
+Private Credit-Financial Stability Risks,Private Credit-Financial Interconnectedness And Contagion,20261130,contains,新增底層細緻類別；銀行、保險、退休基金、資管機構及共同曝險的跨市場傳導；非單一基金贖回。；目標類別：私募信貸擴張與金融穩定風險；＠ChatGPT

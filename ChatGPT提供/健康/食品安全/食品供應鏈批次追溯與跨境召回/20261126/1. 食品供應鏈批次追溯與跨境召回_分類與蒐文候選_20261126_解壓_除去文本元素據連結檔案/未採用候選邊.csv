@@ -1,0 +1,7 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+檢索,Food Security,Food Supply Chain Traceability And Cross-Border Recalls,contains,不採用,糧食可取得性與食品安全不同，召回非普遍糧食供應問題,維持 Food Safety 主路徑
+檢索,Public Health,Food Safety,contains,不採用,會新增既有 GMP 等非本次範圍的檢索後代,直接以本次主題為穩定檢索分支
+檢索,International Trade,Cross-Border Food Recalls,contains,捷徑,經 Food Safety In International Trade 已可到達,保留橋接
+階層,Food Safety,Food Supply Chain Traceability,contains,捷徑,已經由主題節點到達,保留主要路徑
+階層,Food Safety,Cross-Border Food Recalls,contains,捷徑,已經由主題節點到達,保留主要路徑
+檢索,Logistics Industry,Food Supply Chain Traceability,contains,不採用,追溯涵蓋加工、監管、銷售等，不等於物流產業,維持食品安全路徑

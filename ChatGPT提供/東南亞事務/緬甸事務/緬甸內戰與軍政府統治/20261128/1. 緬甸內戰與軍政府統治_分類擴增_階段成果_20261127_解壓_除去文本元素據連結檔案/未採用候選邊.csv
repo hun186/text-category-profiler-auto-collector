@@ -1,0 +1,5 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+階層,MM Affairs,MM Civil War And Military Rule-Armed Conflict And Resistance,contains,捷徑,經主題與分支可達,保留完整路徑
+檢索,ASEAN Affairs,MM Civil War And Military Rule-Ceasefire And Peace Mediation,contains,不採用,該葉也涵蓋非東協調停，會過度召回,以 MM Diplomacy 檢索
+檢索,Food Crisis,MM Civil War And Military Rule-Humanitarian Assistance And Basic Needs,contains,不採用,涵蓋醫療與物資而不限於糧食,未來必要時另設糧食專類
+檢索,Military,MM Civil War And Military Rule,contains,不採用,政治與人道內容不全屬軍事,保留 MM Security 路徑

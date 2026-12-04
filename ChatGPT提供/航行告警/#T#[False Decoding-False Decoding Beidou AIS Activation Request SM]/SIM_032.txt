@@ -1,0 +1,4 @@
+SATELLITE MESSAGE / SIM-441092
+Received AIS reminder contains mixed encoding
+[BD/A�S/ON? [TRUNC]]
+Decode status: invalid; message not actionable. Re-receive and verify the original message.

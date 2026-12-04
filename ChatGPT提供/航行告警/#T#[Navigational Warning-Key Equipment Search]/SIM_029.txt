@@ -1,0 +1,4 @@
+SAT RX SIM-872608
+AREA northern Yellow Sea
+Special-purpose positioning beacon accidentally detached.
+Retain sighting information and inform the responsible operator. Status update; activity or incident not confirmed ended.

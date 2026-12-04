@@ -1,0 +1,3 @@
+RECEIVER LOG SIM-558223 / receiver log
+Decoded fragment: 鍖楁枟 AIS 鍚�
+Satellite receiver fails to reassemble AIS reminder. Retain corrupt message for receiver inspection.

@@ -1,0 +1,5 @@
+Marine safety bulletin | SIM-209878
+Subject: Warning transmission log for this watch has closed. Last serial: SIM-SEQ-1274; cycle 23
+Affected area: receiver log.
+Notice: Retain the reception log and verify batch completeness. No change to active warning status.
+Status: Supplementary reminder; earlier safety instructions remain applicable.

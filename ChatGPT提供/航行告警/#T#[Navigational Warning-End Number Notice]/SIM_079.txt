@@ -1,0 +1,3 @@
+Notice to mariners SIM-105799
+Reconcile received messages against the final serial. Last serial: SIM-SEQ-0553; cycle 10; affected sector receiver log. No change to active warning status. Compare the final serial and retrieve missing notices. Routine review; changes or cancellation will be issued separately.
+Issued by Fujian Maritime Safety Administration.

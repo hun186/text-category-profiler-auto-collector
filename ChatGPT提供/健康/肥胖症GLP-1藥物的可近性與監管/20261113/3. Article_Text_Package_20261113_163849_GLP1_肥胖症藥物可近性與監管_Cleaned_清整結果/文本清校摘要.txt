@@ -1,0 +1,47 @@
+GLP-1 減重藥物分類文本清校摘要
+
+原始 ZIP：2. Article_Text_Package_20261113_163849_爬文結果.zip
+原始分類目錄數量：8
+原始分類正文 TXT 數量：24
+原始 ZIP 內 TXT 總數（含根目錄非正文抓取摘要）：25
+非正文附屬紀錄：抓取摘要.txt、抓取結果.csv、索引展開結果.csv（原樣保留）
+最終保留分類正文 TXT 數量：25
+保留並清理（來源檔）：11
+保留原文（來源檔）：6
+完整移動（來源檔）：5
+切割來源檔數量：2
+切割後產生的片段數量：3
+重複文本排除數量：0
+正文不足排除數量：0
+抓取失敗排除數量：0
+類別不符排除數量：0
+其他整檔排除數量：0
+資料集純度處理：由綜合調查中抽取1段可獨立閱讀的GLP-1專題，其餘未分類內容不納入；另一篇FDA法規與供應公告切為2段。
+局部雜訊及不符主題段落清除並不等於整檔排除。
+
+各分類目錄清校前／清校後 TXT 數量：
+  #T#[GLP-1 Medicines For Obesity-Approval And Labeling]：2 → 2
+  #T#[GLP-1 Medicines For Obesity-Equitable Global Access]：3 → 2
+  #T#[GLP-1 Medicines For Obesity-Insurance Coverage And Reimbursement]：5 → 3
+  #T#[GLP-1 Medicines For Obesity-Prescribing And Eligibility]：2 → 2
+  #T#[GLP-1 Medicines For Obesity-Pricing And Affordability]：3 → 4
+  #T#[GLP-1 Medicines For Obesity-Safety Monitoring And Warnings]：4 → 5
+  #T#[GLP-1 Medicines For Obesity-Supply And Availability]：2 → 2
+  #T#[GLP-1 Medicines For Obesity-Unapproved And Illegally Marketed Products]：3 → 5
+
+重要異常與人工注意事項：
+1. 「2026 Employer Health Benefits Survey.txt」原始內容涵蓋一般醫療保險、IVF及其他主題；僅抽取第651～663行GLP-1承保專題為_P1，其餘不進入訓練包；未以摘要取代原文。
+2. 「FDA clarifies policies for compounders as national GLP-1 supply begins to stabilize.txt」依主題切為2份：P1為503A/503B複方合規與訴訟，P2為短缺／供應歷程。
+3. 「打瘦瘦針要花多少錢？」原網頁未抓到所提價格表；保留價格變動因素等有效正文，不臆測表內數字。
+4. 「食藥署澄清：我國減重及降血脂藥品供應穩定」移除獨立的Inclisiran降膽固醇藥物段落，保留GLP-1供應核心與供應查詢機制。
+5. WHO全球GLP-1指南的英文、簡體中文版保留為兩筆不同語言樣本，不視為機械重複；沒有繁簡轉換。
+6. 一些醫療主管機關網站的表格、問答問題或原網頁圖像未抓入原始TXT；僅處理實際抓取文字，未補造內容。
+
+品質檢查：
+PASS：24筆原始分類TXT均可對應到CSV（25筆輸出追蹤列）。
+PASS：25篇輸出TXT均可使用UTF-8解碼，沒有空檔或不合法切割檔名。
+PASS：8個原始分類名稱逐字保持一致，沒有新增分類。
+PASS：完整標準化正文SHA-256去重檢查沒有完全重複。
+PASS：原始CSV及抓取摘要原樣保存，ZIP容器測試與成員讀取正常。
+近似重複人工復核候選（相似度≥0.78）：0 組。
+注意：分類語意及跨語言近似重複屬逐篇人工判讀性質；本摘要不表示對原始網站全部資料已做回溯驗證。

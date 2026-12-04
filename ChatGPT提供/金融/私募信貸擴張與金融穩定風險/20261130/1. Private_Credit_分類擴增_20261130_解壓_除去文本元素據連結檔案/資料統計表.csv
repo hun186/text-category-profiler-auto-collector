@@ -1,0 +1,13 @@
+﻿語言,底層類別,A底層,B1,A上層補充,B2,A+B1,A占100配額,A占A+B1,達100,A+B1缺額,A缺額,保存正文數,正文總字數,不足原因
+zh,Private Credit-Market Growth And Lending Competition,2,0,0,0,2,0.02,1.0,否,98,98,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+zh,Private Credit-Borrower Credit Risk And Defaults,2,0,0,0,2,0.02,1.0,否,98,98,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+zh,Private Credit-Fund Liquidity And Redemption Risk,2,2,0,0,4,0.02,0.5,否,96,98,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+zh,Private Credit-Valuation And Information Opacity,2,1,0,0,3,0.02,0.6667,否,97,98,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+zh,Private Credit-Financial Interconnectedness And Contagion,2,2,0,0,4,0.02,0.5,否,96,98,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+zh,Private Credit-Regulation And Supervisory Response,2,1,0,0,3,0.02,0.6667,否,97,98,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+en,Private Credit-Market Growth And Lending Competition,2,3,0,0,5,0.02,0.4,否,95,98,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+en,Private Credit-Borrower Credit Risk And Defaults,2,2,0,0,4,0.02,0.5,否,96,98,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+en,Private Credit-Fund Liquidity And Redemption Risk,2,1,0,0,3,0.02,0.6667,否,97,98,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+en,Private Credit-Valuation And Information Opacity,3,3,0,0,6,0.03,0.5,否,94,97,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+en,Private Credit-Financial Interconnectedness And Contagion,2,0,1,0,2,0.02,1.0,否,98,98,0,0,本輪多批搜尋與核驗未達配額；未保存原文
+en,Private Credit-Regulation And Supervisory Response,3,2,0,0,5,0.03,0.6,否,95,97,0,0,本輪多批搜尋與核驗未達配額；未保存原文

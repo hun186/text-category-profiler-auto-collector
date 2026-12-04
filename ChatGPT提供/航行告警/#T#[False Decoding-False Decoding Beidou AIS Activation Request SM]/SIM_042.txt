@@ -1,0 +1,3 @@
+SIM-159455 | SAT RX ERROR | Satellite short message has a charset mismatch in an AIS switch-on reminder
+Raw fragment: [SEG 2 MISSING] A�S [RX-06]
+Decode status: invalid; message not actionable. Re-receive and verify the original message.

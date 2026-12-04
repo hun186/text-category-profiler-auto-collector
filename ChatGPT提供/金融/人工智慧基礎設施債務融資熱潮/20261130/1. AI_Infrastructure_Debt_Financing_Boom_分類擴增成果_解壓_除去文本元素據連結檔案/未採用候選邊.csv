@@ -1,0 +1,7 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代方式
+檢索,Artificial Intelligence,AI Infrastructure Debt Financing Boom,contains,拒絕,已有 Industry And Market 路徑，構成捷徑,Artificial Intelligence-Industry And Market
+結構,International Finance,AI Infrastructure Debt Financing Boom,contains,拒絕,已有 Infrastructure Finance 路徑,Infrastructure Finance
+交叉父類別,Private Credit Expansion And Financial Stability Risks,AI Infrastructure Debt Financing Boom,contains,拒絕,AI基建債務包括公開債券及銀行貸款，非全部私募信貸,必要時在文章次要候選類別標示
+交叉父類別,Non-Bank Financial Intermediation,AI Infrastructure Debt Financing Boom-Bank Lending And Private Credit,contains,拒絕,銀行貸款不是非銀行金融中介的子類別,不跨維度硬掛
+檢索,Information Infrastructure,AI Infrastructure Debt Financing Boom,contains,拒絕,技術建設與金融市場並非直接包含；既有AI產業市場橋接已提供檢索入口,Artificial Intelligence-Industry And Market
+非階層,Artificial Intelligence Chips,AI Infrastructure Debt Financing Boom,supports,拒絕,晶片與債務融資一般相關，非穩定的直接支持關係,保留文本分類線索

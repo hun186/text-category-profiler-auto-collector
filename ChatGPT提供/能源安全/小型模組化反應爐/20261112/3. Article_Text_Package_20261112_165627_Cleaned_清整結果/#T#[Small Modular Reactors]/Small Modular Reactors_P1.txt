@@ -1,0 +1,31 @@
+Small Modular Reactors
+- There is strong interest in small and simpler units for generating electricity from nuclear power, and for process heat.
+- Small Modular Reactors (SMRs) represent a broad suite of smaller-scale designs that seek to apply the principles of modularity, factory fabrication, and serial production to nuclear energy.
+- SMRs offer additional flexibility in operation and wider deployment opportunities, allowing for nuclear to be used in more locations and for a greater range of applications.
+What is an SMR?
+Small modular reactors (SMRs) are defined as nuclear reactors generally 300 MWe equivalent or less, designed with modular technology using module factory fabrication, pursuing economies of series production and short construction times.
+A few small reactors are already in operation and there are dozens of designs in development.
+Size
+Traditional nuclear reactors produce around 1000 MWe or more of electricity per unit. SMRs, by contrast, are defined by their modest electrical output – typically less than 300 MWe. Some definitions extend to medium-sized reactors of up to 600 MWe. The smallest designs, with capacities typically less than 20 MWe, are sometimes called microreactors.
+The smaller capacity of SMRs allows for deployment in settings where large plants may not be practical – such as remote communities, industrial clusters, or regions with small electricity grids.
+Modularity
+The “modular” in small modular reactor refers to both the design and construction approach.
+Both large and small nuclear reactors increasingly make use of modular construction techniques – assembling major components in factories or specialized facilities before transporting them to site. This approach improves quality control, shortens on-site construction times, and can reduce overall costs.
+However, SMRs take modularity several steps further:
+- Factory fabrication: components or even entire reactor modules are designed to be built in factories under controlled conditions.
+- Serial production: SMR designers plan for serial production to achieve economies of series, similar to those achieved in the aerospace industry.
+- On-site assembly: factory-fabricated modules are shipped to the site for assembly potentially reducing construction times and costs.
+- Scalability: many SMRs are designed for incremental deployment, reducing financial risk and providing flexible solutions for customers and end users.
+Reactor Technology
+SMRs encompass a range of reactor types, many of which are evolutions of existing designs rather than entirely new technologies. Most SMRs that are candidates for near-term deployment are based on proven water-cooled reactor technologies.
+Four main technology options are being pursued: light water reactors, fast neutron reactors, graphite-moderated high temperature reactors and various kinds of molten salt reactors (MSRs). The first has the lowest technological risk, but the second (FNR) can be smaller, simpler and with longer operation before refuelling. Some MSRs are fast-spectrum.
+Most SMRs are smaller, simplified LWRs and use the same type of low-enriched uranium fuel with water as coolant. However, some are fast reactors cooled by liquid metals such as sodium or lead. There are also high temperature gas-cooled designs and molten salt reactors in development. Some designs use advanced fuels with higher (5-20%) levels of enrichment (High Assay, Low Enriched Uranium, HALEU) or mixed oxide (MOX) fuel which means they can recycle some materials usually considered waste.
+Drivers for SMRs
+In the 1950s and 1960s nuclear power plants used reactors that now would be considered small. At that time, many diverse reactor designs were developed, with some being successfully demonstrated. However, from the 1970s onwards utilities increasingly settled on light-water cooled reactors (LWRs) and asked technology vendors to make them larger and larger to achieve economies of scale. Hundreds of units were built and these large units remain the mainstay of global nuclear power.
+The current push for SMRs represents rebalancing of historic economies of scale towards economies of series production, as well as a wish to use nuclear energy for more applications than utility scale electricity generation.
+Large-scale reactors provide reliable, 24/7 electricity supply on a low cost-per-unit basis, ideal for most on-grid applications. High upfront capital costs are followed by exceptionally low and stable operational costs, meaning it generally makes sense to operate large reactors continuously. Across the range of SMRs in development, new technical features coupled with smaller scale offer potential benefits, particularly in certain deployment scenarios:
+- Affordability: by virtue of their smaller size, SMRs have a significantly lower capital outlay per unit than large-scale equivalents. This reduces financial risk and allows for a wider range of investors and owners of SMRs.
+- Modular design: some SMRs are designed to be deployed in modules, allowing capacity to be scaled over time to match demand.
+- Operational flexibility: modern large-scale reactors can load-follow but are generally operated 24/7. Some SMRs are designed specifically with operational flexibility in mind, with, for example, the ability to quickly switch between electricity and heat generation.
+- Deployment flexibility: SMRs expand the range of locations and deployment scenarios for nuclear, extending the benefits of nuclear to more end users. SMRs can be deployed on grids that would be too small to accommodate large reactors, whilst smaller core sizes and the passive safety features of some SMRs offer the promise of smaller emergency planning zones, allowing for deployment nearer urban areas and on industrial sites.
+SMR development is proceeding in Western countries with a lot of private investment, including small companies. The involvement of these new investors indicates a profound shift taking place from government-led and -funded nuclear R&D to that led by the private sector and people with strong entrepreneurial goals, often linked to a social purpose. That purpose is often deployment of affordable clean energy, without carbon dioxide emissions.

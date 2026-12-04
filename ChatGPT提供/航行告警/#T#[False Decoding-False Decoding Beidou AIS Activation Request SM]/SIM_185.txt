@@ -1,0 +1,3 @@
+SIM-512131 | SAT RX ERROR | BeiDou terminal receives a malformed AIS activation request
+Raw fragment: AIS�� 啟動 [DECODE ERR] [RX-24]
+Decode status: invalid; message not actionable. Do not interpret a decoding failure as a valid instruction.

@@ -1,0 +1,17 @@
+﻿語言,底層類別,A_底層直接樣本,B1_單篇候選,A_上層補充,B2_搜尋集合,A加B1_單篇來源,A_理想配額,A_缺額,A加B1_缺額,A加B1達100,A佔A加B1,已核驗A,待正文核驗B1,成功取得正文數,正文總字數,分類不符剔除,降至上層,重複來源剔除
+中文,GLP-1 Medicines For Obesity-Insurance Coverage And Reimbursement,1,1,0,0,2,100,99,98,否,50.0,1,1,0,0,0,0,0
+中文,GLP-1 Medicines For Obesity-Pricing And Affordability,2,0,0,0,2,100,98,98,否,100.0,2,0,0,0,0,0,0
+中文,GLP-1 Medicines For Obesity-Supply And Availability,1,0,0,0,1,100,99,99,否,100.0,1,0,0,0,0,0,0
+中文,GLP-1 Medicines For Obesity-Equitable Global Access,2,0,0,0,2,100,98,98,否,100.0,2,0,0,0,0,0,0
+中文,GLP-1 Medicines For Obesity-Approval And Labeling,1,0,0,0,1,100,99,99,否,100.0,1,0,0,0,0,0,0
+中文,GLP-1 Medicines For Obesity-Unapproved And Illegally Marketed Products,2,0,0,0,2,100,98,98,否,100.0,2,0,0,0,0,0,0
+中文,GLP-1 Medicines For Obesity-Safety Monitoring And Warnings,2,0,0,0,2,100,98,98,否,100.0,2,0,0,0,0,0,0
+中文,GLP-1 Medicines For Obesity-Prescribing And Eligibility,1,0,0,0,1,100,99,99,否,100.0,1,0,0,0,0,0,1
+English,GLP-1 Medicines For Obesity-Insurance Coverage And Reimbursement,3,0,0,0,3,100,97,97,否,100.0,3,0,0,0,0,0,0
+English,GLP-1 Medicines For Obesity-Pricing And Affordability,1,1,0,0,2,100,99,98,否,50.0,1,1,0,0,0,0,0
+English,GLP-1 Medicines For Obesity-Supply And Availability,1,0,0,0,1,100,99,99,否,100.0,1,0,0,0,0,0,0
+English,GLP-1 Medicines For Obesity-Equitable Global Access,1,1,0,0,2,100,99,98,否,50.0,1,1,0,0,0,0,0
+English,GLP-1 Medicines For Obesity-Approval And Labeling,1,0,0,0,1,100,99,99,否,100.0,1,0,0,0,0,0,0
+English,GLP-1 Medicines For Obesity-Unapproved And Illegally Marketed Products,1,0,0,0,1,100,99,99,否,100.0,1,0,0,0,0,0,0
+English,GLP-1 Medicines For Obesity-Safety Monitoring And Warnings,2,0,0,0,2,100,98,98,否,100.0,2,0,0,0,0,0,0
+English,GLP-1 Medicines For Obesity-Prescribing And Eligibility,1,0,0,0,1,100,99,99,否,100.0,1,0,0,0,0,0,1

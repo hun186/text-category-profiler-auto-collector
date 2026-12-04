@@ -1,0 +1,27 @@
+{
+  "input_topic_tree": "2-1.TopicTree_old(20261113-080425).csv",
+  "input_class_table": "2-2.ClassTable_old(7).csv",
+  "topic": "肥胖症GLP-1藥物的可近性與監管",
+  "date": "2026-11-13",
+  "counts": {
+    "old_edges": 3209,
+    "old_nodes": 2744,
+    "old_class_rows": 2756,
+    "new_nodes": 13,
+    "new_edges": 13,
+    "metadata_new": 13,
+    "metadata_existing": 0,
+    "samples_a": 23,
+    "samples_b1": 3,
+    "samples_b2": 0,
+    "duplicates_removed": 2
+  },
+  "total_expected_a": 1600,
+  "a_gap": 1577,
+  "a_plus_b1_gap": 1574,
+  "graph_acyclic": true,
+  "graph_shortcut_count": 0,
+  "review_only": true,
+  "saved_full_bodies": 0,
+  "source_index_only": true
+}

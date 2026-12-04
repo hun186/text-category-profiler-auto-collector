@@ -1,0 +1,49 @@
+# Workflows
+
+## 單元測試與 CI
+- 工作目錄：`TextClassificationDatasetOptimization`
+- 單元測試命令：
+  ```bash
+  python -m unittest discover -s tests -v
+  ```
+- Hosted CI（`.github/workflows/atei-readonly-review.yml`）：於 `ubuntu-latest` 與 `windows-latest` 使用 Python 3.11 執行單元測試、Windows 執行 `Start_ATEI_GUI.bat --smoke-test`，最後執行 `git diff --exit-code`。
+- 測試不依賴外部服務。真實模型、歷史完整 ZIP 重播與本機 Windows 使用者實機驗收尚未建立。
+
+## 唯讀 CLI 入口（於 `TextClassificationDatasetOptimization` 執行）
+- **三階段 ZIP 盤點**：
+  ```bash
+  python -m taxonomy_review.task_zip_plan --stage1 PATH --stage2 PATH --stage3 PATH
+  ```
+  明確輸入、不解壓、不發布；輸出盤點 JSON（非完整性或批准證明）。
+- **三階段 ZIP Payload 驗證（ATEI-002）**：
+  ```bash
+  python -m taxonomy_review.task_zip_plan --stage1 PATH --stage2 PATH --stage3 PATH --verify-payload
+  ```
+  唯讀串流驗證所有成員位元組與雜湊；不加 `--verify-payload` 時維持僅目錄盤點。
+- **雙表增量預覽**：
+  ```bash
+  python -m taxonomy_review.paired_delta_plan --candidate-dir PATH
+  ```
+  可選同時傳入 `--base-tree` 與 `--base-class` 指定自訂基準雙表；JSON 狀態僅供參考，不寫入。
+- **統一唯讀任務預覽**：
+  ```bash
+  python -m taxonomy_review.task_review --stage1 PATH --stage2 PATH --stage3 PATH
+  ```
+  可選自訂基準雙表；JSON 回報既有爬文紀錄配對證據（非已驗證任務身分）、清校覆蓋率與精確圖標籤衝突；不解壓、不寫入。
+- **候選分類審核（唯讀移植）**：
+  ```bash
+  python -m taxonomy_review.class_table_ai_proposals --candidates PATH --json
+  ```
+  可選 `--edges PATH`（僅在使用預設提詞 ClassTable 時預設指向提詞 TopicTree；自訂基準須明示圖路徑）。Ollama 維持明確 opt-in；evidence snapshot 模式可離線執行。
+
+## Windows 桌面 GUI
+- 雙擊 `TextClassificationDatasetOptimization/Start_ATEI_GUI.bat`（cwd 固定為腳本所在目錄；需 Python 3.11+ 與 Tkinter，不自動安裝 pip 依賴）。
+- 依序選取三個 ZIP（並可選填歸檔根目錄／domain／topic／日期 `YYYYMMDD`）執行唯讀預覽。
+- CI smoke 測試旗標（建立並銷毀實際 Tk root、不開檔）：
+  ```cmd
+  Start_ATEI_GUI.bat --smoke-test
+  ```
+
+## PR 與合併閘門
+- 所有 PR 須滿足：最新 HEAD CI（`.github/workflows/atei-readonly-review.yml`）通過、依 `.ai/DELIVERY.md` 多層次獨立審查規則完成審查（Tier 1 優先正式 Codex Review；外部配額耗盡／不可用時，僅一般低風險 PR 允許 Tier 2 備援：最新 HEAD 完整 Hosted CI + 獨立乾淨上下文對抗式子代理人審查，嚴禁偽裝並於回報建議可選強化如 Codex GitHub Bot；高風險 PR 不得降級）、必要核准通過，且不得繞過分支保護。
+- 詳見 `.ai/DELIVERY.md` 與 `.ai/project.md` 專案專屬安全閘門；資料寫入與跨 repo 清除另行驗收。

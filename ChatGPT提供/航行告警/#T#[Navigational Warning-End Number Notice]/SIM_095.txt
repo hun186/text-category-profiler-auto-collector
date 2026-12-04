@@ -1,0 +1,3 @@
+Notice to mariners SIM-690832
+Reconcile received messages against the final serial. Last serial: SIM-SEQ-0665; cycle 12; affected sector receiver log. No change to active warning status. Compare the final serial and retrieve missing notices. Advance advisory; effective status awaits confirmation.
+Issued by Jiangsu Maritime Safety Administration.

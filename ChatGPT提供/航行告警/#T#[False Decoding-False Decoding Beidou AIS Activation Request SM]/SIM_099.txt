@@ -1,0 +1,2 @@
+SIM-238757 DECODE FAIL: [SEG 2 MISSING] A�S
+Fishing terminal displays a truncated AIS activation notice; Decode status: invalid; message not actionable; Retain corrupt message for receiver inspection.

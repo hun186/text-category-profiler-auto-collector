@@ -1,0 +1,45 @@
+文本清校摘要
+================================
+原始 ZIP：2. Article_Text_Package_20261128_135406.zip
+原始分類目錄數量：7
+原始 TXT 正文數量：26（不含根目錄原始抓取摘要）
+最終保留 TXT 正文數量：26
+保留並清理數量：9
+保留原文數量：17
+完整移動數量：0
+切割來源檔數量：0
+切割後產生的片段數量：0
+重複文本排除數量：0
+正文不足排除數量：0
+抓取失敗排除數量：0
+類別不符排除數量：0
+其他排除數量：0
+原始非正文紀錄保留數量：3（逐位元組保留）
+原始正文總字數（不含空白）：128694
+清校後正文總字數（不含空白）：125993
+
+各分類目錄清校前後數量
+#T#[MM Civil War And Military Rule-Armed Conflict And Resistance]：3 → 3
+#T#[MM Civil War And Military Rule-Ceasefire And Peace Mediation]：3 → 3
+#T#[MM Civil War And Military Rule-Humanitarian Assistance And Basic Needs]：5 → 5
+#T#[MM Civil War And Military Rule-Military Institutions And Elections]：5 → 5
+#T#[MM Civil War And Military Rule-Political Repression And Civil Liberties]：4 → 4
+#T#[MM Civil War And Military Rule-Refugees And Internal Displacement]：4 → 4
+#T#[MM Civil War And Military Rule]：2 → 2
+
+重要處理及人工注意事項
+1. 已逐篇依核心主題與七類語意邊界判定。原始分類均具合理性，沒有為平衡類別數量而搬移。
+2. 長篇研究報告的戰事、治理、停火、人道等內容屬同一完整論證；上位類別兩篇亦具綜合性，未強制切割。保留原文、語言、重要引述與正式報告註腳。
+3. 移除推薦新聞、網站贊助及版權、WFP固定頁尾及媒體聯絡資料、圖像署名、研究報告重述引句與未抓得的地圖附錄標題。英國國會圖書館簡報另有無關反SLAPP議案摘要及相關文章，已刪除。
+4. 兩組同事件不同報導（獨立日大赦、馬來西亞遣返）包含不同來源及獨立事實，保留；正規化全文及跨類五字元片段比對未發現應排除的重複文章。
+5. 原始抓取紀錄記載33次文章工作、26次成功及7次失敗／受限；該7筆未生成正文，不列入本次清校排除數量，原始紀錄仍保留。
+6. 未補抓外部文章或PDF、未查證原文事實，未翻譯或改寫。原始文字可能存在作者或抓取來源的拼寫問題，原樣保留。
+7. 字數口徑為非空白Unicode字元；包含原始標題、正文、保留的來源資訊。CSV為UTF-8 BOM，正文及本摘要為UTF-8；根目錄原始紀錄不轉碼。
+
+品質檢查
+PASS：全部26篇正文可嚴格以UTF-8解碼、非空、無正規化全文重複。
+PASS：26個原始正文均有處理紀錄，全部輸出路徑、字數及分類目錄名稱一致。
+PASS：原始3份非正文紀錄內容逐位元組一致；未新增分類或切割檔。
+PASS：已核對已辨識網站尾註、推薦新聞及無關文字，清除指定雜訊。
+PASS：逐篇分類語意審核；跨主題完整報告保守保留。
+PASS：ZIP完整性、內部檔名及內容回讀檢查（由打包後自動驗證）。

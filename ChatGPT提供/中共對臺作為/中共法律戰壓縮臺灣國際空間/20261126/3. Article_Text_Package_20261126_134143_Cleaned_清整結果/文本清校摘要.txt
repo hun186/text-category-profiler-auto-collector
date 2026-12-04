@@ -1,0 +1,35 @@
+文本清校摘要
+原始檔案：2. Article_Text_Package_20261126_134143.zip
+原始分類目錄數量：3
+原始分類正文 TXT：23（根目錄抓取摘要不計）
+最終分類正文 TXT：22
+保留並清理：6
+保留原文：14
+完整移動：0
+切割來源：1
+切割片段：2（其中1片段跨類別）
+重複排除：2（同一官方文件中英版本）
+正文不足排除：0
+抓取失敗排除：0
+類別不符整篇排除：0
+其他整篇排除：0
+數量核對：23 - 2 - 1 + 2 = 22
+
+各分類（原始 → 最終）
+#T#[CN Lawfare To Restrict TW International Space-Bilateral Diplomatic Documents And Commitments]：5 → 5
+#T#[CN Lawfare To Restrict TW International Space-International Organization Participation Restrictions]：9 → 10
+#T#[CN Lawfare To Restrict TW International Space-UNGA Resolution 2758 Interpretation]：9 → 7
+
+重要異常與處理原則
+- 兩份中國外交部記者會只保留合格WHA問答；台灣外交部記者會保留國際組織參與相關問答。被移除的無關問答不計為整篇排除。
+- 同一官方文件中英版本視為語意重複，保留中文，非翻譯或改寫；不同年份、國家及不同立場的文件不因制式措辭相似而排除。
+- GMF兩份報告為不同研究；原抓取是節錄，並非完整PDF。保留原始正文、適用註釋及資助揭露，未補抓或補寫缺失內容。長報告依決議詮釋與組織參與限制案例分為P1與P2。
+- 來源文件的政治及法律主張均維持原貌；此作業不進行外部事實查證。
+- 原始抓取摘要、抓取結果CSV、索引展開結果CSV逐位元保留。
+
+品質檢查
+- 23篇來源全數有紀錄，輸出逐一存在；分類目錄名維持原樣。
+- 正文均為UTF-8，非空；忽略空白的完全重複檢查通過。
+- 切割命名P1/P2正確，兩片段無重複正文（共同原題除外）。
+- 逐篇依正文及段落語意判斷，未改寫或翻譯；去除明顯網頁雜訊。
+- ZIP CRC及中文路徑逐項核對通過（打包後驗證）。

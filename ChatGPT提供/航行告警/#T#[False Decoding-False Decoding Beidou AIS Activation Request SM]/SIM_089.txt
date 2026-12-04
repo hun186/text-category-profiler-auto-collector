@@ -1,0 +1,4 @@
+SATELLITE MESSAGE / SIM-596462
+BeiDou terminal receives a malformed AIS activation request
+[北�AIS啟� [CRC?]]
+Decode status: invalid; message not actionable. Do not interpret a decoding failure as a valid instruction.

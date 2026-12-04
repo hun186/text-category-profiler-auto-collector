@@ -1,0 +1,187 @@
+2: The macrofinancial implications of AI
+
+2.1: The relationship between AI and financial stability
+
+AI has the potential to deliver significant productivity gains, driving broader structural change across the economy and financial system. It is already beginning to reshape patterns of investment and economic activity.
+
+AI may prove to be one of the most transformative technologies of our time, with the potential to deliver substantial efficiency gains, raise productivity, and transform financial services as well as the broader economy. However, the transition to widespread adoption – including the investment required to build the supporting infrastructure – also comes with financial stability risks that must be understood and managed.
+
+Progress in AI models has been faster than many experts expected. The FPC has recently considered the financial stability implications of rapid advances in the cutting-edge – ‘frontier’ – AI models (refer to Frontier AI: implications for financial stability). Over the past year, the FPC has also considered a range of developments in the AI ecosystem and their implications for the financial system, including equity market valuations and the increasing use of AI in the financial sector (refer to the December 2025 FSR and the FPC’s Q1 Record).
+
+This section introduces our assessment of the near and medium-term channels through which the ‘AI transition’ could affect UK financial stability, focusing on the effects of AI-related investment and broader adoption on financial markets, including sovereign bond markets, and financing conditions for the real economy (the ‘macrofinancial’ channels). It does not consider wider macroeconomic impacts, including via the labour market, which will be considered in further work by the Bank. It also sets out how the FPC plans to develop this work further, including by monitoring these channels over time, assessing how they are contributing to structural change in the financial system, and embedding the analysis in the Bank’s mainstream monitoring of risks to and assessment of financial system resilience.
+
+The AI transition could have macrofinancial implications for financial stability through two interdependent channels: the financing of the required infrastructure, and the pace and extent of adoption of the technology.
+
+Building the infrastructure needed to support both the development of AI and its widespread adoption requires significant investment. As noted in the December 2025 FSR, AI-focused companies reached an inflection point in 2025, when required investment exceeded their capacity to finance it from internal cashflows, leading them to turn to external finance. This trend accelerated substantially in the first half of 2026, with companies accessing a broad range of financing channels, including private markets, public debt markets, and bank lending (Section 2.3).
+
+At the same time, shifts in expectations around the pace of AI adoption – which in turn has consequences for anticipated productivity effects and companies’ earnings – could increase volatility in asset prices and funding conditions, before those effects are realised in the wider economy. Considerations around future earnings potential would also be important in determining the sustainability of these companies’ debt, where the increasing complexity and opacity in debt structures used could increase risks to financial stability.
+
+And, while developments in AI are already providing a tailwind to growth in some regions, there is uncertainty over the scale and timing of future productivity gains and the ability of companies to monetise these. Any future revaluation of the impact of AI on growth could also, by extension, impact sovereign debt markets, particularly in relation to highly indebted countries (Section 2.4).
+
+Many factors will determine the pace of AI adoption and the impact of AI-related companies’ investment demand on financial stability.
+
+Four broad factors include:
+
+- The capacity of AI companies to build the infrastructure that supports the development of capabilities and their adoption.
+
+- The impact of AI on how finance flows around the financial system and the economy, and the ability and willingness of capital markets to finance AI investment.
+
+- The capabilities of AI, including to reliably execute tasks at speed and scale.
+
+- Decisions by businesses and individuals on when and how to adopt AI.
+
+These factors are interdependent, and their interaction will shape both the scale of infrastructure investment and the pace and extent of adoption across the economy:
+
+- Risks through the adoption channel will depend on decisions by businesses and households to adopt AI, which in turn will depend in large part on whether AI capabilities are sufficient to support its adoption, the cost of using AI, and whether AI companies have the capacity to deliver the infrastructure required to support widespread deployment.
+
+- Risks through the infrastructure financing channel will depend on AI companies’ capacity to build that infrastructure and their ability to access and service the necessary finance.
+
+- Expectations around the scale and speed of AI adoption, and around the productivity and returns it may generate, will also influence investment decisions, including what infrastructure is built, when, and the cost of financing it.
+
+By monitoring the trends underpinning these factors – including technological developments, survey data on adoption, labour market developments and financial data – it is possible, despite considerable uncertainty, to build a clearer picture of the likelihood of different outcomes for the paths of AI investment and adoption, and their implications for the financial system. This will form the forward-looking framework the FPC will use to monitor the macrofinancial implications of AI developments for financial stability.
+
+2.2: Near-term risks to UK financial stability
+
+The valuations of AI companies have grown faster than relevant aggregate equity indices in 2026 Q2. High and growing concentration risk in global equity markets increases the potential impact of a revaluation.
+
+Equity prices have increased, especially for AI-related stocks (Section 1.3). This has been driven, in part, by a narrow set of AI-related companies, increasing market concentration in some global indices. This dynamic is most pronounced in geographies, such as the United States (US) and East Asia, where the largest businesses in the AI supply chain (eg Nvidia, Alphabet and Samsung) are publicly listed. The S&P 500 accounts for around half of global equity capitalisation. Within that index, AI companies now account for around half, up from around a quarter in 2022. This share could increase further if a number of companies, including OpenAI and Anthropic, access public equity markets through initial public offerings (IPOs) as expected (Section 2.3). SpaceX, which is in part an AI company, recently achieved the largest IPO in history. In other jurisdictions, AI companies also account for a high share of major equity indices – refer to Chart 2.1.
+
+While UK equity indices continue to be considerably less exposed to AI companies directly, a correction in the valuation of these companies could nevertheless have a significant effect on global equity markets more generally. This would affect the UK macroeconomy and financial system via spillovers, largely due to the adverse impact a scenario like this would have on financing conditions – effects explored in the scenario analysis presented below.
+
+Chart 2.1: AI-related companies’ share of equity indices has grown materially in some jurisdictions since 2022
+
+AI-related companies’ market capitalisation as a proportion of the relevant indices (a)
+
+Footnotes
+
+- Sources: LSEG Workspace and Bank calculations.
+
+- (a) The chart shows the share of total index market capitalisation accounted for by AI-related companies across major equity indices: the United States (S&P 500), Taiwan (TAIEX), South Korea (KOSPI 200), Japan (TOPIX 100) and the United Kingdom (FTSE 100). The numerator captures the combined market capitalisation of companies classified as AI-related, based on a predefined basket constructed from the holdings of AI-focused investment funds. The denominator is the total market capitalisation of each index. Values are reported as at 31 December 2022, 31 December 2025 and 25 June 2026. In all periods, market capitalisation is calculated using index constituents as at 25 June 2026.
+
+While AI-related equity valuations are underpinned by forecasts of strong long-term earnings growth, those forecasts are highly uncertain and depend on the successful build out of infrastructure, continued access to financing, and the pace at which AI is adopted across the economy.
+
+The share prices of many AI companies are underpinned by forecasts of strong long-term earnings growth, something that traditional valuation metrics do not typically capture. However, embedded in these earnings expectations are a number of important assumptions which, if incorrect, could lead to a revaluation of investor sentiment around these companies’ earnings prospects, and accordingly to a correction in equity valuations.
+
+Among these factors, which the FPC has previously highlighted, are:
+
+- Risks to capacity: The projections presume that AI infrastructure will be built out successfully. AI capacity development relies on a considerable amount of hardware (eg logic and memory chips, networking, cooling systems), the raw inputs to produce this hardware (eg silicon wafers, lithography machines and the chemicals and commodities used in the manufacture of AI hardware) and the availability of utilities (eg electricity and water to operate the data centre facilities which house the hardware). The availability of these inputs may constrain the scale and pace of build-out implied by current expectations for revenues and earnings. In addition, significant parts of this supply chain are geographically concentrated (for example, the semiconductor supply chain is concentrated in East Asia), and in many cases, production is highly specialised and dominated by a small number of companies. Events that disrupt the supply chain could materially disrupt the development of AI capacity.
+
+- Risks around capabilities and adoption: Long-term earnings projections assume strong AI adoption. Adoption relies on AI being capable (eg able to execute tasks with a sufficiently high degree of accuracy and at scale) and cost-effective. More complex workflows and operations involving longer chains of reasoning – such as some agentic applications – may require larger volumes of input and output tokens, increasing usage-based costs and potentially making them prohibitively expensive for widespread use. Even where capabilities are sufficient, businesses may take time to adopt AI at scale while they build confidence that it will deliver reliable productivity gains, meaning technical capability may emerge before revenues are realised.
+
+- Risks around finance and capital flows: Building AI capacity depends on continued access to external finance. However, there are also some fragilities in the financing arrangements around AI investment, which could amplify the impact of a shock. For example, AI companies’ revenue forecasts may reflect ‘circular financing arrangements’. One example of this is when technology companies invest in AI companies which in turn purchase those technology companies’ products. This creates self-reinforcing capital loops. There is also growing use of off-balance sheet financing structures as a source of funding for AI investment which may represent an additional source of fragility in stress (Section 2.3). The AI supply chain is also dependent on the investment decisions of the five large AI-focused technology companies – the ‘AI hyperscalers’. These companies’ spending and commitments provide revenues for upstream semiconductor, hardware and data centre providers, while their built capacity supports revenue generation for AI application providers (including labs like Anthropic and OpenAI). Taken together, these factors increase the likelihood that a negative shock could result in a large and correlated negative earnings re-evaluation across a wider set of AI-related businesses.
+
+Bank staff have assessed the impact on the UK economy of a potential global correction in AI valuations, using a scenario in which such a correction occurs in the near term but with long-term implications.
+
+The hypothetical scenario considers an AI-related equity price correction, driven by a repricing of AI productivity and profitability, that starts in the US. This implies a sharp equity market correction (a 45% fall in the US equity market over six quarters), a repricing of corporate credit spreads (increasing by 350 basis points) and a persistent dollar depreciation. The shocks spill over into lower UK output (a 2.2 percentage point fall in GDP), largely driven by financial channels, with equity market effects accounting for about 36% of the response and credit spreads about 50%. While a shock of this scale would undoubtedly have an impact on households and corporates, the macroeconomic impacts are encompassed by both the 2025 Bank Capital Stress Test and the 2024 Desk-Based Stress Test scenarios, to which UK banks were resilient.
+
+An equity shock in isolation would be unlikely to present a direct risk to UK financial stability. Nevertheless, a reassessment of AI-related companies’ prospects could trigger a fall in equity prices that might be amplified by high concentration, correlated momentum-driven positions that can exacerbate volatility as markets fall, and increased use of leverage (Section 1.3).
+
+In addition, as discussed in Section 2.4, such a scenario could have broader implications for sovereign debt dynamics. In the Bank’s analysis, while debt-to-GDP ratios rose in the hypothetical scenario, the US Treasury and gilt markets continued to function well; had these markets come under pressure, the financial stability consequences could have been more significant.
+
+2.3: A growing role for debt in financing AI infrastructure
+
+The risks from the infrastructure investment channel are growing rapidly, as the AI ecosystem is accelerating its use of external finance.
+
+The pace of investment is unprecedented historically. AI companies are increasingly turning to the financial system for external financing – particularly debt financing – to support investment in infrastructure, and this has accelerated in the first half of 2026.
+
+As this section sets out, the financial stability risks posed by this increasing demand for debt financing have to date been contained by modest stocks of outstanding debt. This is changing at pace. If the scale of AI debt financing grows as expected over the coming years, an adverse shock to AI companies that results in losses or affects their ability to service debt could more materially affect global financing conditions. In turn, this could affect the provision of finance to the UK real economy.
+
+Market participants’ projections of the size of future AI investment have repeatedly been revised upwards. These expectations of more significant investment needs are likely to lead to even greater demands for external finance.
+
+For example, at the time of publication of the December 2025 FSR, Bloomberg consensus estimates were for AI hyperscalers’ capital expenditure for the year 2028 to be less than $600 billion. The same statistic is now over $1 trillion.
+
+Some of this additional investment need will be met via equity issuance. Alphabet raised just under $85 billion through equity issuance in 2026 Q2, and more AI hyperscalers are expected to follow this year. Additionally, as noted earlier, a number of companies in the AI ecosystem have accessed, or are expected to access, public equity markets through IPOs. Equity financing of AI investment could be positive for financial stability: equity capital can preserve debt capacity, strengthen credit confidence and diversify funding sources, supporting continued investment. However, given the higher-than-expected financing needs of these companies, it remains likely that their need for debt financing will continue to grow alongside equity issuance. Chart 2.2 summarises Morgan Stanley’s latest estimates of how global data centre investment will be financed between 2026 and 2028.
+
+Chart 2.2: More than half of the external financing need for data centres from 2026 to 2028 could be funded via debt
+
+Morgan Stanley estimates of funding sources for data centre capital expenditure (2026–28) (a)
+
+Footnotes
+
+- Source: Morgan Stanley Research.
+
+- (a) The chart shows Morgan Stanley forecasts of global data centre capital expenditure from 2026–28, broken down by expected funding source. This includes hyperscalers and non-hyperscalers. ABS are asset-backed securities and CMBS are commercial-mortgage-backed securities.
+
+AI-related companies’ use of credit markets has also accelerated rapidly, including in public markets, private credit, leveraged and structured finance, and is set to increase further as financing needs continue to expand.
+
+At the start of 2026, the stock of outstanding debt from AI companies was relatively modest, which the FPC judges has helped to contain the immediate risk to financial stability. However, the fast growth of activity in credit markets in the first half of 2026 is resulting in potential risks building rapidly.
+
+Across all currencies, hyperscaler year-to-date investment-grade debt issuance is broadly comparable in scale to UK gilt issuance over the same period.
+
+The largest footprint is currently in US dollar investment-grade (IG) credit. The five AI hyperscalers accounted for just 3% of the stock of outstanding US IG debt at the end of 2025, but as of early May accounted for over 15% of year-to-date issuance.footnote [6]
+
+However, the scale of this issuance is material, as is its expected impact on the composition of the market. For example, analysis by Barclays projects $240 billion of the AI hyperscalers’ investment needs in 2026 will be financed through IG credit issuance; by comparison, they note the ‘big six’ US banksfootnote [7] typically issue $150–170 billion of senior debt per year. Analysis by JP Morgan suggests, by the end of this year, technology is expected to overtake US banks as the largest sector in US dollar IG debt, by share of outstanding debt.
+
+So far, this issuance has been easily absorbed by the market, reflecting high appetite from investors for assets from these companies – the majority of which have low debt ratios and high credit ratings (AA- or above). More broadly, credit spreads in US dollar IG credit markets remain compressed.
+
+Chart 2.3: AI hyperscalers’ bond issuance in the first half of 2026 has already exceeded 2025 issuance
+
+Bond issuance by the AI hyperscalers, by year and currency (a)
+
+Footnotes
+
+- Source: LSEG Workspace.
+
+- (a) The chart shows IG bond issuance by hyperscalers (Meta, Alphabet, Amazon, Microsoft and Oracle), aggregated by year and broken down by currency of issuance. Currency conversions are based on the end‑of‑day spot rate as at 25 June 2026. All figures are denominated in US dollars.
+
+AI companies’ use of leveraged finance, structured finance and private credit is also growing rapidly, though their share of outstanding debt remained low entering 2026. AI issuers have accounted for 41% of non-refinance-related US high-yield (HY) issuance this year so far, despite only accounting for 1% of the JP Morgan HY bond index at the end of 2025. The OECD estimated that the share of private credit financing AI investment increased from 9% in 2024 to 34% in 2025.
+
+The growth and projected scale of debt issuance to finance AI investment introduces new risks – particularly around the sustainability of medium-term debt servicing.
+
+Considerations around future earnings potential for AI-related companies will also be relevant to the sustainability of these companies’ debt, where the increasing complexity and opacity in debt structures used could increase risks to financial stability.
+
+The declining free cash flows of the AI hyperscalers increases their dependence on accommodative future refinancing conditions in capital markets to sustain their infrastructure investment over time (Chart 2.4). It is also leading to their growing use of off-balance sheet financing arrangements. This off-balance sheet financing trend is resulting in capital being sought for AI investment from across the credit ecosystem – including through securitised data centre and other asset-backed structures, special purpose vehicles, and other bespoke financing arrangements – broadening the AI debt footprint across leveraged, structured, and private credit. It can result in higher asset-level leverage and increases the complexity of identifying where risk ultimately sits. The riskiness of this debt depends on the underwriting terms, in particular the quality of the leases and guarantees which back debt holders’ claims.
+
+Chart 2.4: Hyperscalers’ free cash flows are declining and are projected to continue to do so
+
+Unlevered free cash flow (bars, left axis) and free cash flow to revenue (line, right axis) for the AI hyperscalers (a)
+
+Footnotes
+
+- (a) This chart shows aggregate unlevered free cash flow and free cash flow as a share of revenue for the five AI hyperscalers (Meta, Alphabet, Amazon, Microsoft and Oracle). Data are presented on a calendar-quarter basis. Observations are based on reported data where available, with consensus forecasts used for periods where company results had not yet been reported.
+
+There is also a potential source of fragility where long-term debt is issued to finance investment in AI assets which may have shorter lifecycles.
+
+To date, debt issued to finance AI investment has tended to have longer (more than ten year) duration, in line with the appetites of investors in the deepest capital markets. The majority of this debt has funded data centre buildings (ie the physical shell of the data centres) and facilities – rather than the servers and AI chips inside them. However, frontier AI data centres can quickly become outdated if they are no longer able to support the latest chips. This could shorten the facilities’ economic lives and reduce collateral values and the cash flows available to service debt.
+
+Funding needs for AI chips are expected to grow considerably. JP Morgan estimates that over $2 trillion of aggregate funding may be needed for the AI chips used to train and run AI models over the next five years. However, chips have short and uncertain lifecycles, which may make it harder to attract enough capital. In particular, issuing debt maturities aligned with the asset life of AI chips would imply shorter tenors than are typically preferred by most credit investors. Additionally, there is mixed evidence on how quickly AI chips depreciate: current shortages and demand for older chips support the argument for longer useful lives, while rapid innovation and efficiency gains could shorten them.
+
+The scale of this maturity mismatch risk across the debt financing of data centre facilities and AI chips, and how that risk is allocated across lenders, borrowers or tenants, will depend on the terms of the debt agreements.
+
+2.4: Interaction of macrofinancial dynamics with growth
+
+The UK is expected to see a significant buildout of AI data centre infrastructure in the coming years.
+
+The UK has the largest data centre pipeline in Europe. There will be a need for significant investment to deliver this roll-out. Consistent with its secondary objective of supporting the government’s economic policy, including growth, the FPC is seeking to identify and support the removal of material frictions to the investment of long-term capital into improvements in the productivity of the economy. The FPC will report on progress in the November 2026 FSR.
+
+If these AI data centre infrastructure projects are delivered, they could support UK growth, including through their aggregate effects on investment. In turn, this would yield benefits for financial stability. Market intelligence indicates that capital is ready to be deployed in support of such investments in the UK.
+
+AI is shaping expectations for growth. Investment and trade dynamics are supporting growth in some regions already, and potential productivity improvements could support growth more broadly into the medium term.
+
+The surge in AI-related capital expenditure is supporting investment and export-led growth in geographies with links to the AI supply chain, including in the US and East Asia respectively. Looking ahead, AI also has the potential to raise productivity across a range of sectors, and, in turn, support long-term economic growth. However, and as set out in Section 2.1, there are risks that could prevent these outcomes arising. For example, significant energy bottlenecks – including from insufficient power grid connections and labour shortages – could limit the buildout of AI data centre capacity. It could also influence the speed and scale of adoption in the wider economy.
+
+As of yet, there is little evidence that AI activity is ‘crowding out’ the ability of other businesses or governments to access funding markets.
+
+Currently, terms and availability of debt globally (and public IG credit in particular) do not appear to be responding negatively to the influx of issuance from AI-related companies, potentially reflecting high appetite for these instruments from investors.
+
+But it is possible that other businesses may find their future capacity to issue in these markets ‘crowded out’. This could have broader implications for the provision of credit to businesses, and, therefore, also for growth.
+
+Current market expectations are that increases in growth driven by AI development will support debt sustainability. Any negative change in expectations could have wider consequences for sovereign markets.
+
+Expectations around AI-focused companies’ contributions to growth are a factor influencing expectations in a wider range of financial markets. A higher expected growth rate improves the perceived path of public debt ratios. All else equal, if the adoption of AI results in higher long-run productivity growth, it could materially improve sovereign debt sustainability. On the other hand, large, sustained investment in AI infrastructure can place upward pressure on real interest rates, particularly where the supply of savings is relatively inelastic – raising debt-servicing burdens. The balance between these two dynamics matters particularly given elevated sovereign debt levels globally.
+
+A negative reassessment of the impact of AI could weaken both AI-related earnings and broader growth expectations. Such a shift could prompt a negative repricing in sovereign debt markets, particularly in jurisdictions where the growth outlook is increasingly tied to AI developments. This could affect market participants’ assessment of the sustainability of current debt trajectories, especially in jurisdictions with high and rising sovereign debt-to-GDP ratios. In turn, that could result in spillovers to global financial markets.
+
+2.5: Monitoring and assessing risks across the financial system
+
+The FPC will continue to monitor the potential risks that the macrofinancial implications of AI could pose to the UK financial system, embedding these risks into mainstream assessments of the financial system’s resilience.
+
+As noted earlier, AI has the capacity to create new macrofinancial vulnerabilities (eg increased concentration risk in global markets), to act as a trigger that crystallises existing financial vulnerabilities (eg leverage), and to increase the potential for exogenous shocks to the UK (eg via international spillovers). The AI transition is expected to result in an increasingly broad and deep set of interactions with the financial system. Therefore, in addition to monitoring developments using the approach set out in this chapter, Bank staff will embed analysis of the risks presented by AI into their mainstream assessment of risks to systemic firms, market-based finance, and the provision of vital financial services to the real economy. This will support the FPC in assessing the resilience of the financial system to the potential structural change that AI presents and promoting system-wide resilience.
+
+The risks outlined in this section reinforce the importance of financial firms remaining up to date on new or growing correlations between asset prices and developments in their lending and investment portfolios, that might not otherwise be readily embedded in their risk management and stress testing approaches.
+
+The growing interconnectedness between sectors in the AI supply chain – such as technology and utilities – may require financial firms to reassess their assumptions on asset price correlations in stress and ensure their approach to risk management keeps pace with the evolution of the external environment.
+
+AI advances may also be correlated with negative shocks in other sectors (as the Q1 events in the software sector show), where new model releases or developments trigger investor reassessment of the sustainability of business models in other business sectors. Some financial firms are already, as a matter of course, assessing the potential impact of AI on businesses as part of loan-level decision-making.
+
+Given the different funding sources from which AI companies are drawing, and different levels of transparency in those arrangements, it may be difficult for financial firms to be aware of the full extent of their direct and indirect exposures to the AI ecosystem and AI companies. This could increase the risk that exposures to developments in AI are greater than anticipated, or not fully reflected in firms’ risk management.

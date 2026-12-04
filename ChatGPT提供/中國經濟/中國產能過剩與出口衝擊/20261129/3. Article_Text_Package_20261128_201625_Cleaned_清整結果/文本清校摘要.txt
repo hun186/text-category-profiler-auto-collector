@@ -1,0 +1,58 @@
+文本清校摘要
+原始 ZIP：2. Article_Text_Package_20261128_201625.zip
+分類範圍：中國產能過剩及出口影響
+字數口徑：Unicode 字元數，不計空白字元；非中文詞數。
+
+原始分類目錄數量：7
+原始 TXT 數量（分類正文）：29
+最終保留 TXT 數量（分類正文）：35
+保留並清理數量：11
+保留原文數量：12
+完整移動數量：1
+切割來源檔數量：5
+切割後產生的片段數量：11
+重複文本排除數量：0
+正文不足排除數量：0
+抓取失敗排除數量：0
+類別不符排除數量：0
+無法可靠切割排除數量：0
+其他排除數量：0
+原始正文字符數：611,963
+最終正文字符數：328,475
+原始非正文紀錄：3 份（抓取摘要.txt、抓取結果.csv、索引展開結果.csv），原始位元組保留。
+
+各分類清校前後數量
+#T#[CN Overcapacity And Export Impact-Domestic Capacity Adjustment And Anti Involution]
+  5 → 6（+1）
+#T#[CN Overcapacity And Export Impact-Domestic Demand And Capacity Utilization]
+  4 → 5（+1）
+#T#[CN Overcapacity And Export Impact-Export Volume And Price Pressure]
+  4 → 5（+1）
+#T#[CN Overcapacity And Export Impact-Foreign Industry And Market Impact]
+  4 → 6（+2）
+#T#[CN Overcapacity And Export Impact-Foreign Trade Remedies And Restrictions]
+  5 → 5（+0）
+#T#[CN Overcapacity And Export Impact-Industrial Subsidies And Overinvestment]
+  6 → 7（+1）
+#T#[CN Overcapacity And Export Impact]
+  1 → 1（+0）
+
+重要處理情況
+1. 2024、2025 IMF Article IV 國別報告依內需／產能利用率與產業補貼章節各切為兩份。非目標的銀行、債務、統計及其他廣泛宏觀內容未納入；原始 ZIP 未改動。
+2. Overcapacity at the Gate 依國內供需及對外出口價格外溢兩個主題切割。
+3. 拉美鋼鐵關稅新聞依關稅反制、尼加拉瓜當地中小企業受衝擊兩個獨立議題切割。
+4. China’s Next-Generation Industrial Policy 依產業政策、出口及貿易優勢、海外市場與外國產業衝擊切成三份；避免概括摘要重複納入，保留具實質內容的註腳。
+5. 中國「內捲」原因與「反內捲」政策之效果評析完整主題移至反內捲／產能調整類；清除尾端書目及轉載聲明，保留教育比較作為作者論證背景。
+6. 對短新聞採保守清理，不因篇幅或同一事件而排除。歐盟臨時與正式反補貼措施屬不同政策時點，均保留。未對原文事實或不同立場進行改寫或外部核實。
+7. 學術報告的正文、技術方法、具實質內容的註腳與部分內文引用保留。部分長篇片段仍含原文圖表交叉引用或段落編號，未補造缺失資料。
+8. 長篇文本依章節和段落範圍檢查，並非對所有句子作逐字事實核驗；保留不適合再切割的同主題完整論述。
+
+品質檢查
+- 35 個正文皆為 UTF-8，非空且無替代亂碼字符。
+- 正規化正文完全重複檢查：無重複。
+- 全包字元五元組重疊及相似候選篩查：未發現應排除的同篇重複。
+- 29 個原始正文全數具處理紀錄；35 個輸出皆有對應 CSV 並實際存在。
+- 切割檔名 P 編號及原分類名稱檢查通過。
+- 輸出正文非空行逐一與原始來源文本比對，均可追溯原文，未新增或改寫正文。
+- 原始非正文紀錄位元組比對通過。
+- 最終 ZIP CRC、解壓及路徑一致性已於打包後驗證。

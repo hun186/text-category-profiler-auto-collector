@@ -1,0 +1,6 @@
+Small Modular Reactors
+Fuel
+The current fleet of nuclear reactors runs primarily on uranium fuel enriched up to 5% uranium-235 (U-235). High-assay low-enriched uranium (HALEU) is defined as uranium enriched to greater than 5% and less than 20% of the U-235 isotope. Applications for HALEU are today limited to research reactors and medical isotope production. However, HALEU will be needed for many advanced power reactor fuels, and more than half of the small modular reactor (SMR) designs in development.
+HALEU is not yet widely available commercially. At present only Russia and China have the infrastructure to produce HALEU at scale. Centrus Energy, in the United States, began producing HALEU from a demonstration-scale cascade in October 2023.
+HALEU can be produced with existing centrifuge technology but requires a specific nuclear fuel cycle infrastructure and the development of new or modified regulations and licensing regimes. Moreover, new or modified transport containers will be required for the movement of the large quantities of HALEU required for the deployment of SMRs and advanced reactors.
+Establishing the supply chain to produce and deliver HALEU to customers will require significant capital investment. Governments will need to play a role initially until demand from the commercial market provides a sufficient signal to support private investment.

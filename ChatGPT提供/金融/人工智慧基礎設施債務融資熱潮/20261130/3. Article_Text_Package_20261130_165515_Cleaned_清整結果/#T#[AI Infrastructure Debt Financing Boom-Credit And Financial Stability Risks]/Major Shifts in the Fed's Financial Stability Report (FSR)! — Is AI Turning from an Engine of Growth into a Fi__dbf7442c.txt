@@ -1,0 +1,173 @@
+Major Shifts in the Fed's Financial Stability Report (FSR)! — Is AI Turning from an Engine of Growth into a Financial Risk?
+
+On November 13, 2026, the Federal Reserve Board (FRB) released its Financial Stability Report (FSR).
+
+Comparing the previous May edition with this November edition reveals significant changes.
+
+4. AI Industry Funding Volume Surges Roughly Fivefold
+
+What is particularly interesting in this report is the debt issuance volume related to advanced computing.
+
+[Trend in Debt Issuance Volume]
+
+2023: $130 billion
+
+2024: Approx. $200 billion
+
+2025: Approx. $410 billion
+
+2026: Over $680 billion (through October)
+
+That represents a roughly fivefold increase in just three years.
+
+Moreover, the figure for 2026 only accounts for data through October.
+
+Furthermore, the share of advanced computing-related borrowing among corporate bond issuances by non-financial investment-grade companies was:
+
+2023: Less than 6%
+
+2026: to around 31%
+
+has climbed to.
+
+The outstanding balance of related debt in public markets is also estimated to exceed $1.1 trillion.
+
+Some private transactions are not included in these statistics.
+
+Tech giants, which have traditionally grown using their own abundant internal funds, are becoming increasingly reliant on external financing.
+
+The nature of the capital supporting the AI industry's growth is beginning to change.
+
+5. What Is Truly Concerning Is the $3 Trillion Off the Balance Sheet
+
+This is the number that warrants the closest attention in the latest FSR.
+
+The FRB examined the debt and other contractual obligations of the following seven companies:
+
+Amazon, Alphabet, Microsoft, Meta, Oracle, NVIDIA, and Broadcom.
+
+The findings showed that, in addition to standard debt, the following commitments are surging rapidly:
+
+[Future Contractual Obligations]
+
+• Lease contracts that have not yet commenced: Over $1 trillion
+
+• Guarantees and other contractual obligations: Over $2 trillion
+
+• Total: Over $3 trillion
+
+A word of caution is needed here.
+
+This $3 trillion is neither the current borrowing balance nor a realized loss. It represents the undiscounted sum of contractual commitments, such as future lease payments and guarantees.
+
+However, relying solely on the debt recorded on conventional balance sheets may not provide a complete picture of the real economic risks that these companies bear.
+
+I believe this is precisely the key point underscored in this FSR.
+
+6. AI Companies Are Mutually Supporting Each Other Financially
+
+The FRB also notes circular financing within the AI industry.
+
+For example, the mechanism works as follows:
+
+1. Big Tech companies enter into long-term contracts for data center usage.
+
+↓
+
+2. Data center operators raise funds by using those contracts as credit backing.
+
+↓
+
+3. They construct data centers and purchase GPUs with the raised capital.
+
+↓
+
+4. In some cases, GPU manufacturers guarantee the future residual value of the GPUs.
+
+↓
+
+5. In other cases, Big Tech companies or GPU manufacturers invest capital into related companies.
+
+This is a structure in which each company plays a different role while expanding investment through one another's creditworthiness and funds.
+
+As long as AI demand continues to grow smoothly, this system will likely function efficiently.
+
+However, what happens if expected revenues fail to materialize?
+
+The fallout could impact not only the companies that made the capital investments, but also the firms underwriting the guarantees and the financial institutions that provided the loans.
+
+The FRB also acknowledges the possibility that guarantees by major corporations could curb the spread of losses.
+
+On the other hand, the risks borne by the major corporations themselves may be greater than what can be gleaned from their balance sheets.
+
+7. Who Is Bearing That Risk?
+
+Banks are not the only ones holding AI-related debt and financial products.
+
+It has also spread to mutual funds, pension funds, life insurance companies, private credit, and BDCs (Business Development Companies that provide loans and investments to businesses).
+
+Complex financing structures utilizing special purpose entities (SPEs) are also on the rise.
+
+Furthermore, the exposure of major U.S. bank holding companies to big tech firms, data center operators, related financing companies, and electric utilities is estimated to be around $1 trillion.
+
+This does not represent direct lending to AI firms alone, but rather an aggregate financial risk exposure encompassing the broader related sectors.
+
+This explains why potential issues with AI-related companies might not end merely with declines in the stock prices of a handful of firms.
+
+10. What If the Returns on AI Investment Fall Short of Expectations?
+
+Based on this FSR, I envisioned the following chain of risks:
+
+Rise in long-term interest rates
+
+↓
+
+Increase in data center construction and refinancing costs
+
+↓
+
+Deterioration in the profitability of AI investments
+
+↓
+
+Decline in stock and bond prices of related companies
+
+↓
+
+Strain on loans, guarantees, and lease contracts
+
+↓
+
+Losses for financial institutions and investment funds
+
+↓
+
+Asset sales driven by deleveraging
+
+↓
+
+Contagion to other financial markets
+
+This is not a definitive scenario predicted by the Fed, but rather my own hypothesis piecing together the vulnerabilities outlined in the report.
+
+The crucial point is not merely whether AI technology succeeds or fails.
+
+Even with outstanding technology, there is no guarantee of returns commensurate with the investment scale and financing costs.
+
+In Conclusion: What Has the Fed Begun to See?
+
+Reading this latest FSR made me realize that we need to add another perspective when looking at AI investments.
+
+Until now, the primary concerns have been AI companies' technological prowess, revenues, profits, and stock prices.
+
+Going forward, however, we will likely also need to pay close attention to the debt, guarantees, leases, and funding sources underpinning that growth.
+
+AI will undoubtedly continue to change the world.
+
+Yet whether the financial architecture supporting that growth is sustainable is an entirely different matter.
+
+Believing in the future of AI is not the same as recouping the colossal capital poured into it.
+
+I intend to keep a close eye on how the Fed assesses this massive financing structure in the next FSR.
+
+*This article compares the May 2026 and November 2026 editions of the FSR based on information available as of November 26, 2026. Some figures interpreted from charts and tables are approximate. The financial risk contagion scenarios represent the author's own analysis and do not reflect official forecasts from the FRB. Furthermore, this does not constitute a recommendation to buy or sell specific financial products or make any investments.

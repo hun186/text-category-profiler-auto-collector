@@ -1,0 +1,46 @@
+文本清校摘要
+====================
+來源 ZIP：Article_Text_Package_20261101_000237.zip
+原始分類目錄數量：9
+原始分類正文 TXT 數量：28（另保留抓取摘要 TXT 1 份，不列入）
+最終保留分類正文 TXT 數量：45
+保留並清理數量（未切割且未移動）：21
+保留原文數量（未切割且未移動）：1
+完整移動數量：2
+切割來源檔數量：4
+切割後產生的片段數量：21
+重複文本排除數量：0
+正文不足排除數量：0
+抓取失敗排除數量：0
+類別不符整篇排除數量：0
+無法可靠切割整篇排除數量：0
+其他整篇排除數量：0
+已移除不合分類的局部段落：1 個（中國商務部問答的獨立港口費問答，不計作完整 TXT 排除）。
+
+各分類清校前／後（只計分類 TXT）：
+  #T#[Critical Mineral Economic And Industrial Impacts-Automotive And Energy]：2 → 7
+  #T#[Critical Mineral Economic And Industrial Impacts-High Tech And Defence]：3 → 4
+  #T#[Critical Mineral Economic And Industrial Impacts-Prices And Trade Flows]：3 → 7
+  #T#[Critical Mineral Export Controls-China Licensing And Restrictions]：4 → 4
+  #T#[Critical Mineral Supply Chains-Mining Concentration]：3 → 1
+  #T#[Critical Mineral Supply Chains-Refining And Processing Bottlenecks]：3 → 4
+  #T#[Critical Mineral Supply Resilience-Alternative Mining And Refining]：5 → 10
+  #T#[Critical Mineral Supply Resilience-Recycling And Material Substitution]：3 → 6
+  #T#[Critical Mineral Supply Resilience-Strategic Stockpiling]：2 → 2
+
+保留原始非正文紀錄：
+  抓取摘要.txt
+  索引展開結果.csv
+  抓取結果.csv
+
+重要處理說明與需人工注意：
+  1. 原始 ZIP 包含根目錄非分類 TXT「抓取摘要.txt」，依原始抓取紀錄保留，未納入分類正文 TXT 數量。
+  2. 兩篇關於美國 Project Vault 的文章分別為 EXIM 英文原始公告與中文新聞報導；同一事件不等於正文重複，故未錯誤刪除。
+  3. IEA 長篇報告依原文中具有完整論述的主題段落分割；未改寫、翻譯或改變個別段落敘述。
+  4. 原 MOFCOM 四組政策問答之第 4 組港口費／海運問答與既有九類不符，從可用稀土管制正文剔除，不新建類別。
+  5. 英文報告正文包含來源自身的歷史數據或日期；僅清理抓取雜訊，未進行外部事實查證。
+
+清理項目：新聞尾端導讀／日期清單、站點宣傳及版權文字、固定公司簡介、報告網頁引用按鈕、重複參考註解。
+資料品質檢查：完整 UTF-8 解碼、非空、切割命名、輸出路徑、來源檔覆蓋、全文去重、分類目錄原名。
+
+全文去重：未發現正規化後完全相同或11 字元片段 Jaccard 相似度 ≥ 0.77 的高度近似正文對。

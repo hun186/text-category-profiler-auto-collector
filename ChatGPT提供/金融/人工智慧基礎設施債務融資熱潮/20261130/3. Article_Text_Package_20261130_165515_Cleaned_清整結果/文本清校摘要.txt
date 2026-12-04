@@ -1,0 +1,25 @@
+文本清校摘要
+原始ZIP：2. Article_Text_Package_20261130_165515.zip
+原始分類目錄數量：5
+原始正文TXT數量：85（不含根目錄抓取摘要）
+最終保留正文TXT數量：79
+保留並清理：52
+保留原文：14
+完整移動：11
+切割來源：1；產生片段：2
+重複文本排除：5
+正文不足排除：0
+抓取失敗排除：1
+類別不符排除：1
+其他排除：0
+CSV紀錄列數：86
+
+各分類清校前後：
+#T#[AI Infrastructure Debt Financing Boom-Bank Lending And Private Credit]：17 → 17
+#T#[AI Infrastructure Debt Financing Boom-Corporate Bond Financing]：32 → 20
+#T#[AI Infrastructure Debt Financing Boom-Credit And Financial Stability Risks]：25 → 29
+#T#[AI Infrastructure Debt Financing Boom-Structured Financing And Off-Balance Sheet Obligations]：10 → 10
+#T#[AI Infrastructure Debt Financing Boom]：1 → 3
+
+重要處理：依正文段落判斷，英中文獨立報導同一事件不一概去重。金融穩定長報告及演講只保留對應AI債務主題的原文段落；原始來源記錄保持不變。字數以Unicode字元數（含空白、換行）計算。來源事實及引述未進行外部查證。語意分類與雜訊採內容判斷，非絕對無誤。
+品質檢查：所有輸出正文可UTF-8解碼，無空白及正規化完全重複，CSV涵蓋全部85個來源，輸出路徑皆存在，原有5分類名稱及3原始根目錄文件保留。

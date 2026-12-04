@@ -1,0 +1,2 @@
+SIM-403042 DECODE FAIL: AIS�� 啟動 [DECODE ERR]
+BeiDou notice contains replacement characters in the AIS request; Decode status: invalid; message not actionable; Do not interpret a decoding failure as a valid instruction.

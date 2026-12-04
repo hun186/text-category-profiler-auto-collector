@@ -1,0 +1,3 @@
+SIM-599378 / NAV ALERT / receiver log
+PREVIOUS CYCLE'S FINAL SERIAL RECONFIRMED. LAST SERIAL: SIM-SEQ-0875; CYCLE 16. SERIAL CHECK ONLY, OTHER WARNINGS ARE NOT CANCELLED.
+Further advice: Compare the final serial and retrieve missing notices.

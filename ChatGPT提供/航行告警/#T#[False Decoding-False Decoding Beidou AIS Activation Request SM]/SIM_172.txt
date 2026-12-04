@@ -1,0 +1,2 @@
+SIM-103886 DECODE FAIL: 北斗�AIS�開�
+AIS activation request fails message integrity check; Decode status: invalid; message not actionable; Do not interpret a decoding failure as a valid instruction.

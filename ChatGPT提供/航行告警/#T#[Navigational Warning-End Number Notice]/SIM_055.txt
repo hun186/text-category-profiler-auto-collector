@@ -1,0 +1,4 @@
+NAVIGATIONAL WARNING — SIM-930412
+Hebei Maritime Safety Administration
+Area: receiver log
+Reconcile received messages against the final serial. Last serial: SIM-SEQ-0385; cycle 07. Advance advisory; effective status awaits confirmation. Vessels concerned: Compare the final serial and retrieve missing notices. No change to active warning status.

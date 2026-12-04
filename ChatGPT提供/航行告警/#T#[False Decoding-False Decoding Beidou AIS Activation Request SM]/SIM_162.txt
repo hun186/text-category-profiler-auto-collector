@@ -1,0 +1,4 @@
+SATELLITE MESSAGE / SIM-838898
+Satellite short message has a charset mismatch in an AIS switch-on reminder
+[北斗短報� AIS 開�]
+Decode status: invalid; message not actionable. Re-receive and verify the original message.

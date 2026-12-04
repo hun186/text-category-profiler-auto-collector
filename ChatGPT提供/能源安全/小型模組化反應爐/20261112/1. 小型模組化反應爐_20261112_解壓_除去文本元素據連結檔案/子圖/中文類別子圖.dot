@@ -1,0 +1,38 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#f4f6f9", pad="0.45", nodesep="0.48", ranksep="0.82", splines=polyline, newrank=true, outputorder=edgesfirst, label="小型模組化反應爐｜分類結構候選圖", labelloc=t, fontsize=27, fontname="Noto Sans CJK TC", fontcolor="#1d344a"];
+node [shape=box, style="rounded,filled", fontname="Noto Sans CJK TC", fontsize=17, penwidth=1.6, margin="0.22,0.15"];
+edge [color="#a0abb8", arrowsize=0.6, penwidth=1.6];
+n0 [label="能源科技", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n1 [label="資訊型資料", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n2 [label="核能", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n3 [label="粒子物理", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n4 [label="科學與科技", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n5 [label="小型模組化反應爐", fillcolor="#b33d38", fontcolor="#ffffff", color="#852e2a"];
+n6 [label="小型模組化反應爐－商業化與部署", fillcolor="#d5ecea", fontcolor="#234951", color="#399890"];
+n7 [label="小型模組化反應爐－成本、融資與商\n業模式", fillcolor="#e9f0e8", fontcolor="#22363e", color="#649d83"];
+n8 [label="小型模組化反應爐－安全設計與被動\n安全系統", fillcolor="#e8e7f5", fontcolor="#22363e", color="#8b80b7"];
+n9 [label="小型模組化反應爐－燃料、核廢料與\n核保防", fillcolor="#e8e7f5", fontcolor="#22363e", color="#8b80b7"];
+n10 [label="小型模組化反應爐－核安許可與監管\n架構", fillcolor="#e8e7f5", fontcolor="#22363e", color="#8b80b7"];
+n11 [label="小型模組化反應爐－製造與供應鏈", fillcolor="#e9f0e8", fontcolor="#22363e", color="#649d83"];
+n12 [label="小型模組化反應爐－核安與治理", fillcolor="#d5ecea", fontcolor="#234951", color="#399890"];
+n13 [label="小型模組化反應爐－電力與工業應用", fillcolor="#e9f0e8", fontcolor="#22363e", color="#649d83"];
+n14 [label="小型模組化反應爐－專案開發與工程\n建置", fillcolor="#e9f0e8", fontcolor="#22363e", color="#649d83"];
+n15 [label="小型模組化反應爐－場址與緊急應變", fillcolor="#e8e7f5", fontcolor="#22363e", color="#8b80b7"];
+n16 [label="分類總根", fillcolor="#e7ecf2", fontcolor="#334962", color="#9daab8"];
+n16 -> n1 [color="#aab3bf", penwidth=1.5];
+n1 -> n4 [color="#aab3bf", penwidth=1.5];
+n4 -> n0 [color="#aab3bf", penwidth=1.5];
+n0 -> n2 [color="#aab3bf", penwidth=1.5];
+n3 -> n2 [color="#aab3bf", penwidth=1.5];
+n2 -> n5 [color="#b74c42", penwidth=2.5];
+n5 -> n6 [color="#b74c42", penwidth=2.5];
+n5 -> n12 [color="#b74c42", penwidth=2.5];
+n6 -> n14 [color="#b74c42", penwidth=2.5];
+n6 -> n7 [color="#b74c42", penwidth=2.5];
+n6 -> n11 [color="#b74c42", penwidth=2.5];
+n6 -> n13 [color="#b74c42", penwidth=2.5];
+n12 -> n8 [color="#b74c42", penwidth=2.5];
+n12 -> n10 [color="#b74c42", penwidth=2.5];
+n12 -> n15 [color="#b74c42", penwidth=2.5];
+n12 -> n9 [color="#b74c42", penwidth=2.5];
+}

@@ -1,0 +1,1 @@
+SIM-766027 Jiangsu Maritime Safety Administration: receiver log — Current navigational warning series closes at the stated last serial. Last serial: SIM-SEQ-0063; cycle 02. Compare the final serial and retrieve missing notices.

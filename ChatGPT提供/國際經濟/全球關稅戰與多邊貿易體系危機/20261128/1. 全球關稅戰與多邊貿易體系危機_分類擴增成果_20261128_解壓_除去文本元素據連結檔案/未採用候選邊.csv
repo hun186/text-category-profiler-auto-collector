@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+結構,International Economics,Global Tariff War And Multilateral Trading System Crisis,contains,不採用,經 International Trade 已可達，傳遞捷徑,保留 International Trade 路徑
+結構,International Trade,Multilateral Trading System Crisis-WTO Governance And Disputes,contains,不採用,經主節點及 WTO Affairs 已可達,保留兩條有效路徑
+交叉父類別,CN-US Trade Disputes,Global Tariff War And Multilateral Trading System Crisis,contains,不採用,全球危機並非美中雙邊爭端的子集,美中雙邊專題仍使用舊節點，全球背景材料依敘事分類
+交叉父類別,US Trade,Global Tariff War And Multilateral Trading System Crisis,contains,不採用,全球體系不等同美國貿易,國際貿易主路徑
+語意,Economic Coercion,Global Tariff War And Multilateral Trading System Crisis,contains,不採用,不能把所有關稅措施等同經濟脅迫,具明確經濟脅迫主題才使用既有節點

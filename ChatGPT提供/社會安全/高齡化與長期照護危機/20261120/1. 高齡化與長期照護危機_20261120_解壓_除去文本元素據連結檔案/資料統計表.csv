@@ -1,0 +1,11 @@
+﻿正式Label,中文類別名稱,語言,A_底層直接,B1_單篇候選,A_上層補充,B2_搜尋集合,A加B1_單篇來源,A理想配額,A占理想配額_pct,A占單篇來源_pct,A加B1達100,A加B1缺額,正式A缺額,已完成內容核驗A,待正文核驗B1,待展開B2,成功取得正文數,正文總字數,因分類不符剔除,降至上層,重複剔除,B1轉A,B1改歸類,B1降上層,B1剔除,B1抓取失敗
+Aging And Long-Term Care Crisis-Rising Care Demand,人口老化與長照需求增加,中文,2,5,0,2,7,100,2.0,28.57,否,93,98,2,5,2,0,0,0,0,0,0,0,0,0,0
+Aging And Long-Term Care Crisis-Rising Care Demand,人口老化與長照需求增加,English,2,5,0,2,7,100,2.0,28.57,否,93,98,2,5,2,0,0,0,0,0,0,0,0,0,0
+Aging And Long-Term Care Crisis-Care Workforce And Service Shortages,照護人力與服務供給不足,中文,3,3,0,2,6,100,3.0,50.0,否,94,97,3,3,2,0,0,0,0,0,0,0,0,0,0
+Aging And Long-Term Care Crisis-Care Workforce And Service Shortages,照護人力與服務供給不足,English,2,5,0,2,7,100,2.0,28.57,否,93,98,2,5,2,0,0,0,0,0,0,0,0,0,0
+Aging And Long-Term Care Crisis-Financing And Affordability,長照財源與費用負擔,中文,5,3,0,2,8,100,5.0,62.5,否,92,95,5,3,2,0,0,0,0,0,0,0,0,0,0
+Aging And Long-Term Care Crisis-Financing And Affordability,長照財源與費用負擔,English,4,2,0,2,6,100,4.0,66.67,否,94,96,4,2,2,0,0,0,0,0,0,0,0,0,0
+Aging And Long-Term Care Crisis-Family Caregiver Burden,家庭照顧者負擔與支持缺口,中文,4,2,0,2,6,100,4.0,66.67,否,94,96,4,2,2,0,0,0,0,0,0,0,0,0,0
+Aging And Long-Term Care Crisis-Family Caregiver Burden,家庭照顧者負擔與支持缺口,English,3,4,0,2,7,100,3.0,42.86,否,93,97,3,4,2,0,0,0,0,0,0,0,0,0,0
+Aging And Long-Term Care Crisis-Care Quality And Safety,長照品質與照護安全,中文,3,1,0,2,4,100,3.0,75.0,否,96,97,3,1,2,0,0,0,0,0,0,0,0,0,0
+Aging And Long-Term Care Crisis-Care Quality And Safety,長照品質與照護安全,English,6,2,0,2,8,100,6.0,75.0,否,92,94,6,2,2,0,0,0,0,0,0,0,0,0,0

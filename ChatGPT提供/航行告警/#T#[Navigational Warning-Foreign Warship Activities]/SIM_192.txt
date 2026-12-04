@@ -1,0 +1,4 @@
+SAT RX SIM-419982
+AREA affected offshore waters
+Non-real-time navigation advisory about foreign naval activity.
+Do not interfere with other vessels' passage. Status update; activity or incident not confirmed ended.

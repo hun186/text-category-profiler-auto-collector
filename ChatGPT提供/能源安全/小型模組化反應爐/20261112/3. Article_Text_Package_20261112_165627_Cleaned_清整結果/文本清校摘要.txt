@@ -1,0 +1,54 @@
+文本分類訓練資料清校摘要
+================================================
+來源 ZIP：2. Article_Text_Package_20261112_165627_爬文結果.zip
+清校 ZIP：2. Article_Text_Package_20261112_165627_爬文結果_Cleaned.zip
+原始分類目錄數量：9
+原始分類 TXT 數量：23（另有非分類的「抓取摘要.txt」，不計入正文）
+最終保留分類 TXT 數量：25
+保留並清理數量：12（不含移動、切割）
+保留原文數量：5
+完整移動數量：3
+切割來源檔數量：2
+切割產生片段數量：5
+重複文本排除數量：0（本批次無跨檔完全重複；有清除個別檔案內重複段落／名單項）
+正文不足排除數量：0
+抓取失敗排除數量：0
+類別不符排除數量：1
+無法可靠切割排除數量：0
+其他排除數量：0
+
+各分類目錄清校前後的 TXT 數量
+  #T#[Small Modular Reactors-Cost Financing And Business Models]: 1 → 1
+  #T#[Small Modular Reactors-Design Safety And Passive Systems]: 4 → 3
+  #T#[Small Modular Reactors-Fuel Waste And Safeguards]: 3 → 3
+  #T#[Small Modular Reactors-Licensing And Regulatory Framework]: 2 → 4
+  #T#[Small Modular Reactors-Manufacturing And Supply Chain]: 3 → 2
+  #T#[Small Modular Reactors-Power And Industrial Applications]: 3 → 4
+  #T#[Small Modular Reactors-Project Development And Construction]: 3 → 4
+  #T#[Small Modular Reactors-Siting And Emergency Preparedness]: 3 → 3
+  #T#[Small Modular Reactors]: 1 → 1
+
+重要清校與需人工注意事項
+1. 核安監管技術意見與其政策解讀共 2 篇，從設計安全類移至許可及監管框架類。
+2. CAREM 阿根廷示範堆文章主體為開發與施工，從供應鏈類移至專案開發與施工類。
+3. 「Nuclear power technology development」依章節切成 2 片，將反應爐技術分類歸入設計類，電力／非電力應用保留在應用類；移除跨頁抓取造成的重複敘述。
+4. 「Small Modular Reactors」依主題章節切成 3 片：SMR 概覽、HALEU 燃料、軍事與偏遠地區移動式反應爐電力應用。
+5. 「SMR進駐台積與園區 經部：須台電代工」在「其他人也在看」後黏接多篇無關新聞，僅保留完整的前 6 段 SMR 正文，未將其他新聞當作可用的 SMR 分類片段。
+6. 「Darlington New Nuclear Project」原為含大量會議、新聞與 PDF 清單的網頁，保留核心工程與許可進度，刪除網站索引列表。
+7. 「台灣核廢料處置與核能安全現況」主體討論既有核電廠的乾式貯存及重啟，僅網頁標籤出現 SMR，不宜作為「SMR-燃料廢棄物」類訓練樣本，故排除。
+8. 「Google採購核電 郭智輝重申核安核廢處理等3前提」同時涉及 Google SMR 供電應用及台灣一般核電政策，保留於應用類，列為邊界類別可人工覆核案例。
+9. 「Gwyndod supply chain mobilised…」為英文及威爾斯文並列的同篇消息；兩種原文都保留，不做語言轉換。
+10. 一般法律／政策／技術文章可能包含規範性條文或爭議觀點，本次只做分類與抓取品質清校，未對其實質主張做外部事實查核。
+
+計數說明：保留並清理、保留原文與完整移動為原始單篇檔案數；切割來源以原檔計，切割片段以輸出檔計。
+交付中文檔名及 UTF-8 BOM CSV 以 Windows Excel 易讀方式寫入；原始抓取紀錄、網址索引與抓取摘要皆原樣保留。
+
+最終品質檢查結果將於檔案製作後驗證，詳見以下檢查。
+檢查：原始 TXT 全數有 CSV 記錄：PASS
+檢查：保留 TXT 均為 UTF-8、非空且具正文：PASS
+檢查：正文完全重複與網站雜訊：PASS
+檢查：分類目錄、切割檔名與輸出記錄一致：PASS
+檢查：原始非正文紀錄完整保留：PASS
+檢查中的人工判讀範圍：已依原始全文逐篇檢視主題及明顯混稿；語意品質不屬於可完全以程式證明的事項。
+自動檢查警示：無
+自動檢查錯誤：無

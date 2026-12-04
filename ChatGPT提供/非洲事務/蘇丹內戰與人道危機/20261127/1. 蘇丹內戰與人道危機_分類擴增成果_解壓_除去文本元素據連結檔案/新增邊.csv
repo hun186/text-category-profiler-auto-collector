@@ -1,0 +1,13 @@
+﻿#母類別,子類別,日期,關係,備註
+SD Security,2023 Sudan Civil War,20261127,contains,新增主要層級；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+2023 Sudan Civil War,2023 Sudan Civil War-Conflict And Peace Process,20261127,contains,新增必要中間節點；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+2023 Sudan Civil War,2023 Sudan Civil War-Humanitarian Crisis,20261127,contains,新增必要中間節點；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+2023 Sudan Civil War-Conflict And Peace Process,2023 Sudan Civil War-Conflict Dynamics And Political Fragmentation,20261127,contains,新增底層細緻類別；戰局、交戰方政治分裂與治理競逐；不含以停火協商或人道後果為主的文本。；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+2023 Sudan Civil War-Conflict And Peace Process,2023 Sudan Civil War-Ceasefire And Peace Mediation,20261127,contains,新增底層細緻類別；停火提議、談判、斡旋、和平轉型；不含單純戰局或救援活動。；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+2023 Sudan Civil War-Humanitarian Crisis,2023 Sudan Civil War-Refugees And Internal Displacement,20261127,contains,新增底層細緻類別；境內流離失所、跨境難民、返回與收容；不含僅以醫療服務或飢餓統計為主的文本。；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+2023 Sudan Civil War-Humanitarian Crisis,2023 Sudan Civil War-Food Insecurity And Famine,20261127,contains,新增底層細緻類別；糧食安全評估、饑荒預警、營養不良與糧食危機；援助運作本身歸援助類。；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+2023 Sudan Civil War-Humanitarian Crisis,2023 Sudan Civil War-Civilian Protection And Human Rights,20261127,contains,新增底層細緻類別；平民權利、保護、侵害調查與問責；人口移動、糧食或救援為主則分入相應類。；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+2023 Sudan Civil War-Humanitarian Crisis,2023 Sudan Civil War-Humanitarian Assistance And Health Services,20261127,contains,新增底層細緻類別；救援准入、資金、物資、醫療服務與公共衛生應對；糧食安全評估或平民權利調查為主則另分。；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+Refugee Crisis,2023 Sudan Civil War-Refugees And Internal Displacement,20261127,contains,新增檢索型主題包含；難民危機檢索穩定涵蓋蘇丹戰爭造成的強迫遷徙；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+Food Crisis,2023 Sudan Civil War-Food Insecurity And Famine,20261127,contains,新增檢索型主題包含；糧食危機檢索涵蓋蘇丹戰爭糧食不安全與饑荒；目標類別：蘇丹內戰與人道危機；＠ChatGPT
+Human Rights,2023 Sudan Civil War-Civilian Protection And Human Rights,20261127,contains,新增檢索型主題包含；人權檢索涵蓋蘇丹戰爭平民保護與侵害調查；目標類別：蘇丹內戰與人道危機；＠ChatGPT

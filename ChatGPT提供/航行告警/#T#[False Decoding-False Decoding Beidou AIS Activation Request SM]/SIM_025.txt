@@ -1,0 +1,2 @@
+SIM-248221 DECODE FAIL: 北�AIS啟� [CRC?]
+BeiDou terminal receives a malformed AIS activation request; Decode status: invalid; message not actionable; Do not interpret a decoding failure as a valid instruction.

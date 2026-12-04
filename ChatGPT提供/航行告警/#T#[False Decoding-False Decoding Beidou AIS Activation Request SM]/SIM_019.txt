@@ -1,0 +1,4 @@
+RX SIM-495125
+[BAD FRAME] AIS��
+Parser: Fishing terminal displays a truncated AIS activation notice. Integrity verification pending.
+Retain corrupt message for receiver inspection.

@@ -1,0 +1,4 @@
+RX SIM-873598
+AIS�� 啟動 [DECODE ERR]
+Parser: BeiDou notice contains replacement characters in the AIS request. Integrity verification pending.
+Do not interpret a decoding failure as a valid instruction.

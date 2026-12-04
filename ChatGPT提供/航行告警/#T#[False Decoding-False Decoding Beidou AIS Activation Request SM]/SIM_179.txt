@@ -1,0 +1,4 @@
+SATELLITE MESSAGE / SIM-425829
+Fishing terminal displays a truncated AIS activation notice
+[北斗�AIS�開�]
+Decode status: invalid; message not actionable. Retain corrupt message for receiver inspection.

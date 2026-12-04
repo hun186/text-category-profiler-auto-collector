@@ -1,0 +1,3 @@
+SIM-410257 | SAT RX ERROR | Fishing terminal displays a truncated AIS activation notice
+Raw fragment: 北�AIS啟� [CRC?] [RX-10]
+Decode status: invalid; message not actionable. Retain corrupt message for receiver inspection.

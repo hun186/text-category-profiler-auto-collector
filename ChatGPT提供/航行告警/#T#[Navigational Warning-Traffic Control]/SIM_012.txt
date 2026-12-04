@@ -1,0 +1,4 @@
+SAT RX SIM-546560
+AREA northern Bohai Sea
+Traffic service requires vessels to proceed in sequence.
+Follow traffic instructions and do not advance out of turn. Advance advisory; effective status awaits confirmation.

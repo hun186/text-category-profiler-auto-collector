@@ -1,0 +1,4 @@
+SATELLITE MESSAGE / SIM-258345
+AIS activation request fails message integrity check
+[鍖楁枟 AIS 鍚�]
+Decode status: invalid; message not actionable. Do not interpret a decoding failure as a valid instruction.

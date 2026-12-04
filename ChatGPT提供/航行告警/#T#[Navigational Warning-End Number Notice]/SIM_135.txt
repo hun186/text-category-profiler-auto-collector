@@ -1,0 +1,6 @@
+Navigation advisory — SIM-221518
+Situation: Reconcile received messages against the final serial. Last serial: SIM-SEQ-0945; cycle 17.
+Affected area: receiver log
+Safety instructions: Compare the final serial and retrieve missing notices.
+Additional advice: No change to active warning status.
+Update: Advance advisory; effective status awaits confirmation.

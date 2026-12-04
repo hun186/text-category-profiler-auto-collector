@@ -1,0 +1,4 @@
+SAT RX SIM-100892
+AREA western Bohai Sea
+Outbound route for large vessels separated from small craft traffic.
+Avoid crossing the large-vessel route indiscriminately. Status update; activity or incident not confirmed ended.

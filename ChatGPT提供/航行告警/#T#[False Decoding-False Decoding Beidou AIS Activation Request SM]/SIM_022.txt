@@ -1,0 +1,3 @@
+SIM-402677 | SAT RX ERROR | Satellite receiver fails to reassemble AIS reminder
+Raw fragment: AIS�� 啟動 [DECODE ERR] [RX-03]
+Decode status: invalid; message not actionable. Retain corrupt message for receiver inspection.

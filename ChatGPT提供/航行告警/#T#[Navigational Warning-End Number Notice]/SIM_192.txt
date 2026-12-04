@@ -1,0 +1,4 @@
+SAT RX SIM-837592
+AREA receiver log
+Issuing terminal provides cycle end number for gap checks. Last serial: SIM-SEQ-1344; cycle 24.
+Serial check only, other warnings are not cancelled. Status update; activity or incident not confirmed ended.

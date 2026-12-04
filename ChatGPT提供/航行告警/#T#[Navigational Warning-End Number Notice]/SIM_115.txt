@@ -1,0 +1,3 @@
+Notice to mariners SIM-866928
+End serial of the current notice cycle supplied for receiver verification. Last serial: SIM-SEQ-0805; cycle 15; affected sector receiver log. No change to active warning status. Retain the reception log and verify batch completeness. Routine review; changes or cancellation will be issued separately.
+Issued by Hainan Maritime Safety Administration.

@@ -1,0 +1,3 @@
+SIM-972473 | SAT RX ERROR | BeiDou notice contains replacement characters in the AIS request
+Raw fragment: [BAD FRAME] AIS�� [RX-07]
+Decode status: invalid; message not actionable. Do not interpret a decoding failure as a valid instruction.

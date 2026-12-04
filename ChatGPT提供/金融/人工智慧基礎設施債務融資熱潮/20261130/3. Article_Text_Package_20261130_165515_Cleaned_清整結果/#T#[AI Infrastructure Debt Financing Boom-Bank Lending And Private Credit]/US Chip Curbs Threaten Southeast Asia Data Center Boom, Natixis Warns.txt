@@ -1,0 +1,39 @@
+US Chip Curbs Threaten Southeast Asia Data Center Boom, Natixis Warns
+
+New US export restrictions on advanced AI chips could undercut one of the fastest-growing infrastructure markets in Southeast Asia and squeeze China's ability to rent computing power abroad, according to a report from investment firm Natixis.
+
+The interim rule, published by the US Commerce Department's Bureau of Industry and Security on Nov 16, requires a US license for advanced AI chip shipments to Singapore, Malaysia, Thailand, Indonesia and Brazil unless the buyer is headquartered in the United States. A separate license is needed for data centers serving China-headquartered firms, a threshold Natixis says is low enough to capture nearly any AI facility.
+
+Natixis estimates that 32% of live capacity across the four Southeast Asian markets it tracks -- Singapore, Malaysia, Thailand and Indonesia -- is tied to China, based on known ownership and tenant data. If every unidentified tenant were assumed to be Chinese, the figure would climb to 63%. The firm cautioned that the numbers are approximations because public tenant disclosures are sparse.
+
+Exposure is uneven. Malaysia and Thailand each have more than 45% of capacity linked to China, while Singapore sits at roughly 15%.
+
+Note: Figures are Natixis estimates; the upper bound assumes all unidentified tenants are China-linked.
+
+The region's vulnerability stems from how its data centers are financed and built. Only 16% of Asean facilities are self-built, compared with 48% in the US. The remaining 84% operate on a co-location model, in which businesses rent space inside shared third-party facilities owned by US private equity, regional conglomerates and China-linked platforms, and funded largely through bank loans.
+
+Earlier US rules restricted chip shipments into China but did not stop Chinese firms from renting chips abroad, making Southeast Asia a key workaround market. Natixis said the new policy means that for China, "accessing advanced chips domestically and renting overseas will both be more difficult," adding that chip design is likely to be constrained as well.
+
+Citing the Institute of Progress, the firm noted that overseas-rented computing power is estimated at 23% of China's total in 2026 and could reach 32% by 2027. Southeast Asia hosts about two-thirds of that offshore rental demand.
+
+The fallout extends beyond the region. Natixis flagged deals in Japan under review and said ByteDance's data centers in Finland may fall within scope.
+
+Lenders are already adjusting. Since 2023, $48 billion has been raised through syndicated loans for Asean data centers, with regional banks the largest known lenders at 31% of the total, ahead of European banks at 19% and Chinese banks at 12%. Chinese institutions' exposure may run through loans to technology giants such as Alibaba, Tencent and ByteDance; Natixis cited an example in which 15 Chinese banks pledged $18.9 billion of a ByteDance syndicated loan, or 64% of the total, to finance Asean data centers.
+
+Such lending rests on a fast-payback model that leaves little margin for error. Using a cluster cost model from data center firm American Compute, Natixis found that a B200 cluster funded mostly by debt must be rented out about 80% of the time just to cover monthly costs, so a licensing delay or the loss of a Chinese tenant can quickly push it into loss.
+
+Some banks are turning more cautious. Natixis cited the freezing of a $480 million loan for Nvidia hardware intended for ByteDance as lenders weighed the new rule. Even so, data centers represent only 3% to 5% of loans at Singapore's three largest banks, suggesting the risk is slower lending to the sector rather than a threat to the banks themselves.
+
+Owners face the sharper impact. "China-linked operators lose as their main tenants need licenses and the US exemption does not apply to them," Natixis said. Singapore-based Bridge Data Centres and DayOne, among the largest operators, together hold 35% of capacity and both have China ties -- chiefly through customers, with ByteDance reported to be the largest tenant of each. US private equity owns four of the ten largest operators and 38% of capacity, and all four are weighing sales this year. "Buyers are likely to pay less for those with Chinese anchor tenants," the firm said, pointing to the delay of DayOne's initial public offering amid unfavorable market conditions.
+
+US hyperscalers such as Google and AWS are exempt from the five-country licensing rules and are "likely to gain as tenants shift toward US firms."
+
+The policy has also begun to reshape bank credit terms. Lenders have paused GPU procurement financing tied to Chinese customers, demanded stricter export-control clauses in loan agreements, and in some cases made a Chinese client's addition to US sanctions lists a trigger for accelerated repayment. JPMorgan Chase and Citigroup have been among the institutions reviewing exposure, according to market reports.
+
+In Japan, AI infrastructure firm Datasection (3905.T) slashed its revenue forecast for the fiscal year ending March 2027 to ¥17.286 billion (approximately $108.5 million) from ¥162.193 billion (approximately $1.0 billion), a cut of about 89.3%, citing a canceled large AI infrastructure order, delayed data center launches and the termination of an Australian lease. The company booked ¥3.065 billion (approximately $19.2 million) in related contract termination losses. Tencent has been reported as a major customer of Datasection's Japan and Australia facilities, though the company has not formally confirmed the identity of the client.
+
+Malaysian equities tied to data center construction sold off after the rule was announced, with shares of several listed engineering and equipment suppliers falling by double digits in intraday trading, according to local exchange data.
+
+Natixis said it is unclear how quickly Chinese demand will exit Asean or whether it can be replaced. Capital Economics estimates the hit to Malaysia's economy at about 0.2% of GDP in 2027-2028. On the Chinese side, Tencent has acknowledged that AI development may be delayed, and its shares have fallen more than 10% since the rule was published. China's Commerce Ministry has warned it will take countermeasures if Washington presses ahead.
+
+For investors, the report points to a widening split in the sector: US hyperscalers and operators with Western tenants stand to pick up share, while facilities anchored by Chinese customers face repricing, financing hurdles and possible asset sales at discounts. The pace of new construction in Johor and other Malaysian hubs, much of it built on the assumption of Chinese demand, is now the key variable to watch.

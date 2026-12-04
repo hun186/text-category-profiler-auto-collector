@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代方式
+捷徑,Africa Affairs,Eastern DRC M23 Conflict,contains,不採用,已由 CD Affairs → CD Security 到達,保留主要路徑
+捷徑,CD Security,Eastern DRC M23 Conflict-UN Peacekeeping And Monitoring,contains,不採用,可經主題或UNP-MONUSCO到達,保留兩條既有路徑
+過寬,UNP-MONUSCO,Eastern DRC M23 Conflict,contains,不採用,M23衝突並非全部屬於維和任務,僅連接維和葉節點
+跨維度,CD Economics,Eastern DRC M23 Conflict-Conflict Minerals And War Economy,contains,暫不採用,戰爭經濟與一般國別經濟並非直接包含；未找到充分的中介節點,保留事件下礦產分類
+過寬,Military,Eastern DRC M23 Conflict,contains,不採用,人道與外交分支不全是軍事主題,保留CD Security路徑

@@ -1,0 +1,2 @@
+SIM-452713 DECODE FAIL: 鍖楁枟 AIS 鍚�
+Received AIS reminder contains mixed encoding; Decode status: invalid; message not actionable; Re-receive and verify the original message.

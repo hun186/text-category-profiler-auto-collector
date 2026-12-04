@@ -1,0 +1,5 @@
+Marine safety bulletin | SIM-733337
+Subject: End serial of the current notice cycle supplied for receiver verification. Last serial: SIM-SEQ-0133; cycle 03
+Affected area: receiver log.
+Notice: Retain the reception log and verify batch completeness. No change to active warning status.
+Status: Supplementary reminder; earlier safety instructions remain applicable.

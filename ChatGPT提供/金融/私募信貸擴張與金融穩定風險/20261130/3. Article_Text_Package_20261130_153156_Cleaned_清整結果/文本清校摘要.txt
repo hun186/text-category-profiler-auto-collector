@@ -1,0 +1,41 @@
+文本清校摘要
+原始 ZIP：2. Article_Text_Package_20261130_153156.zip
+原始分類目錄數量：7
+原始分類正文 TXT 數量：29（不含根目錄抓取摘要）
+最終保留正文 TXT 數量：30
+保留並清理數量：22
+保留原文數量：6（可能僅統一換行及空白）
+完整移動數量：0
+切割來源檔數量：1
+切割後片段數量：2（跨類別轉存1）
+重複文本排除數量：0
+正文不足排除數量：0
+抓取失敗排除數量：0
+類別不符排除數量：0
+其他排除數量：0
+原始正文字符數（含原換行）：254,238
+輸出正文字符數（不含末尾換行）：240,502
+原始非正文紀錄：3 份，逐位元組保留。
+
+各類別清校前後：
+#T#[Private Credit-Borrower Credit Risk And Defaults]：6 → 6
+#T#[Private Credit-Financial Interconnectedness And Contagion]：5 → 5
+#T#[Private Credit-Financial Stability Risks]：1 → 1
+#T#[Private Credit-Fund Liquidity And Redemption Risk]：4 → 5
+#T#[Private Credit-Market Growth And Lending Competition]：4 → 4
+#T#[Private Credit-Regulation And Supervisory Response]：5 → 5
+#T#[Private Credit-Valuation And Information Opacity]：4 → 4
+
+重要異常及判斷：
+1. 三篇Proskauer季度指數發表時間及數據各異，保留全部；Q3原文分組季度疑筆誤，不自行改寫。
+2. FSB及CFA同一研究的不同媒體/官方報導，資訊重合但非同一正文，不作重複刪除。
+3. 銀行收緊融資安排一文的抓取字數少於網頁標示，現有正文具體且可獨立分類，予以保留。
+4. CRS及部分研究報告引用原本未抓取的圖表，保留有意義的分析及資料註釋，不補造表格。
+5. 僅切割PIMCO文章的連續半流動性贖回機制段落；其他多風險綜合報導保留其完整論述。
+6. 語意判斷以現有七類為界；不做外部事實核驗、補文或翻譯。
+
+品質檢查：
+逐篇檢視段落及主題，明顯推薦、推廣、免責、重複拉引語已清除；保留原有正式引用、研究註腳和有意義圖表說明。
+所有正文UTF-8可讀、非空白；正規化正文雜湊無重複；以字符5-gram相似度及包含度檢查近重複候選，人工區別同研究與不同季度。
+原始類別與檔案紀錄完整對應；所有輸出路徑、片段命名及原始非正文紀錄經核對。
+ZIP CRC與中文名稱經重新開啟核對；瀏覽器實際下載命名無法在此環境控制或驗證。

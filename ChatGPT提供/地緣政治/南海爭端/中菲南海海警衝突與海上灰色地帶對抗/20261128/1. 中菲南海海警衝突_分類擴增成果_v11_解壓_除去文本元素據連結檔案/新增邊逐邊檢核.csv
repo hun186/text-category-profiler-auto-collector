@@ -1,0 +1,11 @@
+﻿Source,Target,移除候選邊後無替代路徑
+CN-PH Relations,CN-PH Confrontation,PASS
+CN-PH Confrontation,CN-PH South China Sea Coast Guard Confrontation,PASS
+Maritime Coercion,CN-PH South China Sea Coast Guard Confrontation,PASS
+South Sea,CN-PH South China Sea Coast Guard Confrontation,PASS
+PH Security,CN-PH South China Sea Coast Guard Confrontation,PASS
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Patrol And Maritime Access Restrictions,PASS
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Physical Confrontation And Vessel Damage,PASS
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Jurisdiction Claims And Law Enforcement,PASS
+CN-PH South China Sea Coast Guard Confrontation,CN-PH South China Sea Coast Guard Confrontation-Diplomatic Protests And Crisis Management,PASS
+PH Diplomacy,CN-PH South China Sea Coast Guard Confrontation-Diplomatic Protests And Crisis Management,PASS

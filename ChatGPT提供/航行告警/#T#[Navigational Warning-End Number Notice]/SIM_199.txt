@@ -1,0 +1,5 @@
+Marine safety bulletin | SIM-975979
+Subject: Reconcile received messages against the final serial. Last serial: SIM-SEQ-1393; cycle 25
+Affected area: receiver log.
+Notice: Compare the final serial and retrieve missing notices. No change to active warning status.
+Status: Routine review; changes or cancellation will be issued separately.

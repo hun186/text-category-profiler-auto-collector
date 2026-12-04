@@ -1,0 +1,32 @@
+Nuclear power technology development
+- Most reactors in use today are based around pressurized water reactor (PWR) or boiling water reactor (BWR) designs, with capacities more than 1000 MWe. They use water cooling and operate at around 300 °C.
+- However, there is increasing interest in a wider range of range of reactor sizes and designs to meet a more diverse range of applications and provide more options for deployment.
+- New reactor designs are being developed for a range of different capacities, from below 1 MWe to more than 1700 MWe, allowing nuclear technologies to be applied to a wide range of applications.
+- Designs in development will use gases, molten salts and liquid metals for cooling, which will enable reactors to operate at higher temperatures, and be used for new applications.
+- Most nuclear reactors currently planned and proposed are intended to be used primarily for electricity generation. However, the use of nuclear technologies for marine propulsion, direct to end user power, district heating, provision of high temperature process heat, desalination, energy storage, hydrogen production and sustainable aviation fuel production is likely to increase in the coming decades, particularly if political commitments to clean energy are pursued and strengthened.
+- This chapter illustrates how reactors can be categorized by size and coolant used and then illustrates some of the new uses to which new reactor technology is being applied.
+2.1 How are reactors categorized by size?
+2.1.1 Large reactors
+Since the start of nuclear generation in the 1950s the average size of nuclear reactors has tended to increase, as reactor designers sought to improve economies of scale. Some early reactors had relatively small capacities, of similar capacities to those designs classed as small modular reactors today. Most large reactors designs available for construction now have a capacity of 1000 MWe or higher.
+Large reactors make up most reactors in use today, and almost all those reactors are water-cooled. A small number of liquid metal-cooled fast reactors have also been constructed. The UK also deployed two types of gas-cooled reactors, the Magnox and AGR series. All Magnox reactors are shutdown, and the last of the AGRs are expected to close by around 2030.
+While most large reactors in use today are used for grid electricity production, around 15% also provide district heating.
+2.1.2 Small modular reactors
+Small modular reactors (SMRs) are nuclear reactors designed for smaller scale power generation. In addition to their size, they are characterized by their modular design, which allows for factory fabrication. According to the International Atomic Energy Agency, SMR designs are typically up to 300 MWe, although larger designs, such as the 470 MWe Rolls-Royce SMR also may have a highly modular design.
+Some SMR designs are also based on water-cooled systems, with SMR variants of PWR, BWR and PHWR designs. However, other designs are based on gas, liquid metal, or molten salt systems, and have the potential to provide additional services, such as the provision of high temperature process heat.
+2.1.3 Microreactors
+Microreactors are compact nuclear reactors, designed to be produced in factories and small enough to be transported by lorry to their deployment site, making them suitable for remote locations. They have much lower power outputs than conventional large reactors or SMRs. This lower power output means that the reactors can rely on fully passive cooling systems.
+
+2.2 How are reactors categorized based on coolant used?
+2.2.1 Water-cooled reactors
+Water-cooled reactors use water as a primary coolant as well as a moderator. There are three main types – pressurized water reactors, boiling water reactors and pressurized heavy water reactors.
+With output heat of around 300 °C these reactors can be used for electricity generation, district heating and low temperature process heat applications. While most water-cooled reactors are large, smaller designs are being developed.
+Advanced large water-cooled reactors are evolutions of previous designs, incorporating new technologies. Modular construction approaches are also favoured to reduce building times.
+Many water-cooled SMRs are scaled down versions of widely deployed gigawatt-scale light water reactor plants, with an emphasis placed upon modularization, scalability and factory manufacture. Several light water small modular reactor designs feature integral reactor modules for which the key components such as steam generators, the pressurizer and the reactor core are contained within the same single module.
+2.2.2 Gas-cooled reactors
+High-temperature gas-cooled reactors (HTGRs) operate at significantly higher temperatures than traditional water-cooled reactors, with outlet temperatures from 500 °C to 950 °C. They typically use helium as the coolant, as it does not react with other materials in the core.
+The high-temperature heat produced by these reactors will enable nuclear technology to decarbonize hard-to-abate industries such as steel, chemical and concrete production, which currently rely on fossil fuels for process heat. An eventual development of such technology would be the very high temperature reactor (VHTR), able to operate at temperatures exceeding 1000 °C, for high temperature applications above those targeted by HTGRs.
+These advanced reactors are being developed at capacities suited for SMRs and microreactors.
+2.2.3 Liquid metal-cooled reactors
+Fast neutron reactors cooled with liquid metal, usually sodium or lead are reactors without moderators that use high energy neutrons to split atoms rather than slower thermal neutrons used in most commercial power plants. Liquid metal-cooled fast reactors also have efficiency benefits as their use of fast neutrons increases the amount of energy that can be extracted from their nuclear fuel and reduces the amount of long-lived waste generated.
+2.2.4 Molten salt reactors
+Molten salt reactors use a mixture of molten salts as their primary circuit coolant; fuel can either be dissolved within the coolant or contained within pins. The use of molten salt enables the reactors to operate at lower pressures to traditional commercial nuclear plants. The higher temperatures found within their cores also enable decarbonization solutions, similarly to high temperature reactors. Some molten salt reactors are designed to operate as fast neutron reactors, so have the potential to reduce waste outputs.

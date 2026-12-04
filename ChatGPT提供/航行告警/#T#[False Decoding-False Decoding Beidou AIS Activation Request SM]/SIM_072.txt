@@ -1,0 +1,4 @@
+RX SIM-904317
+AIS�� 啟動 [DECODE ERR]
+Parser: Received AIS reminder contains mixed encoding. Integrity verification pending.
+Re-receive and verify the original message.

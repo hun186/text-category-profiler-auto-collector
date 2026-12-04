@@ -1,0 +1,2 @@
+SAT MSG SIM-365117
+receiver log: Issuing terminal provides cycle end number for gap checks. Last serial: SIM-SEQ-0784; cycle 14. Serial check only, other warnings are not cancelled.

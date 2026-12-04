@@ -1,0 +1,4 @@
+RX SIM-635957
+北斗�AIS�開�
+Parser: BeiDou terminal receives a malformed AIS activation request. Integrity verification pending.
+Do not interpret a decoding failure as a valid instruction.

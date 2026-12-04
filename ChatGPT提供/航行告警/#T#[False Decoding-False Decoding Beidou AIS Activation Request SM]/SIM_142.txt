@@ -1,0 +1,4 @@
+SATELLITE MESSAGE / SIM-671714
+Satellite receiver fails to reassemble AIS reminder
+[[SEG 2 MISSING] A�S]
+Decode status: invalid; message not actionable. Retain corrupt message for receiver inspection.

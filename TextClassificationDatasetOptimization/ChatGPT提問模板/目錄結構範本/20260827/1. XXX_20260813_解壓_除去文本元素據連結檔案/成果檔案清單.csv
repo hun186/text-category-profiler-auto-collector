@@ -1,0 +1,74 @@
+﻿相對路徑,bytes
+B1單篇直接來源候選清單.csv,5671
+B1後續核驗_轉換狀態紀錄.csv,2910
+README.md,1866
+中文類別子圖.md,1360
+中文類別子圖.png,231993
+來源清單.csv,28785
+分類設計說明.md,4588
+因分類不符而剔除的候選來源紀錄.csv,80
+待核驗來源紀錄.csv,4790
+新增邊.csv,2943
+新增邊檢核報告.md,1510
+未採用候選邊.csv,1876
+正文抓取失敗或受限來源紀錄.csv,70
+英文類別子圖.md,1463
+英文類別子圖.png,273361
+資料統計表.csv,2319
+重複或近似重複來源剔除紀錄.csv,64
+訓練資料/中文/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/A_ZH_001.txt,2080
+訓練資料/中文/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/A_ZH_002.txt,2087
+訓練資料/中文/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/A_ZH_003.txt,2071
+訓練資料/中文/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/A_ZH_004.txt,2078
+訓練資料/中文/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/B1_ZH_001.txt,2027
+訓練資料/中文/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/B1_ZH_002.txt,2042
+訓練資料/中文/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/B2_ZH_001.txt,2117
+訓練資料/中文/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/A_ZH_001.txt,2250
+訓練資料/中文/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/A_ZH_002.txt,2143
+訓練資料/中文/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/A_ZH_003.txt,2189
+訓練資料/中文/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/A_ZH_004.txt,2134
+訓練資料/中文/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/B1_ZH_001.txt,2094
+訓練資料/中文/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/B1_ZH_002.txt,2121
+訓練資料/中文/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/B2_ZH_001.txt,2188
+訓練資料/中文/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/A_ZH_001.txt,2107
+訓練資料/中文/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/A_ZH_002.txt,2098
+訓練資料/中文/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/A_ZH_003.txt,2093
+訓練資料/中文/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/A_ZH_004.txt,2082
+訓練資料/中文/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/B1_ZH_001.txt,2008
+訓練資料/中文/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/B1_ZH_002.txt,1978
+訓練資料/中文/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/B2_ZH_001.txt,2062
+訓練資料/中文/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/A_ZH_001.txt,2122
+訓練資料/中文/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/A_ZH_002.txt,2034
+訓練資料/中文/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/A_ZH_003.txt,2109
+訓練資料/中文/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/A_ZH_004.txt,2089
+訓練資料/中文/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/B1_ZH_001.txt,1953
+訓練資料/中文/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/B1_ZH_002.txt,1920
+訓練資料/中文/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/B2_ZH_001.txt,1996
+訓練資料/English/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/A_EN_001.txt,2347
+訓練資料/English/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/A_EN_002.txt,2425
+訓練資料/English/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/A_EN_003.txt,2252
+訓練資料/English/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/A_EN_004.txt,2282
+訓練資料/English/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/B1_EN_001.txt,2257
+訓練資料/English/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/B1_EN_002.txt,2274
+訓練資料/English/#T#[CN Weak Domestic Demand-Aggregate Demand And Investment Weakness]/B2_EN_001.txt,2223
+訓練資料/English/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/A_EN_001.txt,2414
+訓練資料/English/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/A_EN_002.txt,2362
+訓練資料/English/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/A_EN_003.txt,2338
+訓練資料/English/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/A_EN_004.txt,2327
+訓練資料/English/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/B1_EN_001.txt,2325
+訓練資料/English/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/B1_EN_002.txt,2366
+訓練資料/English/#T#[CN Weak Domestic Demand-Household Consumption Confidence And Savings]/B2_EN_001.txt,2311
+訓練資料/English/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/A_EN_001.txt,2358
+訓練資料/English/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/A_EN_002.txt,2338
+訓練資料/English/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/A_EN_003.txt,2248
+訓練資料/English/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/A_EN_004.txt,2285
+訓練資料/English/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/B1_EN_001.txt,2340
+訓練資料/English/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/B1_EN_002.txt,2255
+訓練資料/English/#T#[CN Real Estate Crisis-Developer Debt And Restructuring]/B2_EN_001.txt,2224
+訓練資料/English/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/A_EN_001.txt,2238
+訓練資料/English/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/A_EN_002.txt,2281
+訓練資料/English/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/A_EN_003.txt,2303
+訓練資料/English/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/A_EN_004.txt,2278
+訓練資料/English/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/B1_EN_001.txt,2237
+訓練資料/English/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/B1_EN_002.txt,2252
+訓練資料/English/#T#[CN Real Estate Crisis-Housing Sales Prices Inventory And Delivery]/B2_EN_001.txt,2153

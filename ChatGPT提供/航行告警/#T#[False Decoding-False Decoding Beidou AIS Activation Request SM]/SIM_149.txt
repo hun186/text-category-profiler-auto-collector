@@ -1,0 +1,3 @@
+SIM-362293 | SAT RX ERROR | AIS switch-on phrase incomplete after short-message transcoding
+Raw fragment: [SEG 2 MISSING] A�S [RX-19]
+Decode status: invalid; message not actionable. Re-receive and verify the original message.

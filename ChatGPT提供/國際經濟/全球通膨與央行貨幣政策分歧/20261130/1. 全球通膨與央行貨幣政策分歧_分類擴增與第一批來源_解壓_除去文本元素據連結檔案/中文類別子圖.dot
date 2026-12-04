@@ -1,0 +1,31 @@
+digraph G {
+graph [bgcolor="#F4F7FB",rankdir=TB,pad="0.35",nodesep="0.40",ranksep="0.55",splines=polyline,labelloc=t,fontname="Noto Sans CJK TC",fontsize=23,label="全球通膨再升溫與央行貨幣政策分歧｜候選分類子圖"];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK TC",fontsize=14,margin="0.18,0.12",penwidth=1.5];
+edge [arrowsize=.75,penwidth=1.5,color="#64748b"];
+n0 [label="類別樹根節點",color="#A1B2C5",fillcolor="#E7EEF5",fontcolor="#20354A"];
+n1 [label="有意義資訊",color="#A1B2C5",fillcolor="#E7EEF5",fontcolor="#20354A"];
+n2 [label="國際經濟",color="#A1B2C5",fillcolor="#E7EEF5",fontcolor="#20354A"];
+n3 [label="國際金融",color="#A1B2C5",fillcolor="#E7EEF5",fontcolor="#20354A"];
+n4 [label="全球通膨再升溫\n與央行貨幣政策分歧",color="#B83C32",fillcolor="#B83C32",fontcolor="#FFFFFF"];
+n5 [label="全球通膨再升溫",color="#C48347",fillcolor="#FFF0DC",fontcolor="#793F15"];
+n6 [label="央行貨幣政策分歧",color="#548E9A",fillcolor="#E4F2F2",fontcolor="#1D5258"];
+n7 [label="全球通膨再升溫－\n整體與核心通膨走勢",color="#C48347",fillcolor="#FFF0DC",fontcolor="#793F15"];
+n8 [label="全球通膨再升溫－\n通膨成因與成本壓力",color="#C48347",fillcolor="#FFF0DC",fontcolor="#793F15"];
+n9 [label="央行貨幣政策分歧－\n政策利率與立場",color="#548E9A",fillcolor="#E4F2F2",fontcolor="#1D5258"];
+n10 [label="央行貨幣政策分歧－\n跨境金融外溢效應",color="#548E9A",fillcolor="#E4F2F2",fontcolor="#1D5258"];
+n0 -> n1 [color="#8191A4"];
+n1 -> n2 [color="#8191A4"];
+n2 -> n3 [color="#8191A4"];
+n2 -> n4 [color="#BC5147"];
+n4 -> n5 [color="#BC5147"];
+n4 -> n6 [color="#BC5147"];
+n3 -> n6 [color="#137C85",style=dashed];
+n5 -> n7 [color="#BC5147"];
+n5 -> n8 [color="#BC5147"];
+n6 -> n9 [color="#BC5147"];
+n6 -> n10 [color="#BC5147"];
+{rank=same; n5; n6;}
+{rank=same; n7; n8; n9; n10;}
+labelloc=t;
+legend [shape=plaintext,fontsize=11,label="灰：既有階層　紅：新增結構階層　青虛線：新增檢索型包含　非階層：本次無"]; {rank=sink; legend;}
+}

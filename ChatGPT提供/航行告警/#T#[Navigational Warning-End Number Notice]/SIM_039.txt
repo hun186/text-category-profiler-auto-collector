@@ -1,0 +1,4 @@
+NAVIGATIONAL WARNING — SIM-535166
+Shanghai Maritime Safety Administration
+Area: receiver log
+Reconcile received messages against the final serial. Last serial: SIM-SEQ-0273; cycle 05. Routine review; changes or cancellation will be issued separately. Vessels concerned: Compare the final serial and retrieve missing notices. No change to active warning status.

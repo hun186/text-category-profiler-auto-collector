@@ -1,0 +1,2 @@
+SAT MSG SIM-934990
+receiver log: Previous cycle's final serial reconfirmed. Last serial: SIM-SEQ-1043; cycle 19. Serial check only, other warnings are not cancelled.

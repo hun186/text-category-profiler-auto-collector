@@ -1,0 +1,6 @@
+﻿候選類型,母類別,子類別,原本考慮的關係,判定,未採用理由,替代處理
+階層,Climate Change,Climate Adaptation,contains,捷徑,可經 Climate Change Action 或主題入口到達,保留既有行動分支
+階層,Climatology,Extreme Heat,contains,捷徑,可經 Climate Change 和主題入口到達,保留主要路徑
+階層,Extreme Heat,Climate Adaptation,contains,不成立,全球調適不限於熱危害,兩主題並列
+階層,Disaster Management,Climate Adaptation-Heat Early Warning And Health Protection,contains,未採用,職業健康防護與長期照護並非全屬災害管理,Public Health 檢索路徑
+階層,Climate and Resource Security,Climate And Resource Security,contains,未採用,既有大小寫差異需獨立審核，非本次新增關係,保留原資料

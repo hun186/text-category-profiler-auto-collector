@@ -1,0 +1,4 @@
+SATELLITE MESSAGE / SIM-631067
+Fishing terminal displays a truncated AIS activation notice
+[BD/A�S/ON? [TRUNC]]
+Decode status: invalid; message not actionable. Retain corrupt message for receiver inspection.

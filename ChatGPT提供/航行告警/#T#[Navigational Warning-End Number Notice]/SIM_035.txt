@@ -1,0 +1,5 @@
+Marine safety bulletin | SIM-217171
+Subject: End serial of the current notice cycle supplied for receiver verification. Last serial: SIM-SEQ-0245; cycle 05
+Affected area: receiver log.
+Notice: Retain the reception log and verify batch completeness. No change to active warning status.
+Status: Routine review; changes or cancellation will be issued separately.

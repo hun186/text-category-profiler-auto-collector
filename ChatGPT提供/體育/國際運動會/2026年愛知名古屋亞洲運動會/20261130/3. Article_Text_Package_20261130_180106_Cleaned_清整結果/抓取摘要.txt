@@ -1,0 +1,43 @@
+分類訓練正文抓取摘要
+================================
+完成時間：2026-11-30T18:02:33+08:00
+來源元素據：1. 2026_Aichi_Nagoya_Asian_Games.zip
+執行模式：正式模式
+每個搜尋集合上限：不限（展開端點回傳的全部候選）
+每類文章上限：不限
+完整路徑安全上限：停用
+路徑模式：Windows Long Paths 已啟用；自動停用 240 字元路徑預算
+原始記錄：55
+單篇來源記錄：39
+搜尋結果集合記錄：16
+成功展開的不重複搜尋索引：15
+未成功展開的搜尋索引記錄：1
+展開前文章工作：126
+網址去重移除：0
+類別數量上限移除：0
+實際文章工作：126
+不重複文章網址：109
+成功輸出：105
+失敗／受限：21
+
+類別結果：
+- 2026 Aichi-Nagoya Asian Games-Athlete Participation And Qualification: 成功 17 / 文章工作 19 / 原始記錄 7
+- 2026 Aichi-Nagoya Asian Games-Ceremonies And Cultural Exchange: 成功 12 / 文章工作 17 / 原始記錄 7
+- 2026 Aichi-Nagoya Asian Games-Community And Economic Impact: 成功 9 / 文章工作 10 / 原始記錄 7
+- 2026 Aichi-Nagoya Asian Games-Competition Results And Medals: 成功 23 / 文章工作 27 / 原始記錄 8
+- 2026 Aichi-Nagoya Asian Games-Event Operations And Logistics: 成功 6 / 文章工作 9 / 原始記錄 8
+- 2026 Aichi-Nagoya Asian Games-Governance And Funding: 成功 5 / 文章工作 7 / 原始記錄 5
+- 2026 Aichi-Nagoya Asian Games-Sports Programme And Formats: 成功 17 / 文章工作 20 / 原始記錄 6
+- 2026 Aichi-Nagoya Asian Games-Venues And Infrastructure: 成功 16 / 文章工作 17 / 原始記錄 7
+
+處理規則：
+- 每個搜尋索引不設程式端篇數上限，合併 RSS 與 HTML 可取得的候選文章。
+- 每類文章不設篇數上限。
+- 網址去重範圍：category。
+- Bing News 索引優先以 RSS 展開，失敗時再解析搜尋頁 HTML。
+- 搜尋結果頁本身不會被存成訓練正文。
+- 每份成功 TXT 僅含清理後主文；類別由所在的 #T#[類別] 目錄表示。
+- #T#[正式類別 label] 目錄名稱永不截斷、雜湊或自動替換；路徑過長時只縮短文章檔名。
+- 若類別 label 本身含 Windows 不合法字元或單一目錄元件過長，程式會明確報錯而不是偷改類別名。
+- 未繞過登入、付費牆、CAPTCHA、robots.txt 或網站封鎖。
+- 詳細原因請查看抓取結果.csv與索引展開結果.csv。

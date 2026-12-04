@@ -1,0 +1,31 @@
+digraph G {
+graph [bgcolor="#F4F7FB",rankdir=TB,pad="0.35",nodesep="0.40",ranksep="0.55",splines=polyline,labelloc=t,fontname="Noto Sans CJK TC",fontsize=23,label="Global Inflation Resurgence & Monetary Policy Divergence | Proposed subgraph"];
+node [shape=box,style="rounded,filled",fontname="Noto Sans CJK TC",fontsize=14,margin="0.18,0.12",penwidth=1.5];
+edge [arrowsize=.75,penwidth=1.5,color="#64748b"];
+n0 [label="Spacetime Singularity Of Tree",color="#A1B2C5",fillcolor="#E7EEF5",fontcolor="#20354A"];
+n1 [label="Informative",color="#A1B2C5",fillcolor="#E7EEF5",fontcolor="#20354A"];
+n2 [label="International Economics",color="#A1B2C5",fillcolor="#E7EEF5",fontcolor="#20354A"];
+n3 [label="International Finance",color="#A1B2C5",fillcolor="#E7EEF5",fontcolor="#20354A"];
+n4 [label="Global Inflation Resurgence\nAnd Monetary Policy Divergence",color="#B83C32",fillcolor="#B83C32",fontcolor="#FFFFFF"];
+n5 [label="Global Inflation Resurgence",color="#C48347",fillcolor="#FFF0DC",fontcolor="#793F15"];
+n6 [label="Central Bank Monetary Policy\nDivergence",color="#548E9A",fillcolor="#E4F2F2",fontcolor="#1D5258"];
+n7 [label="Global Inflation\nResurgence-Headline And Core\nInflation Trends",color="#C48347",fillcolor="#FFF0DC",fontcolor="#793F15"];
+n8 [label="Global Inflation\nResurgence-Inflation Drivers\nAnd Cost Pressures",color="#C48347",fillcolor="#FFF0DC",fontcolor="#793F15"];
+n9 [label="Central Bank Monetary Policy\nDivergence-Policy Rates And\nStances",color="#548E9A",fillcolor="#E4F2F2",fontcolor="#1D5258"];
+n10 [label="Central Bank Monetary Policy\nDivergence-Cross-Border\nFinancial Spillovers",color="#548E9A",fillcolor="#E4F2F2",fontcolor="#1D5258"];
+n0 -> n1 [color="#8191A4"];
+n1 -> n2 [color="#8191A4"];
+n2 -> n3 [color="#8191A4"];
+n2 -> n4 [color="#BC5147"];
+n4 -> n5 [color="#BC5147"];
+n4 -> n6 [color="#BC5147"];
+n3 -> n6 [color="#137C85",style=dashed];
+n5 -> n7 [color="#BC5147"];
+n5 -> n8 [color="#BC5147"];
+n6 -> n9 [color="#BC5147"];
+n6 -> n10 [color="#BC5147"];
+{rank=same; n5; n6;}
+{rank=same; n7; n8; n9; n10;}
+labelloc=t;
+legend [shape=plaintext,fontsize=11,label="Gray: existing hierarchy | Red: new structural hierarchy | Teal dashed: retrieval inclusion | Non-hierarchical: none"]; {rank=sink; legend;}
+}

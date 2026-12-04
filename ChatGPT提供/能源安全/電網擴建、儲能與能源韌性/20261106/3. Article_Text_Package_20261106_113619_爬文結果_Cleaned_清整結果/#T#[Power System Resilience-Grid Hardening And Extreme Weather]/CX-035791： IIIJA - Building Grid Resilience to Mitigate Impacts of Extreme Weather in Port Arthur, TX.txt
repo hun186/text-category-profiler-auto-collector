@@ -1,0 +1,2 @@
+April 15, 2026
+(1) hardening or undergrounding of over 950 distribution poles, (2) hardening 57 transmission spans, (3) installing Fault location, isolation and restoration (FLISR) allowing for self-healing and rapid re-configuration by remote operators, and (4) Battery Energy Storage System (BESS) - installing a multi-MWh battery capable of high MW load discharge

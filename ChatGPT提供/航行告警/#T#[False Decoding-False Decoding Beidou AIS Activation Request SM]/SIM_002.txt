@@ -1,0 +1,4 @@
+RX SIM-729580
+鍖楁枟 AIS 鍚�
+Parser: Satellite short message has a charset mismatch in an AIS switch-on reminder. Integrity verification pending.
+Re-receive and verify the original message.
