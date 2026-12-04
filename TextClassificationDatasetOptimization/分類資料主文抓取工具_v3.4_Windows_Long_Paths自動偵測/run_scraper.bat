@@ -91,13 +91,7 @@ if errorlevel 1 goto :error
 "%PYTHON_EXE%" -m pip --disable-pip-version-check install -r requirements-optional.txt >> "%SETUP_LOG%" 2>&1
 if errorlevel 1 echo [WARN] Optional packages failed to install. Built-in extraction will still be used.
 
-if "%SETUP_ONLY%"=="1" goto :run_gui
-"%PYTHON_EXE%" adae_launcher_gui.py
-set "RC=%ERRORLEVEL%"
-call :maybe_pause
-exit /b %RC%
-
-:setup_success
+if "%SETUP_ONLY%"=="1" goto :setup_success
 if "%GUI_MODE%"=="1" goto :run_gui
 
 echo.
@@ -140,6 +134,12 @@ if "%RC%"=="0" (
 echo Output folder: %OUTPUT_DIR%
 echo Output ZIP:    %OUTPUT_ZIP%
 echo Setup diagnostics: "%SETUP_LOG%"
+call :maybe_pause
+exit /b %RC%
+
+:run_gui
+"%PYTHON_EXE%" adae_launcher_gui.py
+set "RC=%ERRORLEVEL%"
 call :maybe_pause
 exit /b %RC%
 
