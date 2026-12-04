@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import zipfile
+import struct
 
 from taxonomy_review import adae_history as history, kpi_report
 from taxonomy_review.adae_provenance_audit import REQUIRED
@@ -100,6 +101,47 @@ class HistoricalADAEKPITests(unittest.TestCase):
                 zf.writestr("nested/抓取結果.csv",report([row()]))
             self.assertEqual(history.read_archived_report(path,{"archives":0,"bytes":0})["Reason"],
                              "AMBIGUOUS_RESULT_REPORT")
+
+    def test_producer_case_variants_normalized_without_losing_urls(self):
+        result = history.parse_report(report([
+            row(service="chatgpt"), row(label="B", service="CHATGPT"),
+            row(url="https://example.invalid/b", name="b.txt", service="antigravity"),
+            row(url="https://example.invalid/c", name="c.txt", service="unknown ai"),
+            row(url="https://example.invalid/d", name="d.txt", service="Custom Agent")]))
+        self.assertEqual(result["ReportedUniqueUrls"], 4)
+        self.assertEqual(result["ReportedReusedUrls"], 4)
+        self.assertEqual(result["ReportedReuseByAIService"],
+                         {"ChatGPT": 1, "Antigravity": 1, "Unknown AI": 1, "Custom Agent": 1})
+        # Invalid values remain invalid, rather than silently becoming unknown.
+        for bad in ("Unrecorded", "Chat GPT  ", "[AIService]"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                history.parse_report(report([row(service=bad)]))
+
+    def test_real_corrupt_deflate_does_not_abort_other_tasks(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            bad = root / "Domain" / "Topic" / "20261203" / "2. broken.zip"
+            good = root / "Domain" / "Topic" / "20261204" / "2. good.zip"
+            for path in (bad, good):
+                path.parent.mkdir(parents=True)
+                with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                    zf.writestr("抓取結果.csv", report([row(service="chatgpt")]))
+            # Reserved DEFLATE block type 3 provokes an actual zlib.error.
+            payload = bytearray(bad.read_bytes())
+            with zipfile.ZipFile(bad) as zf:
+                offset = zf.getinfo("抓取結果.csv").header_offset
+            name_len, extra_len = struct.unpack_from("<HH", payload, offset + 26)
+            start = offset + 30 + name_len + extra_len
+            payload[start] = (payload[start] & 0xf8) | 0x07
+            bad.write_bytes(payload)
+            before = {p: p.read_bytes() for p in (bad, good)}
+            result = kpi_report.build_kpi_report(root, base_tree=None, base_class=None)
+            h = result["ADAEHistory"]
+            self.assertEqual(h["TaskEvidenceStatusCounts"],
+                             {"REPORT_AVAILABLE": 1, "REPORT_INVALID": 1})
+            self.assertEqual(h["Totals"]["ReportedUniqueUrls"], 1)
+            self.assertEqual(h["ByAIService"], [{"AIService": "ChatGPT", "ReportedReusedUrls": 1}])
+            self.assertEqual(before, {p: p.read_bytes() for p in (bad, good)})
 
     def test_kpi_archive_integration_and_exports(self):
         with tempfile.TemporaryDirectory() as td:

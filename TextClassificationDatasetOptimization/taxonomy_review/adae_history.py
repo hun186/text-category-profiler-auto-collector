@@ -8,9 +8,11 @@ import os
 from pathlib import Path
 import stat
 import zipfile
+import zlib
+import struct
 
 from taxonomy_review.adae_provenance_audit import ADAE_FIELDS, REQUIRED, RECORD, SHA, _relative
-from taxonomy_review.ai_service import validate_service
+from taxonomy_review.ai_service import STANDARD_SERVICES, validate_service
 from taxonomy_review.task_zip_plan import (
     ImportPlanError, MAX_ARCHIVE_BYTES, MAX_ENTRIES, _inventory_open, _label, _parts,
 )
@@ -19,6 +21,8 @@ MAX_REPORT_BYTES = 16_000_000
 MAX_HISTORY_REPORT_BYTES = 64_000_000
 MAX_HISTORY_ARCHIVES = 1000
 METHODS = ("Stage1Reuse", "Stage2Crawler", "NotFetched")
+# Historical crawler accepts case variants; normalize for reporting only.
+_SERVICE_DISPLAY = {name.casefold(): name for name in (*STANDARD_SERVICES, "Antigravity")}
 SCOPE = "ARCHIVED_STAGE2_REPORT_ONLY_NO_SOURCE_OR_BODY_HASH_VERIFICATION"
 
 
@@ -53,7 +57,9 @@ def parse_report(raw):
                     or _relative(row["重用來源元素據檔"]) is None
                     or not SHA.fullmatch(row["重用來源SHA256"])):
                 raise ImportPlanError("invalid reported reuse record")
-            service = validate_service(row["正文來源AI"]) if row["正文來源AI"] else "Unrecorded"
+            recorded = row["正文來源AI"]
+            service = (validate_service(_SERVICE_DISPLAY.get(recorded.casefold(), recorded))
+                       if recorded else "Unrecorded")
         elif any(row[k] for k in ("重用來源元素據檔", "重用來源SHA256", "正文來源AI")):
             raise ImportPlanError("unexpected reuse metadata")
         if method == "NotFetched" and status != "失敗":
@@ -126,7 +132,7 @@ def read_archived_report(path, budget):
                 return unavailable("ARCHIVE_CHANGED")
         return parse_report(raw)
     except (OSError, ValueError, RuntimeError, EOFError, UnicodeError, zipfile.BadZipFile,
-            csv.Error, NotImplementedError) as exc:
+            csv.Error, NotImplementedError, zlib.error, struct.error) as exc:
         return {**unavailable("REPORT_INVALID"), "Detail": str(exc)}
 
 
