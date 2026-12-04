@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 from datetime import datetime
 from pathlib import Path
 import subprocess
@@ -37,6 +38,14 @@ def prepare_run(input_zip, mode, *, test=False, dry=False):
     if dry:
         command.append("--dry-run")
     return command, run_root, output_zip
+
+
+def start_scraper(command, log_file):
+    """Always use UTF-8 for redirected Chinese diagnostics, independent of locale."""
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "utf-8"
+    return subprocess.Popen(command, shell=False, cwd=Path(__file__).resolve().parent,
+                            stdout=log_file, stderr=subprocess.STDOUT, env=env)
 
 
 class Launcher:
@@ -99,8 +108,7 @@ class Launcher:
                 self.source.get(), self.mode.get(), test=self.test_mode.get(), dry=self.dry)
             self.log_path = run_root / "launcher.log"
             self.log_file = self.log_path.open("xb")
-            self.process = subprocess.Popen(command, shell=False, cwd=Path(__file__).resolve().parent,
-                                            stdout=self.log_file, stderr=subprocess.STDOUT)
+            self.process = start_scraper(command, self.log_file)
         except (ValueError, OSError) as exc:
             if self.log_file is not None:
                 self.log_file.close()
