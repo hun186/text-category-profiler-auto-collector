@@ -1,7 +1,28 @@
 # ATEI 智慧分類審核工具
 
-在本目錄雙擊 `Start_ATEI_GUI.bat`。需已安裝 Python 3.11 或更新版本及 Tkinter；程式不自行安裝依賴。依序使用「瀏覽」選擇分類擴增 ZIP、本機爬文 ZIP、ChatGPT 清整 ZIP，再按「執行唯讀審核預覽」。不必解壓縮，也不必設定命令列引數。
+在本目錄雙擊 `Start_ATEI_GUI.bat`。需已安裝 Python 3.11 或更新版本及 Tkinter；程式不自行安裝依賴。依序使用「瀏覽」選擇分類擴增 ZIP、本機爬文 ZIP、ChatGPT 清整 ZIP，不必事先解壓縮。
 
-基準表固定採用同目錄下 `ChatGPT提問模板` 內的 `2-1.TopicTree_old.csv` / `2-2.ClassTable_old.csv`。摘要及完整差異分頁顯示驗證結果、候選與衝突。現階段僅唯讀：三階段配對會比對既有爬文紀錄、來源 ZIP 名稱與可辨識時間戳；一致仍需人工確認，不會寫入分類表、解壓歸檔或修改訓練資料。正式入庫及 Yes/No 提交尚待實作。
+## 兩種模式
 
-歸檔預覽：可選既有根目錄（預設 ChatGPT提供），輸入領域、主題、任務日期 YYYYMMDD；全部留空則只審核。清校紀錄對照結果及歸檔路徑均可在 GUI 查看。暫存引擎仍為開發內部功能，GUI 不會執行正式寫入。
+- **執行唯讀審核預覽**：預設採用同目錄 `ChatGPT提問模板` 內的成對基準表 `2-1.TopicTree_old.csv` / `2-2.ClassTable_old.csv`；顯示候選、衝突、配對及清校紀錄覆蓋率。不修改分類表、不解壓歸檔、不建立交易備份或鎖檔。歸檔預覽可選既有根目錄（預設 `ChatGPT提供`），輸入領域、主題與日期 YYYYMMDD；全部留空只審核。
+- **正式執行入庫…**：PR #36 已合併 GUI 入口。此模式不是唯讀；必須填寫歸檔資訊、使用同磁碟區且與 repo、歸檔及訓練掃描根隔離的執行期目錄（預設 repo 同層 `ATEI_Runtime`），並通過既有交易閘門及人工勾選確認。首次安全初始化先備份原始雙表位元組並建立交易狀態，不改寫雙表；完成後需再次點選正式入庫及確認。請先確認正式執行的適用授權和本機驗收，不將預覽、AI 結果或這份說明視為核准。
+- **交易診斷／復原**：若交易中斷，先讀取診斷，依既有復原預覽及人工確認流程處理；不要手動刪除鎖檔、備份或交易日誌。
+
+配對紀錄一致只能提供佐證，不證明三階段任務身分；候選審核不是正式批准。保留既有雙表備份、寫入鎖、交易日誌及不覆蓋歷史歸檔規則。Hosted GUI smoke test 不是使用者本機正式入庫驗收。
+
+## 歷史任務唯讀重播（ATEI-002 / KI-001）
+
+請保留同一歷史任務的三個原始 ZIP、當時配對的兩張基準 CSV，不要以重打包的 ZIP 冒充原始位元組，也不要將目前基準表冒充歷史基準。於本目錄執行（Windows CMD 範例）：
+
+```cmd
+python -B -m taxonomy_review.historical_replay ^
+  --stage1 "D:\task\stage1.zip" ^
+  --stage2 "D:\task\stage2.zip" ^
+  --stage3 "D:\task\stage3.zip" ^
+  --base-tree "D:\snapshot\2-1.TopicTree_old.csv" ^
+  --base-class "D:\snapshot\2-2.ClassTable_old.csv"
+```
+
+請換成實際原始檔案路徑。工具使用現有正式唯讀預覽引擎，核對五個輸入之前後及引擎 SHA-256，輸出不包含來源路徑、分類名稱、原文、候選列或清校明細的 JSON 摘要。退出碼 0 代表產生重播回執，**不代表無衝突、分類正確、任務身分驗證或入庫核准**；應檢查 EngineStatus、TaxonomyConflictCount、PairingStatus、CleaningCoverageStatus 及對應問題數。退出碼 2 表示未能產生有效回執。詳細診斷請以既有 `python -B -m taxonomy_review.task_review` 與相同五個引數在本機查閱。
+
+不要把私有語料、完整分類表或含私有明細的報告提交 GitHub。這個驗收入口不初始化交易、不建立備份、不入庫、不執行復原，也不宣稱驗證斷電耐久性。
