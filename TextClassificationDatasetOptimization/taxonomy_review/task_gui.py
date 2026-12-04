@@ -12,6 +12,7 @@ from taxonomy_review.task_review import preview_task
 from taxonomy_review.archive_path_preview import (
     DEFAULT_ARCHIVE_ROOT, plan_archive_paths, verify_member_destinations,
 )
+from taxonomy_review.kpi_report import open_kpi_window
 from taxonomy_review.taxonomy_topology_view import (
     configure_readonly_copyable_text, open_topology_window,
 )
@@ -225,6 +226,10 @@ class ReviewWindow:
             actions, text="複製目前分頁", command=self.copy_current_tab,
         )
         self.copy_tab_button.pack(side="left", padx=(0, 8))
+        self.kpi_button = ttk.Button(
+            actions, text="KPI 歷史統計報表", command=self.show_kpi_report,
+        )
+        self.kpi_button.pack(side="left", padx=(0, 8))
         self.progress = ttk.Progressbar(actions, mode="indeterminate", length=160)
         self.progress.pack(side="left", padx=8)
         ttk.Label(frame, textvariable=self.status, wraplength=740).grid(
@@ -314,10 +319,15 @@ class ReviewWindow:
             callback()
             self.status.set("已複製目前分頁全文至剪貼簿（亦可直接拖曳選取片段後 Ctrl+C 或右鍵複製）。")
 
+    def show_kpi_report(self):
+        if self.busy:
+            return
+        open_kpi_window(self.root, archive_root=self.archive_root.get())
+
     def set_busy(self, busy):
         self.busy = busy
         for button in [*self.select_buttons, self.start, self.clear, self.root_button,
-                       self.copy_tab_button, *self.archive_inputs]:
+                       self.copy_tab_button, self.kpi_button, *self.archive_inputs]:
             button.configure(state="disabled" if busy else "normal")
         self.topology_button.configure(
             state="normal" if (not busy and self.last_report is not None) else "disabled"

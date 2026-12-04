@@ -107,3 +107,21 @@ class GuiAdapterTests(unittest.TestCase):
         self.assertEqual(len(status_updates), 1)
         self.assertIn("剪貼簿", status_updates[0])
 
+    def test_show_kpi_report_respects_busy_guard(self):
+        win = object.__new__(task_gui.ReviewWindow)
+        win.busy = True
+        win.root = object()
+
+        class FakeVar:
+            def get(self):
+                return "/tmp/archive"
+
+        win.archive_root = FakeVar()
+        with patch.object(task_gui, "open_kpi_window") as opener:
+            win.show_kpi_report()
+            opener.assert_not_called()
+            win.busy = False
+            win.show_kpi_report()
+            opener.assert_called_once_with(win.root, archive_root="/tmp/archive")
+
+

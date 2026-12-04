@@ -111,6 +111,12 @@
 - Blocks with `MERGE_CONFLICTS_BLOCKED` (and `None` merged candidate) on any per-task conflict, cross-task edge attribute/relation mismatch, ClassTable metadata conflict, case-insensitive node/label collision, new-node metadata coverage asymmetry, or combined hierarchy cycle. Explicitly discloses byte-for-byte identical shared additions in `SharedIdenticalEdgeAdditions` and `SharedIdenticalMetadataAdditions`.
 - When conflict-free (`MERGE_READY_FOR_HUMAN_REVIEW`), verifies both exact replay no-op for every input task (`ReplayNoOpVerified: true`) and byte-for-byte equivalence with sequential step-by-step `materialize_candidate_pair` execution in `SerializedTaskOrder` (`SequentialCommitEquivalenceVerified: true`).
 
+## KPI historical scanner, append-only ledger, and GUI report (ATEI-005)
+- `kpi_report.build_kpi_report` / `python -m taxonomy_review.kpi_report`: strictly read-only scanner over `ChatGPT提供/` (supporting multi-level nested sub-domains terminating in calendar-valid `YYYYMMDD` task folders) and paired baseline CSVs (`2-1.TopicTree_old.csv`, `2-2.ClassTable_old.csv`), creating zero files and never traversing symlinks/reparse points.
+- Counts Stage 1 candidate additions (`新增邊.csv`, `ClassTable_新增條目.csv`) and Stage 3 cleaned labelled articles (`3.*/#T#[label]/*.txt`), strictly excluding Stage 1 `文本元素據連結檔案` link subtrees and unextracted Stage 2 ZIPs. Undated legacy `#T#[label]` folders are reported separately without fabricating dates. Produces per-task persistent lists, monthly stats with cumulative totals, domain breakdowns with shares, Traditional Chinese Markdown (`render_kpi_markdown`), and Excel-ready UTF-8-SIG CSV (`render_kpi_csv`, with spreadsheet formula-injection neutralization).
+- `append_kpi_ledger_entry` / `read_kpi_ledger`: maintains an append-only, SHA-256 checksummed, monotonic-sequence JSON ledger (`atei-kpi-history.json`) strictly inside an isolated `ledger_dir` outside all `training_scan_roots`, `archive_root`, and `REPO_ROOT`. Exact replay of `(domain, topic, task_date)` is idempotent; conflicting metrics or tampering fail closed. `build_kpi_report(..., ledger_path=...)` merges ledger records with archive scans without double counting. GUI exposes a read-only `KPI 歷史統計報表` button with selectable/copyable text and explicit user-chosen CSV/Markdown export (blocking overwrites of baseline CSVs).
+
+
 
 
 
