@@ -25,6 +25,7 @@ jobs:
         with:
           sparse-checkout: |
             TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測
+            TextClassificationDatasetOptimization/taxonomy_review
           sparse-checkout-cone-mode: true
       - uses: actions/setup-python@v5
         with:
