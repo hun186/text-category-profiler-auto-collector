@@ -257,7 +257,11 @@ def decode_text(data: bytes) -> str:
 def read_entries(input_zip: Path) -> list[Entry]:
     entries: list[Entry] = []
     with zipfile.ZipFile(input_zip) as zf:
+        seen_members = set()
         for member in zf.namelist():
+            if member in seen_members:
+                raise ValueError(f"來源 ZIP 含重複檔名：{member}")
+            seen_members.add(member)
             if not member.lower().endswith(".txt"):
                 continue
             info = zf.getinfo(member)
@@ -265,9 +269,12 @@ def read_entries(input_zip: Path) -> list[Entry]:
                 raise ValueError(f"來源 TXT 超過大小限制：{member}")
             raw = zf.read(info)
             text = decode_text(raw)
-            if not text.lstrip("\ufeff").startswith("#T#["):
+            if not re.search(r"^#T#\[.*?\][ \t]*\r?$", text, re.M):
                 continue
-            record = parse_record(text)
+            try:
+                record = parse_record(text)
+            except ValueError as exc:
+                raise ValueError(f"來源 TXT 格式錯誤：{member}: {exc}") from exc
             text = record.header
             m = re.search(r"^#T#\[(.*?)\]\s*$", text, re.M)
             if not m:
@@ -281,8 +288,12 @@ def read_entries(input_zip: Path) -> list[Entry]:
                 "原文或索引連結", "Original or index URL",
             ))
             if not title or not url:
+                if record.version != "legacy":
+                    raise ValueError(f"來源 TXT 缺少標題或網址：{member}")
                 continue
             parsed = urllib.parse.urlparse(url)
+            if record.version != "legacy" and (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password or detect_index_kind(url)):
+                raise ValueError(f"來源 TXT 非有效單篇 HTTP(S) 網址：{member}")
             domain = parsed.netloc.lower().removeprefix("www.")
             source_type = parse_any_field(text, "來源型態", "Source type")
             entries.append(Entry(
