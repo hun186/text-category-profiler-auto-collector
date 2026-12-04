@@ -191,3 +191,5 @@ A 類使用固定 BODY_START/BODY_END 與 SUMMARY_START/SUMMARY_END 標記（每
   --body-mode reuse-only  僅重用，不展開搜尋索引、不連網抓取
 
 Stage 2 輸出仍為 #T#[label] 正文 TXT、抓取結果.csv、索引展開結果.csv、抓取摘要.txt。抓取結果.csv 追加正文取得方式、重用來源元素據檔與 SHA256、正文來源AI（若可信記錄）、正文SHA256 與正文決策；不改原有欄位及 ZIP 命名。Stage1Reuse 只表示取得候選正文，並不表示乾淨、完整、分類正確或已核准。所有正文一律經 Stage 3 複查，Stage 1 的來源索引仍不得直接入訓練資料。原始 Stage 1 ZIP 不修改。
+
+ADAE 輸入資源限制：ZIP 最多 20,000 個成員；單一 TXT 解壓後最多 8 MiB；所有 TXT 累計解壓後最多 128 MiB（含非來源 TXT）。所有模式及乾跑均在解壓、清除輸出及網路請求前檢查；超限請分批處理，不能靜默截斷。
