@@ -124,4 +124,54 @@ class GuiAdapterTests(unittest.TestCase):
             win.show_kpi_report()
             opener.assert_called_once_with(win.root, archive_root="/tmp/archive")
 
+    def test_show_kpi_report_forwards_existing_isolated_ledger(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runtime_root = Path(tmp) / "ATEI_Runtime"
+            ledger_dir = runtime_root / "kpi_ledger"
+            ledger_dir.mkdir(parents=True)
+            ledger_file = ledger_dir / "atei-kpi-history.json"
+            ledger_file.write_text("{}", encoding="utf-8")
+
+            win = object.__new__(task_gui.ReviewWindow)
+            win.busy = False
+            win.root = object()
+
+            class FakeVar:
+                def __init__(self, val): self._val = val
+                def get(self): return self._val
+
+            win.archive_root = FakeVar("/tmp/archive")
+            win.runtime_root = FakeVar(str(runtime_root))
+            with patch.object(task_gui, "open_kpi_window") as opener:
+                win.show_kpi_report()
+                opener.assert_called_once_with(
+                    win.root, archive_root="/tmp/archive", ledger_path=ledger_file.absolute()
+                )
+
+    def test_close_blocks_destroy_while_formal_write_in_progress(self):
+        import sys
+        import types
+
+        destroyed = []
+        warnings = []
+
+        class FakeRoot:
+            def destroy(self):
+                destroyed.append(True)
+
+        fake_mb = types.ModuleType("tkinter.messagebox")
+        fake_mb.showwarning = lambda title, msg, **_kw: warnings.append((title, msg))
+        fake_tk = types.ModuleType("tkinter")
+        fake_tk.messagebox = fake_mb
+
+        win = object.__new__(task_gui.ReviewWindow)
+        win.root = FakeRoot()
+        win.busy = True
+        win.write_in_progress = True
+        with patch.dict(sys.modules, {"tkinter": fake_tk, "tkinter.messagebox": fake_mb}):
+            win.close()
+        self.assertEqual(destroyed, [])
+        self.assertEqual(len(warnings), 1)
+
+
 

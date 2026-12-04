@@ -10,6 +10,7 @@
 | ADR-0002 | 成對提詞基準表現階段唯讀，更新須具備完整交易前置條件 | Accepted | 2026-12-02 | `ChatGPT提問模板/`, `taxonomy_review/paired_*.py` | — |
 | ADR-0003 | 唯讀審核引擎獨立移植，禁止執行期跨 repo import | Accepted | 2026-12-02 | `taxonomy_review/`, `hun186/text-category-profiler` | — |
 | ADR-0004 | 採用多層次獨立審查規則（Tier 1 外部審查優先、Tier 2 低風險備援、Tier 3 高風險不降級） | Accepted | 2026-12-03 | `AGENTS.md`, `.ai/CORE.md`, `.ai/DELIVERY.md`, `.ai/project.md`, `.ai/workflows.md` | — |
+| ADR-0005 | 使用者明確授權啟用 GUI 正式執行入庫（保留唯讀預覽與兩階段人工確認、隔離執行期目錄） | Proposed (PR #36) | 2026-12-04 | `taxonomy_review/gui_execution_service.py`, `task_gui.py`, `kpi_report.py` | 滿足 ADR-0002 前置條件後啟用 |
 
 ## Decision Records
 
@@ -36,6 +37,12 @@
 - **背景**：單一綁定正式 Codex Review 在帳戶 Code Review 配額耗盡或僅使用其他 AI 服務時會阻擋一般低風險 PR；但直接改為同一開發上下文自我審查將弱化安全邊界。
 - **決策**：自 `hun186/ai-project-md-template@9569bb775f3c543e5ef1f16660a80601a4105e08` 選擇性導入多層次獨立審查規則——Tier 1 優先正式 Codex Review／外部獨立審查；僅當外部審查具可查證之配額耗盡或不可用事實且未受分支保護鎖定時，一般低風險 PR 可降級採 Tier 2 備援（最新 HEAD 完整 Hosted CI + 獨立乾淨上下文對抗式子代理人審查），並強制誠實標註與於回報建議可選強化（如 Codex GitHub Bot）；Tier 3 高風險變更（正式資料寫入、憑證／權限、安全／交付閘門、框架遷移／高風險更新等）一律不得降級。
 - **後果**：兼顧跨平台開發連續性與安全隔離，並保留原有高風險人工核准與基準雙表唯讀閘門。
+
+### ADR-0005：GUI 正式執行入庫採兩階段明確確認與隔離執行期目錄
+- **狀態**：Proposed（使用者於 2026-12-03 明確指示啟用正式執行並保留預覽功能；待 Tier 3 PR #36 通過 Hosted CI、Tier 1 Codex Review 與人工確認合併後轉為 Accepted）
+- **背景**：ATEI-003 完整交易層（備份、鎖、日誌、前向提交、同 FS 原子不覆蓋發布、崩潰復原、保留帳本與唯讀診斷）已全部合併並通過跨 OS 測試，使用者要求在 GUI 開啟實際入庫能力，同時保留唯讀預覽供操作前試跑。
+- **決策**：透過獨立服務層 `gui_execution_service.py` 串接 `task_commit_coordinator`，保持「執行唯讀審核預覽」完全零寫入；「正式執行入庫…」強制隔離且同磁碟區之執行期目錄（預設 `REPO_ROOT.parent / "ATEI_Runtime"`）、一次性零 CSV 改寫初始化、兩階段預覽＋勾選確認視窗、寫入中關閉防護、背景執行緒引導式當機復原與 best-effort KPI 帳本同步。
+- **後果**：保留所有 ADR-0002 交易不變條件與可復原性；本 PR 屬 Tier 3 高風險，須經 Hosted CI、Tier 1 正式 Codex Review 零 findings 與明確人工核准始得合併。
 
 ## 維護規則
 

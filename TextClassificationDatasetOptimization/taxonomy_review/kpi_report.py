@@ -1320,14 +1320,27 @@ def _build_treeview_tab(notebook, title, columns, rows, dpi_scale):
     return tree
 
 
-def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFAULT_TREE, base_class=DEFAULT_CSV):
+def open_kpi_window(
+    parent,
+    *,
+    archive_root=DEFAULT_ARCHIVE_ROOT,
+    base_tree=DEFAULT_TREE,
+    base_class=DEFAULT_CSV,
+    ledger_path=None,
+):
     """Open a strictly read-only Tkinter KPI report dialog with aligned tables, browser view, and exports."""
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
 
     effective_root = archive_root if archive_root else DEFAULT_ARCHIVE_ROOT
+    effective_ledger = ledger_path if (ledger_path and os.path.lexists(ledger_path)) else None
     try:
-        report = build_kpi_report(effective_root, base_tree=base_tree, base_class=base_class)
+        report = build_kpi_report(
+            effective_root,
+            base_tree=base_tree,
+            base_class=base_class,
+            ledger_path=effective_ledger,
+        )
     except (OSError, ValueError) as exc:
         messagebox.showerror("KPI 報表掃描失敗", f"無法產生 KPI 統計報表：{exc}", parent=parent)
         return None

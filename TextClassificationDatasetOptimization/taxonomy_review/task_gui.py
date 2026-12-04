@@ -1,4 +1,4 @@
-"""ATEI desktop front end for the read-only three-stage task preview."""
+"""ATEI desktop front end for read-only task preview and confirmed formal execution."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +12,7 @@ from taxonomy_review.task_review import preview_task
 from taxonomy_review.archive_path_preview import (
     DEFAULT_ARCHIVE_ROOT, plan_archive_paths, verify_member_destinations,
 )
+from taxonomy_review import gui_execution_service as exec_svc
 from taxonomy_review.kpi_report import open_kpi_window
 from taxonomy_review.taxonomy_topology_view import (
     apply_scaled_window_bounds,
@@ -160,6 +161,128 @@ def summary_text(report):
     return "\n".join(lines)
 
 
+def _confirm_action_modal(parent, *, title, heading, details_text, checkbox_label, confirm_label, dpi_scale):
+    """Display a modal dialog requiring explicit checkbox + confirm click (Cancel/X -> False)."""
+    import tkinter as tk
+    from tkinter import ttk
+
+    accepted = [False]
+    win = tk.Toplevel(parent)
+    win.title(title)
+    apply_scaled_window_bounds(win, 760, 560, 560, 420, dpi_scale)
+    win.transient(parent)
+    win.columnconfigure(0, weight=1)
+    win.rowconfigure(1, weight=1)
+
+    header = ttk.Frame(win, padding=(12, 10))
+    header.grid(row=0, column=0, sticky="ew")
+    ttk.Label(header, text=heading, font=("Microsoft JhengHei UI", 11, "bold")).pack(anchor="w")
+
+    body = ttk.Frame(win, padding=(12, 0, 12, 8))
+    body.grid(row=1, column=0, sticky="nsew")
+    body.columnconfigure(0, weight=1)
+    body.rowconfigure(0, weight=1)
+    text = tk.Text(
+        body, wrap="word", font=("Microsoft JhengHei UI", 10),
+        padx=8, pady=8, spacing1=1, spacing3=2,
+    )
+    bar = ttk.Scrollbar(body, orient="vertical", command=text.yview)
+    text.configure(yscrollcommand=bar.set)
+    text.grid(row=0, column=0, sticky="nsew")
+    bar.grid(row=0, column=1, sticky="ns")
+    configure_readonly_copyable_text(text, win)
+    text.insert("1.0", details_text)
+
+    footer = ttk.Frame(win, padding=(12, 6, 12, 12))
+    footer.grid(row=2, column=0, sticky="ew")
+    checked = tk.BooleanVar(master=win, value=False)
+
+    buttons = ttk.Frame(footer)
+    buttons.pack(fill="x", pady=(8, 0))
+    confirm_btn = ttk.Button(buttons, text=confirm_label, state="disabled")
+
+    def on_toggle():
+        confirm_btn.configure(state="normal" if checked.get() else "disabled")
+
+    def on_confirm():
+        if not checked.get():
+            return
+        accepted[0] = True
+        win.destroy()
+
+    def on_cancel():
+        accepted[0] = False
+        win.destroy()
+
+    confirm_btn.configure(command=on_confirm)
+    ttk.Checkbutton(footer, text=checkbox_label, variable=checked, command=on_toggle).pack(anchor="w")
+    cancel_btn = ttk.Button(buttons, text="取消（不寫入）", command=on_cancel)
+    cancel_btn.pack(side="right")
+    confirm_btn.pack(side="right", padx=(0, 8))
+
+    win.protocol("WM_DELETE_WINDOW", on_cancel)
+    win.bind("<Escape>", lambda _e: on_cancel())
+    win.grab_set()
+    cancel_btn.focus_set()
+    parent.wait_window(win)
+    return accepted[0]
+
+
+def _run_commit_preflight_worker(paths, settings, runtime_root, results):
+    try:
+        archive_root, domain, topic, task_date = settings
+        plan = exec_svc.prepare_gui_commit_plan(
+            *paths,
+            domain=domain,
+            topic=topic,
+            task_date=task_date,
+            runtime_root=runtime_root,
+            archive_root=archive_root,
+        )
+        results.put(("commit_plan", plan))
+    except Exception as exc:
+        results.put(("error", f"正式執行前檢查失敗：{type(exc).__name__}: {exc}"))
+
+
+def _run_initialize_worker(runtime_root, archive_root, results):
+    try:
+        res = exec_svc.initialize_baseline_runtime(
+            runtime_root,
+            archive_root=archive_root,
+            confirmed=True,
+        )
+        results.put(("initialized", res))
+    except Exception as exc:
+        results.put(("error", f"初始化失敗：{type(exc).__name__}: {exc}"))
+
+
+def _run_commit_execute_worker(plan, results):
+    try:
+        res = exec_svc.execute_gui_commit_plan(plan, confirmed=True)
+        results.put(("committed", res))
+    except Exception as exc:
+        results.put(("error", f"正式執行入庫失敗：{type(exc).__name__}: {exc}"))
+
+
+def _run_recovery_preflight_worker(runtime_root, archive_root, results):
+    try:
+        plan = exec_svc.prepare_gui_recovery_plan(
+            runtime_root=runtime_root,
+            archive_root=archive_root,
+        )
+        results.put(("recovery_plan", plan))
+    except Exception as exc:
+        results.put(("recovery_preflight_error", str(exc)))
+
+
+def _run_recovery_execute_worker(plan, results):
+    try:
+        res = exec_svc.execute_gui_recovery_plan(plan, confirmed=True)
+        results.put(("recovered", res))
+    except Exception as exc:
+        results.put(("error", f"交易復原失敗：{type(exc).__name__}: {exc}"))
+
+
 class ReviewWindow:
     def __init__(self, root):
         # Lazy Tk imports keep headless unit tests dependency-light.
@@ -169,13 +292,17 @@ class ReviewWindow:
         self.tk = tk
         self.dpi_scale = configure_hidpi_ui(root)
         self.busy = False
+        self.write_in_progress = False
         self.last_report = None
         self._copy_tab_callbacks = {}
         self.results = Queue()
         self.paths = [tk.StringVar(master=root) for _ in STAGES]
-        self.status = tk.StringVar(master=root, value="請選取三個 ZIP，再執行唯讀預覽。")
-        root.title("ATEI 智慧分類審核工具 — 唯讀預覽")
-        apply_scaled_window_bounds(root, 1080, 740, 760, 520, self.dpi_scale)
+        self.status = tk.StringVar(
+            master=root,
+            value="請選取三個 ZIP；可先「執行唯讀審核預覽」，確認無誤後再點「正式執行入庫…」。",
+        )
+        root.title("ATEI 智慧分類審核與入庫工具")
+        apply_scaled_window_bounds(root, 1120, 780, 800, 560, self.dpi_scale)
         root.columnconfigure(0, weight=1)
         root.rowconfigure(0, weight=1)
         frame = ttk.Frame(root, padding=12)
@@ -193,23 +320,29 @@ class ReviewWindow:
             button.grid(row=i+1, column=2, padx=(8, 0))
             self.select_buttons.append(button)
         baseline = ttk.Label(frame, text=f"目前基準：{DEFAULT_TREE.name} / {DEFAULT_CSV.name}\n"
-                            f"{DEFAULT_TREE.parent}", wraplength=scaled_px(700, self.dpi_scale))
+                            f"{DEFAULT_TREE.parent}", wraplength=scaled_px(760, self.dpi_scale))
         baseline.grid(row=4, column=0, columnspan=3, sticky="w", pady=8)
-        destination = ttk.LabelFrame(frame, text="歸檔位置（選填；僅預覽）", padding=6)
+        destination = ttk.LabelFrame(frame, text="歸檔位置與正式執行設定（預覽可留空；正式入庫必填）", padding=6)
         destination.grid(row=5, column=0, columnspan=3, sticky="ew", pady=(0, 8))
         destination.columnconfigure(1, weight=1)
         self.archive_root = tk.StringVar(master=root, value=str(DEFAULT_ARCHIVE_ROOT))
+        self.runtime_root = tk.StringVar(master=root, value=str(exec_svc.default_runtime_root()))
         self.domain = tk.StringVar(master=root)
         self.topic = tk.StringVar(master=root)
         self.task_date = tk.StringVar(master=root)
         self.archive_inputs = []
-        ttk.Label(destination, text="根目錄").grid(row=0, column=0, sticky="w")
+        ttk.Label(destination, text="歸檔根目錄").grid(row=0, column=0, sticky="w")
         ttk.Entry(destination, textvariable=self.archive_root, state="readonly").grid(
             row=0, column=1, sticky="ew", padx=4)
         self.root_button = ttk.Button(destination, text="選擇…", command=self.choose_archive_root)
         self.root_button.grid(row=0, column=2, sticky="e")
+        ttk.Label(destination, text="隔離備份／暫存目錄").grid(row=1, column=0, sticky="w", pady=(4, 0))
+        ttk.Entry(destination, textvariable=self.runtime_root, state="readonly").grid(
+            row=1, column=1, sticky="ew", padx=4, pady=(4, 0))
+        self.runtime_button = ttk.Button(destination, text="選擇…", command=self.choose_runtime_root)
+        self.runtime_button.grid(row=1, column=2, sticky="e", pady=(4, 0))
         fields = ttk.Frame(destination)
-        fields.grid(row=1, column=0, columnspan=3, sticky="ew", pady=(5, 0))
+        fields.grid(row=2, column=0, columnspan=3, sticky="ew", pady=(5, 0))
         for i, (label, value) in enumerate((("領域", self.domain), ("主題", self.topic),
                                             ("任務日期 YYYYMMDD", self.task_date))):
             fields.columnconfigure(2*i+1, weight=1)
@@ -221,6 +354,8 @@ class ReviewWindow:
         actions.grid(row=6, column=0, columnspan=3, sticky="ew")
         self.start = ttk.Button(actions, text="執行唯讀審核預覽", command=self.begin)
         self.start.pack(side="left")
+        self.commit_button = ttk.Button(actions, text="正式執行入庫…", command=self.begin_commit)
+        self.commit_button.pack(side="left", padx=(8, 0))
         self.clear = ttk.Button(actions, text="清除選取", command=self.reset)
         self.clear.pack(side="left", padx=8)
         self.topology_button = ttk.Button(
@@ -235,9 +370,13 @@ class ReviewWindow:
             actions, text="KPI 歷史統計報表", command=self.show_kpi_report,
         )
         self.kpi_button.pack(side="left", padx=(0, 8))
-        self.progress = ttk.Progressbar(actions, mode="indeterminate", length=scaled_px(160, self.dpi_scale))
-        self.progress.pack(side="left", padx=8)
-        ttk.Label(frame, textvariable=self.status, wraplength=scaled_px(740, self.dpi_scale)).grid(
+        self.diag_button = ttk.Button(
+            actions, text="交易診斷／復原", command=self.show_diagnostics,
+        )
+        self.diag_button.pack(side="left", padx=(0, 8))
+        self.progress = ttk.Progressbar(actions, mode="indeterminate", length=scaled_px(130, self.dpi_scale))
+        self.progress.pack(side="left", padx=4)
+        ttk.Label(frame, textvariable=self.status, wraplength=scaled_px(820, self.dpi_scale)).grid(
             row=7, column=0, columnspan=3, sticky="w", pady=8)
         notebook = ttk.Notebook(frame)
         notebook.grid(row=8, column=0, columnspan=3, sticky="nsew")
@@ -247,9 +386,9 @@ class ReviewWindow:
         self.destination = self.make_text(notebook, "歸檔位置預覽", wrap="word")
         ttk.Label(
             frame,
-            text="目前不提供正式寫入、解壓歸檔或 Yes/No 提交；文字區可拖曳選取並以 Ctrl+C 或右鍵複製。",
+            text="「執行唯讀審核預覽」不修改任何檔案；「正式執行入庫…」須通過衝突檢查、雙表自動備份與人工勾選確認後才會寫入。文字區可選取複製。",
         ).grid(row=9, column=0, columnspan=3, sticky="w", pady=(8, 0))
-        for var in (self.archive_root, self.domain, self.topic, self.task_date):
+        for var in (self.archive_root, self.runtime_root, self.domain, self.topic, self.task_date):
             var.trace_add("write", lambda *_: self.invalidate())
         root.protocol("WM_DELETE_WINDOW", self.close)
 
@@ -283,7 +422,7 @@ class ReviewWindow:
         self.set_text(self.summary, "")
         self.set_text(self.details, "")
         self.set_text(self.destination, "")
-        self.status.set("請執行唯讀預覽；先前結果已清除。")
+        self.status.set("已清除先前結果；可執行「唯讀審核預覽」或「正式執行入庫…」。")
 
     def choose(self, index):
         from tkinter import filedialog
@@ -303,6 +442,18 @@ class ReviewWindow:
                                          mustexist=True)
         if chosen:
             self.archive_root.set(chosen)
+
+    def choose_runtime_root(self):
+        from tkinter import filedialog
+        if self.busy:
+            return
+        chosen = filedialog.askdirectory(
+            parent=self.root,
+            title="選擇隔離備份／暫存目錄（須與歸檔同磁碟區，且位於專案與歸檔目錄外）",
+            mustexist=False,
+        )
+        if chosen:
+            self.runtime_root.set(chosen)
 
     def reset(self):
         if self.busy:
@@ -330,12 +481,38 @@ class ReviewWindow:
     def show_kpi_report(self):
         if self.busy:
             return
-        open_kpi_window(self.root, archive_root=self.archive_root.get())
+        kwargs = {"archive_root": self.archive_root.get()}
+        runtime_var = getattr(self, "runtime_root", None)
+        if runtime_var is not None and runtime_var.get():
+            ledger_candidate = exec_svc.runtime_subdirectories(runtime_var.get())["KpiLedgerPath"]
+            if ledger_candidate.is_file():
+                kwargs["ledger_path"] = ledger_candidate
+        open_kpi_window(self.root, **kwargs)
 
-    def set_busy(self, busy):
+    def show_diagnostics(self):
+        if self.busy:
+            return
+        from tkinter import messagebox
+        try:
+            report = exec_svc.diagnose_for_gui(archive_root=self.archive_root.get())
+            text = exec_svc.format_diagnostics_text(report)
+        except Exception as exc:
+            messagebox.showerror("交易診斷失敗", f"無法執行唯讀診斷：{exc}", parent=self.root)
+            return
+        self.set_text(self.summary, text)
+        self.set_text(self.details, json.dumps(report, ensure_ascii=False, indent=2))
+        self.status.set(f"唯讀交易健康診斷完成：{report['OverallStatus']}（未建立鎖檔或修改任何資料）。")
+        if report["OverallStatus"] == "RECOVERY_REQUIRED":
+            self._prompt_guided_recovery()
+
+    def set_busy(self, busy, *, writing=False):
         self.busy = busy
-        for button in [*self.select_buttons, self.start, self.clear, self.root_button,
-                       self.copy_tab_button, self.kpi_button, *self.archive_inputs]:
+        self.write_in_progress = bool(busy and writing)
+        for button in [
+            *self.select_buttons, self.start, self.commit_button, self.clear,
+            self.root_button, self.runtime_button, self.copy_tab_button,
+            self.kpi_button, self.diag_button, *self.archive_inputs,
+        ]:
             button.configure(state="disabled" if busy else "normal")
         self.topology_button.configure(
             state="normal" if (not busy and self.last_report is not None) else "disabled"
@@ -357,8 +534,144 @@ class ReviewWindow:
             self.status.set(f"輸入有誤：{exc}")
             return
         self.status.set("正在驗證 ZIP 及分類差異，尚未修改任何資料。")
-        self.set_busy(True)
+        self.set_busy(True, writing=False)
         threading.Thread(target=run_preview, args=(paths, self.results, settings), daemon=True).start()
+        self.root.after(80, self.poll)
+
+    def begin_commit(self):
+        if self.busy:
+            return
+        try:
+            paths = selected_paths([value.get() for value in self.paths])
+            settings = archive_settings(self.archive_root.get(), self.domain.get(),
+                                        self.topic.get(), self.task_date.get())
+            if settings is None:
+                raise ValueError("正式執行入庫必須填寫「領域」、「主題」與「任務日期 YYYYMMDD」。")
+            runtime_root = self.runtime_root.get().strip()
+            if not runtime_root:
+                raise ValueError("正式執行入庫必須指定隔離備份／暫存目錄。")
+        except (OSError, ValueError) as exc:
+            self.status.set(f"正式執行輸入檢查未通過：{exc}")
+            return
+        self.status.set("正在執行正式入庫前唯讀檢查與差異驗證（尚未寫入任何檔案）…")
+        self.set_busy(True, writing=False)
+        threading.Thread(
+            target=_run_commit_preflight_worker,
+            args=(paths, settings, runtime_root, self.results),
+            daemon=True,
+        ).start()
+        self.root.after(80, self.poll)
+
+    def _prompt_guided_recovery(self):
+        runtime_root = self.runtime_root.get().strip()
+        archive_root = self.archive_root.get()
+        self.status.set("正在於背景檢查中斷交易與復原預覽（尚未修改任何資料）…")
+        self.set_busy(True, writing=False)
+        threading.Thread(
+            target=_run_recovery_preflight_worker,
+            args=(runtime_root, archive_root, self.results),
+            daemon=True,
+        ).start()
+        self.root.after(80, self.poll)
+
+    def _handle_recovery_plan(self, rec_plan):
+        ok = _confirm_action_modal(
+            self.root,
+            title="ATEI 中斷交易復原 — 人工確認",
+            heading="偵測到先前未完成的交易，請檢閱復原計畫後再確認執行：",
+            details_text=rec_plan["ConfirmationText"],
+            checkbox_label="我已核對雙表與歸檔現況，確認執行上述復原動作",
+            confirm_label="確認執行復原",
+            dpi_scale=self.dpi_scale,
+        )
+        if not ok:
+            self.status.set("已取消復原；先前未完成交易仍保留原狀。")
+            return
+        self.status.set("正在執行受保護交易復原…")
+        self.set_busy(True, writing=True)
+        threading.Thread(
+            target=_run_recovery_execute_worker,
+            args=(rec_plan, self.results),
+            daemon=True,
+        ).start()
+        self.root.after(80, self.poll)
+
+    def _handle_commit_plan(self, plan):
+        from tkinter import messagebox
+        status = plan.get("Status")
+        if status == "INITIALIZATION_REQUIRED":
+            rt = plan["RuntimePaths"]
+            init_text = (
+                "目前基準表目錄尚未建立 ATEI 交易日誌與初始備份。\n"
+                "首次使用「正式執行入庫」前，系統須先執行一次性安全初始化：\n\n"
+                f"1. 基準表目錄：{plan['BaselineDirectory']}（本次初始化完全不修改兩張 CSV 內容）\n"
+                f"2. 建立隔離備份目錄並備份目前原始雙表：{rt['BackupRoot']}\n"
+                f"3. 建立同磁碟區隔離暫存目錄：{rt['StagingRoot']}\n"
+                f"4. 建立隔離 KPI 持久化帳本目錄：{rt['KpiLedgerDir']}\n"
+                "5. 建立交易日誌 (.atei-pair-state.json) 與備份保留帳本（預設保留 10 個完整版本）\n\n"
+                "初始化完成後，請再點一次「正式執行入庫…」即可進入實際差異確認視窗。"
+            )
+            ok = _confirm_action_modal(
+                self.root,
+                title="首次初始化基準表交易備份 — 人工確認",
+                heading="首次啟用正式寫入前，須先備份原始雙表並初始化交易日誌（不改寫 CSV）：",
+                details_text=init_text,
+                checkbox_label="我確認建立上述隔離目錄、備份原始雙表並初始化交易日誌",
+                confirm_label="確認執行初始化",
+                dpi_scale=self.dpi_scale,
+            )
+            if not ok:
+                self.status.set("已取消初始化；未建立任何目錄或檔案。")
+                return
+            self.status.set("正在建立隔離目錄並備份原始基準雙表（不改寫 CSV）…")
+            self.set_busy(True, writing=True)
+            threading.Thread(
+                target=_run_initialize_worker,
+                args=(rt["RuntimeRoot"], plan["ArchiveRoot"], self.results),
+                daemon=True,
+            ).start()
+            self.root.after(80, self.poll)
+            return
+
+        if status == "RECOVERY_REQUIRED":
+            self.set_text(self.summary, exec_svc.format_diagnostics_text(plan["Diagnostics"]))
+            self.set_text(self.details, json.dumps(plan["Diagnostics"], ensure_ascii=False, indent=2))
+            self.status.set("偵測到先前中斷的交易；新任務已阻擋，須先完成復原。")
+            self._prompt_guided_recovery()
+            return
+
+        if status != "READY_FOR_CONFIRMATION":
+            messagebox.showerror("正式執行檢查失敗", f"未預期的預覽狀態：{status}", parent=self.root)
+            return
+
+        # Populate the read-only tabs with the exact preview being confirmed.
+        report = plan["TaskReviewReport"]
+        self.last_report = report
+        self.set_text(self.summary, summary_text(report))
+        self.set_text(self.details, json.dumps(report, ensure_ascii=False, indent=2))
+        self.set_text(self.destination, archive_destination_text(report))
+        self.topology_button.configure(state="normal")
+
+        ok = _confirm_action_modal(
+            self.root,
+            title="正式執行入庫 — 最後人工確認",
+            heading="請仔細核對以下雙表異動、自動備份位置與三階段歸檔目標：",
+            details_text=plan["ConfirmationText"],
+            checkbox_label="我已核對上述雙表差異、備份位置與歸檔路徑，確認正式寫入",
+            confirm_label="確認正式執行入庫",
+            dpi_scale=self.dpi_scale,
+        )
+        if not ok:
+            self.status.set("已取消正式執行入庫；未修改正式基準表與歸檔目錄。")
+            return
+
+        self.status.set("正在原子化備份、寫入雙表並發布三階段歸檔，請勿關閉視窗…")
+        self.set_busy(True, writing=True)
+        threading.Thread(
+            target=_run_commit_execute_worker,
+            args=(plan, self.results),
+            daemon=True,
+        ).start()
         self.root.after(80, self.poll)
 
     def poll(self):
@@ -367,6 +680,7 @@ class ReviewWindow:
         except Empty:
             self.root.after(80, self.poll)
             return
+        followup = None
         try:
             if kind == "result":
                 self.last_report = value
@@ -377,17 +691,72 @@ class ReviewWindow:
                     self.status.set("唯讀審核完成；歸檔位置需檢查，沒有正式入庫。")
                 else:
                     self.status.set("唯讀預覽完成；任務配對尚未驗證，沒有正式入庫。")
+            elif kind == "commit_plan":
+                followup = ("commit_plan", value)
+            elif kind == "recovery_plan":
+                followup = ("recovery_plan", value)
+            elif kind == "recovery_preflight_error":
+                followup = ("recovery_preflight_error", value)
+            elif kind == "initialized":
+                self.set_text(
+                    self.summary,
+                    "基準表交易日誌與初始備份初始化完成（原雙表 CSV 零修改）！\n"
+                    f"初始版本 (InitialVersionId)：{value['InitialVersionId']}\n"
+                    f"備份目錄：{value['BackupRoot']}\n"
+                    f"暫存目錄：{value['StagingRoot']}\n"
+                    f"KPI 帳本目錄：{value['KpiLedgerDir']}\n\n"
+                    "現在可再次點擊「正式執行入庫…」進行實際任務差異確認與入庫。",
+                )
+                self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
+                self.status.set("基準表交易初始化完成（原雙表未修改）；請再點一次「正式執行入庫…」。")
+            elif kind == "committed":
+                self.last_report = value["TaskReviewReport"]
+                self.set_text(self.summary, value["SummaryText"])
+                self.set_text(self.details, json.dumps(value["CommitResult"], ensure_ascii=False, indent=2))
+                self.set_text(
+                    self.destination,
+                    f"已完成三階段歸檔發布：\n{value['CommitResult']['ArchivePublication']['TaskDirectory']}\n\n"
+                    f"KPI 帳本同步：{value['KpiLedgerSync'].get('Status', 'N/A')}",
+                )
+                self.status.set("正式執行入庫完成！雙表已備份並更新，三階段歸檔已原子發布。")
+            elif kind == "recovered":
+                self.set_text(
+                    self.summary,
+                    "中斷交易復原完成！\n" + json.dumps(value["RecoveryResult"], ensure_ascii=False, indent=2),
+                )
+                self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
+                self.status.set("中斷交易復原完成；基準表與歸檔狀態已一致。")
             else:
                 self.last_report = None
-                self.status.set("預覽失敗，沒有修改資料。")
+                self.status.set("操作未完成或檢查未通過，請檢視摘要訊息。")
                 self.set_text(self.summary, value)
         finally:
             self.set_busy(False)
+        if followup is not None:
+            if followup[0] == "commit_plan":
+                self._handle_commit_plan(followup[1])
+            elif followup[0] == "recovery_plan":
+                self._handle_recovery_plan(followup[1])
+            elif followup[0] == "recovery_preflight_error":
+                from tkinter import messagebox
+                self.status.set("無法自動建立復原預覽，請先檢視交易診斷資訊。")
+                messagebox.showwarning(
+                    "需要人工檢視復原狀態",
+                    f"偵測到未完成交易，但無法自動建立復原預覽：\n{followup[1]}",
+                    parent=self.root,
+                )
 
     def close(self):
+        from tkinter import messagebox
+        if self.write_in_progress:
+            messagebox.showwarning(
+                "正式交易進行中",
+                "正式備份、雙表寫入或復原交易正在執行中，請稍候完成再關閉視窗。",
+                parent=self.root,
+            )
+            return
         if self.busy:
-            # Worker performs only reads; closing must never be mistaken for success.
-            from tkinter import messagebox
+            # Read-only worker performs only reads; closing must never be mistaken for success.
             if not messagebox.askyesno("結束預覽", "唯讀驗證尚未完成，要關閉工具嗎？",
                                        parent=self.root):
                 return
