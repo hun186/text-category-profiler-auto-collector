@@ -9,6 +9,7 @@ import threading
 
 from taxonomy_review.class_table_metadata import DEFAULT_CSV, DEFAULT_TREE
 from taxonomy_review.task_review import preview_task
+from taxonomy_review.adae_provenance_audit import audit_stage2
 from taxonomy_review.archive_path_preview import (
     DEFAULT_ARCHIVE_ROOT, plan_archive_paths, verify_member_destinations,
 )
@@ -23,7 +24,7 @@ from taxonomy_review.taxonomy_topology_view import (
     scaled_px,
 )
 
-STAGES = ("1. 分類擴增成果 ZIP", "2. 本機爬文成果 ZIP", "3. ChatGPT 清整成果 ZIP")
+STAGES = ("1. 分類擴增成果 ZIP", "2. 智慧正文取得成果 ZIP", "3. AI 清整成果 ZIP")
 
 
 def selected_paths(values):
@@ -70,10 +71,66 @@ def archive_destination_text(report):
     return "\n".join(lines)
 
 
+def attach_adae_preview(report, paths):
+    """Advisory only; bind the audit to the already verified selected ZIP bytes."""
+    archive = report.get("Archive", {})
+    verified = archive.get("ArchiveVerification", {})
+    if not archive.get("PayloadIntegrityVerified") or not all(
+        isinstance(verified.get(stage), dict) and verified[stage].get("ArchiveSha256")
+        for stage in ("Stage1", "Stage2")
+    ):
+        return
+    try:
+        result = audit_stage2(paths[0], paths[1])
+        if any(result.get(stage + "ArchiveSha256") != verified[stage]["ArchiveSha256"]
+               for stage in ("Stage1", "Stage2")):
+            result = {"Status": "INPUT_CHANGED_REVIEW_REQUIRED",
+                      "Issues": [{"Kind": "PREVIEW_ARCHIVE_HASH_MISMATCH"}]}
+    except (OSError, ValueError) as exc:
+        result = {"Status": "AUDIT_UNAVAILABLE", "Error": str(exc), "Issues": []}
+    report["ADAEProvenancePreview"] = {**result, "Approved": False,
+                                      "FilesModified": False, "AdvisoryOnly": True}
+
+
+def adae_preview_text(report):
+    audit = report.get("ADAEProvenancePreview", {})
+    status = audit.get("Status", "NOT_RUN")
+    lines = ["【ADAE 正文取得與來源核對（唯讀）】"]
+    labels = {
+        "BYTE_HASHES_MATCH": "記錄成員雜湊及覆蓋一致",
+        "MISMATCH_REVIEW_REQUIRED": "發現來源／正文差異，請複查",
+        "INPUT_CHANGED_REVIEW_REQUIRED": "核對期間輸入與預覽不一致，請重新預覽",
+        "UNAVAILABLE": "歷史或缺少 ADAE 紀錄，無法核對",
+        "AUDIT_UNAVAILABLE": "無法完成 ADAE 核對",
+        "NOT_RUN": "尚未核對",
+    }
+    lines.append(labels.get(status, "未知狀態，須複查"))
+    if status == "BYTE_HASHES_MATCH":
+        n = audit["ReportedUniqueUrls"]
+        reused = audit["ReportedReusedUrls"]
+        crawled = audit["ReportedCrawlerUrls"]
+        skipped = audit["ReportedNotFetchedUrls"]
+        lines.extend([
+            f"不重複文章網址：{n}；重用 {reused}；爬蟲取得工作 {crawled}；未抓取 {skipped}",
+            f"正文重用率：{reused / n:.1%}" if n else "正文重用率：無資料",
+            f"爬取工作比例：{crawled / n:.1%}" if n else "爬取工作比例：無資料",
+            f"輸出正文檔：{audit['OutputBodyFiles']} 篇（跨類別可有多檔）",
+            "比例按報告中的唯一文章網址計算；爬蟲工作含失敗，非 HTTP 請求次數或實測節省時間。",
+        ])
+    if audit.get("Reason"):
+        lines.append(str(audit["Reason"]))
+    if audit.get("Error"):
+        lines.append(str(audit["Error"]))
+    lines.extend(json.dumps(issue, ensure_ascii=False) for issue in audit.get("Issues", []))
+    lines.append("僅為來源紀錄與位元組核對，非原文真實性、分類品質、AI 身分或入庫核准。")
+    return "\n".join(lines)
+
+
 def run_preview(paths, results, settings=None):
     # No Tk calls in the worker thread; snapshot selected paths and settings.
     try:
         report = preview_task(*paths)
+        attach_adae_preview(report, paths)
         if settings is not None:
             root, domain, topic, day = settings
             try:
@@ -153,6 +210,7 @@ def summary_text(report):
     if "RecordRows" in coverage:
         lines.append(f"紀錄 {coverage['RecordRows']} 筆；原文 {coverage['RawArticles']} 篇；清整 {coverage['CleanedArticles']} 篇")
     lines.extend(json.dumps(item, ensure_ascii=False) for item in coverage.get("Issues", []))
+    lines.append("\n" + adae_preview_text(report))
     lines.append("\n【分類衝突】")
     lines.extend(json.dumps(item, ensure_ascii=False) for item in conflicts)
     if not conflicts:
