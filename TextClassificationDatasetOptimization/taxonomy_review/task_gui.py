@@ -14,7 +14,12 @@ from taxonomy_review.archive_path_preview import (
 )
 from taxonomy_review.kpi_report import open_kpi_window
 from taxonomy_review.taxonomy_topology_view import (
-    configure_readonly_copyable_text, open_topology_window,
+    apply_scaled_window_bounds,
+    configure_hidpi_ui,
+    configure_readonly_copyable_text,
+    enable_windows_dpi_awareness,
+    open_topology_window,
+    scaled_px,
 )
 
 STAGES = ("1. 分類擴增成果 ZIP", "2. 本機爬文成果 ZIP", "3. ChatGPT 清整成果 ZIP")
@@ -162,6 +167,7 @@ class ReviewWindow:
         from tkinter import ttk
         self.root = root
         self.tk = tk
+        self.dpi_scale = configure_hidpi_ui(root)
         self.busy = False
         self.last_report = None
         self._copy_tab_callbacks = {}
@@ -169,8 +175,7 @@ class ReviewWindow:
         self.paths = [tk.StringVar(master=root) for _ in STAGES]
         self.status = tk.StringVar(master=root, value="請選取三個 ZIP，再執行唯讀預覽。")
         root.title("ATEI 智慧分類審核工具 — 唯讀預覽")
-        root.geometry("1080x740")
-        root.minsize(760, 520)
+        apply_scaled_window_bounds(root, 1080, 740, 760, 520, self.dpi_scale)
         root.columnconfigure(0, weight=1)
         root.rowconfigure(0, weight=1)
         frame = ttk.Frame(root, padding=12)
@@ -188,7 +193,7 @@ class ReviewWindow:
             button.grid(row=i+1, column=2, padx=(8, 0))
             self.select_buttons.append(button)
         baseline = ttk.Label(frame, text=f"目前基準：{DEFAULT_TREE.name} / {DEFAULT_CSV.name}\n"
-                            f"{DEFAULT_TREE.parent}", wraplength=700)
+                            f"{DEFAULT_TREE.parent}", wraplength=scaled_px(700, self.dpi_scale))
         baseline.grid(row=4, column=0, columnspan=3, sticky="w", pady=8)
         destination = ttk.LabelFrame(frame, text="歸檔位置（選填；僅預覽）", padding=6)
         destination.grid(row=5, column=0, columnspan=3, sticky="ew", pady=(0, 8))
@@ -230,15 +235,15 @@ class ReviewWindow:
             actions, text="KPI 歷史統計報表", command=self.show_kpi_report,
         )
         self.kpi_button.pack(side="left", padx=(0, 8))
-        self.progress = ttk.Progressbar(actions, mode="indeterminate", length=160)
+        self.progress = ttk.Progressbar(actions, mode="indeterminate", length=scaled_px(160, self.dpi_scale))
         self.progress.pack(side="left", padx=8)
-        ttk.Label(frame, textvariable=self.status, wraplength=740).grid(
+        ttk.Label(frame, textvariable=self.status, wraplength=scaled_px(740, self.dpi_scale)).grid(
             row=7, column=0, columnspan=3, sticky="w", pady=8)
         notebook = ttk.Notebook(frame)
         notebook.grid(row=8, column=0, columnspan=3, sticky="nsew")
         self.notebook = notebook
         self.summary = self.make_text(notebook, "審核摘要", wrap="word")
-        self.details = self.make_text(notebook, "完整差異與驗證紀錄", wrap="word")
+        self.details = self.make_text(notebook, "完整差異與驗證紀錄", wrap="word", monospace=True)
         self.destination = self.make_text(notebook, "歸檔位置預覽", wrap="word")
         ttk.Label(
             frame,
@@ -248,12 +253,15 @@ class ReviewWindow:
             var.trace_add("write", lambda *_: self.invalidate())
         root.protocol("WM_DELETE_WINDOW", self.close)
 
-    def make_text(self, notebook, title, wrap):
+    def make_text(self, notebook, title, wrap, *, monospace=False):
         from tkinter import ttk
         pane = ttk.Frame(notebook)
         pane.columnconfigure(0, weight=1)
         pane.rowconfigure(0, weight=1)
-        widget = self.tk.Text(pane, wrap=wrap)
+        text_font = ("Consolas", 10) if monospace else ("Microsoft JhengHei UI", 10)
+        widget = self.tk.Text(
+            pane, wrap=wrap, font=text_font, padx=6, pady=6, spacing1=1, spacing3=2,
+        )
         copy_all = configure_readonly_copyable_text(widget, self.root)
         bar = ttk.Scrollbar(pane, orient="vertical", command=widget.yview)
         widget.configure(yscrollcommand=bar.set)
@@ -390,6 +398,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke-test", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    enable_windows_dpi_awareness()
     import tkinter as tk
     root = tk.Tk()
     if args.smoke_test:

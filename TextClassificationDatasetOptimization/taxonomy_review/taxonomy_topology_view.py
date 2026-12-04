@@ -16,7 +16,9 @@ from __future__ import annotations
 from collections import defaultdict, deque
 import html
 import json
+import math
 from pathlib import Path
+import sys
 import textwrap
 
 from taxonomy_review.class_table_metadata import (
@@ -501,6 +503,119 @@ def configure_readonly_copyable_text(widget, root):
     return copy_all
 
 
+def enable_windows_dpi_awareness():
+    """Enable Windows High-DPI awareness before creating Tk root to prevent blurry bitmap scaling."""
+    if sys.platform != "win32":
+        return None
+    try:
+        import ctypes
+        windll = getattr(ctypes, "windll", None)
+        if windll is None:
+            return None
+        user32 = getattr(windll, "user32", None)
+        if user32 is not None and hasattr(user32, "SetProcessDpiAwarenessContext"):
+            fn = user32.SetProcessDpiAwarenessContext
+            fn.argtypes = [ctypes.c_void_p]
+            fn.restype = ctypes.c_bool
+            # DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 = -4 (Windows 10 1703+)
+            if fn(ctypes.c_void_p(-4)):
+                return "PER_MONITOR_V2"
+        shcore = getattr(windll, "shcore", None)
+        if shcore is not None and hasattr(shcore, "SetProcessDpiAwareness"):
+            fn = shcore.SetProcessDpiAwareness
+            fn.argtypes = [ctypes.c_int]
+            fn.restype = ctypes.c_long
+            # 2 = PROCESS_PER_MONITOR_DPI_AWARE, 1 = PROCESS_SYSTEM_DPI_AWARE
+            if fn(2) == 0:
+                return "PER_MONITOR_V1"
+            if fn(1) == 0:
+                return "SYSTEM_DPI_AWARE"
+        if user32 is not None and hasattr(user32, "SetProcessDPIAware"):
+            fn = user32.SetProcessDPIAware
+            fn.argtypes = []
+            fn.restype = ctypes.c_bool
+            if fn():
+                return "LEGACY_DPI_AWARE"
+    except (AttributeError, OSError, ValueError):
+        return None
+    return None
+
+
+def get_dpi_scale(widget):
+    """Return active display DPI scale factor relative to 96 DPI, clamped to [1.0, 2.5]."""
+    try:
+        dpi = float(widget.winfo_fpixels("1i"))
+    except Exception:
+        return 1.0
+    if not math.isfinite(dpi) or dpi <= 0:
+        return 1.0
+    return max(1.0, min(2.5, dpi / 96.0))
+
+
+def scaled_px(value, scale):
+    """Scale a logical 96-DPI pixel measurement by the active DPI factor."""
+    return max(1, int(round(value * scale)))
+
+
+def apply_scaled_window_bounds(win, width, height, min_width, min_height, scale):
+    """Apply DPI-scaled initial geometry and minsize capped to fit the display."""
+    target_w = scaled_px(width, scale)
+    target_h = scaled_px(height, scale)
+    min_w = scaled_px(min_width, scale)
+    min_h = scaled_px(min_height, scale)
+    try:
+        screen_w = int(win.winfo_screenwidth())
+        screen_h = int(win.winfo_screenheight())
+    except Exception:
+        screen_w = screen_h = 0
+    if screen_w > 0 and screen_h > 0:
+        # Leave margin for taskbar and window decorations so panels stay onscreen.
+        max_w = max(320, int(screen_w * 0.92))
+        max_h = max(240, int(screen_h * 0.88))
+        target_w = min(target_w, max_w)
+        target_h = min(target_h, max_h)
+        min_w = min(min_w, target_w)
+        min_h = min(min_h, target_h)
+    win.geometry(f"{target_w}x{target_h}")
+    win.minsize(min_w, min_h)
+    return (target_w, target_h, min_w, min_h)
+
+
+def configure_hidpi_ui(root):
+    """Configure crisp Windows ClearType UI fonts on Tk/ttk and return the active DPI scale."""
+    scale = get_dpi_scale(root)
+    if sys.platform == "win32":
+        try:
+            from tkinter import font as tkfont
+            from tkinter import ttk
+            for name, size in (
+                ("TkDefaultFont", 10),
+                ("TkTextFont", 10),
+                ("TkMenuFont", 10),
+                ("TkHeadingFont", 10),
+                ("TkCaptionFont", 10),
+                ("TkSmallCaptionFont", 9),
+                ("TkTooltipFont", 9),
+            ):
+                try:
+                    tkfont.nametofont(name).configure(family="Microsoft JhengHei UI", size=size)
+                except Exception:
+                    pass
+            try:
+                tkfont.nametofont("TkFixedFont").configure(family="Consolas", size=10)
+            except Exception:
+                pass
+            style = ttk.Style(root)
+            for elem in ("TLabel", "TButton", "TEntry", "TNotebook.Tab", "TLabelframe.Label"):
+                try:
+                    style.configure(elem, font=("Microsoft JhengHei UI", 10))
+                except Exception:
+                    pass
+        except Exception:
+            pass
+    return scale
+
+
 def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
     """Open an interactive read-only Tkinter Canvas window for the topology graph."""
     import tkinter as tk
@@ -512,13 +627,13 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
     layout_data = layout_topology_graph(graph)
 
     win = tk.Toplevel(parent)
+    dpi_scale = get_dpi_scale(win)
     win.title("ATEI 分類拓撲可視化 — 唯讀預覽")
-    win.geometry("1120x780")
-    win.minsize(820, 560)
+    apply_scaled_window_bounds(win, 1120, 780, 820, 560, dpi_scale)
     win.columnconfigure(0, weight=1)
     win.rowconfigure(2, weight=1)
 
-    scale = [1.0]
+    zoom_level = [1.0]
     selected_label = [None]
 
     toolbar = ttk.Frame(win, padding=(10, 8))
@@ -568,7 +683,10 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
     detail_frame = ttk.LabelFrame(win, text="節點詳細資訊（可滑鼠選取並 Ctrl+C／右鍵複製）", padding=6)
     detail_frame.grid(row=3, column=0, sticky="ew", padx=10, pady=(4, 10))
     detail_frame.columnconfigure(0, weight=1)
-    detail_text = tk.Text(detail_frame, height=7, wrap="word")
+    detail_text = tk.Text(
+        detail_frame, height=7, wrap="word",
+        font=("Microsoft JhengHei UI", 10), padx=6, pady=4,
+    )
     detail_text.grid(row=0, column=0, sticky="ew")
     configure_readonly_copyable_text(detail_text, win)
 
@@ -582,17 +700,23 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
 
     def draw():
         canvas.delete("all")
-        s = scale[0]
+        z = zoom_level[0]
+        s = z * dpi_scale
         if not layout_data["PositionedNodes"]:
             canvas.create_text(
-                320, 140,
+                scaled_px(320, dpi_scale), scaled_px(140, dpi_scale),
                 text="本次預覽沒有新增分類邊或節點可顯示。",
                 font=("Microsoft JhengHei UI", 12), fill="#5F6368",
             )
-            canvas.configure(scrollregion=(0, 0, 640, 280))
+            canvas.configure(scrollregion=(0, 0, scaled_px(640, dpi_scale), scaled_px(280, dpi_scale)))
             return
 
         sel = selected_label[0]
+        arrow_shape = (
+            scaled_px(10, dpi_scale),
+            scaled_px(12, dpi_scale),
+            scaled_px(4, dpi_scale),
+        )
         for edge in layout_data["PositionedEdges"]:
             is_contains = edge["Relation"].strip().casefold() in ("", "contains")
             highlighted = sel is not None and (edge["Parent"] == sel or edge["Child"] == sel)
@@ -601,7 +725,7 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
                 else "#9AA0A6" if edge["Kind"] == "IDENTICAL_EXISTING"
                 else "#1E8E3E" if is_contains else "#9334E6"
             )
-            width_px = 3 if highlighted else 2
+            width_px = scaled_px(3 if highlighted else 2, dpi_scale)
             x1, y1 = edge["X1"] * s, edge["Y1"] * s
             x2, y2 = edge["X2"] * s, edge["Y2"] * s
             mid_x = (x1 + x2) / 2.0
@@ -609,10 +733,11 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
             canvas.create_line(
                 x1, y1, mid_x, y1, mid_x, y2, x2, y2,
                 smooth=True, fill=color, width=width_px,
-                arrow=tk.LAST, arrowshape=(10, 12, 4), dash=dash,
+                arrow=tk.LAST, arrowshape=arrow_shape, dash=dash,
             )
 
-        font_size = max(7, int(round(9 * s)))
+        # Keep point-sized font proportional to zoom_level while pixel geometry scales by zoom * dpi_scale.
+        font_size = max(7, int(round(9 * z)))
         for idx, node in enumerate(layout_data["PositionedNodes"]):
             style = NODE_STYLES.get(node["Kind"], NODE_STYLES["EXISTING_ANCHOR"])
             x1, y1 = node["X"] * s, node["Y"] * s
@@ -623,7 +748,7 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
                 x1, y1, x2, y2,
                 fill=style["fill"],
                 outline="#D93025" if is_sel else style["outline"],
-                width=3 if is_sel else 2,
+                width=scaled_px(3 if is_sel else 2, dpi_scale),
                 tags=(tag, "node_card"),
             )
             title_lines = _wrap_card_title(node["Label"], width=34, max_lines=2)
@@ -652,11 +777,11 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
         canvas.tag_bind(f"node_{idx}", "<Button-1>", lambda _e, lbl=node["Label"]: select_node(lbl))
 
     def zoom(factor):
-        scale[0] = max(0.45, min(2.0, round(scale[0] * factor, 2)))
+        zoom_level[0] = max(0.45, min(2.0, round(zoom_level[0] * factor, 2)))
         draw()
 
     def reset_zoom():
-        scale[0] = 1.0
+        zoom_level[0] = 1.0
         draw()
 
     def export_html():
