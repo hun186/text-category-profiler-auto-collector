@@ -254,20 +254,43 @@ def decode_text(data: bytes) -> str:
     return str(match) if match else data.decode("utf-8", errors="replace")
 
 
+MAX_STAGE1_MEMBERS = 20_000
+MAX_STAGE1_TXT_BYTES = 128 * 1024 * 1024
+
+
 def read_entries(input_zip: Path) -> list[Entry]:
     entries: list[Entry] = []
     with zipfile.ZipFile(input_zip) as zf:
+        # Preflight ALL members before any decompression or retained records.
+        # Bound both object count and total decoded TXT bytes in every mode.
+        infos = zf.infolist()
+        if len(infos) > MAX_STAGE1_MEMBERS:
+            raise ValueError("來源 ZIP 成員數超過限制")
         seen_members = set()
-        for member in zf.namelist():
+        txt_infos = []
+        total_txt = 0
+        for info in infos:
+            member = info.filename
             if member in seen_members:
                 raise ValueError(f"來源 ZIP 含重複檔名：{member}")
             seen_members.add(member)
-            if not member.lower().endswith(".txt"):
+            if info.is_dir() or not member.lower().endswith(".txt"):
                 continue
-            info = zf.getinfo(member)
             if info.file_size > MAX_RECORD_BYTES:
                 raise ValueError(f"來源 TXT 超過大小限制：{member}")
-            raw = zf.read(info)
+            total_txt += info.file_size
+            if total_txt > MAX_STAGE1_TXT_BYTES:
+                raise ValueError("來源 ZIP TXT 累計解壓大小超過限制；請分批輸入")
+            txt_infos.append(info)
+        actual_total = 0
+        for info in txt_infos:
+            member = info.filename
+            with zf.open(info) as payload:
+                raw = payload.read(min(MAX_RECORD_BYTES, MAX_STAGE1_TXT_BYTES - actual_total) + 1)
+            actual_total += len(raw)
+            if (len(raw) != info.file_size or len(raw) > MAX_RECORD_BYTES
+                    or actual_total > MAX_STAGE1_TXT_BYTES):
+                raise ValueError(f"來源 TXT 實際解壓大小超過限制或不符：{member}")
             text = decode_text(raw)
             if not re.search(r"^#T#\[.*?\][ \t]*\r?$", text, re.M):
                 continue
