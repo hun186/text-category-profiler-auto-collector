@@ -28,20 +28,24 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from contextlib import contextmanager
 import csv
 from datetime import date
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
 import stat
 import sys
 import tempfile
+import time
 
 from taxonomy_review import archive_staging as staging
 from taxonomy_review import paired_delta_plan as delta_plan
+from taxonomy_review import paired_writer_lock as writer_lock
 from taxonomy_review.archive_path_preview import DEFAULT_ARCHIVE_ROOT, _date
 from taxonomy_review.class_table_metadata import (
     DEFAULT_CSV, DEFAULT_TREE, HEADERS, MetadataError,
@@ -49,6 +53,8 @@ from taxonomy_review.class_table_metadata import (
 from taxonomy_review.taxonomy_topology_view import configure_readonly_copyable_text
 
 LEDGER_FILENAME = "atei-kpi-history.json"
+LEDGER_LOCK_FILENAME = ".atei-kpi-ledger.lock"
+DEFAULT_LEDGER_LOCK_TIMEOUT = 10.0
 MAX_SCAN_ENTRIES = 200_000
 MAX_LEDGER_BYTES = 2_000_000
 MAX_LEDGER_ENTRIES = 10_000
@@ -65,6 +71,10 @@ class KpiReportError(ValueError):
 
 
 class KpiLedgerError(ValueError):
+    pass
+
+
+class KpiLedgerBusyError(TimeoutError):
     pass
 
 
@@ -509,6 +519,44 @@ def _sync_directory(directory):
         os.close(fd)
 
 
+@contextmanager
+def _ledger_writer_lock(isolated_dir, timeout_seconds=DEFAULT_LEDGER_LOCK_TIMEOUT):
+    if (isinstance(timeout_seconds, bool)
+            or not isinstance(timeout_seconds, (int, float))
+            or not math.isfinite(timeout_seconds)
+            or not 0.0 <= float(timeout_seconds) <= writer_lock.MAX_WAIT_SECONDS):
+        raise KpiLedgerError(
+            f"lock_timeout_seconds must be between 0 and {writer_lock.MAX_WAIT_SECONDS}"
+        )
+    lock_path = isolated_dir / LEDGER_LOCK_FILENAME
+    try:
+        fd = writer_lock._open_lock(lock_path)
+    except writer_lock.PairLockError as exc:
+        raise KpiLedgerError(str(exc)) from exc
+    locked = False
+    try:
+        deadline = time.monotonic() + float(timeout_seconds)
+        while True:
+            if writer_lock._try_lock(fd):
+                locked = True
+                break
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise KpiLedgerBusyError(f"KPI ledger writer lock is busy: {lock_path}")
+            time.sleep(min(writer_lock.POLL_SECONDS, remaining))
+        try:
+            writer_lock._check_identity(lock_path, fd)
+        except writer_lock.PairLockError as exc:
+            raise KpiLedgerError(str(exc)) from exc
+        yield lock_path
+    finally:
+        try:
+            if locked:
+                writer_lock._unlock(fd)
+        finally:
+            os.close(fd)
+
+
 def append_kpi_ledger_entry(
     ledger_dir,
     *,
@@ -524,12 +572,15 @@ def append_kpi_ledger_entry(
     pair_version_id=None,
     task_preview_id=None,
     notes="",
+    lock_timeout_seconds=DEFAULT_LEDGER_LOCK_TIMEOUT,
 ):
     """Append a checksum-verified task record to an isolated append-only KPI ledger.
 
     Rejects any `ledger_dir` overlapping declared `training_scan_roots`,
-    `archive_root`, or `REPO_ROOT`. Exact replay of an already recorded
-    `(domain, topic, task_date)` is idempotent; conflicting metrics fail closed.
+    `archive_root`, or `REPO_ROOT`. Serializes read-modify-replace under a
+    cross-process exclusive lock (`.atei-kpi-ledger.lock`). Exact replay of an
+    already recorded `(domain, topic, task_date)` is idempotent; conflicting
+    metrics fail closed.
     """
     isolated_dir = staging._isolated_root(ledger_dir, training_scan_roots, archive_root)
     if not isolated_dir.exists() or _lstat_kind(isolated_dir) != "DIR":
@@ -553,13 +604,6 @@ def append_kpi_ledger_entry(
     if not isinstance(notes, str) or CONTROL_RE.search(notes):
         raise KpiLedgerError("notes must be a string without control characters")
 
-    ledger_file = isolated_dir / LEDGER_FILENAME
-    if os.path.lexists(ledger_file):
-        doc = read_kpi_ledger(ledger_file)
-        entries = list(doc["State"]["Entries"])
-    else:
-        entries = []
-
     core = {
         "Domain": norm_domain,
         "Topic": norm_topic,
@@ -574,65 +618,74 @@ def append_kpi_ledger_entry(
         "Notes": notes,
     }
     target_key = (norm_domain.casefold(), norm_topic.casefold(), norm_date)
-    for existing in entries:
-        existing_key = (existing["Domain"].casefold(), existing["Topic"].casefold(), existing["TaskDate"])
-        if existing_key == target_key:
-            if _entry_core_fields(existing) == core:
-                return {
-                    "Status": "KPI_LEDGER_IDEMPOTENT_REPLAY",
-                    "LedgerPath": str(ledger_file),
-                    "LedgerId": doc["LedgerId"],
-                    "Entry": existing,
-                    "Appended": False,
-                    "IdempotentReplay": True,
-                }
-            raise KpiLedgerError(
-                f"conflicting KPI ledger entry already exists for {(norm_domain, norm_topic, norm_date)}"
-            )
+    ledger_file = isolated_dir / LEDGER_FILENAME
 
-    if len(entries) >= MAX_LEDGER_ENTRIES:
-        raise KpiLedgerError("KPI ledger reached maximum entry limit")
+    with _ledger_writer_lock(isolated_dir, timeout_seconds=lock_timeout_seconds):
+        if os.path.lexists(ledger_file):
+            doc = read_kpi_ledger(ledger_file)
+            entries = list(doc["State"]["Entries"])
+        else:
+            entries = []
 
-    seq = len(entries) + 1
-    new_entry = {
-        "Sequence": seq,
-        "EntryId": _sha256_payload({"Sequence": seq, **core}),
-        **core,
-    }
-    entries.append(new_entry)
-    new_state = {"SchemaVersion": 1, "Entries": entries}
-    new_doc = {"LedgerId": _sha256_payload(new_state), "State": new_state}
-    encoded = _canonical_bytes(new_doc)
-    if len(encoded) > MAX_LEDGER_BYTES:
-        raise KpiLedgerError("KPI ledger would exceed maximum byte budget")
+        for existing in entries:
+            existing_key = (existing["Domain"].casefold(), existing["Topic"].casefold(), existing["TaskDate"])
+            if existing_key == target_key:
+                if _entry_core_fields(existing) == core:
+                    return {
+                        "Status": "KPI_LEDGER_IDEMPOTENT_REPLAY",
+                        "LedgerPath": str(ledger_file),
+                        "LedgerId": doc["LedgerId"],
+                        "Entry": existing,
+                        "Appended": False,
+                        "IdempotentReplay": True,
+                    }
+                raise KpiLedgerError(
+                    f"conflicting KPI ledger entry already exists for {(norm_domain, norm_topic, norm_date)}"
+                )
 
-    tmp_path = None
-    try:
-        with tempfile.NamedTemporaryFile(
-            mode="wb", dir=isolated_dir, prefix=".atei-kpi-ledger-", suffix=".tmp", delete=False
-        ) as handle:
-            tmp_path = Path(handle.name)
-            handle.write(encoded)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.replace(tmp_path, ledger_file)
+        if len(entries) >= MAX_LEDGER_ENTRIES:
+            raise KpiLedgerError("KPI ledger reached maximum entry limit")
+
+        seq = len(entries) + 1
+        new_entry = {
+            "Sequence": seq,
+            "EntryId": _sha256_payload({"Sequence": seq, **core}),
+            **core,
+        }
+        entries.append(new_entry)
+        new_state = {"SchemaVersion": 1, "Entries": entries}
+        new_doc = {"LedgerId": _sha256_payload(new_state), "State": new_state}
+        encoded = _canonical_bytes(new_doc)
+        if len(encoded) > MAX_LEDGER_BYTES:
+            raise KpiLedgerError("KPI ledger would exceed maximum byte budget")
+
         tmp_path = None
-        _sync_directory(isolated_dir)
-    finally:
-        if tmp_path is not None:
-            try:
-                tmp_path.unlink()
-            except OSError:
-                pass
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="wb", dir=isolated_dir, prefix=".atei-kpi-ledger-", suffix=".tmp", delete=False
+            ) as handle:
+                tmp_path = Path(handle.name)
+                handle.write(encoded)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(tmp_path, ledger_file)
+            tmp_path = None
+            _sync_directory(isolated_dir)
+        finally:
+            if tmp_path is not None:
+                try:
+                    tmp_path.unlink()
+                except OSError:
+                    pass
 
-    return {
-        "Status": "KPI_LEDGER_APPENDED",
-        "LedgerPath": str(ledger_file),
-        "LedgerId": new_doc["LedgerId"],
-        "Entry": new_entry,
-        "Appended": True,
-        "IdempotentReplay": False,
-    }
+        return {
+            "Status": "KPI_LEDGER_APPENDED",
+            "LedgerPath": str(ledger_file),
+            "LedgerId": new_doc["LedgerId"],
+            "Entry": new_entry,
+            "Appended": True,
+            "IdempotentReplay": False,
+        }
 
 
 def _merge_tasks_with_ledger(scanned_tasks, ledger_doc, warnings):
@@ -954,6 +1007,48 @@ def render_kpi_markdown(report):
     return "\n".join(lines) + "\n"
 
 
+def _is_within_directory(candidate, directory):
+    c_parts = tuple(p.casefold() for p in candidate.parts)
+    d_parts = tuple(p.casefold() for p in directory.parts)
+    return len(c_parts) >= len(d_parts) and c_parts[:len(d_parts)] == d_parts
+
+
+def validate_export_destination(
+    target,
+    *,
+    archive_root=DEFAULT_ARCHIVE_ROOT,
+    base_tree=DEFAULT_TREE,
+    base_class=DEFAULT_CSV,
+):
+    """Validate that a user-chosen report export path cannot mutate protected archives or baselines."""
+    raw = Path(target)
+    if os.path.lexists(raw):
+        kind = _lstat_kind(raw)
+        if kind == "LINK":
+            raise KpiReportError("禁止將報表匯出至符號連結或重解析點。")
+        if kind != "REG":
+            raise KpiReportError("匯出目標必須為一般檔案路徑。")
+    lexical = raw.absolute()
+    resolved = raw.resolve()
+
+    protected_dirs = [DEFAULT_ARCHIVE_ROOT, DEFAULT_TREE.parent, DEFAULT_CSV.parent]
+    if archive_root is not None:
+        protected_dirs.append(Path(archive_root))
+    if base_tree is not None:
+        protected_dirs.append(Path(base_tree).parent)
+    if base_class is not None:
+        protected_dirs.append(Path(base_class).parent)
+
+    for protected in protected_dirs:
+        for cand in (lexical, resolved):
+            for prot in (protected.absolute(), protected.resolve()):
+                if _is_within_directory(cand, prot):
+                    raise KpiReportError(
+                        f"禁止將報表匯出至受保護的歸檔或基準表目錄內：{protected}"
+                    )
+    return resolved
+
+
 def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFAULT_TREE, base_class=DEFAULT_CSV):
     """Open a strictly read-only Tkinter KPI report dialog with copy and Excel CSV/Markdown export."""
     import tkinter as tk
@@ -1005,12 +1100,6 @@ def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFA
     status = tk.StringVar(master=win, value="唯讀統計完成；可滑鼠選取並 Ctrl+C／右鍵複製，或匯出 Excel CSV／Markdown。")
     ttk.Label(win, textvariable=status, padding=(10, 0, 10, 8)).grid(row=2, column=0, sticky="w")
 
-    protected = {DEFAULT_TREE.resolve(), DEFAULT_CSV.resolve()}
-    if base_tree is not None:
-        protected.add(Path(base_tree).resolve())
-    if base_class is not None:
-        protected.add(Path(base_class).resolve())
-
     def copy_report():
         copy_all()
         status.set("已複製整份 KPI 報表至剪貼簿。")
@@ -1025,13 +1114,12 @@ def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFA
         )
         if not target:
             return
-        resolved = Path(target).resolve()
-        if resolved in protected:
-            messagebox.showerror("匯出失敗", "禁止覆寫正式分類基準表檔案。", parent=win)
-            return
         try:
+            resolved = validate_export_destination(
+                target, archive_root=effective_root, base_tree=base_tree, base_class=base_class
+            )
             resolved.write_bytes(render_kpi_csv(report))
-        except OSError as exc:
+        except (OSError, ValueError) as exc:
             messagebox.showerror("匯出失敗", f"無法寫入檔案：{exc}", parent=win)
             return
         status.set(f"已匯出 Excel CSV：{resolved}")
@@ -1047,13 +1135,12 @@ def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFA
         )
         if not target:
             return
-        resolved = Path(target).resolve()
-        if resolved in protected:
-            messagebox.showerror("匯出失敗", "禁止覆寫正式分類基準表檔案。", parent=win)
-            return
         try:
+            resolved = validate_export_destination(
+                target, archive_root=effective_root, base_tree=base_tree, base_class=base_class
+            )
             resolved.write_text(markdown_text, encoding="utf-8")
-        except OSError as exc:
+        except (OSError, ValueError) as exc:
             messagebox.showerror("匯出失敗", f"無法寫入檔案：{exc}", parent=win)
             return
         status.set(f"已匯出 Markdown 報表：{resolved}")

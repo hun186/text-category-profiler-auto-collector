@@ -330,11 +330,196 @@ class KpiReportTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         parsed = json.loads(buf.getvalue())
         self.assertFalse(parsed["FilesModified"])
-        self.assertGreater(parsed["Totals"]["TotalTasks"], 0)
-        self.assertGreater(parsed["Totals"]["TotalCleanedArticles"], 0)
         self.assertGreater(parsed["Totals"]["TotalBaselineTopicTreeEdges"], 0)
+        self.assertGreater(parsed["Totals"]["TotalBaselineClassTableEntries"], 0)
+        if DEFAULT_ARCHIVE_ROOT.is_dir():
+            self.assertGreater(parsed["Totals"]["TotalTasks"], 0)
+            self.assertGreater(parsed["Totals"]["TotalCleanedArticles"], 0)
+        else:
+            # Sparse CI checkouts omit ChatGPT提供/; scanner must still succeed read-only with a warning.
+            self.assertEqual(parsed["Totals"]["TotalTasks"], 0)
+            self.assertTrue(any("歸檔根目錄不存在" in w for w in parsed["Warnings"]))
         self.assertEqual(DEFAULT_TREE.read_bytes(), before_tree)
         self.assertEqual(DEFAULT_CSV.read_bytes(), before_class)
+
+    def test_export_destination_blocks_protected_archive_and_baseline_via_gui_callbacks(self):
+        import sys
+        import types
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive_root, base_tree, base_class = _build_synthetic_workspace(root)
+            archived_csv = (
+                archive_root / "金融" / "傳統債市" / "20261015"
+                / "1. 傳統債市_解壓_除去文本元素據連結檔案" / "新增邊.csv"
+            )
+            original_bytes = archived_csv.read_bytes()
+
+            # Direct helper rejects archive files, baseline dir, and default repo dirs.
+            for forbidden in (
+                archived_csv,
+                archive_root / "report.md",
+                base_tree,
+                base_class,
+                base_tree.parent / "other.csv",
+                DEFAULT_ARCHIVE_ROOT / "kpi.csv",
+                DEFAULT_TREE,
+            ):
+                with self.assertRaises(kpi_report.KpiReportError):
+                    kpi_report.validate_export_destination(
+                        forbidden,
+                        archive_root=archive_root,
+                        base_tree=base_tree,
+                        base_class=base_class,
+                    )
+
+            # Safe external export path succeeds.
+            safe_csv = root / "exports" / "kpi.csv"
+            safe_csv.parent.mkdir()
+            self.assertEqual(
+                kpi_report.validate_export_destination(
+                    safe_csv,
+                    archive_root=archive_root,
+                    base_tree=base_tree,
+                    base_class=base_class,
+                ),
+                safe_csv.resolve(),
+            )
+
+            # Exercise actual open_kpi_window CSV and Markdown export callbacks headlessly.
+            button_commands = {}
+            errors = []
+            infos = []
+            chosen_target = [str(archived_csv)]
+
+            class FakeWidget:
+                def __init__(self, *args, **kwargs):
+                    text = kwargs.get("text")
+                    cmd = kwargs.get("command")
+                    if text and cmd is not None:
+                        button_commands[text] = cmd
+
+                def title(self, *_a, **_kw): pass
+                def geometry(self, *_a, **_kw): pass
+                def minsize(self, *_a, **_kw): pass
+                def columnconfigure(self, *_a, **_kw): pass
+                def rowconfigure(self, *_a, **_kw): pass
+                def grid(self, *_a, **_kw): pass
+                def pack(self, *_a, **_kw): pass
+                def configure(self, *_a, **_kw): pass
+                def bind(self, *_a, **_kw): pass
+                def insert(self, *_a, **_kw): pass
+                def add_command(self, *_a, **_kw): pass
+                def add_separator(self, *_a, **_kw): pass
+                def xview(self, *_a, **_kw): pass
+                def yview(self, *_a, **_kw): pass
+                def set(self, *_a, **_kw): pass
+
+            fake_tk = types.ModuleType("tkinter")
+            fake_tk.TclError = Exception
+            for name in ("Toplevel", "Text", "Menu", "StringVar"):
+                setattr(fake_tk, name, FakeWidget)
+
+            fake_ttk = types.ModuleType("tkinter.ttk")
+            for name in ("Frame", "Label", "Scrollbar", "Button"):
+                setattr(fake_ttk, name, FakeWidget)
+
+            fake_fd = types.ModuleType("tkinter.filedialog")
+            fake_fd.asksaveasfilename = lambda **_kw: chosen_target[0]
+            fake_mb = types.ModuleType("tkinter.messagebox")
+            fake_mb.showerror = lambda title, msg, **_kw: errors.append((title, msg))
+            fake_mb.showinfo = lambda title, msg, **_kw: infos.append((title, msg))
+            fake_tk.ttk = fake_ttk
+            fake_tk.filedialog = fake_fd
+            fake_tk.messagebox = fake_mb
+
+            with patch.dict(sys.modules, {
+                "tkinter": fake_tk,
+                "tkinter.ttk": fake_ttk,
+                "tkinter.filedialog": fake_fd,
+                "tkinter.messagebox": fake_mb,
+            }):
+                kpi_report.open_kpi_window(
+                    FakeWidget(),
+                    archive_root=archive_root,
+                    base_tree=base_tree,
+                    base_class=base_class,
+                )
+                # Attempt CSV export over archived 新增邊.csv -> blocked, original bytes intact!
+                button_commands["匯出 Excel CSV…"]()
+                self.assertEqual(len(errors), 1)
+                self.assertEqual(archived_csv.read_bytes(), original_bytes)
+
+                # Attempt Markdown export inside archive_root -> blocked, file not created!
+                blocked_md = archive_root / "KPI.md"
+                chosen_target[0] = str(blocked_md)
+                button_commands["匯出 Markdown…"]()
+                self.assertEqual(len(errors), 2)
+                self.assertFalse(blocked_md.exists())
+
+                # Safe external CSV export -> succeeds!
+                chosen_target[0] = str(safe_csv)
+                button_commands["匯出 Excel CSV…"]()
+                self.assertEqual(len(infos), 1)
+                self.assertTrue(safe_csv.read_bytes().startswith(b"\xef\xbb\xbf"))
+
+    def test_concurrent_subprocesses_ledger_append_preserves_all_entries_and_busy_timeout(self):
+        import subprocess
+        import sys
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive_root = root / "archive"
+            archive_root.mkdir()
+            scan_root = root / "corpus"
+            scan_root.mkdir()
+            ledger_dir = root / "isolated_ledger"
+            ledger_dir.mkdir()
+
+            # Holding the lock makes lock_timeout_seconds=0 fail with KpiLedgerBusyError.
+            with kpi_report._ledger_writer_lock(ledger_dir, timeout_seconds=5.0):
+                with self.assertRaises(kpi_report.KpiLedgerBusyError):
+                    kpi_report.append_kpi_ledger_entry(
+                        ledger_dir,
+                        training_scan_roots=[scan_root],
+                        archive_root=archive_root,
+                        domain="能源安全",
+                        topic="忙碌鎖測試",
+                        task_date="20261201",
+                        added_edges=1,
+                        added_new_categories=1,
+                        cleaned_articles=1,
+                        lock_timeout_seconds=0.0,
+                    )
+
+            # Launch two real concurrent subprocesses appending distinct tasks simultaneously.
+            worker_code = (
+                "import sys; from taxonomy_review import kpi_report; "
+                "kpi_report.append_kpi_ledger_entry("
+                "sys.argv[1], training_scan_roots=[sys.argv[2]], archive_root=sys.argv[3], "
+                "domain='能源安全', topic=sys.argv[4], task_date=sys.argv[5], "
+                "added_edges=3, added_new_categories=2, cleaned_articles=10, "
+                "covered_labels=[sys.argv[4]], lock_timeout_seconds=15.0)"
+            )
+            cwd = str(Path(__file__).resolve().parents[1])
+            p1 = subprocess.Popen(
+                [sys.executable, "-c", worker_code, str(ledger_dir), str(scan_root), str(archive_root), "TopicA", "20261202"],
+                cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            )
+            p2 = subprocess.Popen(
+                [sys.executable, "-c", worker_code, str(ledger_dir), str(scan_root), str(archive_root), "TopicB", "20261203"],
+                cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            )
+            out1, err1 = p1.communicate(timeout=30)
+            out2, err2 = p2.communicate(timeout=30)
+            self.assertEqual(p1.returncode, 0, f"p1 failed: {out1}\n{err1}")
+            self.assertEqual(p2.returncode, 0, f"p2 failed: {out2}\n{err2}")
+
+            doc = kpi_report.read_kpi_ledger(ledger_dir / kpi_report.LEDGER_FILENAME)
+            entries = doc["State"]["Entries"]
+            self.assertEqual(len(entries), 2)
+            self.assertEqual([e["Sequence"] for e in entries], [1, 2])
+            self.assertEqual({e["Topic"] for e in entries}, {"TopicA", "TopicB"})
 
 
 if __name__ == "__main__":
