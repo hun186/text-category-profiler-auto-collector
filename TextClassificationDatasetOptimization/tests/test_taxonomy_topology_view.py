@@ -308,6 +308,51 @@ class TaxonomyTopologyViewTests(unittest.TestCase):
         self.assertEqual(recorded["geometry"], f"{tw}x{th}")
         self.assertEqual(recorded["minsize"], (mw, mh))
 
+    def test_in_memory_browser_preview_server_and_eviction(self):
+        import urllib.error
+        import urllib.request
+        from taxonomy_review import taxonomy_topology_view as ttv
+
+        server = ttv._InMemoryPreviewServer(max_items=2)
+        try:
+            url1 = server.register_html("<html><body>第一個預覽</body></html>")
+            self.assertTrue(url1.startswith(f"http://127.0.0.1:{server.port}/view/"))
+            with urllib.request.urlopen(url1, timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertEqual(resp.headers.get("Cache-Control"), "no-store")
+                self.assertEqual(resp.headers.get("X-Content-Type-Options"), "nosniff")
+                self.assertIn("default-src 'none'", resp.headers.get("Content-Security-Policy", ""))
+                self.assertIn("第一個預覽", resp.read().decode("utf-8"))
+
+            # Unknown token and root path return 404.
+            for bad_url in (f"http://127.0.0.1:{server.port}/", f"http://127.0.0.1:{server.port}/view/missing"):
+                with self.assertRaises(urllib.error.HTTPError) as ctx:
+                    urllib.request.urlopen(bad_url, timeout=5)
+                self.assertEqual(ctx.exception.code, 404)
+
+            # LRU eviction drops url1 once 2 newer pages are registered.
+            url2 = server.register_html("<html><body>2</body></html>")
+            url3 = server.register_html("<html><body>3</body></html>")
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(url1, timeout=5)
+            self.assertEqual(ctx.exception.code, 404)
+            with urllib.request.urlopen(url2, timeout=5) as resp:
+                self.assertEqual(resp.read().decode("utf-8"), "<html><body>2</body></html>")
+            with urllib.request.urlopen(url3, timeout=5) as resp:
+                self.assertEqual(resp.read().decode("utf-8"), "<html><body>3</body></html>")
+        finally:
+            server.close()
+
+        # Singleton open_html_in_browser + clean shutdown.
+        opened = []
+        try:
+            live_url = ttv.open_html_in_browser("<html><body>singleton</body></html>", opener=opened.append)
+            self.assertEqual(opened, [live_url])
+            with urllib.request.urlopen(live_url, timeout=5) as resp:
+                self.assertEqual(resp.read().decode("utf-8"), "<html><body>singleton</body></html>")
+        finally:
+            ttv.shutdown_preview_server()
+
 
 if __name__ == "__main__":
     unittest.main()

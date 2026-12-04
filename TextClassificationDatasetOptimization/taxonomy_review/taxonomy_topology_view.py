@@ -13,16 +13,24 @@ Safety invariants:
 """
 from __future__ import annotations
 
-from collections import defaultdict, deque
+import atexit
+from collections import OrderedDict, defaultdict, deque
 import html
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import math
+import os
 from pathlib import Path
+import secrets
+import stat
 import sys
 import textwrap
+import threading
+import webbrowser
 
+from taxonomy_review.archive_path_preview import DEFAULT_ARCHIVE_ROOT
 from taxonomy_review.class_table_metadata import (
-    DEFAULT_CSV, MetadataError, load_class_table,
+    DEFAULT_CSV, DEFAULT_TREE, MetadataError, load_class_table,
 )
 
 CARD_WIDTH = 310
@@ -784,6 +792,14 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
         zoom_level[0] = 1.0
         draw()
 
+    def preview_in_browser():
+        try:
+            url = open_html_in_browser(render_topology_html(layout_data))
+        except (OSError, ValueError) as exc:
+            messagebox.showerror("瀏覽器檢閱失敗", f"無法啟動記憶體檢閱預覽：{exc}", parent=win)
+            return
+        set_detail(f"已於記憶體快取產製互動式 HTML 拓撲圖並呼叫瀏覽器開啟（未寫入磁碟）：\n{url}")
+
     def export_html():
         target = filedialog.asksaveasfilename(
             parent=win,
@@ -794,11 +810,28 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
         )
         if not target:
             return
-        resolved = Path(target).resolve()
-        protected = {DEFAULT_TREE.resolve(), DEFAULT_CSV.resolve()}
-        if resolved in protected:
-            messagebox.showerror("匯出失敗", "禁止覆寫正式分類基準表檔案。", parent=win)
-            return
+        raw = Path(target)
+        if os.path.lexists(raw):
+            info = raw.lstat()
+            if stat.S_ISLNK(info.st_mode) or (getattr(info, "st_file_attributes", 0) & 0x400):
+                messagebox.showerror("匯出失敗", "禁止匯出至符號連結或重解析點。", parent=win)
+                return
+            if not stat.S_ISREG(info.st_mode):
+                messagebox.showerror("匯出失敗", "匯出目標必須為一般檔案路徑。", parent=win)
+                return
+        lexical, resolved = raw.absolute(), raw.resolve()
+        for protected in (DEFAULT_ARCHIVE_ROOT, DEFAULT_TREE.parent, DEFAULT_CSV.parent):
+            for cand in (lexical, resolved):
+                for prot in (protected.absolute(), protected.resolve()):
+                    c_parts = tuple(p.casefold() for p in cand.parts)
+                    p_parts = tuple(p.casefold() for p in prot.parts)
+                    if len(c_parts) >= len(p_parts) and c_parts[:len(p_parts)] == p_parts:
+                        messagebox.showerror(
+                            "匯出失敗",
+                            f"禁止將檔案匯出至受保護的歸檔或基準表目錄內：{protected}",
+                            parent=win,
+                        )
+                        return
         try:
             resolved.write_text(render_topology_html(layout_data), encoding="utf-8")
         except OSError as exc:
@@ -806,6 +839,7 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
             return
         messagebox.showinfo("匯出完成", f"已匯出互動式 HTML 拓撲圖：\n{resolved}", parent=win)
 
+    ttk.Button(toolbar, text="瀏覽器檢閱", command=preview_in_browser).pack(side="right", padx=4)
     ttk.Button(toolbar, text="匯出 HTML 拓撲圖…", command=export_html).pack(side="right", padx=4)
     ttk.Button(toolbar, text="100%", command=reset_zoom).pack(side="right", padx=2)
     ttk.Button(toolbar, text="縮小 (-)", command=lambda: zoom(0.85)).pack(side="right", padx=2)
@@ -820,3 +854,127 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
 
     draw()
     return win
+
+
+MAX_PREVIEW_CACHE_ITEMS = 16
+MAX_PREVIEW_PAGE_BYTES = 16 * 1024 * 1024
+_PREVIEW_CSP = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
+
+
+class _InMemoryPreviewServer:
+    """Loopback-only HTTP server serving cached HTML pages directly from memory (zero disk writes)."""
+
+    def __init__(self, *, max_items=MAX_PREVIEW_CACHE_ITEMS):
+        self._lock = threading.Lock()
+        self._cache = OrderedDict()
+        self._max_items = max(1, int(max_items))
+        parent = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def _serve(self, send_body):
+                path = self.path.split("?", 1)[0]
+                if not path.startswith("/view/"):
+                    self.send_response(404)
+                    self.send_header("Content-Type", "text/plain; charset=utf-8")
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    if send_body:
+                        self.wfile.write(b"Not Found")
+                    return
+                token = path[len("/view/"):]
+                with parent._lock:
+                    payload = parent._cache.get(token)
+                if payload is None:
+                    self.send_response(404)
+                    self.send_header("Content-Type", "text/plain; charset=utf-8")
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    if send_body:
+                        self.wfile.write(b"Preview expired or not found")
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(payload)))
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("Content-Security-Policy", _PREVIEW_CSP)
+                self.end_headers()
+                if send_body:
+                    self.wfile.write(payload)
+
+            def do_GET(self):
+                self._serve(True)
+
+            def do_HEAD(self):
+                self._serve(False)
+
+            def log_message(self, format, *args):  # noqa: A002
+                return
+
+        class LoopbackServer(ThreadingHTTPServer):
+            allow_reuse_address = False
+            daemon_threads = True
+
+        self._httpd = LoopbackServer(("127.0.0.1", 0), Handler)
+        self._port = self._httpd.server_address[1]
+        self._thread = threading.Thread(
+            target=self._httpd.serve_forever,
+            kwargs={"poll_interval": 0.2},
+            daemon=True,
+            name="atei-inmemory-preview",
+        )
+        self._thread.start()
+
+    @property
+    def port(self):
+        return self._port
+
+    def register_html(self, html_text):
+        if not isinstance(html_text, str):
+            raise ValueError("HTML preview content must be a string")
+        payload = html_text.encode("utf-8")
+        if len(payload) > MAX_PREVIEW_PAGE_BYTES:
+            raise ValueError("HTML preview content exceeds in-memory byte budget")
+        token = secrets.token_urlsafe(24)
+        with self._lock:
+            self._cache[token] = payload
+            while len(self._cache) > self._max_items:
+                self._cache.popitem(last=False)
+        return f"http://127.0.0.1:{self._port}/view/{token}"
+
+    def close(self):
+        try:
+            self._httpd.shutdown()
+        finally:
+            self._httpd.server_close()
+            self._thread.join(timeout=2.0)
+
+
+_PREVIEW_SERVER_LOCK = threading.Lock()
+_PREVIEW_SERVER = None
+
+
+def shutdown_preview_server():
+    """Stop the singleton in-memory browser preview server if running."""
+    global _PREVIEW_SERVER
+    with _PREVIEW_SERVER_LOCK:
+        server = _PREVIEW_SERVER
+        _PREVIEW_SERVER = None
+    if server is not None:
+        server.close()
+
+
+atexit.register(shutdown_preview_server)
+
+
+def open_html_in_browser(html_text, *, opener=None):
+    """Store rendered HTML in memory cache and open it in the user's browser (zero disk writes)."""
+    global _PREVIEW_SERVER
+    with _PREVIEW_SERVER_LOCK:
+        if _PREVIEW_SERVER is None:
+            _PREVIEW_SERVER = _InMemoryPreviewServer()
+        server = _PREVIEW_SERVER
+    url = server.register_html(html_text)
+    launch = opener if opener is not None else (lambda target: webbrowser.open(target, new=2))
+    launch(url)
+    return url

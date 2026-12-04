@@ -32,6 +32,7 @@ from contextlib import contextmanager
 import csv
 from datetime import date
 import hashlib
+import html
 import io
 import json
 import math
@@ -51,7 +52,11 @@ from taxonomy_review.class_table_metadata import (
     DEFAULT_CSV, DEFAULT_TREE, HEADERS, MetadataError,
 )
 from taxonomy_review.taxonomy_topology_view import (
-    apply_scaled_window_bounds, configure_readonly_copyable_text, get_dpi_scale,
+    apply_scaled_window_bounds,
+    configure_readonly_copyable_text,
+    get_dpi_scale,
+    open_html_in_browser,
+    scaled_px,
 )
 
 LEDGER_FILENAME = "atei-kpi-history.json"
@@ -1052,8 +1057,271 @@ def validate_export_destination(
     return resolved
 
 
+def render_kpi_html(report, *, title="ATEI 資料擴增與分類演進 KPI 統計報表"):
+    """Render a self-contained, print-ready executive HTML KPI report (XSS-safe)."""
+    totals = report["Totals"]
+    safe_title = html.escape(title)
+    safe_root = html.escape(str(report.get("ArchiveRoot") or "（未指定）"))
+
+    month_rows = []
+    for m in report.get("ByMonth", []):
+        month_rows.append(
+            "<tr>"
+            f"<td>{html.escape(str(m['Month']))}</td>"
+            f"<td class='num'>{m['TaskCount']}</td>"
+            f"<td class='num'>{m['AddedNewCategories']}</td>"
+            f"<td class='num'>{m['AddedEdges']}</td>"
+            f"<td class='num'>{m['CleanedArticles']}</td>"
+            f"<td class='num strong'>{m['CumulativeTasks']}</td>"
+            f"<td class='num strong'>{m['CumulativeAddedCategories']}</td>"
+            f"<td class='num strong'>{m['CumulativeCleanedArticles']}</td>"
+            f"<td class='num muted'>{m['BaselineTopicTreeEdgesInMonth']}</td>"
+            "</tr>"
+        )
+    if not month_rows:
+        month_rows.append("<tr><td colspan='9' class='empty'>尚無月份統計資料</td></tr>")
+
+    domain_rows = []
+    for d in report.get("ByDomain", []):
+        pct = max(0.0, min(100.0, float(d["ArticleSharePct"])))
+        domain_rows.append(
+            "<tr>"
+            f"<td><strong>{html.escape(str(d['Domain']))}</strong></td>"
+            f"<td class='num'>{d['TaskCount']}</td>"
+            f"<td class='num'>{d['TopicCount']}</td>"
+            f"<td class='num'>{d['AddedNewCategories']}</td>"
+            f"<td class='num'>{d['AddedEdges']}</td>"
+            f"<td class='num strong'>{d['CleanedArticles']}</td>"
+            f"<td class='bar-cell'>"
+            f"<div class='bar-wrap'><div class='bar-fill' style='width:{pct:.1f}%'></div></div>"
+            f"<span class='pct'>{pct:.2f}%</span>"
+            "</td>"
+            "</tr>"
+        )
+    if not domain_rows:
+        domain_rows.append("<tr><td colspan='7' class='empty'>尚無領域統計資料</td></tr>")
+
+    task_rows = []
+    for t in report.get("Tasks", []):
+        task_rows.append(
+            "<tr>"
+            f"<td class='mono'>{html.escape(str(t['TaskDate']))}</td>"
+            f"<td>{html.escape(str(t['Domain']))}</td>"
+            f"<td>{html.escape(str(t['Topic']))}</td>"
+            f"<td class='num'>{t['AddedNewCategories']}</td>"
+            f"<td class='num'>{t['AddedEdges']}</td>"
+            f"<td class='num'>{t['CleanedArticles']}</td>"
+            f"<td class='num strong'>{t['CumulativeAddedCategories']}</td>"
+            f"<td class='num strong'>{t['CumulativeCleanedArticles']}</td>"
+            f"<td class='badge-cell'><span class='badge'>{html.escape(str(t['Source']))}</span></td>"
+            "</tr>"
+        )
+    if not task_rows:
+        task_rows.append("<tr><td colspan='9' class='empty'>尚無逐次任務紀錄</td></tr>")
+
+    legacy_section = ""
+    if report.get("UndatedLegacyFolders"):
+        legacy_rows = "".join(
+            "<tr>"
+            f"<td>{html.escape(str(item['Domain']))}</td>"
+            f"<td class='mono'>{html.escape(str(item['Path']))}</td>"
+            f"<td class='num'>{item['CleanedArticles']}</td>"
+            f"<td class='num'>{item['CoveredLabelCount']}</td>"
+            "</tr>"
+            for item in report["UndatedLegacyFolders"]
+        )
+        legacy_section = (
+            "<section>"
+            "<h2>五、未標記日期之既有遺留資料夾（不偽造日期）</h2>"
+            "<div class='table-wrap'><table><thead><tr>"
+            "<th>領域</th><th>路徑</th><th class='num'>清整正文篇數</th><th class='num'>涵蓋分類數</th>"
+            f"</tr></thead><tbody>{legacy_rows}</tbody></table></div>"
+            "</section>"
+        )
+
+    warnings_section = ""
+    if report.get("Warnings"):
+        warn_items = "".join(f"<li>{html.escape(str(w))}</li>" for w in report["Warnings"])
+        warnings_section = f"<section class='warnings'><h2>掃描備註與警示</h2><ul>{warn_items}</ul></section>"
+
+    return f"""<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<title>{safe_title}</title>
+<style>
+  :root {{ --bg:#f5f7fb; --card:#ffffff; --border:#dde3ee; --text:#1f2937; --muted:#5f6b7a; --accent:#1a73e8; --green:#1e8e3e; }}
+  * {{ box-sizing: border-box; }}
+  body {{ margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:"Microsoft JhengHei UI","Segoe UI",sans-serif; line-height:1.5; }}
+  .container {{ max-width:1280px; margin:0 auto; }}
+  header {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 24px; margin-bottom:20px; }}
+  header h1 {{ margin:0 0 6px; font-size:22px; color:#111827; }}
+  .sub {{ color:var(--muted); font-size:13px; }}
+  .cards {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; margin-bottom:22px; }}
+  .card {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }}
+  .card .label {{ font-size:13px; color:var(--muted); margin-bottom:4px; }}
+  .card .value {{ font-size:26px; font-weight:700; color:var(--accent); }}
+  .card .hint {{ font-size:12px; color:var(--muted); margin-top:4px; }}
+  section {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:20px; }}
+  h2 {{ margin:0 0 12px; font-size:16px; color:#111827; border-left:4px solid var(--accent); padding-left:10px; }}
+  .table-wrap {{ overflow-x:auto; }}
+  table {{ width:100%; border-collapse:collapse; font-size:13.5px; }}
+  th, td {{ padding:9px 11px; border-bottom:1px solid #edf0f6; text-align:left; vertical-align:middle; }}
+  thead th {{ background:#f0f4fa; color:#1e293b; font-weight:600; position:sticky; top:0; white-space:nowrap; }}
+  tbody tr:nth-child(even) {{ background:#fafcff; }}
+  tbody tr:hover {{ background:#eef5ff; }}
+  .num {{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }}
+  .mono {{ font-family:Consolas,"Courier New",monospace; }}
+  .strong {{ font-weight:600; color:#111827; }}
+  .muted {{ color:var(--muted); }}
+  .empty {{ text-align:center; color:var(--muted); padding:18px; }}
+  .bar-cell {{ white-space:nowrap; min-width:150px; }}
+  .bar-wrap {{ display:inline-block; width:90px; height:8px; background:#e5ebf5; border-radius:4px; overflow:hidden; vertical-align:middle; margin-right:8px; }}
+  .bar-fill {{ height:100%; background:var(--green); }}
+  .pct {{ font-variant-numeric:tabular-nums; font-size:12.5px; color:#374151; }}
+  .badge {{ display:inline-block; padding:2px 7px; border-radius:999px; font-size:11.5px; background:#e8f0fe; color:#174ea6; font-family:Consolas,monospace; }}
+  .warnings ul {{ margin:0; padding-left:20px; color:#8a4b00; font-size:13px; }}
+  footer {{ text-align:center; color:var(--muted); font-size:12.5px; margin-top:12px; }}
+  @media print {{
+    body {{ background:#fff; padding:0; }}
+    .card, section, header {{ break-inside:avoid; box-shadow:none; }}
+  }}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>{safe_title}</h1>
+    <div class="sub">唯讀掃描報表（未修改正式基準表與歸檔資料）｜ 歸檔根目錄：<span class="mono">{safe_root}</span></div>
+  </header>
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">累計完成任務</div>
+      <div class="value">{totals['TotalTasks']}</div>
+      <div class="hint">涵蓋 {totals['TotalDomains']} 個領域 ／ {totals['TotalTopics']} 個主題</div>
+    </div>
+    <div class="card">
+      <div class="label">累計新增分類數</div>
+      <div class="value" style="color:#1e8e3e">{totals['TotalAddedNewCategories']}</div>
+      <div class="hint">累計新增邊 {totals['TotalAddedEdges']} 條</div>
+    </div>
+    <div class="card">
+      <div class="label">累計清整正文篇數</div>
+      <div class="value" style="color:#b06000">{totals['TotalCleanedArticles']}</div>
+      <div class="hint">未標記日期遺留資料夾另計 {totals['UndatedLegacyArticles']} 篇</div>
+    </div>
+    <div class="card">
+      <div class="label">正式基準雙表規模</div>
+      <div class="value" style="font-size:21px;color:#374151">{totals['TotalBaselineGraphNodes']} 節點</div>
+      <div class="hint">TopicTree {totals['TotalBaselineTopicTreeEdges']} 邊 ／ ClassTable {totals['TotalBaselineClassTableEntries']} 條目</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>一、月份統計與累積趨勢</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>月份</th>
+            <th class="num">任務數</th>
+            <th class="num">新增類別數</th>
+            <th class="num">新增邊數</th>
+            <th class="num">清整正文篇數</th>
+            <th class="num">累積任務數</th>
+            <th class="num">累積新增類別</th>
+            <th class="num">累積清整正文</th>
+            <th class="num">基準表該月新增邊</th>
+          </tr>
+        </thead>
+        <tbody>{"".join(month_rows)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、領域別統計</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>領域</th>
+            <th class="num">任務數</th>
+            <th class="num">主題數</th>
+            <th class="num">新增類別數</th>
+            <th class="num">新增邊數</th>
+            <th class="num">清整正文篇數</th>
+            <th>正文佔比</th>
+          </tr>
+        </thead>
+        <tbody>{"".join(domain_rows)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>三、逐次任務持久化清單</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>更新日期</th>
+            <th>領域</th>
+            <th>主題</th>
+            <th class="num">新增類別</th>
+            <th class="num">新增邊</th>
+            <th class="num">清整正文</th>
+            <th class="num">累積類別</th>
+            <th class="num">累積正文</th>
+            <th>資料來源</th>
+          </tr>
+        </thead>
+        <tbody>{"".join(task_rows)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  {legacy_section}
+  {warnings_section}
+  <footer>ATEI 唯讀 KPI 統計報表 — 可直接使用瀏覽器列印 (Ctrl+P) 另存 PDF 供簡報使用。</footer>
+</div>
+</body>
+</html>
+"""
+
+
+def _build_treeview_tab(notebook, title, columns, rows, dpi_scale):
+    """Add a pixel-aligned, scrollable ttk.Treeview tab to the KPI window."""
+    from tkinter import ttk
+
+    pane = ttk.Frame(notebook, padding=6)
+    pane.columnconfigure(0, weight=1)
+    pane.rowconfigure(0, weight=1)
+
+    col_ids = [c[0] for c in columns]
+    tree = ttk.Treeview(pane, columns=col_ids, show="headings", selectmode="browse")
+    for col_id, heading, width, anchor in columns:
+        tree.heading(col_id, text=heading, anchor=anchor)
+        tree.column(col_id, width=scaled_px(width, dpi_scale), minwidth=scaled_px(55, dpi_scale), anchor=anchor)
+
+    tree.tag_configure("odd", background="#FFFFFF")
+    tree.tag_configure("even", background="#F5F8FC")
+    for idx, row_values in enumerate(rows):
+        tree.insert("", "end", values=row_values, tags=("even" if idx % 2 else "odd",))
+
+    vbar = ttk.Scrollbar(pane, orient="vertical", command=tree.yview)
+    hbar = ttk.Scrollbar(pane, orient="horizontal", command=tree.xview)
+    tree.configure(yscrollcommand=vbar.set, xscrollcommand=hbar.set)
+    tree.grid(row=0, column=0, sticky="nsew")
+    vbar.grid(row=0, column=1, sticky="ns")
+    hbar.grid(row=1, column=0, sticky="ew")
+    notebook.add(pane, text=title)
+    return tree
+
+
 def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFAULT_TREE, base_class=DEFAULT_CSV):
-    """Open a strictly read-only Tkinter KPI report dialog with copy and Excel CSV/Markdown export."""
+    """Open a strictly read-only Tkinter KPI report dialog with aligned tables, browser view, and exports."""
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
 
@@ -1065,14 +1333,22 @@ def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFA
         return None
 
     markdown_text = render_kpi_markdown(report)
+    html_text = render_kpi_html(report)
     totals = report["Totals"]
 
     win = tk.Toplevel(parent)
     dpi_scale = get_dpi_scale(win)
     win.title("ATEI KPI 歷史統計報表 — 唯讀")
-    apply_scaled_window_bounds(win, 1040, 720, 780, 520, dpi_scale)
+    apply_scaled_window_bounds(win, 1140, 760, 820, 540, dpi_scale)
     win.columnconfigure(0, weight=1)
-    win.rowconfigure(1, weight=1)
+    win.rowconfigure(2, weight=1)
+
+    try:
+        style = ttk.Style(win)
+        style.configure("Treeview", rowheight=scaled_px(26, dpi_scale), font=("Microsoft JhengHei UI", 10))
+        style.configure("Treeview.Heading", font=("Microsoft JhengHei UI", 10, "bold"))
+    except Exception:
+        pass
 
     toolbar = ttk.Frame(win, padding=(10, 8))
     toolbar.grid(row=0, column=0, sticky="ew")
@@ -1080,32 +1356,155 @@ def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFA
         toolbar,
         text=(
             f"任務 {totals['TotalTasks']} 次 ｜ 領域 {totals['TotalDomains']} 個 ｜ "
-            f"新增分類 {totals['TotalAddedNewCategories']} 個 ｜ 清整正文 {totals['TotalCleanedArticles']} 篇"
+            f"新增分類 {totals['TotalAddedNewCategories']} 個（邊 {totals['TotalAddedEdges']} 條） ｜ "
+            f"清整正文 {totals['TotalCleanedArticles']} 篇"
         ),
         font=("Microsoft JhengHei UI", 10, "bold"),
     ).pack(side="left")
 
-    body = ttk.Frame(win, padding=(10, 0, 10, 10))
-    body.grid(row=1, column=0, sticky="nsew")
-    body.columnconfigure(0, weight=1)
-    body.rowconfigure(0, weight=1)
+    baseline_bar = ttk.Frame(win, padding=(10, 0, 10, 6))
+    baseline_bar.grid(row=1, column=0, sticky="ew")
+    legacy_note = (
+        f" ｜ 另有未標記日期遺留資料夾 {totals['UndatedLegacyFolders']} 個（{totals['UndatedLegacyArticles']} 篇）"
+        if totals["UndatedLegacyFolders"] else ""
+    )
+    ttk.Label(
+        baseline_bar,
+        text=(
+            f"正式基準雙表：TopicTree {totals['TotalBaselineGraphNodes']} 節點 / "
+            f"{totals['TotalBaselineTopicTreeEdges']} 條邊、ClassTable {totals['TotalBaselineClassTableEntries']} 條目"
+            f"{legacy_note}"
+        ),
+    ).pack(side="left")
 
-    text = tk.Text(body, wrap="none", font=("Consolas", 10), padx=6, pady=6, spacing1=1, spacing3=2)
-    vbar = ttk.Scrollbar(body, orient="vertical", command=text.yview)
-    hbar = ttk.Scrollbar(body, orient="horizontal", command=text.xview)
+    notebook = ttk.Notebook(win)
+    notebook.grid(row=2, column=0, sticky="nsew", padx=10, pady=(0, 6))
+
+    # Tab 1: Monthly trend table (pixel-aligned Treeview).
+    _build_treeview_tab(
+        notebook,
+        "月份統計與累積趨勢",
+        (
+            ("month", "月份", 95, "center"),
+            ("tasks", "任務數", 75, "e"),
+            ("cats", "新增類別數", 95, "e"),
+            ("edges", "新增邊數", 85, "e"),
+            ("articles", "清整正文篇數", 110, "e"),
+            ("cum_tasks", "累積任務數", 95, "e"),
+            ("cum_cats", "累積新增類別", 110, "e"),
+            ("cum_articles", "累積清整正文", 110, "e"),
+            ("base_edges", "基準表該月新增邊", 130, "e"),
+        ),
+        [
+            (
+                m["Month"], m["TaskCount"], m["AddedNewCategories"], m["AddedEdges"],
+                m["CleanedArticles"], m["CumulativeTasks"], m["CumulativeAddedCategories"],
+                m["CumulativeCleanedArticles"], m["BaselineTopicTreeEdgesInMonth"],
+            )
+            for m in report["ByMonth"]
+        ],
+        dpi_scale,
+    )
+
+    # Tab 2: Domain breakdown table (pixel-aligned Treeview).
+    _build_treeview_tab(
+        notebook,
+        "領域別統計",
+        (
+            ("domain", "領域", 170, "w"),
+            ("tasks", "任務數", 80, "e"),
+            ("topics", "主題數", 80, "e"),
+            ("cats", "新增類別數", 105, "e"),
+            ("edges", "新增邊數", 95, "e"),
+            ("articles", "清整正文篇數", 120, "e"),
+            ("share", "正文佔比 (%)", 110, "e"),
+        ),
+        [
+            (
+                d["Domain"], d["TaskCount"], d["TopicCount"], d["AddedNewCategories"],
+                d["AddedEdges"], d["CleanedArticles"], f"{d['ArticleSharePct']:.2f}%",
+            )
+            for d in report["ByDomain"]
+        ],
+        dpi_scale,
+    )
+
+    # Tab 3: Per-task persistent list (pixel-aligned Treeview).
+    _build_treeview_tab(
+        notebook,
+        "逐次任務持久化清單",
+        (
+            ("date", "更新日期", 95, "center"),
+            ("domain", "領域", 120, "w"),
+            ("topic", "主題", 300, "w"),
+            ("cats", "新增類別", 85, "e"),
+            ("edges", "新增邊", 75, "e"),
+            ("articles", "清整正文", 85, "e"),
+            ("cum_cats", "累積類別", 85, "e"),
+            ("cum_articles", "累積正文", 85, "e"),
+            ("source", "來源", 115, "center"),
+        ),
+        [
+            (
+                t["TaskDate"], t["Domain"], t["Topic"], t["AddedNewCategories"],
+                t["AddedEdges"], t["CleanedArticles"], t["CumulativeAddedCategories"],
+                t["CumulativeCleanedArticles"], t["Source"],
+            )
+            for t in report["Tasks"]
+        ],
+        dpi_scale,
+    )
+
+    # Optional Tab: Undated legacy folders.
+    if report["UndatedLegacyFolders"]:
+        _build_treeview_tab(
+            notebook,
+            "未標記日期遺留資料夾",
+            (
+                ("domain", "領域", 140, "w"),
+                ("path", "歸檔路徑", 440, "w"),
+                ("articles", "清整正文篇數", 120, "e"),
+                ("labels", "涵蓋分類數", 110, "e"),
+            ),
+            [
+                (item["Domain"], item["Path"], item["CleanedArticles"], item["CoveredLabelCount"])
+                for item in report["UndatedLegacyFolders"]
+            ],
+            dpi_scale,
+        )
+
+    # Raw Markdown Tab (selectable & copyable).
+    md_pane = ttk.Frame(notebook, padding=6)
+    md_pane.columnconfigure(0, weight=1)
+    md_pane.rowconfigure(0, weight=1)
+    text = tk.Text(md_pane, wrap="none", font=("Consolas", 10), padx=6, pady=6, spacing1=1, spacing3=2)
+    vbar = ttk.Scrollbar(md_pane, orient="vertical", command=text.yview)
+    hbar = ttk.Scrollbar(md_pane, orient="horizontal", command=text.xview)
     text.configure(yscrollcommand=vbar.set, xscrollcommand=hbar.set)
     text.grid(row=0, column=0, sticky="nsew")
     vbar.grid(row=0, column=1, sticky="ns")
     hbar.grid(row=1, column=0, sticky="ew")
     copy_all = configure_readonly_copyable_text(text, win)
     text.insert("1.0", markdown_text)
+    notebook.add(md_pane, text="Markdown 原文（可複製）")
 
-    status = tk.StringVar(master=win, value="唯讀統計完成；可滑鼠選取並 Ctrl+C／右鍵複製，或匯出 Excel CSV／Markdown。")
-    ttk.Label(win, textvariable=status, padding=(10, 0, 10, 8)).grid(row=2, column=0, sticky="w")
+    status = tk.StringVar(
+        master=win,
+        value="唯讀統計完成；可切換對齊表格分頁、點「瀏覽器美觀檢閱」（記憶體快取），或匯出 Excel CSV／Markdown／HTML。",
+    )
+    ttk.Label(win, textvariable=status, padding=(10, 0, 10, 8)).grid(row=3, column=0, sticky="w")
 
     def copy_report():
         copy_all()
-        status.set("已複製整份 KPI 報表至剪貼簿。")
+        status.set("已複製整份 KPI Markdown 報表至剪貼簿。")
+
+    def preview_in_browser():
+        try:
+            url = open_html_in_browser(html_text)
+        except (OSError, ValueError) as exc:
+            messagebox.showerror("瀏覽器檢閱失敗", f"無法啟動記憶體檢閱預覽：{exc}", parent=win)
+            return
+        status.set(f"已於記憶體快取產製美觀 HTML 報表並呼叫瀏覽器開啟：{url}")
 
     def export_csv():
         target = filedialog.asksaveasfilename(
@@ -1149,6 +1548,29 @@ def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFA
         status.set(f"已匯出 Markdown 報表：{resolved}")
         messagebox.showinfo("匯出完成", f"已匯出 Markdown 報表：\n{resolved}", parent=win)
 
+    def export_html():
+        target = filedialog.asksaveasfilename(
+            parent=win,
+            title="匯出 KPI 美觀報表 (HTML)",
+            defaultextension=".html",
+            initialfile="ATEI_KPI歷史統計報表.html",
+            filetypes=[("HTML 網頁報表", "*.html")],
+        )
+        if not target:
+            return
+        try:
+            resolved = validate_export_destination(
+                target, archive_root=effective_root, base_tree=base_tree, base_class=base_class
+            )
+            resolved.write_text(html_text, encoding="utf-8")
+        except (OSError, ValueError) as exc:
+            messagebox.showerror("匯出失敗", f"無法寫入檔案：{exc}", parent=win)
+            return
+        status.set(f"已匯出 HTML 美觀報表：{resolved}")
+        messagebox.showinfo("匯出完成", f"已匯出 HTML 美觀報表（可用瀏覽器開啟或列印成 PDF）：\n{resolved}", parent=win)
+
+    ttk.Button(toolbar, text="瀏覽器美觀檢閱", command=preview_in_browser).pack(side="right", padx=4)
+    ttk.Button(toolbar, text="匯出 HTML…", command=export_html).pack(side="right", padx=4)
     ttk.Button(toolbar, text="匯出 Markdown…", command=export_md).pack(side="right", padx=4)
     ttk.Button(toolbar, text="匯出 Excel CSV…", command=export_csv).pack(side="right", padx=4)
     ttk.Button(toolbar, text="複製報表全文", command=copy_report).pack(side="right", padx=4)
@@ -1161,7 +1583,7 @@ def main(argv=None):
     parser.add_argument("--base-tree", default=str(DEFAULT_TREE))
     parser.add_argument("--base-class", default=str(DEFAULT_CSV))
     parser.add_argument("--ledger", default=None)
-    parser.add_argument("--format", choices=("markdown", "json", "csv"), default="markdown")
+    parser.add_argument("--format", choices=("markdown", "json", "csv", "html"), default="markdown")
     args = parser.parse_args(argv)
 
     report = build_kpi_report(
@@ -1174,6 +1596,8 @@ def main(argv=None):
         print(json.dumps(report, ensure_ascii=False, indent=2))
     elif args.format == "csv":
         sys.stdout.buffer.write(render_kpi_csv(report))
+    elif args.format == "html":
+        print(render_kpi_html(report), end="")
     else:
         print(render_kpi_markdown(report), end="")
     return 0
