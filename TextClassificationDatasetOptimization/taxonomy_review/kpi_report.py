@@ -801,8 +801,9 @@ def build_kpi_report(
 
     by_month = []
     cum_t = cum_e = cum_c = cum_a = 0
-    for month in sorted(month_buckets):
-        b = month_buckets[month]
+    empty_month = {"TaskCount": 0, "AddedEdges": 0, "AddedNewCategories": 0, "CleanedArticles": 0}
+    for month in sorted(set(month_buckets) | set(baseline["TopicTreeEdgesByMonth"])):
+        b = month_buckets.get(month, empty_month)
         cum_t += b["TaskCount"]
         cum_e += b["AddedEdges"]
         cum_c += b["AddedNewCategories"]

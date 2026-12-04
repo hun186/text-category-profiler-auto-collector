@@ -521,6 +521,37 @@ class KpiReportTests(unittest.TestCase):
             self.assertEqual([e["Sequence"] for e in entries], [1, 2])
             self.assertEqual({e["Topic"] for e in entries}, {"TopicA", "TopicB"})
 
+    def test_by_month_includes_baseline_only_months_even_without_archive_tasks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            empty_archive = root / "empty_archive"
+            empty_archive.mkdir()
+            base_tree = root / "2-1.TopicTree_old.csv"
+            base_class = root / "2-2.ClassTable_old.csv"
+            _write_csv(
+                base_tree,
+                ["#母類別", "子類別", "日期", "關係", "備註"],
+                [
+                    ["Root", "LegacyA", "20240315", "contains", ""],
+                    ["Root", "LegacyB", "20240320", "contains", ""],
+                    ["Root", "RecentC", "20260501", "contains", ""],
+                ],
+            )
+            _write_csv(
+                base_class,
+                ["ClassLabel", "CT", "Explanation", "Notes"],
+                [["LegacyA", "舊類A", "說明", ""]],
+            )
+
+            report = kpi_report.build_kpi_report(
+                empty_archive, base_tree=base_tree, base_class=base_class
+            )
+            self.assertEqual([m["Month"] for m in report["ByMonth"]], ["2024-03", "2026-05"])
+            self.assertEqual(report["ByMonth"][0]["TaskCount"], 0)
+            self.assertEqual(report["ByMonth"][0]["BaselineTopicTreeEdgesInMonth"], 2)
+            self.assertEqual(report["ByMonth"][1]["TaskCount"], 0)
+            self.assertEqual(report["ByMonth"][1]["BaselineTopicTreeEdgesInMonth"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
