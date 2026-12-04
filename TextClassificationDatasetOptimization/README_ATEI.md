@@ -30,7 +30,7 @@ python -B -m taxonomy_review.historical_replay ^
 
 ### V13 多 AI 來源識別
 
-新版提詞為 `ChatGPT提問模板/2-0_綜合任務指示_TopicTree核心_中文優先與說明選填_ClassTable候選_v13_20261204.md`；V12 仍保留。TopicTree 邊備註用 `；＠Claude` 等實際 AI 服務，ClassTable Notes 用 `AI新增｜AI服務=Claude｜日期=…｜來源=…｜理由=…｜目標類別=…｜狀態=待人工審核`（修訂使用 AI補充）。舊格式及目標類別在狀態後的歷史格式仍可讀取，不追溯猜填。KPI JSON `ByAIService` 統計歸檔 Stage 1 原始候選邊與新增 metadata 列，`Unrecorded` 表示未記錄或不可解析，不等同 `Unknown AI` 的明確自述；不推論清整正文由哪個 AI 產製，也不代表核准或正式新增數。既有帳本及正式資料不變。
+新版提詞為 `ChatGPT提問模板/2-0_綜合任務指示_TopicTree核心_中文優先與說明選填_ClassTable候選_v13_20261204.md`；V12 仍保留。TopicTree 邊備註用 `；＠Claude` 等實際 AI 服務，ClassTable Notes 用 `AI新增｜AI服務=Claude｜日期=…｜來源=…｜理由=…｜目標類別=…｜狀態=待人工審核`（修訂使用 AI補充）。舊格式及目標類別在狀態後的歷史格式仍可讀取，不追溯猜填。新候選中只要任一新增邊或 metadata 宣告 AI 服務，其餘新候選必須一致標註；全部未標註的舊格式仍可審閱，已存在且完全相同的歷史列不參與本次檢查。若舊版尚未入庫候選只有邊的＠ChatGPT 而 Notes 無 AI服務，因無法可靠區分新版漏填，列為待複查，不自動猜填。KPI JSON `ByAIService` 統計歸檔 Stage 1 原始候選邊與新增 metadata 列，`Unrecorded` 表示未記錄或不可解析，不等同 `Unknown AI` 的明確自述；不推論清整正文由哪個 AI 產製，也不代表核准或正式新增數。既有帳本及正式資料不變。
 
 
 ### ADAE 正文來源位元組核對（唯讀）

@@ -249,7 +249,7 @@ def build_delta_plan_from_pair_bytes(candidate_bytes, tree_bytes, class_bytes, *
     explicit = declared | {name for name in edge_services if name is not None}
     if len(explicit) > 1:
         conflicts.append({"Kind": "AI_SERVICE_MISMATCH", "Services": sorted(explicit)})
-    if declared and (None in edge_services or None in metadata_services.values()):
+    if explicit and (None in edge_services or None in metadata_services.values()):
         conflicts.append({"Kind": "AI_SERVICE_MISSING_IN_V13_PROPOSALS"})
     revisions = None
     if "revisions" in loaded:

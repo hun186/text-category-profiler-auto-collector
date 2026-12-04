@@ -73,6 +73,49 @@ class V13ProvenanceTests(unittest.TestCase):
         self.assertIn("AI_SERVICE_MISSING_IN_V13_PROPOSALS", {x["Kind"] for x in missing["Conflicts"]})
         self.assertEqual(self.preview("historical", LEGACY)["Status"], "READY_FOR_HUMAN_REVIEW")
 
+    def test_edge_declared_metadata_unmarked_requires_review(self):
+        for service in ("Claude", "ChatGPT", "Unknown AI"):
+            with self.subTest(service=service):
+                result = self.preview("理由；＠" + service, LEGACY)
+                self.assertEqual(result["Status"], "REVIEW_CONFLICTS")
+                self.assertIn("AI_SERVICE_MISSING_IN_V13_PROPOSALS",
+                              {x["Kind"] for x in result["Conflicts"]})
+                self.assertEqual(result["AIServiceAttribution"]["UnmarkedMetadataCount"], 1)
+
+    def test_edge_only_mixed_attribution_requires_review(self):
+        bt = data(plan.TREE_HEADERS, [("Root", "Old", "20200101", "contains", "historical")])
+        bc = data(plan.HEADERS, [("Root", "根", "", "historical")])
+        rows = [("Old", "A", "20261204", "contains", "理由；＠Claude"),
+                ("Old", "B", "20261204", "contains", "理由")]
+        result = plan.build_delta_plan_from_pair_bytes(
+            {plan.INPUT_NAMES["edges"]: data(plan.TREE_HEADERS, rows)}, bt, bc)
+        self.assertIn("AI_SERVICE_MISSING_IN_V13_PROPOSALS",
+                      {x["Kind"] for x in result["Conflicts"]})
+        self.assertEqual(result["AIServiceAttribution"]["UnmarkedEdgeCount"], 1)
+        for notes in (("理由；＠Claude", "理由；＠Claude"), ("理由", "理由")):
+            uniform = [(*row[:4], text) for row, text in zip(rows, notes)]
+            result = plan.build_delta_plan_from_pair_bytes(
+                {plan.INPUT_NAMES["edges"]: data(plan.TREE_HEADERS, uniform)}, bt, bc)
+            self.assertEqual(result["Status"], "READY_FOR_HUMAN_REVIEW")
+
+    def test_exact_historical_replay_not_part_of_attribution_gate(self):
+        old_edge = ("Root", "Old", "20200101", "contains", "歷史；＠ChatGPT")
+        old_meta = ("Old", "舊", "", "historical")
+        bt = data(plan.TREE_HEADERS, [old_edge])
+        bc = data(plan.HEADERS, [old_meta])
+        files = {
+            plan.INPUT_NAMES["edges"]: data(plan.TREE_HEADERS, [
+                old_edge, ("Old", "New", "20261204", "contains", "理由；＠Claude")]),
+            plan.INPUT_NAMES["new_metadata"]: data(plan.HEADERS, [
+                old_meta, ("New", "新", "", note("Claude"))]),
+        }
+        result = plan.build_delta_plan_from_pair_bytes(files, bt, bc)
+        self.assertEqual(result["Status"], "READY_FOR_HUMAN_REVIEW")
+        self.assertEqual(result["AIServiceAttribution"]["Services"], ["Claude"])
+        self.assertEqual(result["AIServiceAttribution"]["UnmarkedMetadataCount"], 0)
+        self.assertEqual(len(result["IdenticalExistingEdges"]), 1)
+        self.assertEqual(len(result["IdenticalExistingMetadata"]), 1)
+
     def test_kpi_keeps_legacy_and_explicit_unknown_separate(self):
         rows = [("New", "新", "", note("Claude")), ("Other", "其他", "", LEGACY),
                 ("Unknown", "未知", "", note("Unknown AI"))]
