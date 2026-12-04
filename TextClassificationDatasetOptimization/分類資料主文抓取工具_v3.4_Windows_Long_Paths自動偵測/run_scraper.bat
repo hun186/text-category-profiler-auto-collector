@@ -4,13 +4,15 @@ cd /d "%~dp0"
 
 set "TEST_MODE=0"
 set "SETUP_ONLY=0"
+set "GUI_MODE=0"
+if /I "%~1"=="--gui" set "GUI_MODE=1"
 if /I "%~1"=="--setup-only" set "SETUP_ONLY=1"
 if /I "%~2"=="test" set "TEST_MODE=1"
 if /I "%~2"=="--test-mode" set "TEST_MODE=1"
 
 set "INPUT_ZIP="
 set "BASE_DIR=%~dp0"
-if "%SETUP_ONLY%"=="0" if not "%~1"=="" (
+if "%SETUP_ONLY%"=="0" if "%GUI_MODE%"=="0" if not "%~1"=="" (
     set "INPUT_ZIP=%~f1"
     set "BASE_DIR=%~dp1"
 )
@@ -89,7 +91,14 @@ if errorlevel 1 goto :error
 "%PYTHON_EXE%" -m pip --disable-pip-version-check install -r requirements-optional.txt >> "%SETUP_LOG%" 2>&1
 if errorlevel 1 echo [WARN] Optional packages failed to install. Built-in extraction will still be used.
 
-if "%SETUP_ONLY%"=="1" goto :setup_success
+if "%SETUP_ONLY%"=="1" goto :run_gui
+"%PYTHON_EXE%" adae_launcher_gui.py
+set "RC=%ERRORLEVEL%"
+call :maybe_pause
+exit /b %RC%
+
+:setup_success
+if "%GUI_MODE%"=="1" goto :run_gui
 
 echo.
 echo [3/3] Starting article extraction...
