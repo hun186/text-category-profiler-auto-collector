@@ -1,0 +1,315 @@
+import csv
+import io
+from pathlib import Path
+import tempfile
+import unittest
+import zipfile
+
+from taxonomy_review import archive_staging as staging
+from taxonomy_review import gui_execution_service as exec_svc
+from taxonomy_review import kpi_report
+from taxonomy_review import paired_transaction_journal as journal
+from taxonomy_review import task_commit_coordinator as coord
+from taxonomy_review.paired_delta_plan import HEADERS, INPUT_NAMES, TREE_HEADERS
+from taxonomy_review.paired_version_store import CLASS_NAME, TREE_NAME, make_pair_version
+from taxonomy_review.paired_writer_lock import pair_writer_lock
+
+NOTE = "AI新增｜日期=2026-12-04｜來源=類別結構分析｜理由=正式執行測試｜狀態=待人工審核"
+
+
+def _csv_bytes(header, rows):
+    buf = io.StringIO(newline="")
+    writer = csv.writer(buf, lineterminator="\r\n")
+    writer.writerow(header)
+    writer.writerows(rows)
+    return buf.getvalue().encode("utf-8-sig")
+
+
+def _write_zip(path, files):
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for name, data in files.items():
+            zf.writestr(name, data)
+
+
+class GuiExecutionServiceTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.live = self.root / "baseline"
+        self.archive = self.root / "archive"
+        self.zips = self.root / "zips"
+        self.runtime = self.root / "ATEI_Runtime"
+        for d in (self.live, self.archive, self.zips):
+            d.mkdir()
+        self.base = make_pair_version(
+            _csv_bytes(TREE_HEADERS, [("Root", "Energy", "20260101", "contains", "seed")]),
+            _csv_bytes(HEADERS, [
+                ("Root", "根", "根節點", "seed"),
+                ("Energy", "能源", "能源領域", "seed"),
+            ]),
+        )
+        (self.live / TREE_NAME).write_bytes(self.base.tree_bytes)
+        (self.live / CLASS_NAME).write_bytes(self.base.class_bytes)
+
+    def _make_task_zips(self, prefix, *, edges, new_meta=None, cleaned_label="Grid"):
+        s1 = self.zips / f"1. {prefix}_分類擴增成果.zip"
+        s2 = self.zips / f"2. {prefix}_爬文結果.zip"
+        s3 = self.zips / f"3. {prefix}_清整結果.zip"
+        stage1_files = {
+            INPUT_NAMES["edges"]: _csv_bytes(TREE_HEADERS, edges),
+            "report.md": b"# stage 1 report",
+            f"文本元素據連結檔案/#T#[{cleaned_label}]/link.txt": b"https://example.com",
+        }
+        if new_meta is not None:
+            stage1_files[INPUT_NAMES["new_metadata"]] = _csv_bytes(HEADERS, new_meta)
+        _write_zip(s1, stage1_files)
+        _write_zip(s2, {f"#T#[{cleaned_label}]/raw.txt": b"raw text"})
+        _write_zip(s3, {
+            f"#T#[{cleaned_label}]/clean1.txt": "清整正文一".encode("utf-8"),
+            f"#T#[{cleaned_label}]/clean2.txt": "清整正文二".encode("utf-8"),
+            "文本清校處理紀錄.csv": b"legacy log",
+        })
+        return s1, s2, s3
+
+    def test_runtime_root_isolation_rejects_overlap_with_archive_baseline_and_repo(self):
+        for forbidden in (self.archive, self.archive / "sub", self.live, staging.REPO_ROOT, staging.REPO_ROOT / "tmp"):
+            with self.assertRaises(exec_svc.GuiExecutionError):
+                exec_svc.validate_runtime_root_isolated(
+                    forbidden,
+                    archive_root=self.archive,
+                    baseline_dir=self.live,
+                )
+
+    def test_uninitialized_preflight_is_readonly_and_confirmed_init_and_full_commit_succeed(self):
+        s1, s2, s3 = self._make_task_zips(
+            "Task1",
+            edges=[("Energy", "Grid", "20261204", "contains", NOTE)],
+            new_meta=[("Grid", "電網韌性", "電網擴建與韌性", NOTE)],
+            cleaned_label="Grid",
+        )
+        orig_tree = (self.live / TREE_NAME).read_bytes()
+        orig_class = (self.live / CLASS_NAME).read_bytes()
+
+        # Step 1: Uninitialized baseline preflight returns INITIALIZATION_REQUIRED with ZERO writes.
+        preflight = exec_svc.prepare_gui_commit_plan(
+            s1, s2, s3,
+            domain="能源安全", topic="電網韌性", task_date="20261204",
+            runtime_root=self.runtime,
+            archive_root=self.archive,
+            baseline_dir=self.live,
+        )
+        self.assertEqual(preflight["Status"], "INITIALIZATION_REQUIRED")
+        self.assertFalse(self.runtime.exists())
+        self.assertEqual(sorted(p.name for p in self.live.iterdir()), sorted([TREE_NAME, CLASS_NAME]))
+
+        # Step 2: Unconfirmed initialization fails closed with zero writes.
+        with self.assertRaises(exec_svc.GuiExecutionError):
+            exec_svc.initialize_baseline_runtime(
+                self.runtime, baseline_dir=self.live, archive_root=self.archive, confirmed=False
+            )
+        self.assertFalse(self.runtime.exists())
+
+        # Step 3: Confirmed initialization backs up original pair without modifying CSV bytes.
+        init_res = exec_svc.initialize_baseline_runtime(
+            self.runtime, baseline_dir=self.live, archive_root=self.archive, confirmed=True
+        )
+        self.assertEqual(init_res["Status"], "BASELINE_INITIALIZED")
+        self.assertFalse(init_res["CsvFilesModified"])
+        self.assertEqual((self.live / TREE_NAME).read_bytes(), orig_tree)
+        self.assertEqual((self.live / CLASS_NAME).read_bytes(), orig_class)
+
+        # Step 4: Preflight now returns READY_FOR_CONFIRMATION, still zero CSV/archive writes!
+        plan = exec_svc.prepare_gui_commit_plan(
+            s1, s2, s3,
+            domain="能源安全", topic="電網韌性", task_date="20261204",
+            runtime_root=self.runtime,
+            archive_root=self.archive,
+            baseline_dir=self.live,
+        )
+        self.assertEqual(plan["Status"], "READY_FOR_CONFIRMATION")
+        self.assertEqual(plan["TaskCommitPreview"]["Mode"], "TAXONOMY_AND_ARCHIVE")
+        self.assertIn("正式執行入庫", plan["ConfirmationText"])
+        self.assertIn(TREE_NAME, plan["ConfirmationText"])
+        self.assertIn(CLASS_NAME, plan["ConfirmationText"])
+        self.assertEqual((self.live / TREE_NAME).read_bytes(), orig_tree)
+        self.assertEqual(list(self.archive.iterdir()), [])
+
+        # Unconfirmed execute fails closed with zero writes.
+        with self.assertRaises(exec_svc.GuiExecutionError):
+            exec_svc.execute_gui_commit_plan(plan, confirmed=False)
+        self.assertEqual(list(self.archive.iterdir()), [])
+
+        # Step 5: Confirmed execute updates both CSVs, publishes 3-stage archive, and syncs KPI ledger!
+        committed = exec_svc.execute_gui_commit_plan(plan, confirmed=True)
+        self.assertEqual(committed["Status"], "COMMITTED")
+        self.assertEqual(committed["CommitResult"]["Mode"], "TAXONOMY_AND_ARCHIVE")
+        self.assertTrue(committed["CommitResult"]["RetentionSync"]["Synchronized"])
+        self.assertEqual(committed["KpiLedgerSync"]["Status"], "KPI_LEDGER_APPENDED")
+        self.assertIn("雙表世代 (Generation)：1", committed["SummaryText"])
+        self.assertIn("備份保留帳本同步：已同步", committed["SummaryText"])
+
+        # Verify both baseline CSVs updated additively.
+        self.assertIn("Grid", (self.live / TREE_NAME).read_text(encoding="utf-8-sig"))
+        self.assertIn("電網韌性", (self.live / CLASS_NAME).read_text(encoding="utf-8-sig"))
+
+        # Verify published archive obeys three-stage policy (no Stage 1 links, Stage 2 ZIP kept, Stage 3 TXT extracted).
+        task_dir = Path(committed["CommitResult"]["ArchivePublication"]["TaskDirectory"])
+        self.assertTrue(task_dir.is_dir())
+        self.assertFalse(any("文本元素據連結檔案" in p.parts for p in task_dir.rglob("*")))
+        self.assertTrue(any(p.name.startswith("2.") and p.suffix == ".zip" for p in task_dir.iterdir()))
+        stage3_txts = [p for p in task_dir.rglob("*.txt") if "#T#[Grid]" in p.parts]
+        self.assertEqual(len(stage3_txts), 2)
+
+        # Verify KPI report merges durable ledger + archive scan without double counting!
+        ledger_file = Path(committed["KpiLedgerSync"]["LedgerPath"])
+        kpi = kpi_report.build_kpi_report(
+            self.archive,
+            base_tree=self.live / TREE_NAME,
+            base_class=self.live / CLASS_NAME,
+            ledger_path=ledger_file,
+        )
+        self.assertEqual(kpi["Totals"]["TotalTasks"], 1)
+        self.assertEqual(kpi["Totals"]["TotalCleanedArticles"], 2)
+        self.assertEqual(kpi["Tasks"][0]["Source"], "LEDGER+ARCHIVE")
+
+        # Step 6: Second task with identical edge commits cleanly in ARCHIVE_ONLY mode (zero CSV writes).
+        tree_after_t1 = (self.live / TREE_NAME).read_bytes()
+        class_after_t1 = (self.live / CLASS_NAME).read_bytes()
+        s1b, s2b, s3b = self._make_task_zips(
+            "Task2",
+            edges=[("Energy", "Grid", "20261204", "contains", NOTE)],
+            new_meta=[("Grid", "電網韌性", "電網擴建與韌性", NOTE)],
+            cleaned_label="Grid",
+        )
+        plan2 = exec_svc.prepare_gui_commit_plan(
+            s1b, s2b, s3b,
+            domain="能源安全", topic="電網韌性補強", task_date="20261205",
+            runtime_root=self.runtime,
+            archive_root=self.archive,
+            baseline_dir=self.live,
+        )
+        self.assertEqual(plan2["TaskCommitPreview"]["Mode"], "ARCHIVE_ONLY")
+        self.assertIn("（無，零改寫）", plan2["ConfirmationText"])
+        committed2 = exec_svc.execute_gui_commit_plan(plan2, confirmed=True)
+        self.assertEqual(committed2["CommitResult"]["Mode"], "ARCHIVE_ONLY")
+        self.assertEqual((self.live / TREE_NAME).read_bytes(), tree_after_t1)
+        self.assertEqual((self.live / CLASS_NAME).read_bytes(), class_after_t1)
+
+    def test_tampered_zip_between_preflight_and_execute_fails_closed(self):
+        exec_svc.initialize_baseline_runtime(
+            self.runtime, baseline_dir=self.live, archive_root=self.archive, confirmed=True
+        )
+        s1, s2, s3 = self._make_task_zips(
+            "Tamper",
+            edges=[("Energy", "Solar", "20261204", "contains", NOTE)],
+            new_meta=[("Solar", "太陽能", "太陽能發電", NOTE)],
+            cleaned_label="Solar",
+        )
+        plan = exec_svc.prepare_gui_commit_plan(
+            s1, s2, s3,
+            domain="能源安全", topic="太陽能", task_date="20261204",
+            runtime_root=self.runtime,
+            archive_root=self.archive,
+            baseline_dir=self.live,
+        )
+        # Mutate stage3 ZIP after preflight!
+        _write_zip(s3, {"#T#[Solar]/clean1.txt": b"mutated after preview"})
+        with self.assertRaises(ValueError):
+            exec_svc.execute_gui_commit_plan(plan, confirmed=True)
+        self.assertEqual(list(self.archive.iterdir()), [])
+
+    def test_taxonomy_conflict_fails_closed_before_any_write(self):
+        exec_svc.initialize_baseline_runtime(
+            self.runtime, baseline_dir=self.live, archive_root=self.archive, confirmed=True
+        )
+        orig_tree = (self.live / TREE_NAME).read_bytes()
+        orig_class = (self.live / CLASS_NAME).read_bytes()
+        # Contains cycle (Energy -> Root while Root -> Energy already exists) must fail closed!
+        s1, s2, s3 = self._make_task_zips(
+            "Conflict",
+            edges=[("Energy", "Root", "20261204", "contains", NOTE)],
+            new_meta=None,
+            cleaned_label="Energy",
+        )
+        with self.assertRaises(ValueError):
+            exec_svc.prepare_gui_commit_plan(
+                s1, s2, s3,
+                domain="能源安全", topic="循環衝突測試", task_date="20261204",
+                runtime_root=self.runtime,
+                archive_root=self.archive,
+                baseline_dir=self.live,
+            )
+        self.assertEqual((self.live / TREE_NAME).read_bytes(), orig_tree)
+        self.assertEqual((self.live / CLASS_NAME).read_bytes(), orig_class)
+        self.assertEqual(list(self.archive.iterdir()), [])
+
+    def test_guided_recovery_blocks_new_commit_and_recovers_interrupted_transaction(self):
+        from unittest import mock
+
+        exec_svc.initialize_baseline_runtime(
+            self.runtime, baseline_dir=self.live, archive_root=self.archive, confirmed=True
+        )
+        orig_tree = (self.live / TREE_NAME).read_bytes()
+        orig_class = (self.live / CLASS_NAME).read_bytes()
+        s1, s2, s3 = self._make_task_zips(
+            "Crash",
+            edges=[("Energy", "Wind", "20261204", "contains", NOTE)],
+            new_meta=[("Wind", "風電", "離岸風電", NOTE)],
+            cleaned_label="Wind",
+        )
+        plan = exec_svc.prepare_gui_commit_plan(
+            s1, s2, s3,
+            domain="能源安全", topic="離岸風電", task_date="20261204",
+            runtime_root=self.runtime,
+            archive_root=self.archive,
+            baseline_dir=self.live,
+        )
+
+        class _SimulatedCrash(RuntimeError):
+            pass
+
+        # Simulate crash right after PAIR_WRITTEN and before atomic archive publish!
+        with mock.patch.object(
+            coord.pub, "publish_staged_directory", side_effect=_SimulatedCrash("simulated crash")
+        ):
+            with self.assertRaises(_SimulatedCrash):
+                exec_svc.execute_gui_commit_plan(plan, confirmed=True)
+
+        # Live CSVs were written before crash, archive was NOT published.
+        self.assertNotEqual((self.live / TREE_NAME).read_bytes(), orig_tree)
+        self.assertEqual(list(self.archive.iterdir()), [])
+
+        # New commit preflight must return RECOVERY_REQUIRED (blocking new commits!).
+        blocked = exec_svc.prepare_gui_commit_plan(
+            s1, s2, s3,
+            domain="能源安全", topic="離岸風電", task_date="20261204",
+            runtime_root=self.runtime,
+            archive_root=self.archive,
+            baseline_dir=self.live,
+        )
+        self.assertEqual(blocked["Status"], "RECOVERY_REQUIRED")
+
+        # Wrong runtime root is rejected cleanly during recovery preview.
+        other_runtime = self.root / "OtherRuntime"
+        other_runtime.mkdir()
+        with self.assertRaises(exec_svc.GuiExecutionError):
+            exec_svc.prepare_gui_recovery_plan(
+                runtime_root=other_runtime, archive_root=self.archive, baseline_dir=self.live
+            )
+
+        # Correct runtime root previews ABORT_AND_ROLLBACK and confirmed recovery restores original CSVs & HEALTHY_IDLE.
+        rec_plan = exec_svc.prepare_gui_recovery_plan(
+            runtime_root=self.runtime, archive_root=self.archive, baseline_dir=self.live
+        )
+        self.assertEqual(rec_plan["RecoveryPreview"]["Action"], "ABORT_AND_ROLLBACK")
+        rec_res = exec_svc.execute_gui_recovery_plan(rec_plan, confirmed=True)
+        self.assertEqual(rec_res["Status"], "RECOVERED")
+        self.assertEqual((self.live / TREE_NAME).read_bytes(), orig_tree)
+        self.assertEqual((self.live / CLASS_NAME).read_bytes(), orig_class)
+        health = exec_svc.diagnose_for_gui(baseline_dir=self.live, archive_root=self.archive)
+        self.assertEqual(health["OverallStatus"], "HEALTHY_IDLE")
+
+
+if __name__ == "__main__":
+    unittest.main()
