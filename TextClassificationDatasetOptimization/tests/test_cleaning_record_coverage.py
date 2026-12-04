@@ -72,6 +72,35 @@ class CleaningCoverageTests(unittest.TestCase):
                        [f"{A}/a.txt"], [f"{A}/a_P1.txt", f"{A}/a_P3.txt"])
         self.assertIn("AMBIGUOUS_SPLIT_GROUP", self.kinds(r))
 
+    def test_historical_prefixed_split_segments_with_move(self):
+        r = self.check([record("a.txt", "切割並轉存", A, "a_P1.txt", "是", "P1"),
+                        record("a.txt", "切割並轉存", B, "a_P2.txt", "是", "P2", "是")],
+                       [f"{A}/a.txt"], [f"{A}/a_P1.txt", f"{B}/a_P2.txt"])
+        self.assertEqual(r["Status"], "COVERAGE_CONSISTENT")
+        self.assertEqual((r["RawArticles"], r["CleanedArticles"]), (1, 2))
+
+    def test_split_styles_mixed_duplicates_or_gaps_remain_ambiguous(self):
+        for first, second in (("1", "P2"), ("1", "P1"), ("P1", "P1"),
+                              ("P1", "P3"), ("1", "1")):
+            with self.subTest(first=first, second=second):
+                r = self.check([record("a.txt", "切割並轉存", A, "a_P1.txt", "是", first),
+                                record("a.txt", "切割並轉存", B, "a_P2.txt", "是", second, "是")],
+                               [f"{A}/a.txt"], [f"{A}/a_P1.txt", f"{B}/a_P2.txt"])
+                self.assertIn("AMBIGUOUS_SPLIT_GROUP", self.kinds(r))
+
+    def test_prefixed_split_invalid_indices_remain_invalid(self):
+        for bad in ("P0", "P01", "p1", "P1000000", " P1", "P-1", "P"):
+            with self.subTest(bad=bad):
+                r = self.check([record("a.txt", "切割並轉存", A, "a_P1.txt", "是", bad),
+                                record("a.txt", "切割並轉存", B, "a_P2.txt", "是", "P2", "是")],
+                               [f"{A}/a.txt"], [f"{A}/a_P1.txt", f"{B}/a_P2.txt"])
+                self.assertTrue({"INVALID_SPLIT_SEGMENT", "AMBIGUOUS_SPLIT_GROUP"} <= self.kinds(r))
+
+    def test_prefixed_split_fields_on_non_split_row_remain_invalid(self):
+        r = self.check([record("a.txt", segment="P1")],
+                       [f"{A}/a.txt"], [f"{A}/a.txt"])
+        self.assertIn("UNEXPECTED_SPLIT_FIELDS", self.kinds(r))
+
     def test_excluded_with_output_and_wrong_move_flag(self):
         r = self.check([record("a.txt", "排除－抓取失敗"),
                         record("b.txt", "移動類別", B)],

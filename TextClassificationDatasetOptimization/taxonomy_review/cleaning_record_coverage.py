@@ -21,6 +21,7 @@ LABEL = re.compile(r"#T#\[[^\[\]/\\]+\]")
 KEEP = {"保留並清理", "保留原文", "移動類別"}
 EXCLUDE = {"排除－重複文本", "排除－抓取失敗", "排除－不符任何類別"}
 SPLIT = "切割並轉存"
+SPLIT_SEGMENT = re.compile(r"(P?)([1-9][0-9]{0,5})")
 
 
 class CleaningRecordError(ValueError):
@@ -117,7 +118,7 @@ def assess_cleaning_coverage(log_bytes, raw_member_paths, cleaned_member_paths):
         elif not output:
             issue("RETAINED_ROW_MISSING_OUTPUT", Row=index)
         if action == SPLIT:
-            if split != "是" or not re.fullmatch(r"[1-9][0-9]{0,5}", segment):
+            if split != "是" or not SPLIT_SEGMENT.fullmatch(segment):
                 issue("INVALID_SPLIT_SEGMENT", Row=index)
         elif split != "否" or segment:
             issue("UNEXPECTED_SPLIT_FIELDS", Row=index)
@@ -130,10 +131,14 @@ def assess_cleaning_coverage(log_bytes, raw_member_paths, cleaned_member_paths):
 
     for original, records in sorted(inputs.items()):
         if any(action == SPLIT for _, action, _ in records):
-            segments = [segment for _, _, segment in records]
+            segments = [SPLIT_SEGMENT.fullmatch(segment) for _, _, segment in records]
+            # Accept the two observed conventions (1/2 or P1/P2), but not
+            # mixed styles, malformed indices, duplicates or missing segments.
             if (len(records) < 2 or any(action != SPLIT for _, action, _ in records)
-                    or len(set(segments)) != len(segments)
-                    or set(segments) != {str(n) for n in range(1, len(records)+1)}):
+                    or any(segment is None for segment in segments)
+                    or len({segment.group(1) for segment in segments}) != 1
+                    or {segment.group(2) for segment in segments}
+                    != {str(n) for n in range(1, len(records)+1)}):
                 issue("AMBIGUOUS_SPLIT_GROUP", Path=original)
         elif len(records) != 1:
             issue("DUPLICATE_ORIGINAL_RECORD", Path=original)
