@@ -6,14 +6,14 @@
 
 | ID | 嚴重度 | 問題 | 影響範圍 | Workaround | 證據 | 狀態 |
 | --- | --- | --- | --- | --- | --- | --- |
-| KI-001 | Medium | 歷史真實完整三階段 ZIP 重播測試與本機 Windows 使用者實機 GUI 驗收尚未完成 | `taxonomy_review/`、Windows GUI | 目前以合成 fixtures 單元測試與 Hosted Windows CI `Start_ATEI_GUI.bat --smoke-test` 覆蓋 | `.ai/memory.md`, `.ai/workflows.md` | Open |
+| KI-001 | Medium | 三組真實歷史三階段 ZIP 已完成正式引擎唯讀重播；歷史 P1/P2 片段格式相容性修正待 CI／Review／合併，使用者 Windows 實機 GUI 驗收仍未完成 | `taxonomy_review/`、Windows GUI | 3 組歷史原始任務＋原始雙表的 Linux 沙箱重播證據已取得；Windows GUI 仍僅 Hosted smoke 與既有預覽驗證 | `.ai/memory.md`, `.ai/workflows.md` | Open |
 | KI-002 | Low | `hun186/text-category-profiler` 上游重複之唯讀審核原始檔尚未清理 | 跨 repo 維護（`ATEI-001`） | 兩邊無執行期交叉 import；維持現狀直到完成 parity/caller audit | `.ai/backlog.md`, `.ai/contracts.md` | Open |
 
 ## Issue Details
 
 ### KI-001：真實歷史 ZIP 重播與本機 Windows GUI 實機驗收待補
 - **首次確認**：2026-12-02（`#7`–`#15` 交付紀錄）
-- **影響**：Hosted Windows CI smoke test 僅驗證 Tk root 建立與銷毀，尚未涵蓋使用者本機實際檔案選擇器與完整歷史歸檔 ZIP 端對端重播。
+- **影響**：Hosted Windows CI smoke test 僅驗證 Tk root 建立與銷毀，尚未涵蓋使用者本機正式入庫／復原端對端操作。PR #38 後已有 3 組歷史原始 ZIP＋原始雙表正式唯讀重播；P1/P2 相容性修正候選三組均零衝突、零覆蓋率問題，待 Hosted CI／Review／Merge；詳見 evidence.md。
 - **相關 Backlog**：`ATEI-002`、`ATEI-005`
 - **狀態**：Open
 

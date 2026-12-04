@@ -1,11 +1,10 @@
 # Current status
-- Initialization: UNIVERSAL_ACTIVE (COMPLETE; PR #19 merged `7051fed`; selective multi-tier review policy `ADR-0004` from `hun186/ai-project-md-template@9569bb7` merged in PR #25 `eb520fd`)
-- Verified base SHA: `ebfece930e1c38c4be9b85819dbdd41a69212474` (main, PR #36 merged 2026-12-04T05:37:31Z; post-merge CI 47275249504 both OS success)
-- Current task IDs: existing Windows scraper PR #1; ATEI-003 / ATEI-005 acceptance reconciliation.
+- Initialization: UNIVERSAL_ACTIVE (COMPLETE; PR #19 merged `7051fed`; selective multi-tier review policy `ADR-0004` merged in PR #25 `eb520fd`)
+- Verified main: `cd9d82b09368d9e359addc449dfdbe4993e565eb` (PR #38 merged; post-merge CI 47280927925 success)
 - Focus:
-  - PR #1 synchronized without force onto current main; original three-file scope preserved. Old HEAD `9c5b63b` Windows checkout failed on long historical corpus paths. Latest HEAD `fd13c799d674373c62b8e2c03fadf918a700c0af` enables Windows long paths, sparse checkout of scraper subtree and read-only workflow contents permissions. Hosted Windows bootstrap (7 tests) and ATEI Ubuntu/Windows jobs succeeded (337 tests reported each, Windows one skipped). Latest independent reviews and applicable security/branch gates must be checked before merging.
-  - PR #36 GUI formal execution code is MERGED (`ebfece9`), latest HEAD `74e5c64` CI and Tier 1 Codex Code Review passed; both historical P2 threads resolved after confirming repairs and tests. Exact explicit high-risk merge approval not found in accessible evidence during this reconciliation; ADR-0005 acceptance is not inferred from merge status. No formal data operation or new high-risk authorization inferred.
-  - Remaining ATEI-002/003/005 acceptance: real historical three-stage ZIP replay, user Windows full-path/full GUI acceptance, power-loss durability scope. ATEI-001/004 cross-repo work remains outside this task's authorization.
-  - ATEI-002 historical input preflight on three original 2026-11-30 ZIPs: CRC pass, 3/3 crawler records equal, raw/clean exact identity coverage 55/55 and 52/52; raw ZIP Git blob matches archive on main. Production preview with intended paired baseline and full local GUI remain unverified. Dedicated read-only replay receipt entry and tests under review; no historical data committed.
-- Next action: verify latest PR #1 HEAD/base, review/security, full required CI, branch rules and scope; fix valid findings or merge only if all gates demonstrably satisfied. Keep real data unchanged.
+  - ATEI-002: PR #38 historical replay receipt merged. Three genuine historical triples and their report-identified original paired baselines replayed on verified main source; one historical P1/P2 coverage incompatibility found and fixed in isolated candidate (all 3 replays, 169 raw/161 cleaned, zero issues, 11/11 targeted checks). Candidate needs latest Hosted CI + independent review and normal merge gate.
+  - Existing PR #1 now synced to main; HEAD `876c121a41cbd952c39b3c3831fba314eb4f54c0`; both Hosted workflows and current Tier 1 Code Review succeeded; independent security request still lacks completed receipt. No merge until applicable gates verified.
+  - ATEI-003/005: GUI formal execution code merged PR #36; exact Tier 3 human merge approval provenance not independently located, ADR-0005 unchanged; real user-machine Windows GUI and power-loss durability remain open.
+  - ATEI-001/004 cross-repo work outside current authorization.
+- Next action: verify split-format fix CI/review, record merge/post-merge evidence; continue #1 only with current valid gate evidence. Keep formal data unchanged.
 - Updated UTC: 2026-12-04
