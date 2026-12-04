@@ -168,6 +168,74 @@ class TaxonomyTopologyViewTests(unittest.TestCase):
             corrupt.write_text("bad,header\n1,2\n", encoding="utf-8")
             self.assertEqual(load_baseline_metadata_safe(corrupt), {})
 
+    def test_open_topology_window_binds_node_tags_once_across_redraws(self):
+        import sys
+        import types
+        from unittest.mock import patch
+        from taxonomy_review.taxonomy_topology_view import open_topology_window
+
+        tag_bind_calls = []
+        button_commands = {}
+
+        class FakeWidget:
+            def __init__(self, *args, **kwargs):
+                text = kwargs.get("text")
+                cmd = kwargs.get("command")
+                if text and cmd is not None:
+                    button_commands[text] = cmd
+
+            def title(self, *_a, **_kw): pass
+            def geometry(self, *_a, **_kw): pass
+            def minsize(self, *_a, **_kw): pass
+            def columnconfigure(self, *_a, **_kw): pass
+            def rowconfigure(self, *_a, **_kw): pass
+            def grid(self, *_a, **_kw): pass
+            def pack(self, *_a, **_kw): pass
+            def configure(self, *_a, **_kw): pass
+            def bind(self, *_a, **_kw): pass
+            def delete(self, *_a, **_kw): pass
+            def insert(self, *_a, **_kw): pass
+            def add_command(self, *_a, **_kw): pass
+            def add_separator(self, *_a, **_kw): pass
+            def xview(self, *_a, **_kw): pass
+            def yview(self, *_a, **_kw): pass
+            def set(self, *_a, **_kw): pass
+            def create_line(self, *_a, **_kw): pass
+            def create_rectangle(self, *_a, **_kw): pass
+            def create_text(self, *_a, **_kw): pass
+
+            def tag_bind(self, tag, seq, func):
+                tag_bind_calls.append((tag, seq, func))
+
+        fake_tk = types.ModuleType("tkinter")
+        fake_tk.LAST = "last"
+        fake_tk.TclError = Exception
+        for name in ("Toplevel", "Canvas", "Text", "Label", "Menu"):
+            setattr(fake_tk, name, FakeWidget)
+
+        fake_ttk = types.ModuleType("tkinter.ttk")
+        for name in ("Frame", "Label", "Scrollbar", "LabelFrame", "Button"):
+            setattr(fake_ttk, name, FakeWidget)
+
+        fake_tk.ttk = fake_ttk
+        fake_tk.filedialog = types.ModuleType("tkinter.filedialog")
+        fake_tk.messagebox = types.ModuleType("tkinter.messagebox")
+
+        with patch.dict(sys.modules, {
+            "tkinter": fake_tk,
+            "tkinter.ttk": fake_ttk,
+            "tkinter.filedialog": fake_tk.filedialog,
+            "tkinter.messagebox": fake_tk.messagebox,
+        }):
+            open_topology_window(FakeWidget(), _sample_multiparent_report(), base_class=None)
+            self.assertEqual(len(tag_bind_calls), 5)
+            # Repeated zoom and node clicks redraw the canvas without re-binding node tags.
+            for _ in range(5):
+                button_commands["放大 (+)"]()
+                button_commands["縮小 (-)"]()
+                tag_bind_calls[0][2](None)
+            self.assertEqual(len(tag_bind_calls), 5)
+
 
 if __name__ == "__main__":
     unittest.main()

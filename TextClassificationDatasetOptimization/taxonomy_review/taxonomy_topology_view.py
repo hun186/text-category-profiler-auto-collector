@@ -637,7 +637,6 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
                 fill="#202124",
                 tags=(tag, "node_card"),
             )
-            canvas.tag_bind(tag, "<Button-1>", lambda _e, lbl=node["Label"]: select_node(lbl))
 
         canvas.configure(scrollregion=(0, 0, layout_data["Width"] * s, layout_data["Height"] * s))
 
@@ -647,6 +646,10 @@ def open_topology_window(parent, report, *, base_class=DEFAULT_CSV):
         if node is not None:
             set_detail(format_node_detail(node))
         draw()
+
+    # Bind stable node tags once outside draw() so zooming/clicking never accumulates Tcl callbacks.
+    for idx, node in enumerate(layout_data["PositionedNodes"]):
+        canvas.tag_bind(f"node_{idx}", "<Button-1>", lambda _e, lbl=node["Label"]: select_node(lbl))
 
     def zoom(factor):
         scale[0] = max(0.45, min(2.0, round(scale[0] * factor, 2)))
