@@ -38,3 +38,6 @@ jobs:
         shell: cmd
         run: |
           .venv\Scripts\python.exe -m unittest discover -s tests -v
+      - name: ADAE launcher GUI smoke (no crawling)
+        shell: cmd
+        run: .venv\Scripts\python.exe adae_launcher_gui.py --smoke-test
