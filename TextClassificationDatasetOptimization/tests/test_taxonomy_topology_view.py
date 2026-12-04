@@ -236,6 +236,61 @@ class TaxonomyTopologyViewTests(unittest.TestCase):
                 tag_bind_calls[0][2](None)
             self.assertEqual(len(tag_bind_calls), 5)
 
+    def test_windows_dpi_awareness_and_scale_helpers(self):
+        import types
+        from unittest.mock import patch
+        from taxonomy_review import taxonomy_topology_view as ttv
+
+        # Non-Windows returns None cleanly.
+        with patch.object(ttv.sys, "platform", "linux"):
+            self.assertIsNone(ttv.enable_windows_dpi_awareness())
+
+        # Mocked Windows: Per-Monitor v2 preferred, then Shcore, then legacy fallback.
+        calls = []
+
+        def make_fn(ret):
+            def fn(*args):
+                calls.append(args)
+                return ret
+            return fn
+
+        fake_user32 = types.SimpleNamespace(
+            SetProcessDpiAwarenessContext=make_fn(True),
+            SetProcessDPIAware=make_fn(True),
+        )
+        fake_ctypes = types.SimpleNamespace(
+            windll=types.SimpleNamespace(user32=fake_user32),
+            c_void_p=lambda v: v,
+            c_bool=bool,
+            c_int=int,
+            c_long=int,
+        )
+        with patch.object(ttv.sys, "platform", "win32"), patch.dict("sys.modules", {"ctypes": fake_ctypes}):
+            self.assertEqual(ttv.enable_windows_dpi_awareness(), "PER_MONITOR_V2")
+
+        fake_user32_fail = types.SimpleNamespace(
+            SetProcessDpiAwarenessContext=make_fn(False),
+            SetProcessDPIAware=make_fn(True),
+        )
+        fake_shcore = types.SimpleNamespace(SetProcessDpiAwareness=lambda mode: 0 if mode == 1 else -1)
+        fake_ctypes2 = types.SimpleNamespace(
+            windll=types.SimpleNamespace(user32=fake_user32_fail, shcore=fake_shcore),
+            c_void_p=lambda v: v,
+            c_bool=bool,
+            c_int=int,
+            c_long=int,
+        )
+        with patch.object(ttv.sys, "platform", "win32"), patch.dict("sys.modules", {"ctypes": fake_ctypes2}):
+            self.assertEqual(ttv.enable_windows_dpi_awareness(), "SYSTEM_DPI_AWARE")
+
+        # get_dpi_scale & scaled_px clamping and error safety.
+        self.assertEqual(ttv.get_dpi_scale(types.SimpleNamespace(winfo_fpixels=lambda _s: 96.0)), 1.0)
+        self.assertEqual(ttv.get_dpi_scale(types.SimpleNamespace(winfo_fpixels=lambda _s: 144.0)), 1.5)
+        self.assertEqual(ttv.get_dpi_scale(types.SimpleNamespace(winfo_fpixels=lambda _s: 480.0)), 2.5)
+        self.assertEqual(ttv.get_dpi_scale(types.SimpleNamespace(winfo_fpixels=lambda _s: float("nan"))), 1.0)
+        self.assertEqual(ttv.get_dpi_scale(object()), 1.0)
+        self.assertEqual(ttv.scaled_px(1080, 1.5), 1620)
+
 
 if __name__ == "__main__":
     unittest.main()

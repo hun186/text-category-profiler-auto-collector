@@ -50,7 +50,9 @@ from taxonomy_review.archive_path_preview import DEFAULT_ARCHIVE_ROOT, _date
 from taxonomy_review.class_table_metadata import (
     DEFAULT_CSV, DEFAULT_TREE, HEADERS, MetadataError,
 )
-from taxonomy_review.taxonomy_topology_view import configure_readonly_copyable_text
+from taxonomy_review.taxonomy_topology_view import (
+    configure_readonly_copyable_text, get_dpi_scale, scaled_px,
+)
 
 LEDGER_FILENAME = "atei-kpi-history.json"
 LEDGER_LOCK_FILENAME = ".atei-kpi-ledger.lock"
@@ -1066,9 +1068,10 @@ def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFA
     totals = report["Totals"]
 
     win = tk.Toplevel(parent)
+    dpi_scale = get_dpi_scale(win)
     win.title("ATEI KPI 歷史統計報表 — 唯讀")
-    win.geometry("1040x720")
-    win.minsize(780, 520)
+    win.geometry(f"{scaled_px(1040, dpi_scale)}x{scaled_px(720, dpi_scale)}")
+    win.minsize(scaled_px(780, dpi_scale), scaled_px(520, dpi_scale))
     win.columnconfigure(0, weight=1)
     win.rowconfigure(1, weight=1)
 
@@ -1088,7 +1091,7 @@ def open_kpi_window(parent, *, archive_root=DEFAULT_ARCHIVE_ROOT, base_tree=DEFA
     body.columnconfigure(0, weight=1)
     body.rowconfigure(0, weight=1)
 
-    text = tk.Text(body, wrap="none", font=("Consolas", 10))
+    text = tk.Text(body, wrap="none", font=("Consolas", 10), padx=6, pady=6, spacing1=1, spacing3=2)
     vbar = ttk.Scrollbar(body, orient="vertical", command=text.yview)
     hbar = ttk.Scrollbar(body, orient="horizontal", command=text.xview)
     text.configure(yscrollcommand=vbar.set, xscrollcommand=hbar.set)

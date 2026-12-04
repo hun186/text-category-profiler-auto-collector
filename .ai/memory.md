@@ -9,7 +9,7 @@ See `.ai/status.md`.
 
 依 .ai/CORE.md，每次專案任務開始固定載入本節，不因當前任務表面相關性而跳過。
 
-1. **ATEI-005 GUI selectable/copyable tabs & interactive DAG topology popup (#32 merged `21de570`, HEAD `ca15c22`, 318 tests/OS, formal zero findings)**：新增 `taxonomy_topology_view.py` 並串接 `task_gui.py`，所有分頁文字改為可拖曳選取、`Ctrl+C`/`Ctrl+Insert`/`Ctrl+A`／右鍵複製且維持嚴格唯讀，新增互動式 DAG 分類拓撲視窗（經 Codex P2 修正 `tag_bind` 移出 `draw()` 避免重繪回呼累積）與離線 HTML 匯出。
+1. **ATEI-005 GUI UX, DAG topology & KPI history reporting (#32 `21de570`, 318/OS; #33 `369b68e`, 325/OS, both formal zero findings)**：分頁文字改為唯讀可選取／複製、新增互動式 DAG 分類拓撲視窗與離線 HTML 匯出（`taxonomy_topology_view.py`），並新增唯讀 `ChatGPT提供/`＋雙表 KPI 歷史掃描報表（含僅基準表歷史月份、Excel UTF-8-SIG CSV／Markdown 匯出與受保護目錄防覆寫檢查）與跨程序 OS 鎖定之隔離附加式 KPI 帳本（`kpi_report.py`）。
 2. **ATEI-006 Multi-task three-way merge preview (#31 merged `1598b09`, 309/OS, formal zero findings) & ATEI-004 Immutable paired snapshot exchange (#30 merged `bb82f21`, 303/OS, formal zero findings)**：完成純記憶體 2..32 任務三方合併衝突／循環／順序無關關係比對與序列提交位元組等價驗證；以及唯讀快照解析、隔離原子匯出與跨 OS 驗證。
 3. **ATEI-002 Per-member archive destination path verification (#29 merged `7d76a4d`, HEAD `5957b8a`, 297 tests/OS, formal zero findings)**：新增唯讀 `archive_path_preview.verify_member_destinations` 並串接唯讀 GUI；逐檔驗證 Stage 1 排除連結子樹後與 Stage 3 解壓成員完整路徑、保留裝置名、大小寫／檔名目錄碰撞與長路徑警告。
 4. **ATEI-003 Coordinator retention sync (#28 `b273d2d`, 294/OS), Read-only diagnostics CLI (#27 `e9dde50`, 291/OS) & Durable backup retention (#26 `51f2cff`, 285/OS; #24 `59da067`, 274/OS, all formal zero findings)**：完成獨占備份擁有權 `.atei-backup-owner.json`、保留帳本與確認裁剪、不帶 `O_CREAT` 唯讀診斷 CLI（已實測於真實 `ChatGPT提問模板/` 零寫入）及提交／復原後非破壞式保留帳本同步。
