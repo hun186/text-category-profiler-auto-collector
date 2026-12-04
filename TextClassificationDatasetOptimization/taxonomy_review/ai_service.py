@@ -17,6 +17,7 @@ _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .+_-]{0,78}[A-Za-z0-9+]|[A-Za-z0-9]")
 def validate_service(value: str) -> str:
     """Accept listed canonical spelling or a bounded, stable English name."""
     if (not isinstance(value, str) or not _NAME.fullmatch(value)
+            or value.casefold() == "unrecorded"
             or "  " in value
             or _CANONICAL.get(value.casefold(), value) != value):
         raise MetadataError("invalid or noncanonical AI service name")
