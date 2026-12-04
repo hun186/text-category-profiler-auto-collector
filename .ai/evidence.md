@@ -51,3 +51,14 @@ All inputs are original Library ZIP/CSV bytes, not re-created archives; baseline
 | AI infrastructure debt financing | 080256 / 080259 | 85 / 79 | 0 → 0 | `b08844f7f69c760be91775daf5e9e1e28af51a8b55750455a9f589273e492752` |
 
 Private credit main receipt `b653171c3fbe72f4bb99e7b566a1097767b6659ec9bb7c3ad89f6412efa4206f`: 2 INVALID_SPLIT_SEGMENT + 1 AMBIGUOUS_SPLIT_GROUP caused by legitimate uppercase P1/P2 records. Candidate recognizes the two explicit numbering conventions without relaxing identity/disposition checks. Real Windows user GUI, formal write/restore on user machine, and power-loss durability remain unverified.
+
+### ADAE delivery receipts (2026-12-04)
+
+| PR | Exact tested HEAD | Hosted CI and formal review | Merge / readback |
+|---|---|---|---|
+| #45 | `5f2fd6ff36462cfd03bf5c784d2826fc5095181b` | [scraper 27/27](https://github.com/hun186/text-category-profiler-auto-collector/actions/runs/47304490147), [ATEI Ubuntu 367/367; Windows 366+1 skip](https://github.com/hun186/text-category-profiler-auto-collector/actions/runs/47304490146); Codex CLEAN, P2 thread resolved | `246c4064ec1282803e37dc310f6fbe2f6242f0da`; tree equals tested head; [push CI PASS](https://github.com/hun186/text-category-profiler-auto-collector/actions/runs/47307982258) |
+| #46 | `5a74147a9aa0999a7254ccd91523440c58ac2585` | [ATEI Ubuntu 377/377; Windows 376+1 skip](https://github.com/hun186/text-category-profiler-auto-collector/actions/runs/47306709462); both P2 regression methods pass, Codex CLEAN, both threads resolved | `b7034434a0d1b0bf25a2a52734723596cbb4c9a7`; tree equals tested head; [push CI pending at checkpoint](https://github.com/hun186/text-category-profiler-auto-collector/actions/runs/47308099270) |
+
+#40–#42 merged automatically through integration ancestry; #43/#44 closed as superseded after compare confirmed behind_by=0; closure comments 7407583973 and 7407586519. All five original component PRs closed. Scope-specific owner merge authorization received; additional standalone Security Review not required for this work. Diff/added-template sensitive-pattern screening found no matches (limited pattern check, not comprehensive scanner); existing security policy unchanged. Normal GitHub merge API with expected head SHA, no override. #39 merge `09dd9b4825acb722c834662f5e82de760ec432f2`, push CI 47282252224 PASS; #1 merge `0fc43635b56a14bd60a1efe25ed756015b9c4aee`, push CI 47285086603 PASS.
+
+Actual Windows hosted subprocess creates synthetic Stage2 ZIP and ATEI verifies source/output hashes and pairing/coverage with synthetic Stage3. No new real V14 ZIP triple or user local GUI accepted. Historical ADAE KPI is based on archived Stage2 CSV, not recomputation of omitted Stage1 originals or proof of AI identity/semantic validity. No formal training data, archive, or baseline mutations in this delivery.
