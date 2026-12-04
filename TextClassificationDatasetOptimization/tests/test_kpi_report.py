@@ -414,6 +414,10 @@ class KpiReportTests(unittest.TestCase):
                 def xview(self, *_a, **_kw): pass
                 def yview(self, *_a, **_kw): pass
                 def set(self, *_a, **_kw): pass
+                def heading(self, *_a, **_kw): pass
+                def column(self, *_a, **_kw): pass
+                def tag_configure(self, *_a, **_kw): pass
+                def add(self, *_a, **_kw): pass
 
             fake_tk = types.ModuleType("tkinter")
             fake_tk.TclError = Exception
@@ -421,7 +425,7 @@ class KpiReportTests(unittest.TestCase):
                 setattr(fake_tk, name, FakeWidget)
 
             fake_ttk = types.ModuleType("tkinter.ttk")
-            for name in ("Frame", "Label", "Scrollbar", "Button"):
+            for name in ("Frame", "Label", "Scrollbar", "Button", "Notebook", "Treeview", "Style"):
                 setattr(fake_ttk, name, FakeWidget)
 
             fake_fd = types.ModuleType("tkinter.filedialog")
@@ -433,12 +437,16 @@ class KpiReportTests(unittest.TestCase):
             fake_tk.filedialog = fake_fd
             fake_tk.messagebox = fake_mb
 
+            browser_payloads = []
             with patch.dict(sys.modules, {
                 "tkinter": fake_tk,
                 "tkinter.ttk": fake_ttk,
                 "tkinter.filedialog": fake_fd,
                 "tkinter.messagebox": fake_mb,
-            }):
+            }), patch.object(
+                kpi_report, "open_html_in_browser",
+                side_effect=lambda body: (browser_payloads.append(body), "http://127.0.0.1:9999/view/tok")[1],
+            ):
                 kpi_report.open_kpi_window(
                     FakeWidget(),
                     archive_root=archive_root,
@@ -450,18 +458,35 @@ class KpiReportTests(unittest.TestCase):
                 self.assertEqual(len(errors), 1)
                 self.assertEqual(archived_csv.read_bytes(), original_bytes)
 
-                # Attempt Markdown export inside archive_root -> blocked, file not created!
+                # Attempt Markdown & HTML export inside archive_root -> blocked, files not created!
                 blocked_md = archive_root / "KPI.md"
                 chosen_target[0] = str(blocked_md)
                 button_commands["匯出 Markdown…"]()
                 self.assertEqual(len(errors), 2)
                 self.assertFalse(blocked_md.exists())
 
-                # Safe external CSV export -> succeeds!
+                blocked_html = archive_root / "KPI.html"
+                chosen_target[0] = str(blocked_html)
+                button_commands["匯出 HTML…"]()
+                self.assertEqual(len(errors), 3)
+                self.assertFalse(blocked_html.exists())
+
+                # Safe external CSV & HTML export -> succeed!
                 chosen_target[0] = str(safe_csv)
                 button_commands["匯出 Excel CSV…"]()
                 self.assertEqual(len(infos), 1)
                 self.assertTrue(safe_csv.read_bytes().startswith(b"\xef\xbb\xbf"))
+
+                safe_html = root / "exports" / "kpi.html"
+                chosen_target[0] = str(safe_html)
+                button_commands["匯出 HTML…"]()
+                self.assertEqual(len(infos), 2)
+                self.assertIn("<!DOCTYPE html>", safe_html.read_text(encoding="utf-8"))
+
+                # In-memory browser preview -> invokes open_html_in_browser with rendered HTML!
+                button_commands["瀏覽器美觀檢閱"]()
+                self.assertEqual(len(browser_payloads), 1)
+                self.assertIn("月份統計與累積趨勢", browser_payloads[0])
 
     def test_concurrent_subprocesses_ledger_append_preserves_all_entries_and_busy_timeout(self):
         import subprocess
@@ -551,6 +576,58 @@ class KpiReportTests(unittest.TestCase):
             self.assertEqual(report["ByMonth"][0]["BaselineTopicTreeEdgesInMonth"], 2)
             self.assertEqual(report["ByMonth"][1]["TaskCount"], 0)
             self.assertEqual(report["ByMonth"][1]["BaselineTopicTreeEdgesInMonth"], 1)
+
+    def test_render_kpi_html_escapes_xss_and_cli_html_format(self):
+        fake_report = {
+            "ArchiveRoot": "/tmp/<script>alert(1)</script>",
+            "Totals": {
+                "TotalTasks": 1, "TotalDomains": 1, "TotalTopics": 1,
+                "TotalAddedEdges": 2, "TotalAddedNewCategories": 1, "TotalCleanedArticles": 5,
+                "UndatedLegacyFolders": 0, "UndatedLegacyArticles": 0,
+                "TotalBaselineGraphNodes": 10, "TotalBaselineTopicTreeEdges": 12,
+                "TotalBaselineClassTableEntries": 10,
+            },
+            "ByMonth": [{
+                "Month": "2026-12", "TaskCount": 1, "AddedEdges": 2, "AddedNewCategories": 1,
+                "CleanedArticles": 5, "CumulativeTasks": 1, "CumulativeAddedEdges": 2,
+                "CumulativeAddedCategories": 1, "CumulativeCleanedArticles": 5,
+                "BaselineTopicTreeEdgesInMonth": 2,
+            }],
+            "ByDomain": [{
+                "Domain": "<img src=x onerror=alert(1)>", "TaskCount": 1, "TopicCount": 1,
+                "AddedEdges": 2, "AddedNewCategories": 1, "CleanedArticles": 5, "ArticleSharePct": 100.0,
+            }],
+            "Tasks": [{
+                "TaskDate": "20261204", "Month": "2026-12",
+                "Domain": "<img src=x onerror=alert(1)>", "Topic": "<b>Topic</b>",
+                "AddedEdges": 2, "AddedNewCategories": 1, "CleanedArticles": 5,
+                "CumulativeAddedCategories": 1, "CumulativeCleanedArticles": 5,
+                "Source": "ARCHIVE_SCAN",
+            }],
+            "UndatedLegacyFolders": [],
+            "Warnings": ["<script>warn()</script>"],
+        }
+        doc = kpi_report.render_kpi_html(fake_report, title="<script>t</script>")
+        self.assertNotIn("<script>alert(1)</script>", doc)
+        self.assertNotIn("<img src=x", doc)
+        self.assertNotIn("<script>warn()</script>", doc)
+        self.assertNotIn("<script>t</script>", doc)
+        self.assertIn("&lt;img src=x onerror=alert(1)&gt;", doc)
+        self.assertIn("月份統計與累積趨勢", doc)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            archive_root, base_tree, base_class = _build_synthetic_workspace(Path(tmp))
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = kpi_report.main([
+                    "--archive-root", str(archive_root),
+                    "--base-tree", str(base_tree),
+                    "--base-class", str(base_class),
+                    "--format", "html",
+                ])
+            self.assertEqual(rc, 0)
+            self.assertIn("<!DOCTYPE html>", buf.getvalue())
+            self.assertIn("2026年達卡青年奧運會", buf.getvalue())
 
 
 if __name__ == "__main__":
