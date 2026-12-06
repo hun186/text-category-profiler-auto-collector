@@ -202,3 +202,6 @@ ADAE GUI（選用）：雙擊 Start_ADAE_GUI.bat，或執行 run_scraper.bat --g
 
 【ADAE-008 JSON-LD 正文候選】
 一般 HTTP 取得的同一 HTML 若包含可對應目前文章 URL、明確標記免費公開的 Schema.org articleBody，可作為第四種候選參與既有品質排序。缺少免費聲明、存取受限提示、受限或不明 hasPart、互相衝突的正文及外部文章均不採用；不執行 JavaScript、不請求外部 JSON-LD、不解析內嵌 HTML、不新增套件。這不是內容授權證明，仍須 Stage 3 清校。
+
+【ADAE-009 實驗性隔離離線渲染】
+預設關閉。僅使用者明確選擇 CLI --offline-render 才可能在普通 HTTP HTML 擷取不足／存疑時啟動。Linux 非 root、unshare user/net namespace、Playwright >=1.48 及相容 Chromium 須事前安裝；不會自動安裝或下載。無 OS 網路隔離即放棄渲染，Windows GUI/BAT 行為不變。只渲染已合法取得的 HTML 內嵌腳本；禁止瀏覽目標 URL、額外網路請求、外部腳本與 WebSocket，保留 Chromium sandbox。使用獨立新 context、單一併發槽、輸入／輸出及逾時上限；只取得可見文字候選且必須通過既有品質評估。受限訊號不啟動或不採用，不能與 reuse-only / ignore-robots 併用。離線渲染不是網路動態爬取，不能解決需外部 JS/API 的頁面；尚待真實隔離瀏覽器、安全及 Windows 實機驗收。抓取結果新增選配欄「離線渲染決策」。

@@ -43,7 +43,8 @@ from urllib3.util.retry import Retry
 
 from adae_body_contract import BodyRecord, MAX_RECORD_BYTES, parse_record, choose_body, body_sha256
 from adae_body_quality import assess_body
-from adae_jsonld_body import extract_public_article_body
+from adae_jsonld_body import extract_public_article_body, RESTRICTED_TEXT
+from adae_offline_render import render_offline
 
 try:
     import trafilatura  # type: ignore
@@ -167,6 +168,7 @@ class FetchResult:
     content_type: str = ""
     final_url: str = ""
     error: str = ""
+    render_decision: str = ""
 
 
 _thread_local = threading.local()
@@ -1000,6 +1002,30 @@ def looks_blocked(text: str) -> bool:
     return bool(BLOCK_PAGE_RE.search(sample)) and len(text) < 3000
 
 
+def maybe_render_body(html, body, method, min_chars):
+    """Only use an isolated visible-text candidate if it improves body quality."""
+    old = assess_body(body, min_chars)
+    if old.usable and not old.suspect:
+        return body, method, "STATIC_ACCEPTABLE"
+    if (looks_blocked(body) or old.reason == "ACCESS_NOTICE"
+            or RESTRICTED_TEXT.search(BeautifulSoup(html, "lxml").get_text(" ", strip=True))
+            or re.search(r'["\']isAccessibleForFree["\']\s*:\s*(?:false|["\']false["\'])',
+                         html, re.I)):
+        return body, method, "STATIC_ACCESS_RESTRICTED"
+    rendered = render_offline(html)
+    best_body, best_method, best_rank = body, method, old.rank
+    for candidate in rendered.candidates:
+        candidate = normalize_body(candidate)
+        quality = assess_body(candidate, min_chars)
+        if (looks_blocked(candidate) or RESTRICTED_TEXT.search(candidate)
+                or quality.reason == "ACCESS_NOTICE"):
+            return body, method, "RENDER_ACCESS_RESTRICTED"
+        if quality.usable and quality.rank > best_rank:
+            best_body, best_method, best_rank = candidate, "playwright-offline", quality.rank
+    return best_body, best_method, ("RENDER_BETTER" if best_method == "playwright-offline"
+                                    else "RENDER_NOT_BETTER" if rendered.candidates else rendered.reason)
+
+
 def fetch_one(
     url: str,
     *,
@@ -1008,6 +1034,7 @@ def fetch_one(
     min_chars: int,
     per_domain_delay: float,
     respect_robots: bool,
+    offline_render: bool = False,
 ) -> FetchResult:
     session = get_session()
     parsed = urllib.parse.urlparse(url)
@@ -1032,12 +1059,19 @@ def fetch_one(
             chunks.append(chunk)
         data = b"".join(chunks)
 
+        render_decision = ""
         if "application/pdf" in content_type or data.startswith(b"%PDF-") or response.url.lower().split("?")[0].endswith(".pdf"):
             body, method = extract_pdf(data)
         elif "text/html" in content_type or "application/xhtml" in content_type or b"<html" in data[:1000].lower():
             response._content = data
             html = response_to_text(response)
             body, method = extract_html(html, response.url, min_chars)
+            if offline_render and respect_robots:
+                body, method, render_decision = maybe_render_body(html, body, method, min_chars)
+                if render_decision in ("STATIC_ACCESS_RESTRICTED", "RENDER_ACCESS_RESTRICTED"):
+                    return FetchResult(url=url, ok=False, status_code=status, content_type=content_type,
+                                       final_url=response.url, method=method,
+                                       error="頁面疑似存取限制", render_decision=render_decision)
         elif content_type.startswith("text/plain"):
             body, method = normalize_body(decode_text(data)), "plain-text"
         else:
@@ -1058,10 +1092,11 @@ def fetch_one(
                 url=url, ok=False, status_code=status, content_type=content_type,
                 final_url=response.url, method=method,
                 error=f"正文品質不足（{quality.reason}；有效字元 {quality.effective_chars}）",
+                render_decision=render_decision,
             )
         return FetchResult(
             url=url, ok=True, body=body, method=method, status_code=status,
-            content_type=content_type, final_url=response.url,
+            content_type=content_type, final_url=response.url, render_decision=render_decision,
         )
     except Exception as exc:
         status = getattr(getattr(exc, "response", None), "status_code", None)
@@ -1112,7 +1147,7 @@ RESULT_FIELDS = [
     "序號", "狀態", "來源方式", "類別", "原文標題", "網域", "原文連結",
     "索引標題", "索引連結", "搜尋順位", "來源元素據檔", "最終網址",
     "HTTP狀態", "內容型態", "擷取方法", "正文字元數", "輸出檔", "錯誤",
-    "正文取得方式", "重用來源元素據檔", "重用來源SHA256", "正文來源AI", "正文SHA256", "正文決策", "正文品質決策",
+    "正文取得方式", "重用來源元素據檔", "重用來源SHA256", "正文來源AI", "正文SHA256", "正文決策", "正文品質決策", "離線渲染決策",
 ]
 
 
@@ -1176,6 +1211,8 @@ def main() -> int:
     )
     parser.add_argument("--body-mode", choices=("adaptive", "recrawl", "reuse-only"), default="adaptive",
                         help="智慧重用（預設）／強制重爬／僅使用既有正文（不連網）")
+    parser.add_argument("--offline-render", action="store_true",
+                        help="實驗性 Linux 網路隔離離線渲染；預設關閉，不下載額外資源")
     parser.add_argument("--ignore-robots", action="store_true", help="僅在已取得授權時使用")
     parser.add_argument("--dry-run", action="store_true", help="只檢查資料格式，不連線")
     parser.add_argument("--clean-output", action="store_true", help="先清空既有正文輸出")
@@ -1189,6 +1226,8 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    if args.offline_render and (args.body_mode == "reuse-only" or args.ignore_robots):
+        parser.error("--offline-render 不可與 reuse-only 或 --ignore-robots 併用")
     if args.max_results_per_index < 0:
         parser.error("--max-results-per-index 不可小於 0；0 表示不限")
     if args.max_articles_per_category < 0:
@@ -1456,9 +1495,10 @@ def main() -> int:
         chosen, reason = body_decisions[url]
         old_quality = assess_body(chosen.body_record.body, args.min_chars) if chosen is not None else None
 
-        def reuse(decision):
+        def reuse(decision, render_decision=""):
             return (FetchResult(url=url, ok=True, body=chosen.body_record.body,
-                                method="Stage1Reuse", content_type="text/plain", final_url=url),
+                                method="Stage1Reuse", content_type="text/plain", final_url=url,
+                                render_decision=render_decision),
                     chosen, "STAGE1_REUSE", decision)
 
         if chosen is not None and (not old_quality.suspect or args.body_mode == "reuse-only"):
@@ -1467,15 +1507,16 @@ def main() -> int:
             return FetchResult(url=url, ok=False, method="ADAE", error=reason), None, reason, reason
         fetched = fetch_one(url, timeout=timeout, max_bytes=args.max_mb * 1024 * 1024,
                             min_chars=args.min_chars, per_domain_delay=args.per_domain_delay,
-                            respect_robots=respect_robots)
+                            respect_robots=respect_robots, offline_render=args.offline_render)
         if fetched.ok:
             new_quality = assess_body(fetched.body, args.min_chars)
             if not new_quality.usable or looks_blocked(fetched.body):
                 fetched = FetchResult(url=url, ok=False, method=fetched.method,
                                       status_code=fetched.status_code, final_url=fetched.final_url,
-                                      error=f"BODY_QUALITY_REJECTED:{new_quality.reason}" if not looks_blocked(fetched.body) else "頁面疑似存取限制")
+                                      error=f"BODY_QUALITY_REJECTED:{new_quality.reason}" if not looks_blocked(fetched.body) else "頁面疑似存取限制",
+                                      render_decision=fetched.render_decision)
             elif chosen is not None and old_quality.rank >= new_quality.rank:
-                return reuse("REUSE_AFTER_RECRAWL_NOT_BETTER")
+                return reuse("REUSE_AFTER_RECRAWL_NOT_BETTER", fetched.render_decision)
             else:
                 return (fetched, None, "STAGE1_QUALITY_RECRAWL" if chosen is not None else reason,
                         "RECRAWL_BETTER" if chosen is not None else new_quality.reason)
@@ -1488,7 +1529,7 @@ def main() -> int:
                 return fetched, None, "STAGE1_QUALITY_RECRAWL", "RECRAWL_ACCESS_RESTRICTED"
             # The old candidate passed minimum quality and access checks.
             # Preserve its exact bytes; no fallback for rejected/partial/conflicting bodies.
-            return reuse("REUSE_AFTER_RECRAWL_FAILED")
+            return reuse("REUSE_AFTER_RECRAWL_FAILED", fetched.render_decision)
         return fetched, None, reason, "RECRAWL_FAILED"
     print(
         f"索引展開後共 {len(article_tasks)} 筆文章工作；"
@@ -1585,6 +1626,7 @@ def main() -> int:
                         "正文SHA256": body_sha256(result.body.strip() + "\n") if result.ok else "",
                         "正文決策": body_decisions[url][1],
                         "正文品質決策": quality_decision,
+                        "離線渲染決策": result.render_decision,
                         "正文字元數": len(result.body) if result.ok else 0,
                         "輸出檔": str(rel_path) if result.ok else "",
                         "錯誤": result.error,
