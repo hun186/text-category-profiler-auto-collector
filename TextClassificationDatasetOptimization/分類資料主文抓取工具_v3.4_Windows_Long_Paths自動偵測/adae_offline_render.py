@@ -99,12 +99,24 @@ def visible_candidates(page):
         if (rendered(document.body) && !selected.includes(document.body))
             selected.push(document.body);
         for (const root of selected) {
-            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const walker = document.createTreeWalker(root,
+                NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
             const groups = [];
             let previousBlock = null, count = 0, chars = 0, overflow = false;
+            let pendingBreak = false;
             while (walker.nextNode()) {
                 if (++count > 100000) { overflow = true; break; }
-                const text = walker.currentNode;
+                const node = walker.currentNode;
+                if (node.nodeType === Node.ELEMENT_NODE) {
+                    // A rendered BR normally has zero width; unlike a text
+                    // container it needs only line geometry. Ignore hidden BRs
+                    // and normalize successive breaks to one body boundary.
+                    if (node.tagName === 'BR' && node.checkVisibility(opts) &&
+                        [...node.getClientRects()].some(r => r.width > 0 || r.height > 0))
+                        pendingBreak = true;
+                    continue;
+                }
+                const text = node;
                 const el = text.parentElement;
                 if (!el || el.closest('script,style,template,noscript')) continue;
                 // display:contents has no own box; check its ancestors and text geometry.
@@ -122,9 +134,10 @@ def visible_candidates(page):
                 const block = el.closest('p,li,h1,h2,h3,h4,h5,h6,blockquote,pre,td,div,article,main,section') || root;
                 chars += value.length + 1;
                 if (chars > maxChars) { overflow = true; break; }
-                if (block !== previousBlock) {
+                if (block !== previousBlock || pendingBreak) {
                     groups.push(value);
                     previousBlock = block;
+                    pendingBreak = false;
                 } else {
                     groups[groups.length - 1] += value;
                 }

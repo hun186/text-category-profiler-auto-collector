@@ -49,5 +49,21 @@ class VisibleBrowserTests(unittest.TestCase):
         candidates = self.extract('<article><p>Power <b>and water</b> demand.</p><p>第二段文字。</p></article>')
         self.assertTrue(any("Power and water demand.\n第二段文字。" in text for text in candidates))
 
+    def test_visible_br_boundaries_preserve_words(self):
+        candidates = self.extract("<article><p>Energy demand<br>Water demand"
+                                  "<br><br><b>Grid capacity</b></p></article>")
+        self.assertTrue(candidates)
+        self.assertTrue(all("Energy demand\nWater demand\nGrid capacity" in text
+                            for text in candidates))
+        self.assertTrue(all("demandWater" not in text for text in candidates))
+
+    def test_hidden_br_does_not_split_visible_inline_text(self):
+        candidates = self.extract('<article><p>Energy<br style="display:none"> demand'
+                                  '<span hidden><br>HIDDEN</span> grows.<br>Next line.'
+                                  '</p></article>')
+        self.assertTrue(candidates)
+        self.assertTrue(all("Energy demand grows.\nNext line." in text for text in candidates))
+        self.assertTrue(all("HIDDEN" not in text for text in candidates))
+
 if __name__ == "__main__":
     unittest.main()
