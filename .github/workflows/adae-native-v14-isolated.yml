@@ -16,6 +16,7 @@ jobs:
             TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測
             TextClassificationDatasetOptimization/taxonomy_review
             TextClassificationDatasetOptimization/效能評估
+            TextClassificationDatasetOptimization/ChatGPT提問模板
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -190,6 +191,70 @@ jobs:
               print("ADAE_RECEIPT " + json.dumps(report, ensure_ascii=True, sort_keys=True), flush=True)
               if not report["input_unchanged"] or report["network_attempts"] != 0:
                   raise SystemExit("source mutation or network boundary violation")
+          PY
+      - name: Native Stage1 candidate-only preflight (no Stage3 or approval)
+        shell: bash
+        run: |
+          python - <<'PY'
+          import collections, hashlib, json, pathlib, sys, zipfile
+          root = pathlib.Path("TextClassificationDatasetOptimization").resolve()
+          sys.path.insert(0, str(root))
+          from taxonomy_review.task_zip_plan import _inventory_open, _verify_members, _label, _legacy_train_like, CANDIDATES, ImportPlanError
+          from taxonomy_review.paired_delta_plan import build_delta_plan_from_pair_bytes
+          from taxonomy_review.class_table_metadata import MetadataError
+          attempts = [0]
+          def guard(event, args):
+              if event in ("socket.connect", "socket.connect_ex", "socket.getaddrinfo", "socket.gethostbyname", "socket.gethostbyname_ex", "socket.sendto"):
+                  attempts[0] += 1
+                  raise RuntimeError("OFFLINE_NETWORK_BLOCKED")
+          sys.addaudithook(guard)
+          def sha(raw): return hashlib.sha256(raw).hexdigest()
+          def blob(raw): return hashlib.sha1(("blob %d\0" % len(raw)).encode() + raw).hexdigest()
+          paths = [root / "ChatGPT提問模板" / n for n in ("2-1.TopicTree_old.csv", "2-2.ClassTable_old.csv")]
+          pair = [p.read_bytes() for p in paths]
+          pair_hash = [sha(v) for v in pair]
+          assert pair_hash == ["37f470e9e82a039a5243d7d8c29d60fba42803c124abd7223c19d9ccd8e74617", "73e2b606412d769515bf84be738d7d630d1fb8d5a601af09abfc4fdaccd0b6ec"]
+          inputs = {"ChatGPT High":"fb331046baecbf9b74333876c0129a6e635cef2b","Neon Low":"6ee0870d33bf065ede28c0ce508b9bb40080daf6","Neon High":"9a53793f03ac9c20beda0604e8920e9edbf1a56d","Neon Orchestrator":"fa8107e9705246bf1ce653878932cfa64903ebe8"}
+          found = {blob(p.read_bytes()): p for p in (root / "效能評估").glob("*.zip")}
+          assert set(inputs.values()) <= set(found)
+          def err_kind(exc):
+              msg = str(exc)
+              for key in ("unsafe archive path", "case or file/directory collision", "duplicate archive member", "special archive member", "unsupported compression", "unexpected CSV columns", "malformed row", "invalid CSV", "invalid metadata label", "metadata addition requires AI新增", "missing or duplicate CSV header", "new edge requires exact endpoints", "blank graph endpoint", "CRC mismatch"):
+                  if key in msg:
+                      return key
+              return type(exc).__name__
+          for label, expected in inputs.items():
+              path = found[expected]
+              before = sha(path.read_bytes())
+              out = {"input":label,"archive_sha256":before,"baseline_sha256":pair_hash,"approved":False,"files_modified":False,"stage3_present":False}
+              try:
+                  with path.open("rb") as handle, zipfile.ZipFile(handle) as z:
+                      rows = _inventory_open(z)
+                      candidates = [p for p in rows if p[-1] in CANDIDATES]
+                      if len({p[-1] for p in candidates}) != len(candidates):
+                          raise ImportPlanError("ambiguous candidate names")
+                      excluded = [p for p in rows if _label(p) is not None]
+                      if any(p in excluded for p in candidates) or any(_legacy_train_like(p) for p in rows if p not in excluded):
+                          raise ImportPlanError("stage1 candidate or training-like file boundary")
+                      stats, payloads, _ = _verify_members(z, handle, "Stage1", {"/".join(p) for p in candidates})
+                      out.update(verified_members=stats["VerifiedMembers"], excluded_link_members=len(excluded), candidate_files=len(payloads), payload_integrity=True)
+                      # Confirm the pair is cited by hash in bounded non-label Markdown reports;
+                      # if not, comparison against the verified current pair is explicitly provisional.
+                      md = []
+                      for info in z.infolist():
+                          if info.filename.lower().endswith(".md") and info.file_size <= 1000000 and "#T#[" not in info.filename:
+                              md.append(z.read(info).decode("utf-8-sig",errors="replace").casefold())
+                      joined = "\n".join(md)
+                      out["baseline_report_hash_matches"] = [h in joined for h in pair_hash]
+                  delta = build_delta_plan_from_pair_bytes(payloads, *pair)
+                  assert delta["InputSha256"]["base_tree"] == pair_hash[0] and delta["InputSha256"]["base_class"] == pair_hash[1]
+                  assert delta["Approved"] is False and delta["FilesModified"] is False and delta["CleanedLabelCheck"] is None
+                  out.update(status=delta["Status"], edges=len(delta["ProposedEdgeAdditions"]), identical_edges=len(delta["IdenticalExistingEdges"]), new_nodes=len(delta["NewGraphNodes"]), metadata_additions=len(delta["ProposedMetadataAdditions"]), new_nodes_without_metadata=len(delta["NewGraphNodesWithoutMetadata"]), conflict_types=dict(collections.Counter(x["Kind"] for x in delta["Conflicts"])), attribution=delta["AIServiceAttribution"], plan_id=delta["PlanId"])
+              except (ImportPlanError, MetadataError, UnicodeError, zipfile.BadZipFile) as exc:
+                  out.update(status="REVIEW_INPUT_REJECTED", error_kind=err_kind(exc))
+              assert sha(path.read_bytes()) == before and [sha(p.read_bytes()) for p in paths] == pair_hash and attempts[0] == 0
+              out.update(input_unchanged=True, network_attempts=0)
+              print("ATEI_STAGE1_RECEIPT " + json.dumps(out,ensure_ascii=True,sort_keys=True),flush=True)
           PY
       - name: Verify checkout unchanged
         run: git diff --exit-code
