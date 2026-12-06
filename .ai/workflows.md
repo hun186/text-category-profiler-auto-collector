@@ -49,6 +49,10 @@
   Start_ATEI_GUI.bat --smoke-test
   ```
 
+## ATEI-004 雙表快照交接
+- 既有 GUI「匯出已提交雙表快照…」：選擇專案、訓練掃描、歸檔及執行期範圍之外的既有資料夾，明示所有額外訓練掃描根，確認版本及位置。僅匯出既有已提交雙表；不初始化、不入庫、不覆寫、不修改基準 CSV。保留顯示的 SnapshotDirectory、SnapshotId、VersionId，供主系統 `--TaxonomyLoadMode SmartMerge --AutoCollectorSnapshotDir PATH --AutoCollectorSnapshotId ID --AutoCollectorVersionId ID` 使用；預設 Local Only 不變。
+- 唯讀查詢：`python -m taxonomy_review.paired_snapshot_exchange --baseline-dir PATH`；唯讀驗證：`python -m taxonomy_review.paired_snapshot_exchange --verify-snapshot PATH`。不得用未初始化 fallback 冒充正式已提交版本。實機驗收使用明確授權之私人 Windows 工作區，正式資料操作另行授權。
+
 ## PR 與合併閘門
 - 所有 PR 須滿足：最新 HEAD CI（`.github/workflows/atei-readonly-review.yml`）通過、依 `.ai/DELIVERY.md` 多層次獨立審查規則完成審查（Tier 1 優先正式 Codex Review；外部配額耗盡／不可用時，僅一般低風險 PR 允許 Tier 2 備援：最新 HEAD 完整 Hosted CI + 獨立乾淨上下文對抗式子代理人審查，嚴禁偽裝並於回報建議可選強化如 Codex GitHub Bot；高風險 PR 不得降級）、必要核准通過，且不得繞過分支保護。
 - 詳見 `.ai/DELIVERY.md` 與 `.ai/project.md` 專案專屬安全閘門；資料寫入與跨 repo 清除另行驗收。
