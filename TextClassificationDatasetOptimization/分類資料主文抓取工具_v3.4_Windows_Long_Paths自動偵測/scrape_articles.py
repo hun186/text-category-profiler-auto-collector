@@ -43,6 +43,7 @@ from urllib3.util.retry import Retry
 
 from adae_body_contract import BodyRecord, MAX_RECORD_BYTES, parse_record, choose_body, body_sha256
 from adae_body_quality import assess_body
+from adae_jsonld_body import extract_public_article_body
 
 try:
     import trafilatura  # type: ignore
@@ -963,6 +964,13 @@ def extract_html(html: str, url: str, min_chars: int = 500) -> tuple[str, str]:
         if text:
             candidates.append((text, "beautifulsoup"))
     except Exception:
+        pass
+
+    try:
+        text = extract_public_article_body(html, url, canonicalize_article_url)
+        if text:
+            candidates.append((normalize_body(text), "json-ld"))
+    except (ValueError, RecursionError):
         pass
 
     if not candidates:
