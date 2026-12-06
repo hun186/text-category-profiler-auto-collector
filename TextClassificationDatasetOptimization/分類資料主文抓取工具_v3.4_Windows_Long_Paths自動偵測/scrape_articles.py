@@ -42,6 +42,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 from adae_body_contract import BodyRecord, MAX_RECORD_BYTES, parse_record, choose_body, body_sha256
+from adae_body_quality import assess_body
 
 try:
     import trafilatura  # type: ignore
@@ -928,7 +929,7 @@ def extract_with_bs4(html: str) -> str:
     return soup_to_paragraphs(best)
 
 
-def extract_html(html: str, url: str) -> tuple[str, str]:
+def extract_html(html: str, url: str, min_chars: int = 500) -> tuple[str, str]:
     candidates: list[tuple[str, str]] = []
     if trafilatura is not None:
         try:
@@ -966,11 +967,11 @@ def extract_html(html: str, url: str) -> tuple[str, str]:
 
     if not candidates:
         return "", ""
-    # 優先精確抽取；若結果過短，改採較長且仍合理的候選。
-    candidates.sort(key=lambda item: len(item[0]), reverse=True)
-    longest = candidates[0]
-    preferred = next((x for x in candidates if x[1] == "trafilatura" and len(x[0]) >= 500), None)
-    return preferred or longest
+    # Compare independently extracted bodies, not raw length alone.
+    def rank(item):
+        quality = assess_body(item[0], min_chars)
+        return (not looks_blocked(item[0]), *quality.rank, item[1] == "trafilatura")
+    return max(candidates, key=rank)
 
 
 def extract_pdf(data: bytes) -> tuple[str, str]:
@@ -1028,7 +1029,7 @@ def fetch_one(
         elif "text/html" in content_type or "application/xhtml" in content_type or b"<html" in data[:1000].lower():
             response._content = data
             html = response_to_text(response)
-            body, method = extract_html(html, response.url)
+            body, method = extract_html(html, response.url, min_chars)
         elif content_type.startswith("text/plain"):
             body, method = normalize_body(decode_text(data)), "plain-text"
         else:
@@ -1043,11 +1044,12 @@ def fetch_one(
                 url=url, ok=False, status_code=status, content_type=content_type,
                 final_url=response.url, method=method, error="頁面疑似存取限制、CAPTCHA 或付費牆",
             )
-        if len(body) < min_chars:
+        quality = assess_body(body, min_chars)
+        if not quality.usable:
             return FetchResult(
                 url=url, ok=False, status_code=status, content_type=content_type,
                 final_url=response.url, method=method,
-                error=f"正文過短（{len(body)} 字元，小於 {min_chars}）",
+                error=f"正文品質不足（{quality.reason}；有效字元 {quality.effective_chars}）",
             )
         return FetchResult(
             url=url, ok=True, body=body, method=method, status_code=status,
@@ -1102,7 +1104,7 @@ RESULT_FIELDS = [
     "序號", "狀態", "來源方式", "類別", "原文標題", "網域", "原文連結",
     "索引標題", "索引連結", "搜尋順位", "來源元素據檔", "最終網址",
     "HTTP狀態", "內容型態", "擷取方法", "正文字元數", "輸出檔", "錯誤",
-    "正文取得方式", "重用來源元素據檔", "重用來源SHA256", "正文來源AI", "正文SHA256", "正文決策",
+    "正文取得方式", "重用來源元素據檔", "重用來源SHA256", "正文來源AI", "正文SHA256", "正文決策", "正文品質決策",
 ]
 
 
@@ -1444,14 +1446,36 @@ def main() -> int:
 
     def acquire(url):
         chosen, reason = body_decisions[url]
-        if chosen is not None:
-            return FetchResult(url=url, ok=True, body=chosen.body_record.body,
-                               method="Stage1Reuse", content_type="text/plain", final_url=url)
+        old_quality = assess_body(chosen.body_record.body, args.min_chars) if chosen is not None else None
+
+        def reuse(decision):
+            return (FetchResult(url=url, ok=True, body=chosen.body_record.body,
+                                method="Stage1Reuse", content_type="text/plain", final_url=url),
+                    chosen, "STAGE1_REUSE", decision)
+
+        if chosen is not None and (not old_quality.suspect or args.body_mode == "reuse-only"):
+            return reuse("REUSE_SUSPECT_OFFLINE" if old_quality.suspect else "REUSE_ACCEPTABLE")
         if reason == "ACCESS_RESTRICTED" or args.body_mode == "reuse-only":
-            return FetchResult(url=url, ok=False, method="ADAE", error=reason)
-        return fetch_one(url, timeout=timeout, max_bytes=args.max_mb * 1024 * 1024,
-                         min_chars=args.min_chars, per_domain_delay=args.per_domain_delay,
-                         respect_robots=respect_robots)
+            return FetchResult(url=url, ok=False, method="ADAE", error=reason), None, reason, reason
+        fetched = fetch_one(url, timeout=timeout, max_bytes=args.max_mb * 1024 * 1024,
+                            min_chars=args.min_chars, per_domain_delay=args.per_domain_delay,
+                            respect_robots=respect_robots)
+        if fetched.ok:
+            new_quality = assess_body(fetched.body, args.min_chars)
+            if not new_quality.usable or looks_blocked(fetched.body):
+                fetched = FetchResult(url=url, ok=False, method=fetched.method,
+                                      status_code=fetched.status_code, final_url=fetched.final_url,
+                                      error="BODY_QUALITY_REJECTED")
+            elif chosen is not None and old_quality.rank >= new_quality.rank:
+                return reuse("REUSE_AFTER_RECRAWL_NOT_BETTER")
+            else:
+                return (fetched, None, "STAGE1_QUALITY_RECRAWL" if chosen is not None else reason,
+                        "RECRAWL_BETTER" if chosen is not None else new_quality.reason)
+        if chosen is not None:
+            # The old candidate already passed minimum quality and access checks.
+            # Preserve its exact bytes; no fallback for rejected/partial/conflicting bodies.
+            return reuse("REUSE_AFTER_RECRAWL_FAILED")
+        return fetched, None, reason, "RECRAWL_FAILED"
     print(
         f"索引展開後共 {len(article_tasks)} 筆文章工作；"
         f"去重移除 {duplicate_count} 筆、類別上限移除 {capped_count} 筆；"
@@ -1506,7 +1530,8 @@ def main() -> int:
             completed = 0
             for future in as_completed(futures):
                 url = futures[future]
-                result = future.result()
+                result, chosen, reason, quality_decision = future.result()
+                body_decisions[url] = (chosen, reason)
                 completed += 1
                 saved_for_url = 0
 
@@ -1545,6 +1570,7 @@ def main() -> int:
                         "正文來源AI": body_decisions[url][0].body_record.service if body_decisions[url][0] else "",
                         "正文SHA256": body_sha256(result.body.strip() + "\n") if result.ok else "",
                         "正文決策": body_decisions[url][1],
+                        "正文品質決策": quality_decision,
                         "正文字元數": len(result.body) if result.ok else 0,
                         "輸出檔": str(rel_path) if result.ok else "",
                         "錯誤": result.error,

@@ -19,3 +19,8 @@
 - ATEI-002 / KI-001: #39 split-format fix merged and main CI PASS; earlier three genuine historical tasks and candidate replay evidence preserved in evidence.md. New ADAE real-task validation separate.
 - ATEI-003/005: PR #36 merged; exact Tier 3 human merge approval provenance not independently located; local GUI / formal transaction / power-loss acceptance remain open. No formal data-operation authorization inferred.
 - ATEI-001 residual source cleanup remains subject to scope and actual caller evidence. ATEI-004 continued cross-project integration development authorized 2026-12-06; real data writes, deployment and Windows acceptance restrictions remain.
+
+## ADAE-007 adaptive acquisition quality — candidate
+- Scope: owner approved proposed Stage2 acquisition quality improvements. Base 90bf35368574552cc9f94310f23732659502cb93; isolated branch feat/adae-adaptive-body-quality-007. No merge/deployment/formal data authorization inferred. No private ZIP/content committed.
+- Candidate: shared deterministic body quality heuristics, multi-engine rank, adaptive recrawl of eligible mixed-navigation body, exact original fallback when fetch fails or is not better. Preserve original source ZIP and existing SHA provenance contract; rejected/partial bodies not promoted. Additional optional report decision column. Synthetic tests; runtime CI and independent review pending. Private real V14 replay, false-positive calibration and Windows acceptance remain separate.
+- Next: exact-head Hosted CI and formal review, fix findings; test real ZIP offline without uploading source, compare accepted/rejected and manual spot-check. JSON-LD / browser fallback separate after P0 evidence.
