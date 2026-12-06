@@ -106,50 +106,50 @@ jobs:
                   entries = stage2.read_entries(src)
                   report.update(reader_entries=len(entries), categories=len({e.category for e in entries}),
                                 direct_entries=sum(not e.index_kind for e in entries))
-              groups = collections.defaultdict(list)
-              for e in entries:
-                  if not e.index_kind:
-                      groups[stage2.canonicalize_article_url(e.url) or e.url].append(e.body_record)
-              decisions = collections.Counter()
-              no_reuse_detail = collections.Counter()
-              clean_detail = collections.Counter()
-              for records in groups.values():
-                  chosen, reason = stage2.choose_body(records, mode="reuse-only", min_chars=500, blocked=stage2.looks_blocked)
-                  decisions[reason] += 1
-                  for rec in records:
-                      if rec.state != "RETRIEVED_CLEAN":
-                          continue
-                      if chosen is rec:
-                          clean_detail["chosen"] += 1
-                      elif reason == "ACCESS_RESTRICTED":
-                          clean_detail["restricted_group"] += 1
-                      elif len(rec.body) < 500:
-                          clean_detail["short_lt_500"] += 1
-                      elif stage2.looks_blocked(rec.body):
-                          clean_detail["blocked_text"] += 1
-                      elif reason == "CONFLICTING_STAGE1_BODIES":
-                          clean_detail["conflicting_bodies"] += 1
-                      elif chosen is not None:
-                          clean_detail["another_record_chosen"] += 1
-                      else:
-                          clean_detail["unexplained"] += 1
-                  if chosen is None:
-                      if reason != "NO_USABLE_STAGE1_BODY":
-                          no_reuse_detail[reason] += 1
-                      elif len(records) == 1:
-                          rec = records[0]
-                          if rec.state not in ("RETRIEVED_RAW", "RETRIEVED_CLEAN"):
-                              no_reuse_detail[rec.state] += 1
+                  groups = collections.defaultdict(list)
+                  for e in entries:
+                      if not e.index_kind:
+                          groups[stage2.canonicalize_article_url(e.url) or e.url].append(e.body_record)
+                  decisions = collections.Counter()
+                  no_reuse_detail = collections.Counter()
+                  clean_detail = collections.Counter()
+                  for records in groups.values():
+                      chosen, reason = stage2.choose_body(records, mode="reuse-only", min_chars=500, blocked=stage2.looks_blocked)
+                      decisions[reason] += 1
+                      for rec in records:
+                          if rec.state != "RETRIEVED_CLEAN":
+                              continue
+                          if chosen is rec:
+                              clean_detail["chosen"] += 1
+                          elif reason == "ACCESS_RESTRICTED":
+                              clean_detail["restricted_group"] += 1
                           elif len(rec.body) < 500:
-                              no_reuse_detail["short_lt_500"] += 1
+                              clean_detail["short_lt_500"] += 1
                           elif stage2.looks_blocked(rec.body):
-                              no_reuse_detail["blocked_text"] += 1
+                              clean_detail["blocked_text"] += 1
+                          elif reason == "CONFLICTING_STAGE1_BODIES":
+                              clean_detail["conflicting_bodies"] += 1
+                          elif chosen is not None:
+                              clean_detail["another_record_chosen"] += 1
                           else:
-                              no_reuse_detail["unexplained"] += 1
-                      else:
-                          no_reuse_detail["multiple_unusable_records"] += 1
-              report.update(unique_direct_urls=len(groups), decision_counts=dict(decisions),
-                            no_reuse_detail=dict(no_reuse_detail), clean_record_detail=dict(clean_detail))
+                              clean_detail["unexplained"] += 1
+                      if chosen is None:
+                          if reason != "NO_USABLE_STAGE1_BODY":
+                              no_reuse_detail[reason] += 1
+                          elif len(records) == 1:
+                              rec = records[0]
+                              if rec.state not in ("RETRIEVED_RAW", "RETRIEVED_CLEAN"):
+                                  no_reuse_detail[rec.state] += 1
+                              elif len(rec.body) < 500:
+                                  no_reuse_detail["short_lt_500"] += 1
+                              elif stage2.looks_blocked(rec.body):
+                                  no_reuse_detail["blocked_text"] += 1
+                              else:
+                                  no_reuse_detail["unexplained"] += 1
+                          else:
+                              no_reuse_detail["multiple_unusable_records"] += 1
+                  report.update(unique_direct_urls=len(groups), decision_counts=dict(decisions),
+                                no_reuse_detail=dict(no_reuse_detail), clean_record_detail=dict(clean_detail))
               except ValueError as exc:
                   report["reader_error"] = error_kind(exc)
               with tempfile.TemporaryDirectory(prefix="adae-native-v14-") as d:
