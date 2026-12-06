@@ -1465,14 +1465,20 @@ def main() -> int:
             if not new_quality.usable or looks_blocked(fetched.body):
                 fetched = FetchResult(url=url, ok=False, method=fetched.method,
                                       status_code=fetched.status_code, final_url=fetched.final_url,
-                                      error="BODY_QUALITY_REJECTED")
+                                      error=f"BODY_QUALITY_REJECTED:{new_quality.reason}" if not looks_blocked(fetched.body) else "頁面疑似存取限制")
             elif chosen is not None and old_quality.rank >= new_quality.rank:
                 return reuse("REUSE_AFTER_RECRAWL_NOT_BETTER")
             else:
                 return (fetched, None, "STAGE1_QUALITY_RECRAWL" if chosen is not None else reason,
                         "RECRAWL_BETTER" if chosen is not None else new_quality.reason)
         if chosen is not None:
-            # The old candidate already passed minimum quality and access checks.
+            # Do not reinterpret a new explicit access denial as permission to reuse.
+            restricted = (fetched.status_code in (401, 403, 451)
+                          or "robots.txt" in fetched.error or "存取限制" in fetched.error
+                          or "ACCESS_NOTICE" in fetched.error)
+            if restricted:
+                return fetched, None, "STAGE1_QUALITY_RECRAWL", "RECRAWL_ACCESS_RESTRICTED"
+            # The old candidate passed minimum quality and access checks.
             # Preserve its exact bytes; no fallback for rejected/partial/conflicting bodies.
             return reuse("REUSE_AFTER_RECRAWL_FAILED")
         return fetched, None, reason, "RECRAWL_FAILED"

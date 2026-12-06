@@ -4,7 +4,8 @@ from unittest.mock import patch
 
 from adae_body_quality import assess_body
 from adae_body_contract import choose_body, parse_record
-from test_adae_body_contract import framed, BODY, ScraperReuseIntegrationTests
+import test_adae_body_contract as fixtures
+from test_adae_body_contract import framed, BODY
 import scrape_articles as scraper
 
 
@@ -47,10 +48,40 @@ class BodyQualityTests(unittest.TestCase):
         self.assertEqual(text, BODY)
 
     def test_mixed_recrawl_better(self):
-        rows, files = ScraperReuseIntegrationTests().run_case([framed(MIXED)], "adaptive", 1)
+        rows, files = fixtures.ScraperReuseIntegrationTests().run_case([framed(MIXED)], "adaptive", 1)
         self.assertEqual(len(files), 1)
         self.assertEqual(rows[0]["正文取得方式"], "Stage2Crawler")
         self.assertEqual(rows[0]["正文品質決策"], "RECRAWL_BETTER")
+
+
+    def test_mixed_recrawl_failure_preserves_exact_original(self):
+        fetched = scraper.FetchResult("https://example.org/article", False, error="network timeout")
+        rows, files = fixtures.ScraperReuseIntegrationTests().run_case([framed(MIXED)], "adaptive", 1, fetched=fetched)
+        self.assertEqual(len(files), 1)
+        self.assertEqual(rows[0]["正文取得方式"], "Stage1Reuse")
+        self.assertEqual(rows[0]["正文品質決策"], "REUSE_AFTER_RECRAWL_FAILED")
+        self.assertEqual(rows[0]["正文決策"], "STAGE1_REUSE")
+        self.assertEqual(rows[0]["正文SHA256"], scraper.body_sha256(MIXED.strip() + "\n"))
+
+    def test_mixed_recrawl_worse_preserves_original(self):
+        worse = MIXED + "\n" + "\n".join(["登入", "主選單", "搜尋", "會員服務"] * 5)
+        fetched = scraper.FetchResult("https://example.org/article", True, worse, "mock")
+        rows, files = fixtures.ScraperReuseIntegrationTests().run_case([framed(MIXED)], "adaptive", 1, fetched=fetched)
+        self.assertEqual(len(files), 1)
+        self.assertEqual(rows[0]["正文取得方式"], "Stage1Reuse")
+        self.assertEqual(rows[0]["正文品質決策"], "REUSE_AFTER_RECRAWL_NOT_BETTER")
+
+    def test_navigation_recrawl_failure_not_promoted(self):
+        fetched = scraper.FetchResult("https://example.org/article", False, error="network timeout")
+        rows, files = fixtures.ScraperReuseIntegrationTests().run_case([framed(NAV)], "adaptive", 1, fetched=fetched)
+        self.assertFalse(files)
+        self.assertEqual(rows[0]["狀態"], "失敗")
+
+    def test_access_restricted_no_fallback_or_network(self):
+        rows, files = fixtures.ScraperReuseIntegrationTests().run_case(
+            [framed("", "ACCESS_RESTRICTED", "否"), framed(MIXED)], "adaptive", 0)
+        self.assertFalse(files)
+        self.assertEqual(rows[0]["正文決策"], "ACCESS_RESTRICTED")
 
 
 if __name__ == "__main__":
