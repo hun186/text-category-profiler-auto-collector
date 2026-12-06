@@ -13,6 +13,7 @@ import struct
 
 from taxonomy_review.adae_provenance_audit import ADAE_FIELDS, REQUIRED, RECORD, SHA, _relative
 from taxonomy_review.ai_service import STANDARD_SERVICES, validate_service
+from taxonomy_review.adae_domain_observations import DomainObservations, aggregate_domain_observations
 from taxonomy_review.task_zip_plan import (
     ImportPlanError, MAX_ARCHIVE_BYTES, MAX_ENTRIES, _inventory_open, _label, _parts,
 )
@@ -42,6 +43,7 @@ def parse_report(raw):
     if len(set(header)) != len(header) or not set(REQUIRED) <= set(header):
         raise ImportPlanError("incomplete or duplicate ADAE history fields")
     urls = {}
+    observations = DomainObservations("擷取方法" in header)
     output_paths = set()
     rows = 0
     for row in reader:
@@ -75,6 +77,8 @@ def parse_report(raw):
         key = (method, status, service)
         if urls.setdefault(url, key) != key:
             raise ImportPlanError("conflicting acquisition claims for one URL")
+        if method == "Stage2Crawler":
+            observations.add(url, status, row.get("擷取方法", ""))
     counts = Counter(v[0] for v in urls.values())
     services = Counter(v[2] for v in urls.values() if v[0] == "Stage1Reuse")
     return {"Status": "REPORT_AVAILABLE", "Scope": SCOPE,
@@ -84,7 +88,8 @@ def parse_report(raw):
             "ReportedNotFetchedUrls": counts["NotFetched"],
             "ReportedSuccessfulCrawlerUrls": sum(v[:2] == ("Stage2Crawler", "成功") for v in urls.values()),
             "ReportedOutputRows": len(output_paths),
-            "ReportedReuseByAIService": dict(sorted(services.items()))}
+            "ReportedReuseByAIService": dict(sorted(services.items())),
+            "DomainObservations": observations.result()}
 
 
 def read_archived_report(path, budget):
@@ -144,6 +149,7 @@ def aggregate(tasks):
     months = defaultdict(lambda: dict.fromkeys(keys, 0))
     services = Counter()
     statuses = Counter()
+    domain_reports = []
     for task in tasks:
         item = task.get("ADAEHistory", unavailable("NO_ARCHIVED_STAGE2"))
         statuses[item["Status"] if item["Status"] == "REPORT_AVAILABLE" else item["Reason"]] += 1
@@ -153,6 +159,7 @@ def aggregate(tasks):
             totals[key] += item[key]
             months[task["Month"]][key] += item[key]
         services.update(item["ReportedReuseByAIService"])
+        domain_reports.append(item.get("DomainObservations"))
     def rate(row):
         n = row["ReportedUniqueUrls"]
         return round(100 * row["ReportedReusedUrls"] / n, 2) if n else None
@@ -163,4 +170,5 @@ def aggregate(tasks):
             "Totals": {**totals, "ReuseRatePct": rate(totals)},
             "ByMonth": [{"Month": m, **v, "ReuseRatePct": rate(v)} for m, v in sorted(months.items())],
             "ByAIService": [{"AIService": name, "ReportedReusedUrls": count}
-                            for name, count in sorted(services.items())]}
+                            for name, count in sorted(services.items())],
+            "DomainObservations": aggregate_domain_observations(domain_reports)}
