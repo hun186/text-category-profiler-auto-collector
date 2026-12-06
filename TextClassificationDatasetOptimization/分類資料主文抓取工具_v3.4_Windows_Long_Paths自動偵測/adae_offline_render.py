@@ -102,6 +102,31 @@ def visible_candidates(page):
             const walker = document.createTreeWalker(root,
                 NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
             const groups = [];
+            // Use computed outer display, not semantic tag names: CSS can
+            // make a span block-level or a div inline. Cache per candidate
+            // and never walk outside its root. Inline boxes (including
+            // inline-block), display:contents and ruby stay in inline flow.
+            const blockCache = new WeakMap();
+            const textBlock = el => {
+                const visited = [];
+                let current = el, block = root;
+                while (current && current !== root) {
+                    if (blockCache.has(current)) {
+                        block = blockCache.get(current);
+                        break;
+                    }
+                    const display = getComputedStyle(current).display;
+                    if (/^(?:block|flow-root|list-item|flex|grid|table(?:-\w+)*)(?:\s|$)/.test(display)) {
+                        block = current;
+                        blockCache.set(current, block);
+                        break;
+                    }
+                    visited.push(current);
+                    current = current.parentElement;
+                }
+                for (const item of visited) blockCache.set(item, block);
+                return block;
+            };
             let previousBlock = null, count = 0, chars = 0, overflow = false;
             let pendingBreak = false;
             while (walker.nextNode()) {
@@ -135,7 +160,7 @@ def visible_candidates(page):
                 if (![...range.getClientRects()].some(r => r.height > 0 &&
                         (r.width > 0 || separator)))
                     continue;
-                const block = el.closest('p,li,h1,h2,h3,h4,h5,h6,blockquote,pre,td,div,article,main,section') || root;
+                const block = textBlock(el);
                 if (separator) {
                     if (!pendingBreak && block === previousBlock && groups.length &&
                             !groups[groups.length - 1].endsWith(' ')) {

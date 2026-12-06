@@ -81,5 +81,33 @@ class VisibleBrowserTests(unittest.TestCase):
         self.assertTrue(all("international trade.\nWater use." in text for text in candidates))
         self.assertTrue(all("HIDDEN" not in text for text in candidates))
 
+    def test_css_block_spans_preserve_boundaries(self):
+        candidates = self.extract('<article><span style="display:block">Energy demand</span>'
+                                  '<span style="display:block"><b>Water demand</b></span>'
+                                  '<span style="display:none">HIDDEN</span>'
+                                  '<span style="display:flow-root">Grid capacity</span></article>')
+        self.assertTrue(candidates)
+        self.assertTrue(all("Energy demand\nWater demand\nGrid capacity" in text
+                            for text in candidates))
+        self.assertTrue(all("HIDDEN" not in text for text in candidates))
+
+    def test_css_inline_divs_do_not_insert_boundaries(self):
+        candidates = self.extract('<article><div style="display:inline">inter</div>'
+                                  '<div style="display:inline">national</div>'
+                                  '<span style="display:contents"> trade.</span>'
+                                  '<span style="display:block">Next paragraph.</span></article>')
+        self.assertTrue(candidates)
+        self.assertTrue(all("international trade.\nNext paragraph." in text
+                            for text in candidates))
+
+    def test_css_flex_and_grid_children_preserve_boundaries(self):
+        candidates = self.extract('<article><section style="display:flex">'
+                                  '<span>Power</span><span>Water</span></section>'
+                                  '<section style="display:grid">'
+                                  '<span>Grid</span><span>Capacity</span></section></article>')
+        self.assertTrue(candidates)
+        self.assertTrue(all("Power\nWater\nGrid\nCapacity" in text
+                            for text in candidates))
+
 if __name__ == "__main__":
     unittest.main()
