@@ -11,7 +11,11 @@
 - Next: use actual V14 original ZIPs and paired baseline CSVs if available; no private data uploaded. User-machine Windows GUI, confirmed formal transaction and power-loss acceptance remain separate. Preserve all originals and report exact scope.
 - No local uncommitted code. See evidence receipts.
 
+## ATEI-004 GUI export — delivered, external acceptance pending
+- #47 merged `c3daa106146ba41776f8394cab4ab8b1699e91e7`; exact HEAD `bb7f8685991a66f19d22c4ccee32893a4e1d52a2`, CI 47640532886 (Ubuntu 380 PASS, Windows 379 PASS + 1 SKIP, GUI smoke PASS), formal Codex Code Review CLEAN, no unresolved findings, explicit owner merge approval 2026-12-06. Post-merge run 47645875035 completed: Ubuntu and Windows jobs both PASS.
+- Main consumer #422 delivered startup-only Local Only default / SmartMerge opt-in. Current consumer main `6dcc411e670c01b3d0386d58dde9272c54e0e1f4`. Producer GUI button exports a committed pair via existing API; capture trusted IDs and compare private Local Only/Smart Merge with same test model and input, fixed prepared paths through four stages and final OnlyForRecord bytes. Do not initialize or commit a baseline for test, use production WorkPool, or claim user-machine acceptance from hosted tests. No new wire format or cross-repo automatic write.
+
 ## Other outstanding work
 - ATEI-002 / KI-001: #39 split-format fix merged and main CI PASS; earlier three genuine historical tasks and candidate replay evidence preserved in evidence.md. New ADAE real-task validation separate.
 - ATEI-003/005: PR #36 merged; exact Tier 3 human merge approval provenance not independently located; local GUI / formal transaction / power-loss acceptance remain open. No formal data-operation authorization inferred.
-- ATEI-001/004 cross-repo work remains outside current authorization.
+- ATEI-001 residual source cleanup remains subject to scope and actual caller evidence. ATEI-004 continued cross-project integration development authorized 2026-12-06; real data writes, deployment and Windows acceptance restrictions remain.
