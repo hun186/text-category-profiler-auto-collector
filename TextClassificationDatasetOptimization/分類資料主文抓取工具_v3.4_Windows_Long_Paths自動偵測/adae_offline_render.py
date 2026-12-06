@@ -75,6 +75,69 @@ def render_offline(html: str) -> RenderOutcome:
         _SLOT.release()
 
 
+
+def visible_candidates(page):
+    """Conservative layout-visible text, excluding non-rendered containers/descendants.
+
+    This is not a pixel-level occlusion or access-rights proof.
+    """
+    return page.evaluate(r"""(limits) => {
+        const [maxCandidates, maxChars] = limits;
+        const opts = {checkOpacity: true, checkVisibilityCSS: true,
+                      contentVisibilityAuto: true};
+        const rendered = el => el && el.isConnected &&
+            typeof el.checkVisibility === 'function' &&
+            el.checkVisibility(opts) &&
+            [...el.getClientRects()].some(r => r.width > 0 && r.height > 0);
+        const results = [];
+        const selected = [];
+        // Filter before imposing candidate cap so hidden nodes cannot exhaust it.
+        for (const el of document.querySelectorAll('article,main,[role=main]')) {
+            if (rendered(el)) selected.push(el);
+            if (selected.length >= maxCandidates - 1) break;
+        }
+        if (rendered(document.body) && !selected.includes(document.body))
+            selected.push(document.body);
+        for (const root of selected) {
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const groups = [];
+            let previousBlock = null, count = 0, chars = 0, overflow = false;
+            while (walker.nextNode()) {
+                if (++count > 100000) { overflow = true; break; }
+                const text = walker.currentNode;
+                const el = text.parentElement;
+                if (!el || el.closest('script,style,template,noscript')) continue;
+                // display:contents has no own box; check its ancestors and text geometry.
+                let container = el;
+                while (container && getComputedStyle(container).display === 'contents')
+                    container = container.parentElement;
+                if (!rendered(container) || getComputedStyle(el).visibility !== 'visible')
+                    continue;
+                const range = document.createRange();
+                range.selectNodeContents(text);
+                if (![...range.getClientRects()].some(r => r.width > 0 && r.height > 0))
+                    continue;
+                const value = text.data.replace(/\s+/g, ' ');
+                if (!value.trim()) continue;
+                const block = el.closest('p,li,h1,h2,h3,h4,h5,h6,blockquote,pre,td,div,article,main,section') || root;
+                chars += value.length + 1;
+                if (chars > maxChars) { overflow = true; break; }
+                if (block !== previousBlock) {
+                    groups.push(value);
+                    previousBlock = block;
+                } else {
+                    groups[groups.length - 1] += value;
+                }
+            }
+            if (!overflow) {
+                const candidate = groups.map(s => s.trim()).filter(Boolean).join('\n');
+                if (candidate && candidate.length <= maxChars) results.push(candidate);
+            }
+        }
+        return results;
+    }""", [MAX_CANDIDATES, MAX_TEXT_CHARS])
+
+
 def _worker(parent_namespace: str):
     # Refuse before importing Playwright unless the OS network namespace changed.
     if not sys.platform.startswith("linux") or _namespace() == parent_namespace:
@@ -98,13 +161,7 @@ def _worker(parent_namespace: str):
                 if page.url != "about:blank":
                     return 2
                 # Only visible text, never the DOM source, hidden data or cookies.
-                candidates = page.evaluate("""(limits) => {
-                    const nodes = [...document.querySelectorAll('article,main,[role=main]')]
-                        .slice(0, limits[0] - 1);
-                    if (document.body) nodes.push(document.body);
-                    return nodes.map(node => node.innerText || '')
-                        .filter(text => text.length <= limits[1]);
-                }""", [MAX_CANDIDATES, MAX_TEXT_CHARS])
+                candidates = visible_candidates(page)
                 if page.url != "about:blank":
                     return 2
                 sys.stdout.buffer.write(json.dumps(candidates, ensure_ascii=False).encode("utf-8"))
