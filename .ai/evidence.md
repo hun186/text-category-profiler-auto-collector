@@ -92,3 +92,17 @@ Actual isolated Hosted Ubuntu Python 3.11 run [47657953759](https://github.com/h
 - All four source/output ZIP CRC checks pass, input SHA256 unchanged, zero socket attempts, BYTE_HASHES_MATCH with zero audit issues. Output body counts equal reuse counts; crawler URLs zero. Exit 2 is expected for the two no-reuse inputs. Reuse rates 0%, 0%, 77.24%, 82.64% (direct URL denominator, not all index entries or final training yield).
 - Legacy boundary absent/ambiguous 35/57/269/239 respectively. No framed parser rejection reported. Clean state alone does not guarantee reuse: clean counts exceed reuse by 2 and 46 respectively; aggregate receipts do not establish per-record rejection causes. Do not loosen length, blocked-text, restriction or conflict guards without specific evidence.
 - Workflow success establishes safe execution, not blanket acceptance. Dependencies installed before the offline guard. No semantic/rights/AI identity attestation, measured HTTP savings, actual Stage3 cleaning, complete native V14 triple, live crawl, Windows user-machine acceptance, formal data writes or deployment. Keep workflow branch outside main, no new permanent tool.
+
+### ADAE-006 native V14 non-reuse reason attribution (2026-12-06)
+
+- Follow-up [run 47662689768](https://github.com/hun186/text-category-profiler-auto-collector/actions/runs/47662689768), [job 146123589825](https://github.com/hun186/text-category-profiler-auto-collector/actions/runs/47662689768/job/146123589825), HEAD `7047b71ed18c3e03beb5283c455c680e00be35f6`. Earlier attempt 47662607891 failed before execution with Python indentation SyntaxError; fixed only in the temporary workflow. Compared with main `90bf35368574552cc9f94310f23732659502cb93`: one added workflow only, no product/runtime changes.
+- Grouped original direct entries by existing canonical URL, invoked actual `choose_body` with `reuse-only`, existing default `min_chars=500` and `looks_blocked`; independently reran actual Stage2 CLI and asserted identical aggregate URL/reuse/not-fetched counts, CRC, input hashes, zero socket attempts, byte audit with zero issues, no unexplained classification. All assertions passed. Only aggregate data emitted; no individual article, URL, or output archive retained.
+
+| Input | Not retrieved / ambiguous legacy boundary | Verified only | Partial | Clean but <500 chars | Total not fetched |
+|---|---:|---:|---:|---:|---:|
+| ChatGPT High | 35 | 8 | 0 | 0 | 43 |
+| Neon Low | 49 | 10 | 0 | 0 | 59 |
+| Neon High | 269 | 8 | 127 | 2 | 406 |
+| Neon Orchestrator | 239 | 63 | 6 | 46 | 354 |
+
+- Neon Low eight index records excluded from direct URL denominator; no index expansion in reuse-only mode. CLEAN selection counts 1378/1380 and 1685/1731, respectively. No blocked-text, conflicting bodies, restricted group or unexplained rejection observed. This attributes the 2 and 46 clean-count differences; not semantic quality, authenticity, rights or general parser completeness proof. Existing configurable 500-character threshold preserved. No actual network acquisition, Stage3 AI cleaning, complete native triple or private Windows execution accepted. Temporary workflow remains outside main.
