@@ -202,6 +202,38 @@ class GuiAdapterTests(unittest.TestCase):
                     win.root, archive_root="/tmp/archive", ledger_path=ledger_file.absolute()
                 )
 
+    def test_snapshot_workers_report_actual_result_and_failure(self):
+        q = Queue()
+        with patch.object(task_gui.exec_svc, "prepare_gui_snapshot_export",
+                          return_value={"VersionId": "test"}) as preflight:
+            task_gui._run_snapshot_preflight_worker("out", "runtime", "archive", ("scan",), q)
+        preflight.assert_called_once_with(
+            "out", runtime_root="runtime", archive_root="archive", training_scan_roots=("scan",))
+        self.assertEqual(q.get_nowait(), ("snapshot_plan", {"VersionId": "test"}))
+        with patch.object(task_gui.exec_svc, "execute_gui_snapshot_export",
+                          return_value={"Verified": True}) as export:
+            task_gui._run_snapshot_export_worker({"VersionId": "test"}, q)
+        export.assert_called_once_with({"VersionId": "test"}, confirmed=True)
+        self.assertEqual(q.get_nowait(), ("snapshot_exported", {"Verified": True}))
+        with patch.object(task_gui.exec_svc, "execute_gui_snapshot_export",
+                          side_effect=ValueError("blocked")):
+            task_gui._run_snapshot_export_worker({}, q)
+        self.assertEqual(q.get_nowait()[0], "error")
+
+    def test_snapshot_confirmation_cancel_never_starts_writer(self):
+        win = object.__new__(task_gui.ReviewWindow)
+        win.root = object()
+        win.dpi_scale = 1
+        class Status:
+            def set(self, _value):
+                pass
+        win.status = Status()
+        plan = {"TrainingScanRoots": ("scan",), "VersionId": "test", "ExportRoot": "out"}
+        with patch.object(task_gui, "_confirm_action_modal", return_value=False), \
+                patch.object(task_gui.threading, "Thread") as thread:
+            win._handle_snapshot_plan(plan)
+        thread.assert_not_called()
+
     def test_close_blocks_destroy_while_formal_write_in_progress(self):
         import sys
         import types
