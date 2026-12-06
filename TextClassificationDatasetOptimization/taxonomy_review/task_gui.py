@@ -341,6 +341,25 @@ def _run_recovery_execute_worker(plan, results):
         results.put(("error", f"交易復原失敗：{type(exc).__name__}: {exc}"))
 
 
+def _run_snapshot_preflight_worker(export_root, runtime_root, archive_root, scan_roots, results):
+    try:
+        plan = exec_svc.prepare_gui_snapshot_export(
+            export_root, runtime_root=runtime_root, archive_root=archive_root,
+            training_scan_roots=scan_roots,
+        )
+        results.put(("snapshot_plan", plan))
+    except Exception as exc:
+        results.put(("error", f"雙表快照匯出前檢查失敗：{exc}"))
+
+
+def _run_snapshot_export_worker(plan, results):
+    try:
+        result = exec_svc.execute_gui_snapshot_export(plan, confirmed=True)
+        results.put(("snapshot_exported", result))
+    except Exception as exc:
+        results.put(("error", f"雙表快照匯出失敗：{exc}"))
+
+
 class ReviewWindow:
     def __init__(self, root):
         # Lazy Tk imports keep headless unit tests dependency-light.
@@ -408,6 +427,10 @@ class ReviewWindow:
             entry = ttk.Entry(fields, textvariable=value, width=12)
             entry.grid(row=0, column=2*i+1, sticky="ew", padx=(0, 8))
             self.archive_inputs.append(entry)
+        self.snapshot_button = ttk.Button(
+            destination, text="匯出已提交雙表快照…", command=self.begin_snapshot_export,
+        )
+        self.snapshot_button.grid(row=3, column=0, columnspan=3, sticky="w", pady=(5, 0))
         actions = ttk.Frame(frame)
         actions.grid(row=6, column=0, columnspan=3, sticky="ew")
         self.start = ttk.Button(actions, text="執行唯讀審核預覽", command=self.begin)
@@ -569,7 +592,7 @@ class ReviewWindow:
         for button in [
             *self.select_buttons, self.start, self.commit_button, self.clear,
             self.root_button, self.runtime_button, self.copy_tab_button,
-            self.kpi_button, self.diag_button, *self.archive_inputs,
+            self.kpi_button, self.diag_button, self.snapshot_button, *self.archive_inputs,
         ]:
             button.configure(state="disabled" if busy else "normal")
         self.topology_button.configure(
@@ -579,6 +602,60 @@ class ReviewWindow:
             self.progress.start(15)
         else:
             self.progress.stop()
+
+    def begin_snapshot_export(self):
+        if self.busy:
+            return
+        from tkinter import filedialog, simpledialog
+        chosen = filedialog.askdirectory(
+            parent=self.root, title="選擇既有隔離快照匯出目錄（須在專案與訓練掃描範圍外）",
+            mustexist=True,
+        )
+        if not chosen:
+            return
+        extra = simpledialog.askstring(
+            "額外訓練掃描根目錄",
+            "歸檔根目錄已自動列入保護。請輸入所有其他訓練掃描根目錄（絕對路徑，以 | 分隔）；"
+            "確定沒有其他根目錄才留空。取消不匯出。",
+            parent=self.root,
+        )
+        if extra is None:
+            return
+        scan_roots = tuple(part.strip() for part in extra.split("|") if part.strip())
+        if any(not Path(part).is_absolute() for part in scan_roots):
+            self.status.set("額外訓練掃描根目錄必須是絕對路徑。")
+            return
+        self.status.set("正在確認已提交雙表版本與隔離匯出位置…")
+        self.set_busy(True, writing=False)
+        threading.Thread(
+            target=_run_snapshot_preflight_worker,
+            args=(chosen, self.runtime_root.get(), self.archive_root.get(), scan_roots, self.results),
+            daemon=True,
+        ).start()
+        self.root.after(80, self.poll)
+
+    def _handle_snapshot_plan(self, plan):
+        roots = "\n".join(str(p) for p in plan["TrainingScanRoots"])
+        details = (
+            f"已提交雙表 VersionId：{plan['VersionId']}\n"
+            f"匯出根目錄：{plan['ExportRoot']}\n"
+            f"受保護訓練掃描根目錄：\n{roots}\n\n"
+            "只匯出不可變雙表與 manifest，不修改基準 CSV、不入庫、不覆寫快照。"
+            "若版本已變更，須重新確認。"
+        )
+        if not _confirm_action_modal(
+            self.root, title="確認雙表快照匯出", heading="匯出已提交版本",
+            details_text=details, checkbox_label="我已列出全部訓練掃描根目錄並確認匯出位置",
+            confirm_label="確認匯出", dpi_scale=self.dpi_scale,
+        ):
+            self.status.set("已取消雙表快照匯出（未寫入）。")
+            return
+        self.status.set("正在匯出已提交雙表快照…")
+        self.set_busy(True, writing=True)
+        threading.Thread(
+            target=_run_snapshot_export_worker, args=(plan, self.results), daemon=True,
+        ).start()
+        self.root.after(80, self.poll)
 
     def begin(self):
         if self.busy:
@@ -749,6 +826,19 @@ class ReviewWindow:
                     self.status.set("唯讀審核完成；歸檔位置需檢查，沒有正式入庫。")
                 else:
                     self.status.set("唯讀預覽完成；任務配對尚未驗證，沒有正式入庫。")
+            elif kind == "snapshot_plan":
+                followup = ("snapshot_plan", value)
+            elif kind == "snapshot_exported":
+                self.set_text(
+                    self.summary,
+                    "已匯出並驗證雙表快照（未修改原基準表）：\n"
+                    f"SnapshotDirectory：{value['SnapshotDirectory']}\n"
+                    f"SnapshotId：{value['SnapshotId']}\n"
+                    f"VersionId：{value['Snapshot']['VersionId']}\n\n"
+                    "請保留上述三項供主系統 Smart Merge 使用。",
+                )
+                self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
+                self.status.set("雙表快照匯出完成；主系統尚未載入。")
             elif kind == "commit_plan":
                 followup = ("commit_plan", value)
             elif kind == "recovery_plan":
@@ -791,7 +881,9 @@ class ReviewWindow:
         finally:
             self.set_busy(False)
         if followup is not None:
-            if followup[0] == "commit_plan":
+            if followup[0] == "snapshot_plan":
+                self._handle_snapshot_plan(followup[1])
+            elif followup[0] == "commit_plan":
                 self._handle_commit_plan(followup[1])
             elif followup[0] == "recovery_plan":
                 self._handle_recovery_plan(followup[1])
@@ -809,7 +901,7 @@ class ReviewWindow:
         if self.write_in_progress:
             messagebox.showwarning(
                 "正式交易進行中",
-                "正式備份、雙表寫入或復原交易正在執行中，請稍候完成再關閉視窗。",
+                "正式備份、雙表寫入、快照匯出或復原交易正在執行中，請待操作完成再關閉視窗。",
                 parent=self.root,
             )
             return

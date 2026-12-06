@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from taxonomy_review import paired_snapshot_exchange as exchange
+from taxonomy_review import gui_execution_service as gui_service
 from taxonomy_review import paired_transaction_journal as journal
 from taxonomy_review import paired_version_store as store
 from taxonomy_review.archive_staging import StagingError
@@ -121,6 +122,37 @@ class PairedSnapshotExchangeTests(unittest.TestCase):
         (snap_dir / CLASS_NAME).write_bytes(b"tampered")
         with self.assertRaises(ValueError):
             exchange.verify_frozen_snapshot(snap_dir)
+
+    def test_gui_export_requires_committed_version_confirmation_and_isolation(self):
+        runtime = self.root / "runtime"
+        runtime.mkdir()
+        kwargs = dict(runtime_root=runtime, archive_root=self.archive,
+                      training_scan_roots=[self.scan], baseline_dir=self.live)
+        with self.assertRaises(ValueError):
+            gui_service.prepare_gui_snapshot_export(self.exports, **kwargs)
+        self.assertEqual(list(self.exports.iterdir()), [])
+        self.init_journal()
+        for target in (self.live, self.backup, self.scan, self.archive, runtime):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                gui_service.prepare_gui_snapshot_export(target, **kwargs)
+        before = {p.name: p.read_bytes() for p in self.live.iterdir() if p.is_file()}
+        plan = gui_service.prepare_gui_snapshot_export(self.exports, **kwargs)
+        self.assertEqual(plan["VersionId"], self.base.version_id)
+        self.assertEqual(list(self.exports.iterdir()), [])
+        with self.assertRaises(gui_service.GuiExecutionError):
+            gui_service.execute_gui_snapshot_export(plan)
+        stale = dict(plan, VersionId="0" * 64)
+        with self.assertRaises(gui_service.GuiExecutionError):
+            gui_service.execute_gui_snapshot_export(stale, confirmed=True)
+        self.assertEqual(list(self.exports.iterdir()), [])
+        result = gui_service.execute_gui_snapshot_export(plan, confirmed=True)
+        self.assertTrue(result["Verified"])
+        verified, pair = exchange.verify_frozen_snapshot(result["SnapshotDirectory"])
+        self.assertEqual(pair, self.base)
+        self.assertEqual(verified["SnapshotId"], result["SnapshotId"])
+        self.assertEqual({p.name: p.read_bytes() for p in self.live.iterdir() if p.is_file()}, before)
+        with self.assertRaises(ValueError):
+            gui_service.execute_gui_snapshot_export(plan, confirmed=True)
 
     def test_pending_diverged_or_unisolated_export_fails_closed(self):
         state = self.init_journal()
