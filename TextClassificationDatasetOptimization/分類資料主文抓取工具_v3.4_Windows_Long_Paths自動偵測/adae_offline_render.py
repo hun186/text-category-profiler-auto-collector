@@ -127,11 +127,24 @@ def visible_candidates(page):
                     continue;
                 const range = document.createRange();
                 range.selectNodeContents(text);
-                if (![...range.getClientRects()].some(r => r.width > 0 && r.height > 0))
-                    continue;
                 const value = text.data.replace(/\s+/g, ' ');
-                if (!value.trim()) continue;
+                const separator = value === ' ';
+                // A collapsed inline space can have zero width at a line wrap.
+                // Its parent must still pass the same visibility gate; do not
+                // accept non-whitespace text without positive layout geometry.
+                if (![...range.getClientRects()].some(r => r.height > 0 &&
+                        (r.width > 0 || separator)))
+                    continue;
                 const block = el.closest('p,li,h1,h2,h3,h4,h5,h6,blockquote,pre,td,div,article,main,section') || root;
+                if (separator) {
+                    if (!pendingBreak && block === previousBlock && groups.length &&
+                            !groups[groups.length - 1].endsWith(' ')) {
+                        if (++chars > maxChars) { overflow = true; break; }
+                        groups[groups.length - 1] += ' ';
+                    }
+                    continue;
+                }
+                if (!value.trim()) continue;
                 chars += value.length + 1;
                 if (chars > maxChars) { overflow = true; break; }
                 if (block !== previousBlock || pendingBreak) {
@@ -143,7 +156,7 @@ def visible_candidates(page):
                 }
             }
             if (!overflow) {
-                const candidate = groups.map(s => s.trim()).filter(Boolean).join('\n');
+                const candidate = groups.map(s => s.replace(/ +/g, ' ').trim()).filter(Boolean).join('\n');
                 if (candidate && candidate.length <= maxChars) results.push(candidate);
             }
         }

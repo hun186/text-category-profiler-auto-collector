@@ -65,5 +65,21 @@ class VisibleBrowserTests(unittest.TestCase):
         self.assertTrue(all("Energy demand grows.\nNext line." in text for text in candidates))
         self.assertTrue(all("HIDDEN" not in text for text in candidates))
 
+    def test_whitespace_only_separators_between_inline_siblings(self):
+        candidates = self.extract("<article><p><span>Energy</span> \n "
+                                  "<span><b>demand</b></span>   "
+                                  "<span>grows</span>.</p></article>")
+        self.assertTrue(candidates)
+        self.assertTrue(all("Energy demand grows." in text for text in candidates))
+
+    def test_hidden_spaces_and_adjacent_inline_words(self):
+        candidates = self.extract('<article><p><span>inter</span>'
+                                  '<span hidden> </span><b>national</b>'
+                                  '<span style="opacity:0"> HIDDEN </span>'
+                                  ' trade.<br> <span>Water</span> <b>use</b>.</p></article>')
+        self.assertTrue(candidates)
+        self.assertTrue(all("international trade.\nWater use." in text for text in candidates))
+        self.assertTrue(all("HIDDEN" not in text for text in candidates))
+
 if __name__ == "__main__":
     unittest.main()
