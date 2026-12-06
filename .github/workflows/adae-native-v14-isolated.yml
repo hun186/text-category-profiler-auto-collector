@@ -1,0 +1,145 @@
+name: ADAE-006 isolated native V14 acceptance
+on:
+  push:
+    branches: [tmp/adae-006-native-v14-20261206]
+permissions:
+  contents: read
+jobs:
+  offline-native-v14:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測
+            TextClassificationDatasetOptimization/taxonomy_review
+            TextClassificationDatasetOptimization/效能評估
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install existing core dependencies
+        run: python -m pip install -r "TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測/requirements-core.txt"
+      - name: Run original archives offline (aggregate evidence only)
+        shell: bash
+        run: |
+          python - <<'PY'
+          import collections, csv, hashlib, json, os, pathlib, re, subprocess, sys, tempfile, zipfile
+          root = pathlib.Path("TextClassificationDatasetOptimization").resolve()
+          scraper = root / "分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測"
+          sys.path[:0] = [str(scraper), str(root)]
+          import scrape_articles as stage2
+          from adae_body_contract import parse_record
+          from taxonomy_review.adae_provenance_audit import audit_stage2
+          inputs = {
+              "ChatGPT high": "fb331046baecbf9b74333876c0129a6e635cef2b",
+              "Neon Low": "6ee0870d33bf065ede28c0ce508b9bb40080daf6",
+              "Neon High": "9a53793f03ac9c20beda0604e8920e9edbf1a56d",
+              "Neon Orchestrator": "fa8107e9705246bf1ce653878932cfa64903ebe8",
+          }
+          def digest(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          def blob(p):
+              raw = p.read_bytes()
+              return hashlib.sha1(("blob %d\0" % len(raw)).encode() + raw).hexdigest()
+          def error_kind(exc):
+              text = str(exc)
+              keys = ("unsupported version or missing/repeated marker", "invalid section order or unframed content",
+                      "framed body requires single-source A record", "missing or repeated category label",
+                      "missing or duplicated", "invalid service", "invalid body state",
+                      "body/status contradiction", "invalid body payload", "來源 TXT 缺少標題或網址",
+                      "來源 TXT 非有效單篇 HTTP(S) 網址", "ZIP 中沒有找到", "來源 ZIP 成員數超過限制",
+                      "來源 ZIP TXT 累計解壓大小超過限制")
+              return next((key for key in keys if key in text), type(exc).__name__)
+          wrapper = """
+          import sys, runpy
+          attempts = [0]
+          def guard(event, args):
+              if event in ('socket.connect', 'socket.connect_ex', 'socket.getaddrinfo',
+                           'socket.gethostbyname', 'socket.gethostbyname_ex', 'socket.sendto'):
+                  attempts[0] += 1
+                  raise RuntimeError('OFFLINE_NETWORK_BLOCKED')
+          sys.addaudithook(guard)
+          path = sys.argv[1]
+          sys.path.insert(0, __import__('os').path.dirname(path))
+          sys.argv = sys.argv[1:]
+          try:
+              runpy.run_path(path, run_name='__main__')
+          finally:
+              print('OFFLINE_ATTEMPTS=' + str(attempts[0]), flush=True)
+          """
+          # No untrusted source text is executed or printed. All outputs go to disposable temp dirs.
+          paths = {blob(p): p for p in (root / "效能評估").glob("*.zip")}
+          if not set(inputs.values()) <= set(paths):
+              raise SystemExit("missing expected original blob")
+          for label, expected in inputs.items():
+              src = paths[expected]
+              before = digest(src)
+              report = {"input": label, "blob": expected, "sha256": before}
+              with zipfile.ZipFile(src) as z:
+                  infos = z.infolist()
+                  assert len(infos) <= stage2.MAX_STAGE1_MEMBERS
+                  txt = [i for i in infos if not i.is_dir() and i.filename.lower().endswith(".txt")]
+                  assert sum(i.file_size for i in txt) <= stage2.MAX_STAGE1_TXT_BYTES
+                  assert sum(i.file_size for i in infos) <= 256 * 1024 * 1024
+                  report["zip_crc_ok"] = z.testzip() is None
+                  report["txt_count"] = len(txt)
+                  shapes, states, issues = collections.Counter(), collections.Counter(), collections.Counter()
+                  for i in txt:
+                      raw = z.read(i)
+                      t = stage2.decode_text(raw)
+                      if not re.search(r"^#T#\[.*?\][ \t]*\r?$", t, re.M):
+                          shapes["no_label_header"] += 1
+                          continue
+                      try:
+                          rec = parse_record(t)
+                          shapes[rec.version] += 1
+                          states[rec.state] += 1
+                          if rec.issue:
+                              issues[rec.issue] += 1
+                      except ValueError as exc:
+                          shapes["rejected"] += 1
+                          issues[error_kind(exc)] += 1
+                  report.update(record_shapes=dict(shapes), body_states=dict(states), parse_issues=dict(issues))
+              try:
+                  entries = stage2.read_entries(src)
+                  report.update(reader_entries=len(entries), categories=len({e.category for e in entries}),
+                                direct_entries=sum(not e.index_kind for e in entries))
+              except ValueError as exc:
+                  report["reader_error"] = error_kind(exc)
+              with tempfile.TemporaryDirectory(prefix="adae-native-v14-") as d:
+                  tmp = pathlib.Path(d)
+                  cmd = [sys.executable, "-c", wrapper, str(scraper / "scrape_articles.py"),
+                         "--input-zip", str(src), "--output-dir", str(tmp / "out"),
+                         "--output-zip", str(tmp / "stage2.zip"), "--log-dir", str(tmp / "logs"),
+                         "--body-mode", "reuse-only", "--workers", "2"]
+                  res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                       text=True, encoding="utf-8", errors="replace", timeout=180,
+                                       env={**os.environ, "PYTHONUTF8": "1"})
+                  report["exit"] = res.returncode
+                  hits = re.findall(r"OFFLINE_ATTEMPTS=(\d+)", res.stdout)
+                  report["network_attempts"] = int(hits[-1]) if hits else None
+                  if res.returncode not in (0, 2) or "reader_error" in report:
+                      report["execution_error"] = report.get("reader_error", error_kind(res.stderr))
+                  out = tmp / "stage2.zip"
+                  if out.is_file():
+                      with zipfile.ZipFile(out) as z:
+                          report["stage2_crc_ok"] = z.testzip() is None
+                      try:
+                          audit = audit_stage2(src, out)
+                          report["audit_status"] = audit["Status"]
+                          for key in ("ReportedRowsByMethod", "ReportedUniqueUrls", "ReportedReusedUrls",
+                                      "ReportedCrawlerUrls", "ReportedNotFetchedUrls", "OutputBodyFiles"):
+                              if key in audit:
+                                  report[key] = audit[key]
+                          report["audit_issue_types"] = dict(collections.Counter(i["Kind"] for i in audit["Issues"]))
+                      except Exception as exc:
+                          report["audit_error"] = error_kind(exc)
+                  report["input_unchanged"] = digest(src) == before
+              print("ADAE_RECEIPT " + json.dumps(report, ensure_ascii=True, sort_keys=True), flush=True)
+              if not report["input_unchanged"] or report["network_attempts"] != 0:
+                  raise SystemExit("source mutation or network boundary violation")
+          PY
+      - name: Verify checkout unchanged
+        run: git diff --exit-code
