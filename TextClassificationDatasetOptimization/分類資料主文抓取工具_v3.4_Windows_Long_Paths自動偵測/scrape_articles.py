@@ -44,6 +44,7 @@ from urllib3.util.retry import Retry
 from adae_body_contract import BodyRecord, MAX_RECORD_BYTES, parse_record, choose_body, body_sha256
 from adae_body_quality import assess_body
 from adae_jsonld_body import extract_public_article_body
+from adae_engine_trials import run_trial, serialize_trials
 
 try:
     import trafilatura  # type: ignore
@@ -167,6 +168,7 @@ class FetchResult:
     content_type: str = ""
     final_url: str = ""
     error: str = ""
+    static_engine_trials: str = ""
 
 
 _thread_local = threading.local()
@@ -930,57 +932,47 @@ def extract_with_bs4(html: str) -> str:
     return soup_to_paragraphs(best)
 
 
-def extract_html(html: str, url: str, min_chars: int = 500) -> tuple[str, str]:
+def extract_html(html: str, url: str, min_chars: int = 500, *,
+                 trial_records=None) -> tuple[str, str]:
     candidates: list[tuple[str, str]] = []
-    if trafilatura is not None:
-        try:
-            text = trafilatura.extract(
-                html,
-                url=url,
-                include_comments=False,
-                include_tables=False,
-                include_images=False,
-                include_links=False,
-                favor_precision=True,
-                no_fallback=False,
-                output_format="txt",
-            )
-            if text:
-                candidates.append((normalize_body(text), "trafilatura"))
-        except Exception:
-            pass
+    trials = []
 
-    if Document is not None:
-        try:
-            summary_html = Document(html).summary(html_partial=True)
-            text = extract_with_bs4(summary_html)
-            if text:
-                candidates.append((text, "readability"))
-        except Exception:
-            pass
-
-    try:
-        text = extract_with_bs4(html)
+    def record(engine, extract, *, available=True, propagate_unexpected=False):
+        text, trial = run_trial(engine, extract, min_chars, looks_blocked,
+                                available=available, propagate_unexpected=propagate_unexpected)
+        trials.append(trial)
         if text:
-            candidates.append((text, "beautifulsoup"))
-    except Exception:
-        pass
+            candidates.append((text, engine))
 
-    try:
+    def trafilatura_body():
+        text = trafilatura.extract(
+            html, url=url, include_comments=False, include_tables=False,
+            include_images=False, include_links=False, favor_precision=True,
+            no_fallback=False, output_format="txt",
+        )
+        return normalize_body(text) if text else ""
+
+    def readability_body():
+        summary_html = Document(html).summary(html_partial=True)
+        return extract_with_bs4(summary_html)
+
+    def jsonld_body():
         text = extract_public_article_body(html, url, canonicalize_article_url)
-        if text:
-            candidates.append((normalize_body(text), "json-ld"))
-    except (ValueError, RecursionError):
-        pass
+        return normalize_body(text) if text else ""
 
-    if not candidates:
-        return "", ""
-    # Compare independently extracted bodies, not raw length alone.
+    record("trafilatura", trafilatura_body, available=trafilatura is not None)
+    record("readability", readability_body, available=Document is not None)
+    record("beautifulsoup", lambda: extract_with_bs4(html))
+    record("json-ld", jsonld_body, propagate_unexpected=True)
+
     def rank(item):
         quality = assess_body(item[0], min_chars)
         return (not looks_blocked(item[0]), *quality.rank, item[1] == "trafilatura")
-    return max(candidates, key=rank)
 
+    selected = max(candidates, key=rank) if candidates else ("", "")
+    if trial_records is not None:
+        trial_records.extend(trials)
+    return selected
 
 def extract_pdf(data: bytes) -> tuple[str, str]:
     reader = PdfReader(io.BytesIO(data))
@@ -1012,6 +1004,7 @@ def fetch_one(
     session = get_session()
     parsed = urllib.parse.urlparse(url)
     domain = parsed.netloc.lower()
+    trial_json = ""
     try:
         if respect_robots and not robots_allowed(url, session, timeout):
             return FetchResult(url=url, ok=False, error="robots.txt 不允許抓取")
@@ -1037,7 +1030,9 @@ def fetch_one(
         elif "text/html" in content_type or "application/xhtml" in content_type or b"<html" in data[:1000].lower():
             response._content = data
             html = response_to_text(response)
-            body, method = extract_html(html, response.url, min_chars)
+            trials = []
+            body, method = extract_html(html, response.url, min_chars, trial_records=trials)
+            trial_json = serialize_trials(trials, method)
         elif content_type.startswith("text/plain"):
             body, method = normalize_body(decode_text(data)), "plain-text"
         else:
@@ -1051,6 +1046,7 @@ def fetch_one(
             return FetchResult(
                 url=url, ok=False, status_code=status, content_type=content_type,
                 final_url=response.url, method=method, error="頁面疑似存取限制、CAPTCHA 或付費牆",
+                static_engine_trials=trial_json,
             )
         quality = assess_body(body, min_chars)
         if not quality.usable:
@@ -1058,14 +1054,16 @@ def fetch_one(
                 url=url, ok=False, status_code=status, content_type=content_type,
                 final_url=response.url, method=method,
                 error=f"正文品質不足（{quality.reason}；有效字元 {quality.effective_chars}）",
+                static_engine_trials=trial_json,
             )
         return FetchResult(
             url=url, ok=True, body=body, method=method, status_code=status,
-            content_type=content_type, final_url=response.url,
+            content_type=content_type, final_url=response.url, static_engine_trials=trial_json,
         )
     except Exception as exc:
         status = getattr(getattr(exc, "response", None), "status_code", None)
-        return FetchResult(url=url, ok=False, status_code=status, error=f"{type(exc).__name__}: {exc}")
+        return FetchResult(url=url, ok=False, status_code=status, error=f"{type(exc).__name__}: {exc}",
+                           static_engine_trials=trial_json)
 
 
 def write_utf8(path: Path, text: str) -> None:
@@ -1112,7 +1110,7 @@ RESULT_FIELDS = [
     "序號", "狀態", "來源方式", "類別", "原文標題", "網域", "原文連結",
     "索引標題", "索引連結", "搜尋順位", "來源元素據檔", "最終網址",
     "HTTP狀態", "內容型態", "擷取方法", "正文字元數", "輸出檔", "錯誤",
-    "正文取得方式", "重用來源元素據檔", "重用來源SHA256", "正文來源AI", "正文SHA256", "正文決策", "正文品質決策",
+    "正文取得方式", "重用來源元素據檔", "重用來源SHA256", "正文來源AI", "正文SHA256", "正文決策", "正文品質決策", "靜態引擎試驗JSON",
 ]
 
 
@@ -1456,9 +1454,10 @@ def main() -> int:
         chosen, reason = body_decisions[url]
         old_quality = assess_body(chosen.body_record.body, args.min_chars) if chosen is not None else None
 
-        def reuse(decision):
+        def reuse(decision, static_engine_trials=""):
             return (FetchResult(url=url, ok=True, body=chosen.body_record.body,
-                                method="Stage1Reuse", content_type="text/plain", final_url=url),
+                                method="Stage1Reuse", content_type="text/plain", final_url=url,
+                                static_engine_trials=static_engine_trials),
                     chosen, "STAGE1_REUSE", decision)
 
         if chosen is not None and (not old_quality.suspect or args.body_mode == "reuse-only"):
@@ -1473,9 +1472,10 @@ def main() -> int:
             if not new_quality.usable or looks_blocked(fetched.body):
                 fetched = FetchResult(url=url, ok=False, method=fetched.method,
                                       status_code=fetched.status_code, final_url=fetched.final_url,
-                                      error=f"BODY_QUALITY_REJECTED:{new_quality.reason}" if not looks_blocked(fetched.body) else "頁面疑似存取限制")
+                                      error=f"BODY_QUALITY_REJECTED:{new_quality.reason}" if not looks_blocked(fetched.body) else "頁面疑似存取限制",
+                                      static_engine_trials=fetched.static_engine_trials)
             elif chosen is not None and old_quality.rank >= new_quality.rank:
-                return reuse("REUSE_AFTER_RECRAWL_NOT_BETTER")
+                return reuse("REUSE_AFTER_RECRAWL_NOT_BETTER", fetched.static_engine_trials)
             else:
                 return (fetched, None, "STAGE1_QUALITY_RECRAWL" if chosen is not None else reason,
                         "RECRAWL_BETTER" if chosen is not None else new_quality.reason)
@@ -1488,7 +1488,7 @@ def main() -> int:
                 return fetched, None, "STAGE1_QUALITY_RECRAWL", "RECRAWL_ACCESS_RESTRICTED"
             # The old candidate passed minimum quality and access checks.
             # Preserve its exact bytes; no fallback for rejected/partial/conflicting bodies.
-            return reuse("REUSE_AFTER_RECRAWL_FAILED")
+            return reuse("REUSE_AFTER_RECRAWL_FAILED", fetched.static_engine_trials)
         return fetched, None, reason, "RECRAWL_FAILED"
     print(
         f"索引展開後共 {len(article_tasks)} 筆文章工作；"
@@ -1585,6 +1585,7 @@ def main() -> int:
                         "正文SHA256": body_sha256(result.body.strip() + "\n") if result.ok else "",
                         "正文決策": body_decisions[url][1],
                         "正文品質決策": quality_decision,
+                        "靜態引擎試驗JSON": result.static_engine_trials,
                         "正文字元數": len(result.body) if result.ok else 0,
                         "輸出檔": str(rel_path) if result.ok else "",
                         "錯誤": result.error,
