@@ -12,7 +12,7 @@
 - No local uncommitted code. See evidence receipts.
 
 ## ATEI-004 GUI export — delivered, external acceptance pending
-- #47 merged `c3daa106146ba41776f8394cab4ab8b1699e91e7`; exact HEAD `bb7f8685991a66f19d22c4ccee32893a4e1d52a2`, CI 47640532886 (Ubuntu 380 PASS, Windows 379 PASS + 1 SKIP, GUI smoke PASS), formal Codex Code Review CLEAN, no unresolved findings, explicit owner merge approval 2026-12-06. Post-merge run 47645875035 initiated; final status not yet recorded at checkpoint.
+- #47 merged `c3daa106146ba41776f8394cab4ab8b1699e91e7`; exact HEAD `bb7f8685991a66f19d22c4ccee32893a4e1d52a2`, CI 47640532886 (Ubuntu 380 PASS, Windows 379 PASS + 1 SKIP, GUI smoke PASS), formal Codex Code Review CLEAN, no unresolved findings, explicit owner merge approval 2026-12-06. Post-merge run 47645875035 completed: Ubuntu and Windows jobs both PASS.
 - Main consumer #422 delivered startup-only Local Only default / SmartMerge opt-in. Current consumer main `6dcc411e670c01b3d0386d58dde9272c54e0e1f4`. Producer GUI button exports a committed pair via existing API; capture trusted IDs and compare private Local Only/Smart Merge with same test model and input, fixed prepared paths through four stages and final OnlyForRecord bytes. Do not initialize or commit a baseline for test, use production WorkPool, or claim user-machine acceptance from hosted tests. No new wire format or cross-repo automatic write.
 
 ## Other outstanding work
