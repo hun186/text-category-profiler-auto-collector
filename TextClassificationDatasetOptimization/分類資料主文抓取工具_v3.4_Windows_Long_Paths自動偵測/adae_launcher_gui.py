@@ -40,7 +40,7 @@ def observation_args(values=None):
             if normalized[key] is not None]
 
 
-def prepare_run(input_zip, mode, *, test=False, dry=False, observation=None):
+def prepare_run(input_zip, mode, *, test=False, dry=False, observation=None, evaluate_v15=False):
     """Reserve a new isolated output root; never clear prior output."""
     if mode not in {value for _, value in MODES}:
         raise ValueError("未知正文取得模式")
@@ -59,6 +59,8 @@ def prepare_run(input_zip, mode, *, test=False, dry=False, observation=None):
                "--output-zip", str(output_zip), "--log-dir", str(logs),
                "--body-mode", mode, "--dedupe-scope", "category"]
     command.extend(extra_args)
+    if evaluate_v15:
+        command.append("--evaluate-v15")
     if test:
         command.append("--test-mode")
     if dry:
@@ -95,6 +97,7 @@ class Launcher:
         self.mode = tk.StringVar(value="adaptive")
         self.test_mode = tk.BooleanVar(value=False)
         self.dry_run = tk.BooleanVar(value=False)
+        self.evaluate_v15 = tk.BooleanVar(value=False)
         self.status = tk.StringVar(value="請選取 Stage 1 分類擴增成果 ZIP。")
         ttk.Label(frame, text="Stage 1 來源 ZIP").grid(row=0, column=0, sticky="w")
         self.entry = ttk.Entry(frame, textvariable=self.source)
@@ -130,6 +133,9 @@ class Launcher:
             self.controls.append(field)
         ttk.Label(observation, text="服務與模型須成對；額度與單位須成對。未填不估算，僅記錄本次 Stage 1。",
                   wraplength=scaled_px(580, scale), justify="left").grid(row=3, column=0, columnspan=4, sticky="w")
+        contract = ttk.Checkbutton(observation, text="來源使用 V15（另行統計格式契約遵循率）", variable=self.evaluate_v15)
+        contract.grid(row=4, column=0, columnspan=4, sticky="w", pady=3)
+        self.controls.append(contract)
         self.start = ttk.Button(frame, text="執行正文取得", command=self.begin)
         self.start.grid(row=9, column=0, sticky="w", pady=10)
         self.controls.append(self.start)
@@ -149,7 +155,8 @@ class Launcher:
             self.dry = self.dry_run.get()
             command, run_root, self.output_zip = prepare_run(
                 self.source.get(), self.mode.get(), test=self.test_mode.get(), dry=self.dry,
-                observation={key: var.get() for key, var in self.observation.items()})
+                observation={key: var.get() for key, var in self.observation.items()},
+                evaluate_v15=self.evaluate_v15.get())
             self.log_path = run_root / "launcher.log"
             self.log_file = self.log_path.open("xb")
             self.process = start_scraper(command, self.log_file)

@@ -30,7 +30,8 @@ class RawCompatibilityIntegrationTests(unittest.TestCase):
             before=source.read_bytes()
             command, run_root, raw = prepare_run(source, "reuse-only", observation={
                 "service":"Antigravity","model":"Gemini Carbon","reasoning":"Low",
-                "elapsed":"60","quota":"0","unit":"credits"})
+                "elapsed":"60","quota":"0","unit":"credits"}, evaluate_v15=True)
+            self.assertIn("--evaluate-v15",command)
             args=command[2:]+["--min-chars","10"]
             self.assertEqual(raw.parent,run_root)
             with patch.object(sys,"argv",args), \
@@ -56,6 +57,8 @@ class RawCompatibilityIntegrationTests(unittest.TestCase):
             self.assertEqual(history["DeliveryEvaluation"]["CompatibilityAccepted"],2)
             self.assertEqual(history["DeliveryEvaluation"]["NativeAccepted"],0)
             self.assertEqual(history["DeliveryEvaluation"]["AIObservation"]["Reasoning"],"Low")
+            self.assertEqual(history["DeliveryEvaluation"]["V15Contract"]["Status"],"NONCONFORMING_HEADER")
+            self.assertIsNone(history["DeliveryEvaluation"]["V15Contract"]["ContractCompliancePct"])
             self.assertEqual(history["EngineTrialHistory"]["ReceiptStatusCounts"],{"MISSING":2})
             model, = aggregate([{"Month":"2026-12","ADAEHistory":history}])["DeliveryEvaluation"]["ModelObservations"]["ByModel"]
             self.assertEqual(model["NativeAcceptancePct"],0)

@@ -27,3 +27,5 @@
 | ADAE-022 | P0 | Review | Compact manifest B1 only; bounded exact basename+label+intended+URL lookup, no guess or new body permission. Stacked on #67; fresh CI and actual six ZIP replay required. |
 
 | ADAE-023 | P0 | Review | V15 fixed manifest and agent self-check; retain V14 and receiver compatibility. Independent read-only V15 structural KPI checker implemented, fresh CI/Review required; GUI/history integration pending. Six native ZIPs 6855/6855 accepted with candidate #68. |
+
+| ADAE-024 | P0 | Review | Optional V15 evaluation in launcher/CLI, Stage2 receipt schema 3, backwards compatible history and per-model KPI GUI/Markdown/HTML; no new crawler gate. Exact-head CI/Review and real V15 delivery pending. |
