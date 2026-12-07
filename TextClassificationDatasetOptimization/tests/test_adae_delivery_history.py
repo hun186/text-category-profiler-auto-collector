@@ -40,3 +40,29 @@ class DeliveryHistoryTests(unittest.TestCase):
         for patch in ({"NativeAccepted":True},{"SourceTxt":99},{"BatchExecutable":False}):
             with self.assertRaises(ValueError):
                 d.parse_delivery(json.dumps({**receipt(1,2),**patch}).encode())
+
+
+    def test_existing_kpi_exports_distinguish_reported_and_missing(self):
+        import csv
+        import io
+        from taxonomy_review import kpi_report
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            for date,has_receipt in (("20261205",True),("20261206",False)):
+                folder=root/"Domain"/"Topic"/date
+                folder.mkdir(parents=True)
+                with zipfile.ZipFile(folder/"2. raw.zip","w") as zf:
+                    zf.writestr("抓取結果.csv",report([row()]))
+                    if has_receipt:
+                        zf.writestr(d.NAME,json.dumps(receipt(1,3)))
+            result=kpi_report.build_kpi_report(root,base_tree=None,base_class=None)
+            summary=kpi_report._delivery_summary(result)
+            self.assertIn("原始解析接受率 25.00%",summary)
+            self.assertIn("相容後解析接受率 100.00%",summary)
+            self.assertIn("無紀錄 1",summary)
+            self.assertIn("Stage1 交付解析效益",kpi_report.render_kpi_markdown(result))
+            self.assertIn("Stage1 交付解析效益",kpi_report.render_kpi_html(result))
+            rows=list(csv.DictReader(io.StringIO(kpi_report.render_kpi_csv(result).decode("utf-8-sig"))))
+            by={r["交付評估紀錄狀態"]:r for r in rows}
+            self.assertEqual(by["REPORTED"]["原始解析接受率(%)"],"25.0")
+            self.assertEqual(by["UNRECORDED"]["原始解析接受率(%)"],"")

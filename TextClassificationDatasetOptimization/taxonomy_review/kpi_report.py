@@ -943,9 +943,11 @@ def render_kpi_csv(report):
         "累積任務數", "累積新增類別數", "累積清整正文篇數",
         "資料來源", "類別數來源", "歸檔目錄",
         "ADAE紀錄狀態", "紀錄唯一網址", "紀錄正文重用網址", "紀錄爬蟲工作網址", "紀錄未抓取網址",
+        "交付評估紀錄狀態", "來源TXT", "直接接受TXT", "相容接受TXT", "拒絕來源TXT", "原始解析接受率(%)", "相容後解析接受率(%)",
     ])
     for task in report.get("Tasks", []):
         history = task.get("ADAEHistory", adae_history.unavailable("NO_ARCHIVED_STAGE2"))
+        delivery = _task_delivery(task)
         writer.writerow([
             _safe_csv_cell(task["TaskDate"]),
             _safe_csv_cell(task["Month"]),
@@ -964,12 +966,41 @@ def render_kpi_csv(report):
             history.get("Reason", history["Status"]), history.get("ReportedUniqueUrls", ""),
             history.get("ReportedReusedUrls", ""), history.get("ReportedCrawlerUrls", ""),
             history.get("ReportedNotFetchedUrls", ""),
+            *delivery,
         ])
     return buf.getvalue().encode("utf-8-sig")
 
 
 def _md_cell(value):
     return str(value).replace("|", "\\|").replace("\r", " ").replace("\n", " ")
+
+
+def _task_delivery(task):
+    item = task.get("ADAEHistory", {}).get("DeliveryEvaluation") or {"Status": "UNRECORDED"}
+    if item["Status"] != "REPORTED":
+        return (item["Status"], "", "", "", "", "", "")
+    s = item["SourceTxt"]
+    n, c = item["NativeAccepted"], item["CompatibilityAccepted"]
+    return ("REPORTED", s, n, c, item["RejectedSourceTxt"],
+            round(100*n/s, 2) if s else "", round(100*(n+c)/s, 2) if s else "")
+
+
+def _delivery_summary(report):
+    h = report.get("ADAEHistory", {})
+    d = h.get("DeliveryEvaluation")
+    if d is None:
+        return "無交付評估紀錄。"
+    def pct(value):
+        return "無資料" if value is None else f"{value:.2f}%"
+    return (f"有紀錄任務 {d['StatusCounts'].get('REPORTED', 0)}；"
+            f"無紀錄 {d['StatusCounts'].get('UNRECORDED', 0)}；"
+            f"無效 {d['StatusCounts'].get('INVALID', 0)}；"
+            f"來源 TXT {d['SourceTxt']}；直接接受 {d['NativeAccepted']}；"
+            f"相容接受 {d['CompatibilityAccepted']}；拒絕 {d['RejectedSourceTxt']}；"
+            f"原始解析接受率 {pct(d['NativeAcceptancePct'])}；"
+            f"相容後解析接受率 {pct(d['PostCompatibilityAcceptancePct'])}。"
+            "僅統計有有效 Stage2 交付評估紀錄的來源 TXT，非全體 AI 任務成功率；"
+            "含 B1 來源清單核對，非純格式錯誤數；未重新驗證原始資料或語意品質。")
 
 
 def _history_summary(report):
@@ -1091,6 +1122,7 @@ def render_kpi_markdown(report):
         for item in h["ByAIService"]:
             lines.append(f"| {_md_cell(item['AIService'])} | {item['ReportedReusedUrls']} |")
         lines.append("紀錄狀態：" + "、".join(f"{k}={v}" for k, v in h["TaskEvidenceStatusCounts"].items()))
+        lines.extend(["", "## Stage1 交付解析效益（歸檔紀錄）", _delivery_summary(report)])
     lines.append("\n> 本報表為唯讀掃描／統計結果，未修改任何正式基準表或歸檔資料。")
     return "\n".join(lines) + "\n"
 
@@ -1255,7 +1287,9 @@ def render_kpi_html(report, *, title="ATEI 資料擴增與分類演進 KPI 統�
             f"<tbody>{month_rows_history}</tbody></table>"
             "<table><thead><tr><th>正文來源 AI（自述）</th><th>重用網址數</th></tr></thead>"
             f"<tbody>{service_rows}</tbody></table>"
-            f"<p>紀錄狀態：{html.escape(str(h['TaskEvidenceStatusCounts']))}</p></section>")
+            f"<p>紀錄狀態：{html.escape(str(h['TaskEvidenceStatusCounts']))}</p></section>"
+            "<section><h2>Stage1 交付解析效益（歸檔紀錄）</h2>"
+            f"<p>{html.escape(_delivery_summary(report))}</p></section>")
     warnings_section = ""
     if report.get("Warnings"):
         warn_items = "".join(f"<li>{html.escape(str(w))}</li>" for w in report["Warnings"])
@@ -1624,6 +1658,15 @@ def open_kpi_window(
             notebook, "ADAE 紀錄可用性（未驗證雜湊）",
             (("status", "紀錄狀態", 400, "w"), ("tasks", "任務數", 100, "e")),
             list(h["TaskEvidenceStatusCounts"].items()), dpi_scale)
+        _build_treeview_tab(
+            notebook, "Stage1 交付解析（歸檔）",
+            (("date", "日期", 100, "center"), ("topic", "主題", 200, "w"),
+             ("status", "紀錄狀態", 120, "w"), ("source", "來源 TXT", 90, "e"),
+             ("native", "直接接受", 90, "e"), ("compat", "相容接受", 90, "e"),
+             ("reject", "拒絕", 80, "e"), ("nativepct", "原始接受率 %", 120, "e"),
+             ("compatpct", "相容後接受率 %", 130, "e")),
+            [(task["TaskDate"], task["Topic"], *_task_delivery(task))
+             for task in report.get("Tasks", [])], dpi_scale)
 
     # Raw Markdown Tab (selectable & copyable).
     md_pane = ttk.Frame(notebook, padding=6)

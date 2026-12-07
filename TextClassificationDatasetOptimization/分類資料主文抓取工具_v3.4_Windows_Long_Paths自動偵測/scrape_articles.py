@@ -44,7 +44,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 from adae_body_contract import BodyRecord, MAX_RECORD_BYTES, parse_record, choose_body, body_sha256
-from adae_stage1_compat import compatible_record, load_source_manifest
+from adae_stage1_compat import compatible_record, load_source_manifest, BOUNDARY
 
 try:
     import trafilatura  # type: ignore
@@ -329,10 +329,17 @@ def read_entries(input_zip: Path, *, delivery_observation=None) -> list[Entry]:
                     or actual_total > MAX_STAGE1_TXT_BYTES):
                 raise ValueError(f"來源 TXT 實際解壓大小超過限制或不符：{member}")
             text = decode_text(raw)
-            # Count recognizable source TXT separately from ancillary reports.
-            first = text.splitlines()[0] if text.splitlines() else ""
-            source_like = first.startswith("#T#") or any(
-                p.startswith("#T#") for p in member.split("/")[:-1])
+            # Detect rejected metadata-labelled records before acceptance.
+            # Use the same boundaries and newline normalization as parse_record.
+            head_lines = []
+            for line in text.replace("\r\n", "\n").replace("\r", "\n").lstrip("\ufeff").split("\n"):
+                if line in BOUNDARY or line == "<<<SUMMARY_END>>>":
+                    break
+                head_lines.append(line)
+            first = head_lines[0] if head_lines else ""
+            source_like = (first.startswith("#T#") or
+                any(re.fullmatch(r"#T#\[.*?\][ \t]*", line) for line in head_lines) or
+                any(p.startswith("#T#") for p in member.split("/")[:-1]))
             source_txt += source_like
             try:
                 compatible = compatible_record(text, member, manifest)
@@ -355,14 +362,6 @@ def read_entries(input_zip: Path, *, delivery_observation=None) -> list[Entry]:
                 note("缺少標準分類標籤", member)
                 # Diagnostic-only scan of header, not body/summary. A malformed
                 # first-line label is never silently converted into a real label.
-                head_lines = []
-                for line in text.splitlines():
-                    if line in ("<<<BODY_START>>>", "<<<BODY_END>>>", "<<<SUMMARY_START>>>",
-                                "正文：", "正文:", "Body text:", "中文分類摘要：", "中文分類摘要:",
-                                "中文候選分類摘要：", "中文候選分類摘要:",
-                                "English classification summary:", "English candidate classification summary:"):
-                        break
-                    head_lines.append(line)
                 head = "\n".join(head_lines)
                 title = parse_any_field(head, "原文標題", "來源標題（原文）", "來源標題(原文)", "Source title")
                 url = parse_any_field(head, "原文連結", "原文／索引連結", "原文/索引連結",

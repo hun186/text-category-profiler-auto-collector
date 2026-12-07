@@ -52,3 +52,32 @@ class DeliveryEvaluationTests(unittest.TestCase):
         for value in ("NaN","Infinity","-1","1e99999"):
             with self.assertRaises(ValueError):
                 cost_metrics(value,"credits",8)
+
+
+    def test_rejected_legacy_metadata_label_counts_in_denominator(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"legacy.zip"
+            valid="Record title\n#T#[Data Centers]\n原文標題：Example\n原文連結：https://example.org/a\n"
+            missing="Record title\n#T#[Data Centers]\n原文標題：Missing URL\n"
+            with zipfile.ZipFile(path,"w") as zf:
+                zf.writestr("good.txt",valid)
+                zf.writestr("missing.txt",missing)
+                zf.writestr("body-not-source.txt","Ordinary notes\n正文：\n#T#[Data Centers]\n")
+                zf.writestr("summary-not-source.txt","Ordinary notes\n中文分類摘要：\n#T#[Data Centers]\n")
+            result=evaluate_source(path,scraper.read_entries)
+            self.assertEqual(result["Status"],"MEASURED")
+            self.assertEqual(result["SourceTxt"],2)
+            self.assertEqual(result["AncillaryTxt"],2)
+            self.assertEqual(result["RejectedSourceTxt"],1)
+            self.assertEqual(result["NativeAcceptancePct"],50)
+            self.assertEqual(result["PostCompatibilityAcceptancePct"],50)
+
+    def test_legacy_crlf_header_rejected_source_count(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"legacy.zip"
+            with zipfile.ZipFile(path,"w") as zf:
+                zf.writestr("good.txt","Intro\r\n#T#[Data Centers]\r\n原文標題：Example\r\n原文連結：https://example.org/a\r\n")
+                zf.writestr("missing.txt","Intro\r\n#T#[Data Centers]\r\n原文標題：Missing URL\r\n")
+            result=evaluate_source(path,scraper.read_entries)
+            self.assertEqual(result["SourceTxt"],2)
+            self.assertEqual(result["NativeAcceptancePct"],50)
