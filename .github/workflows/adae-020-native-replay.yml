@@ -78,6 +78,32 @@ jobs:
                       assert len(infos) <= stage2.MAX_STAGE1_MEMBERS
                       assert sum(i.file_size for i in infos) <= 256*1024*1024
                       assert z.testzip() is None
+                  from adae_stage1_compat import compatible_record, load_source_manifest
+                  from collections import Counter
+                  categories = Counter()
+                  allowed = ("來源清單缺少必要欄位或欄位重複","來源清單欄位缺少或有歧義","來源清單路徑無法唯一對應 ZIP TXT","來源清單路徑不合法或重複","來源清單超限或列格式錯誤","TXT 首行與分類目錄不一致","來源清單路徑或網址不一致","來源元素據缺少或重複","B1 候選類別或身分不一致","B1 正文取得狀態不明確","B1 來源清單正文狀態不一致","B1 含非候選正文區段","B1 TXT 與來源清單正文狀態衝突","B1 不得宣稱已取得正文","相容來源分類標籤或記錄類型不明確")
+                  def kind(exc):
+                      return next((x for x in allowed if x in str(exc)),type(exc).__name__)
+                  with zipfile.ZipFile(src) as z:
+                      cache = None
+                      manifest_error = None
+                      try:
+                          cache = load_source_manifest(z)
+                      except (ValueError, UnicodeError) as exc:
+                          manifest_error = kind(exc)
+                      result["manifest_error"] = manifest_error
+                      def manifest():
+                          if cache is None:
+                              raise ValueError(manifest_error or "missing")
+                          return cache
+                      for info in z.infolist():
+                          if info.is_dir() or not info.filename.lower().endswith(".txt"):
+                              continue
+                          try:
+                              compatible_record(stage2.decode_text(z.read(info)),info.filename,manifest)
+                          except (ValueError, UnicodeError) as exc:
+                              categories[kind(exc)] += 1
+                      result["compatibility_errors"] = dict(categories)
                   metrics = evaluate_source(src,stage2.read_entries)
                   result["delivery"] = metrics
                   with tempfile.TemporaryDirectory(prefix="adae-replay-") as td:
