@@ -13,6 +13,7 @@ import struct
 
 from taxonomy_review.adae_provenance_audit import ADAE_FIELDS, REQUIRED, RECORD, SHA, _relative
 from taxonomy_review.ai_service import STANDARD_SERVICES, validate_service
+from taxonomy_review import adae_delivery_history as delivery
 from taxonomy_review.task_zip_plan import (
     ImportPlanError, MAX_ARCHIVE_BYTES, MAX_ENTRIES, _inventory_open, _label, _parts,
 )
@@ -127,10 +128,29 @@ def read_archived_report(path, budget):
                     raw = stream.read(item.file_size + 1)
                 if len(raw) != item.file_size:
                     return unavailable("REPORT_SIZE_MISMATCH")
+                receipt = {"Status":"UNRECORDED"}
+                optional = [i for i in zf.infolist() if not i.is_dir()
+                            and _parts(i)[-1] == delivery.NAME and _label(_parts(i)) is None]
+                if optional:
+                    receipt = {"Status":"INVALID"}
+                    if (len(optional)==1 and optional[0].file_size<=delivery.MAX_BYTES
+                            and budget["bytes"]+optional[0].file_size<=MAX_HISTORY_REPORT_BYTES):
+                        budget["bytes"]+=optional[0].file_size
+                        try:
+                            with zf.open(optional[0]) as stream:
+                                data=stream.read(delivery.MAX_BYTES+1)
+                            if len(data)==optional[0].file_size:
+                                receipt=delivery.parse_delivery(data)
+                        except (ValueError, TypeError, UnicodeError, OSError, RuntimeError,
+                                EOFError, zipfile.BadZipFile, zlib.error, RecursionError):
+                            pass
             after = os.fstat(handle.fileno())
             if (after.st_size, after.st_mtime_ns) != (opened.st_size, opened.st_mtime_ns):
                 return unavailable("ARCHIVE_CHANGED")
-        return parse_report(raw)
+        result = parse_report(raw)
+        if result["Status"] == "REPORT_AVAILABLE":
+            result["DeliveryEvaluation"] = receipt
+        return result
     except (OSError, ValueError, RuntimeError, EOFError, UnicodeError, zipfile.BadZipFile,
             csv.Error, NotImplementedError, zlib.error, struct.error) as exc:
         return {**unavailable("REPORT_INVALID"), "Detail": str(exc)}
@@ -144,6 +164,7 @@ def aggregate(tasks):
     months = defaultdict(lambda: dict.fromkeys(keys, 0))
     services = Counter()
     statuses = Counter()
+    delivery_items = []
     for task in tasks:
         item = task.get("ADAEHistory", unavailable("NO_ARCHIVED_STAGE2"))
         statuses[item["Status"] if item["Status"] == "REPORT_AVAILABLE" else item["Reason"]] += 1
@@ -153,6 +174,7 @@ def aggregate(tasks):
             totals[key] += item[key]
             months[task["Month"]][key] += item[key]
         services.update(item["ReportedReuseByAIService"])
+        delivery_items.append(item.get("DeliveryEvaluation"))
     def rate(row):
         n = row["ReportedUniqueUrls"]
         return round(100 * row["ReportedReusedUrls"] / n, 2) if n else None
@@ -162,5 +184,6 @@ def aggregate(tasks):
             "TaskEvidenceStatusCounts": dict(sorted(statuses.items())),
             "Totals": {**totals, "ReuseRatePct": rate(totals)},
             "ByMonth": [{"Month": m, **v, "ReuseRatePct": rate(v)} for m, v in sorted(months.items())],
+            "DeliveryEvaluation": delivery.aggregate_delivery(delivery_items),
             "ByAIService": [{"AIService": name, "ReportedReusedUrls": count}
                             for name, count in sorted(services.items())]}

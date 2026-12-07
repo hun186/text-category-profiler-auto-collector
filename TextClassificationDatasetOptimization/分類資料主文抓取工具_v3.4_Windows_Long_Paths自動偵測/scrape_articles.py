@@ -28,6 +28,8 @@ import urllib.parse
 import urllib.robotparser
 import zipfile
 from collections import Counter, defaultdict
+import json
+from adae_delivery_eval import delivery_metrics, RECEIPT_NAME
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -259,10 +261,13 @@ MAX_STAGE1_MEMBERS = 20_000
 MAX_STAGE1_TXT_BYTES = 128 * 1024 * 1024
 
 
-def read_entries(input_zip: Path) -> list[Entry]:
+def read_entries(input_zip: Path, *, delivery_observation=None) -> list[Entry]:
     entries: list[Entry] = []
     diagnostics = Counter()
     examples = defaultdict(list)
+    native_accepted = 0
+    compatible_accepted = 0
+    source_txt = 0
 
     def note(reason, member):
         diagnostics[reason] += 1
@@ -324,6 +329,11 @@ def read_entries(input_zip: Path) -> list[Entry]:
                     or actual_total > MAX_STAGE1_TXT_BYTES):
                 raise ValueError(f"來源 TXT 實際解壓大小超過限制或不符：{member}")
             text = decode_text(raw)
+            # Count recognizable source TXT separately from ancillary reports.
+            first = text.splitlines()[0] if text.splitlines() else ""
+            source_like = first.startswith("#T#") or any(
+                p.startswith("#T#") for p in member.split("/")[:-1])
+            source_txt += source_like
             try:
                 compatible = compatible_record(text, member, manifest)
             except (ValueError, csv.Error) as exc:
@@ -395,6 +405,11 @@ def read_entries(input_zip: Path) -> list[Entry]:
                 raise ValueError(f"來源 TXT 非有效單篇 HTTP(S) 網址：{member}")
             domain = parsed.netloc.lower().removeprefix("www.")
             source_type = parse_any_field(text, "來源型態", "Source type")
+            # Some historical accepted entries have a label later in metadata.
+            # Include them in the denominator without counting them twice.
+            source_txt += not source_like
+            native_accepted += compatible is None
+            compatible_accepted += compatible is not None
             entries.append(Entry(
                 source_member=member,
                 category=category,
@@ -411,6 +426,10 @@ def read_entries(input_zip: Path) -> list[Entry]:
                 body_record=record,
                 source_sha256=hashlib.sha256(raw).hexdigest(),
             ))
+    if delivery_observation is not None:
+        delivery_observation.update(delivery_metrics(
+            len(txt_infos), source_txt, native_accepted, compatible_accepted,
+            executable=bool(entries) and not diagnostics["分類標籤疑似缺少中括號"]))
     if not entries:
         raise ValueError(
             "ZIP 中沒有找到含 #T#[類別]、來源標題與原文／索引連結的 TXT。\n"
@@ -1304,7 +1323,8 @@ def main() -> int:
     ).resolve()
     log_dir = args.log_dir.resolve()
 
-    entries = read_entries(input_zip)
+    delivery = {}
+    entries = read_entries(input_zip, delivery_observation=delivery)
     if args.body_mode == "reuse-only":
         args.skip_search_index = True
 
@@ -1314,6 +1334,9 @@ def main() -> int:
     log_dir.mkdir(parents=True, exist_ok=True)
 
     write_source_manifest(entries, log_dir / "來源清單.csv")
+    delivery_text = json.dumps(delivery, ensure_ascii=False, indent=2) + "\n"
+    write_utf8(log_dir / RECEIPT_NAME, delivery_text)
+    write_utf8(output_dir / RECEIPT_NAME, delivery_text)
 
     categories = Counter(e.category for e in entries)
     direct_entries = [e for e in entries if not e.index_kind]
