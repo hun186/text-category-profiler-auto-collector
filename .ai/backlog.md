@@ -23,3 +23,5 @@
 | ADAE-020 | P0 | Done (Code delivery) | #65 merged 1ed73d7, 908 PASS / 11 SKIP, 0 FAIL, formal CLEAN, P2 resolved; previous candidates concluded. Real native triple, Stage3 and actual Windows acceptance remain ADAE-006. |
 
 | ADAE-021 | P0 | Review | Restore native ZIP interoperability: first narrow complete-manifest aliases; actual replay after CI and formal review; incomplete manifests and exact basename composite matching remain separate follow-up. No merge authorization. |
+
+| ADAE-022 | P0 | Review | Compact manifest B1 only; bounded exact basename+label+intended+URL lookup, no guess or new body permission. Stacked on #67; fresh CI and actual six ZIP replay required. |
