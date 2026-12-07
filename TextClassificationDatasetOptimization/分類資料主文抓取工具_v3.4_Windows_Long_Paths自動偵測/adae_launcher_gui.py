@@ -9,6 +9,10 @@ import subprocess
 import sys
 import tempfile
 
+from adae_delivery_eval import run_observation
+from adae_hidpi import (apply_scaled_window_bounds, configure_hidpi_ui,
+                        enable_windows_dpi_awareness, scaled_px)
+
 MODES = (
     ("智慧取得與整合（預設）", "adaptive"),
     ("強制重新爬取", "recrawl"),
@@ -16,10 +20,31 @@ MODES = (
 )
 
 
-def prepare_run(input_zip, mode, *, test=False, dry=False):
+OBSERVATION_FIELDS = (
+    ("service", "AI 服務", "--ai-service"),
+    ("model", "模型名稱", "--ai-model"),
+    ("reasoning", "推理強度", "--ai-reasoning"),
+    ("elapsed", "Stage 1 耗時（秒）", "--ai-elapsed-seconds"),
+    ("quota", "額度／費用數值", "--ai-quota"),
+    ("unit", "額度／費用單位", "--ai-quota-unit"),
+)
+
+
+def observation_args(values=None):
+    """Validate optional operator input using the existing receipt contract."""
+    values = {} if values is None else values
+    normalized = {key: (values.get(key, "").strip() or None)
+                  for key, _, _ in OBSERVATION_FIELDS}
+    run_observation(**normalized)
+    return [f"{flag}={normalized[key]}" for key, _, flag in OBSERVATION_FIELDS
+            if normalized[key] is not None]
+
+
+def prepare_run(input_zip, mode, *, test=False, dry=False, observation=None):
     """Reserve a new isolated output root; never clear prior output."""
     if mode not in {value for _, value in MODES}:
         raise ValueError("未知正文取得模式")
+    extra_args = observation_args(observation)
     source = Path(input_zip).resolve(strict=True)
     if not source.is_file() or source.suffix.lower() != ".zip":
         raise ValueError("請選取存在的 ZIP 檔")
@@ -33,6 +58,7 @@ def prepare_run(input_zip, mode, *, test=False, dry=False):
                "--input-zip", str(source), "--output-dir", str(output),
                "--output-zip", str(output_zip), "--log-dir", str(logs),
                "--body-mode", mode, "--dedupe-scope", "category"]
+    command.extend(extra_args)
     if test:
         command.append("--test-mode")
     if dry:
@@ -59,9 +85,10 @@ class Launcher:
         self.output_zip = None
         self.dry = False
         root.title("ADAE 智慧正文取得工具")
-        root.minsize(620, 340)
+        scale = configure_hidpi_ui(root)
+        apply_scaled_window_bounds(root, 740, 380, 620, 340, scale)
         root.columnconfigure(0, weight=1)
-        frame = ttk.Frame(root, padding=14)
+        frame = ttk.Frame(root, padding=scaled_px(14, scale))
         frame.grid(sticky="nsew")
         frame.columnconfigure(0, weight=1)
         self.source = tk.StringVar()
@@ -87,11 +114,27 @@ class Launcher:
             control = ttk.Checkbutton(frame, text=label, variable=variable)
             control.grid(row=i, column=0, sticky="w", pady=3)
             self.controls.append(control)
+        observation = ttk.LabelFrame(frame, text="AI 執行資訊（選填）", padding=scaled_px(8, scale))
+        observation.grid(row=8, column=0, columnspan=2, sticky="ew", pady=(8, 0))
+        observation.columnconfigure(1, weight=1)
+        observation.columnconfigure(3, weight=1)
+        self.observation = {}
+        for index, (key, label, _) in enumerate(OBSERVATION_FIELDS):
+            row, col = divmod(index, 2)
+            col *= 2
+            variable = tk.StringVar(master=root)
+            self.observation[key] = variable
+            ttk.Label(observation, text=label).grid(row=row, column=col, sticky="w", padx=(0, 4), pady=2)
+            field = ttk.Entry(observation, textvariable=variable, width=16)
+            field.grid(row=row, column=col+1, sticky="ew", padx=(0, 8), pady=2)
+            self.controls.append(field)
+        ttk.Label(observation, text="服務與模型須成對；額度與單位須成對。未填不估算，僅記錄本次 Stage 1。",
+                  wraplength=scaled_px(580, scale), justify="left").grid(row=3, column=0, columnspan=4, sticky="w")
         self.start = ttk.Button(frame, text="執行正文取得", command=self.begin)
-        self.start.grid(row=8, column=0, sticky="w", pady=10)
+        self.start.grid(row=9, column=0, sticky="w", pady=10)
         self.controls.append(self.start)
-        ttk.Label(frame, textvariable=self.status, wraplength=580, justify="left").grid(
-            row=9, column=0, columnspan=2, sticky="w")
+        ttk.Label(frame, textvariable=self.status, wraplength=scaled_px(580, scale), justify="left").grid(
+            row=10, column=0, columnspan=2, sticky="w")
         root.protocol("WM_DELETE_WINDOW", self.close)
 
     def choose(self):
@@ -105,7 +148,8 @@ class Launcher:
         try:
             self.dry = self.dry_run.get()
             command, run_root, self.output_zip = prepare_run(
-                self.source.get(), self.mode.get(), test=self.test_mode.get(), dry=self.dry)
+                self.source.get(), self.mode.get(), test=self.test_mode.get(), dry=self.dry,
+                observation={key: var.get() for key, var in self.observation.items()})
             self.log_path = run_root / "launcher.log"
             self.log_file = self.log_path.open("xb")
             self.process = start_scraper(command, self.log_file)
@@ -151,6 +195,7 @@ def main(argv=None):
     parser.add_argument("--smoke-test", action="store_true")
     args = parser.parse_args(argv)
     import tkinter as tk
+    enable_windows_dpi_awareness()
     root = tk.Tk()
     if args.smoke_test:
         root.withdraw()

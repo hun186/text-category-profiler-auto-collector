@@ -1,0 +1,3 @@
+# ADAE-017 — 統一交付候選
+
+以目前 main 3255220a8e82eed466eda4e9bb67a409ce7a0866 為第一父提交，整合已通過 CI 與正式 Codex Review 的 #58 c74d7a6d16afd10b6552354d9ea8976b8d5288d4（含 #56）及 #61 6980e35853f5e659470459d656950c567270589e（含 #59/#60）。僅移植兩條開發線各自相對基準的變更，保留 main 的 .gitignore 與已刪除的原始 .7z，不重新帶入資料包。兩個共用程式衝突：scrape_articles.py 保留智慧擷取、擇優、離線渲染及逐引擎紀錄，移植來源相容解析、交付統計與 AIObservation CLI/receipt；adae_history.py 保留 domain/trial 及 Shadow observer，加入有界交付 receipt 讀取與聚合。既有兩項 E2E 增加模型/交付/引擎觀測同時存在斷言。合成 HTTP／渲染 fixture 與合成 Stage3，非真實站點或使用者 Windows 實機；仍需新 HEAD 三套 CI、正式 Review、真實原始 ZIP 全流程驗收。沒有實際額度自動查詢、Stage3 合格成本分母、模型 GUI 選填或 #57 DPI 整合；不啟用策略、不連網爬文、不修改正式資料、不授權合併。

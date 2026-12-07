@@ -85,7 +85,7 @@ def _stage1_keep(parts):
         if parts[-1] in zp.CANDIDATES:
             raise StagingError("candidate CSV inside excluded link container")
         return False
-    if zp._label(parts) is not None:
+    if zp._stage1_link_path(parts):
         return False
     if zp._legacy_train_like(parts):
         raise StagingError("unexpected train-like file in stage 1")
