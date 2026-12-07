@@ -1,0 +1,67 @@
+"""Source compatibility preserves exact labels and original bytes."""
+import csv
+import io
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+import scrape_articles as scraper
+from test_adae_body_contract import framed, BODY, HEADER
+
+LABEL = "Data Centers"
+A = "links/#T#Data Centers/a.txt"
+B = "links/#T#Data Centers/b.txt"
+FIELDS = ("檔案相對路徑","資料類型","實際標註類別","對應底層類別","原文或索引連結","正文取得","正文狀態")
+
+
+def candidate(state="ACCESS_RESTRICTED"):
+    return ("#T#Data Centers\n記錄類型：單篇直接來源候選\n實際標註類別：待正文核驗\n"
+            "對應底層類別：Data Centers\n來源標題（原文）：Synthetic\n"
+            "原文／索引連結：https://example.org/b\n正文取得：否（原因：" +
+            ("HTTP 403" if state == "ACCESS_RESTRICTED" else "timeout") +
+            "）\n中文候選分類摘要：\nNOT BODY\n")
+
+
+def archive(path, *, conflict=False, state="ACCESS_RESTRICTED"):
+    text = framed(header=HEADER.replace("#T#[Data Centers]", "#T#Data Centers\n實際標註類別：Data Centers", 1))
+    buf = io.StringIO(newline="")
+    writer = csv.writer(buf)
+    writer.writerow(FIELDS)
+    writer.writerow((A,"A","Other" if conflict else LABEL,LABEL,"https://example.org/article","是","RETRIEVED_RAW"))
+    writer.writerow((B,"B1","待正文核驗",LABEL,"https://example.org/b","否",state))
+    with zipfile.ZipFile(path,"w") as zf:
+        zf.writestr(A,text)
+        zf.writestr(B,candidate(state))
+        zf.writestr("來源清單.csv",buf.getvalue())
+    return text
+
+
+class SourceCompatibilityTests(unittest.TestCase):
+    def test_original_member_hash_and_b1_restriction(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"input.zip"
+            original=archive(path)
+            before=path.read_bytes()
+            entries={e.source_member:e for e in scraper.read_entries(path)}
+            self.assertEqual(entries[A].category,LABEL)
+            self.assertEqual(entries[A].body_record.body,BODY.strip())
+            self.assertEqual(entries[A].source_sha256,hashlib.sha256(original.encode()).hexdigest())
+            self.assertEqual(entries[B].body_record.state,"ACCESS_RESTRICTED")
+            self.assertFalse(entries[B].body_record.body)
+            self.assertEqual(path.read_bytes(),before)
+
+    def test_failure_is_not_promoted_to_body(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"input.zip"
+            archive(path,state="RETRIEVAL_FAILED")
+            e=next(e for e in scraper.read_entries(path) if e.source_member==B)
+            self.assertEqual(e.body_record.state,"RETRIEVAL_FAILED")
+            self.assertEqual(e.body_record.body,"")
+
+    def test_conflicting_manifest_fails_entire_input(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"input.zip"
+            archive(path,conflict=True)
+            with self.assertRaisesRegex(ValueError,"相容性核對失敗"):
+                scraper.read_entries(path)

@@ -42,6 +42,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 from adae_body_contract import BodyRecord, MAX_RECORD_BYTES, parse_record, choose_body, body_sha256
+from adae_stage1_compat import compatible_record, load_source_manifest
 
 try:
     import trafilatura  # type: ignore
@@ -271,7 +272,8 @@ def read_entries(input_zip: Path) -> list[Entry]:
 
     def summary(total):
         reasons = ("缺少標準分類標籤", "分類標籤疑似缺少中括號",
-                   "缺少來源標題", "缺少來源網址", "標籤不在元素據區")
+                   "缺少來源標題", "缺少來源網址", "標籤不在元素據區",
+                   "相容性核對失敗", "已相容辨識（原始 ZIP 不變）")
         parts = [f"TXT 總數={total}；可辨識={len(entries)}"]
         for reason in reasons:
             parts.append(f"{reason}={diagnostics[reason]}")
@@ -304,6 +306,14 @@ def read_entries(input_zip: Path) -> list[Entry]:
             if total_txt > MAX_STAGE1_TXT_BYTES:
                 raise ValueError("來源 ZIP TXT 累計解壓大小超過限制；請分批輸入")
             txt_infos.append(info)
+        manifest_cache = None
+
+        def manifest():
+            nonlocal manifest_cache
+            if manifest_cache is None:
+                manifest_cache = load_source_manifest(zf)
+            return manifest_cache
+
         actual_total = 0
         for info in txt_infos:
             member = info.filename
@@ -314,7 +324,24 @@ def read_entries(input_zip: Path) -> list[Entry]:
                     or actual_total > MAX_STAGE1_TXT_BYTES):
                 raise ValueError(f"來源 TXT 實際解壓大小超過限制或不符：{member}")
             text = decode_text(raw)
-            if not re.search(r"^#T#\[.*?\][ \t]*\r?$", text, re.M):
+            try:
+                compatible = compatible_record(text, member, manifest)
+            except (ValueError, csv.Error) as exc:
+                # Preserve actionable counts for recognizable bad labels;
+                # do not silently skip conflicting candidate records.
+                if re.match(r"^#T#(?!\[)", text):
+                    note("分類標籤疑似缺少中括號", member)
+                    note("缺少標準分類標籤", member)
+                    if not parse_any_field(text, "原文標題", "來源標題（原文）", "來源標題(原文)", "Source title"):
+                        note("缺少來源標題", member)
+                    if not parse_any_field(text, "原文連結", "原文／索引連結", "原文/索引連結", "原文或索引連結", "Original or index URL"):
+                        note("缺少來源網址", member)
+                    note("相容性核對失敗", member)
+                    continue
+                raise ValueError(f"來源 TXT 相容性核對失敗：{member}: {exc}") from exc
+            if compatible is not None:
+                note("已相容辨識（原始 ZIP 不變）", member)
+            if compatible is None and not re.search(r"^#T#\[.*?\][ \t]*\r?$", text, re.M):
                 note("缺少標準分類標籤", member)
                 # Diagnostic-only scan of header, not body/summary. A malformed
                 # first-line label is never silently converted into a real label.
@@ -339,7 +366,7 @@ def read_entries(input_zip: Path) -> list[Entry]:
                     note("分類標籤疑似缺少中括號", member)
                 continue
             try:
-                record = parse_record(text)
+                record = compatible if compatible is not None else parse_record(text)
             except ValueError as exc:
                 raise ValueError(f"來源 TXT 格式錯誤：{member}: {exc}") from exc
             text = record.header
@@ -364,7 +391,7 @@ def read_entries(input_zip: Path) -> list[Entry]:
                     raise ValueError(f"來源 TXT 缺少標題或網址：{member}")
                 continue
             parsed = urllib.parse.urlparse(url)
-            if record.version != "legacy" and (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password or detect_index_kind(url)):
+            if (compatible is not None or record.version != "legacy") and (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password or detect_index_kind(url)):
                 raise ValueError(f"來源 TXT 非有效單篇 HTTP(S) 網址：{member}")
             domain = parsed.netloc.lower().removeprefix("www.")
             source_type = parse_any_field(text, "來源型態", "Source type")
