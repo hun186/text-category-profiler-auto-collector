@@ -25,6 +25,7 @@ import stat
 
 from taxonomy_review import archive_staging as staging
 from taxonomy_review import kpi_report
+from taxonomy_review import paired_snapshot_exchange as snapshot_exchange
 from taxonomy_review import paired_backup_retention as retention
 from taxonomy_review import paired_transaction_journal as journal
 from taxonomy_review import task_commit_coordinator as coord
@@ -76,6 +77,53 @@ def _normalized_scan_roots(archive_root, training_scan_roots=None):
     if not roots:
         return (Path(archive_root),)
     return roots
+
+
+def prepare_gui_snapshot_export(export_root, *, runtime_root, archive_root,
+                                training_scan_roots, baseline_dir=DEFAULT_TREE.parent):
+    """Resolve a committed pair and validate the explicitly chosen output root."""
+    if not runtime_root or not archive_root or not export_root:
+        raise GuiExecutionError("請指定歸檔、執行期及匯出目錄。")
+    if training_scan_roots is None or isinstance(training_scan_roots, (str, bytes, os.PathLike)):
+        raise GuiExecutionError("請明確提供額外訓練掃描目錄（沒有時提供空集合）。")
+    arch = _root(archive_root)
+    roots = tuple(dict.fromkeys((arch, *(_root(p) for p in training_scan_roots))))
+    dest = staging._isolated_root(export_root, roots, arch)
+    base = _root(baseline_dir)
+    descriptor, _ = snapshot_exchange.resolve_effective_snapshot(base)
+    body = descriptor["Snapshot"]
+    if body["Source"] != "COMMITTED_JOURNAL_PAIR":
+        raise GuiExecutionError("只允許匯出已提交的雙表版本。")
+    # Also exclude the actual journal-owned backup, configured runtime and
+    # baseline (which may be outside the repository in private test workspaces).
+    protected = (base, Path(body["BackupPath"]).parent, Path(runtime_root).absolute(),
+                 default_runtime_root())
+    if any(staging._overlaps(dest, p) or staging._overlaps(dest.resolve(), p.resolve())
+           for p in protected):
+        raise GuiExecutionError("匯出目錄不可與基準表、備份或執行期目錄重疊。")
+    return {
+        "ExportRoot": dest, "ArchiveRoot": arch, "TrainingScanRoots": roots,
+        "RuntimeRoot": Path(runtime_root).absolute(), "BaselineDirectory": base,
+        "VersionId": body["VersionId"],
+    }
+
+
+def execute_gui_snapshot_export(plan, *, confirmed=False):
+    """Recheck isolation and the confirmed pair version; never initialize or overwrite."""
+    if not confirmed:
+        raise GuiExecutionError("匯出須由使用者確認。")
+    current = prepare_gui_snapshot_export(
+        plan["ExportRoot"], runtime_root=plan["RuntimeRoot"],
+        archive_root=plan["ArchiveRoot"], training_scan_roots=plan["TrainingScanRoots"],
+        baseline_dir=plan["BaselineDirectory"],
+    )
+    if current["VersionId"] != plan["VersionId"]:
+        raise GuiExecutionError("已提交雙表版本已變更，請重新檢查並確認。")
+    return snapshot_exchange.export_frozen_snapshot(
+        current["BaselineDirectory"], current["ExportRoot"],
+        expected_version_id=plan["VersionId"],
+        training_scan_roots=current["TrainingScanRoots"], archive_root=current["ArchiveRoot"],
+    )
 
 
 def _check_no_symlink_ancestors(path):

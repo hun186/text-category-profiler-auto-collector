@@ -26,6 +26,60 @@ class GuiAdapterTests(unittest.TestCase):
         engine.assert_called_once_with(*inputs)
         self.assertEqual(q.get_nowait(), ("result", {"Approved": False}))
 
+    def test_adae_preview_binds_exact_archive_hashes(self):
+        report = {"Archive": {"PayloadIntegrityVerified": True,
+                  "ArchiveVerification": {"Stage1": {"ArchiveSha256": "a"},
+                                          "Stage2": {"ArchiveSha256": "b"}}}}
+        receipt = {"Status": "BYTE_HASHES_MATCH", "Stage1ArchiveSha256": "a",
+                   "Stage2ArchiveSha256": "b", "ReportedUniqueUrls": 10,
+                   "ReportedReusedUrls": 7, "ReportedCrawlerUrls": 2,
+                   "ReportedNotFetchedUrls": 1, "OutputBodyFiles": 12}
+        with patch.object(task_gui, "audit_stage2", return_value=receipt) as audit:
+            task_gui.attach_adae_preview(report, ("a.zip", "b.zip", "c.zip"))
+        audit.assert_called_once_with("a.zip", "b.zip")
+        self.assertTrue(report["ADAEProvenancePreview"]["AdvisoryOnly"])
+        self.assertFalse(report["ADAEProvenancePreview"]["Approved"])
+        result = task_gui.adae_preview_text(report)
+        self.assertIn("70.0%", result)
+        self.assertIn("20.0%", result)
+        self.assertIn("12", result)
+        self.assertIn("非 HTTP 請求次數", result)
+
+    def test_adae_changed_archive_never_displays_rates(self):
+        report = {"Archive": {"PayloadIntegrityVerified": True,
+                  "ArchiveVerification": {"Stage1": {"ArchiveSha256": "a"},
+                                          "Stage2": {"ArchiveSha256": "b"}}}}
+        with patch.object(task_gui, "audit_stage2", return_value={
+            "Status": "BYTE_HASHES_MATCH", "Stage1ArchiveSha256": "changed",
+            "Stage2ArchiveSha256": "b"
+        }):
+            task_gui.attach_adae_preview(report, ("a", "b", "c"))
+        self.assertEqual(report["ADAEProvenancePreview"]["Status"], "INPUT_CHANGED_REVIEW_REQUIRED")
+        self.assertNotIn("正文重用率：", task_gui.adae_preview_text(report))
+
+    def test_adae_legacy_and_audit_failure_are_not_pass(self):
+        report = {"Archive": {"PayloadIntegrityVerified": True,
+                  "ArchiveVerification": {"Stage1": {"ArchiveSha256": "a"},
+                                          "Stage2": {"ArchiveSha256": "b"}}}}
+        with patch.object(task_gui, "audit_stage2", return_value={
+            "Status": "UNAVAILABLE", "Stage1ArchiveSha256": "a",
+            "Stage2ArchiveSha256": "b", "Reason": "LEGACY_NO_ADAE_FIELDS"
+        }):
+            task_gui.attach_adae_preview(report, ("a", "b", "c"))
+        self.assertIn("無法核對", task_gui.adae_preview_text(report))
+        with patch.object(task_gui, "audit_stage2", side_effect=ValueError("bad report")):
+            task_gui.attach_adae_preview(report, ("a", "b", "c"))
+        self.assertEqual(report["ADAEProvenancePreview"]["Status"], "AUDIT_UNAVAILABLE")
+        self.assertNotIn("正文重用率：", task_gui.adae_preview_text(report))
+
+    def test_adae_empty_and_mismatch_rates_not_fabricated(self):
+        value = {"ADAEProvenancePreview": {"Status": "BYTE_HASHES_MATCH",
+                 "ReportedUniqueUrls": 0, "ReportedReusedUrls": 0,
+                 "ReportedCrawlerUrls": 0, "ReportedNotFetchedUrls": 0, "OutputBodyFiles": 0}}
+        self.assertIn("正文重用率：無資料", task_gui.adae_preview_text(value))
+        value["ADAEProvenancePreview"]["Status"] = "MISMATCH_REVIEW_REQUIRED"
+        self.assertNotIn("正文重用率：", task_gui.adae_preview_text(value))
+
     def test_worker_error_does_not_report_success(self):
         q = Queue()
         with patch.object(task_gui, "preview_task", side_effect=ValueError("bad ZIP")):
@@ -147,6 +201,38 @@ class GuiAdapterTests(unittest.TestCase):
                 opener.assert_called_once_with(
                     win.root, archive_root="/tmp/archive", ledger_path=ledger_file.absolute()
                 )
+
+    def test_snapshot_workers_report_actual_result_and_failure(self):
+        q = Queue()
+        with patch.object(task_gui.exec_svc, "prepare_gui_snapshot_export",
+                          return_value={"VersionId": "test"}) as preflight:
+            task_gui._run_snapshot_preflight_worker("out", "runtime", "archive", ("scan",), q)
+        preflight.assert_called_once_with(
+            "out", runtime_root="runtime", archive_root="archive", training_scan_roots=("scan",))
+        self.assertEqual(q.get_nowait(), ("snapshot_plan", {"VersionId": "test"}))
+        with patch.object(task_gui.exec_svc, "execute_gui_snapshot_export",
+                          return_value={"Verified": True}) as export:
+            task_gui._run_snapshot_export_worker({"VersionId": "test"}, q)
+        export.assert_called_once_with({"VersionId": "test"}, confirmed=True)
+        self.assertEqual(q.get_nowait(), ("snapshot_exported", {"Verified": True}))
+        with patch.object(task_gui.exec_svc, "execute_gui_snapshot_export",
+                          side_effect=ValueError("blocked")):
+            task_gui._run_snapshot_export_worker({}, q)
+        self.assertEqual(q.get_nowait()[0], "error")
+
+    def test_snapshot_confirmation_cancel_never_starts_writer(self):
+        win = object.__new__(task_gui.ReviewWindow)
+        win.root = object()
+        win.dpi_scale = 1
+        class Status:
+            def set(self, _value):
+                pass
+        win.status = Status()
+        plan = {"TrainingScanRoots": ("scan",), "VersionId": "test", "ExportRoot": "out"}
+        with patch.object(task_gui, "_confirm_action_modal", return_value=False), \
+                patch.object(task_gui.threading, "Thread") as thread:
+            win._handle_snapshot_plan(plan)
+        thread.assert_not_called()
 
     def test_close_blocks_destroy_while_formal_write_in_progress(self):
         import sys

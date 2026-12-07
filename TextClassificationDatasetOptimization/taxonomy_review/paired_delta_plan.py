@@ -1,4 +1,4 @@
-"""Read-only additive taxonomy delta preview for the v12 prompt contract."""
+"""Read-only additive taxonomy delta preview for the v12/v13 prompt contract."""
 from __future__ import annotations
 
 import argparse
@@ -13,6 +13,7 @@ from taxonomy_review.class_table_metadata import (
     DEFAULT_CSV, DEFAULT_TREE, HEADERS, MetadataError, rows_to_table,
 )
 from taxonomy_review.class_table_ai_proposals import parse_provenance
+from taxonomy_review.ai_service import edge_service
 
 TREE_HEADERS = ("#母類別", "子類別", "日期", "關係", "備註")
 MAX_CSV_BYTES = 16_000_000
@@ -87,13 +88,10 @@ def _metadata(rows):
 
 
 def _candidate_note(note, label):
-    fields = note.split("｜")
-    # v12 optional trailing topic marker; preserve the complete original value.
-    if len(fields) == 6 and fields[-1].startswith("目標類別=") and fields[-1][5:].strip():
-        note = "｜".join(fields[:-1])
-    kind, _ = parse_provenance(note, label)
+    kind, fields = parse_provenance(note, label)
     if kind != "AI新增":
         raise MetadataError("metadata addition requires AI新增")
+    return fields.get("AI服務")
 
 
 def _reachable(adjacency, starts):
@@ -222,6 +220,7 @@ def build_delta_plan_from_pair_bytes(candidate_bytes, tree_bytes, class_bytes, *
         conflicts.append({"Kind": "NEW_NODES_WITHOUT_BASE_HIERARCHY_PATH",
                           "Labels": sorted(unanchored)})
     new_meta, existing_meta = {}, {}
+    metadata_services = {}
     seen_labels = set()
     for role in ("new_metadata", "old_node_metadata"):
         table = _metadata(loaded.get(role, ((), []))[1])
@@ -238,11 +237,20 @@ def build_delta_plan_from_pair_bytes(candidate_bytes, tree_bytes, class_bytes, *
                     conflicts.append({"Kind": "EXISTING_METADATA_DIFFERS_OR_ORPHAN",
                                       "Label": label, "Existing": base[label], "Proposed": value})
                 continue
-            _candidate_note(value["Notes"], label)
+            service = _candidate_note(value["Notes"], label)
             if label not in (new_nodes if role == "new_metadata" else old_nodes):
                 conflicts.append({"Kind": "METADATA_SCOPE_MISMATCH", "Role": role, "Label": label})
             else:
                 new_meta[label] = value
+                metadata_services[label] = service
+    # Only new proposals participate; exact historical replays are not reattributed.
+    edge_services = [edge_service(row[4]) for row in additions]
+    declared = {name for name in metadata_services.values() if name is not None}
+    explicit = declared | {name for name in edge_services if name is not None}
+    if len(explicit) > 1:
+        conflicts.append({"Kind": "AI_SERVICE_MISMATCH", "Services": sorted(explicit)})
+    if explicit and (None in edge_services or None in metadata_services.values()):
+        conflicts.append({"Kind": "AI_SERVICE_MISSING_IN_V13_PROPOSALS"})
     revisions = None
     if "revisions" in loaded:
         columns, rows = loaded["revisions"]
@@ -275,6 +283,12 @@ def build_delta_plan_from_pair_bytes(candidate_bytes, tree_bytes, class_bytes, *
         "IdenticalExistingMetadata": existing_meta,
         "NewGraphNodesWithoutMetadata": sorted(new_nodes - base.keys() - new_meta.keys()),
         "ExplicitRevisionReviewOnly": revisions,
+        "AIServiceAttribution": {
+            "Services": sorted(explicit),
+            "UnmarkedEdgeCount": edge_services.count(None),
+            "UnmarkedMetadataCount": sum(v is None for v in metadata_services.values()),
+            "IdentityVerified": False,
+        },
         "CleanedLabelCheck": label_check,
         "Conflicts": conflicts,
         "BaselinePreservationPolicy": "APPEND_ONLY_NO_EXISTING_ROW_REPLACEMENT",

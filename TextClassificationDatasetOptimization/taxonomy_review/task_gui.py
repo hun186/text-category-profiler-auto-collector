@@ -9,6 +9,7 @@ import threading
 
 from taxonomy_review.class_table_metadata import DEFAULT_CSV, DEFAULT_TREE
 from taxonomy_review.task_review import preview_task
+from taxonomy_review.adae_provenance_audit import audit_stage2
 from taxonomy_review.archive_path_preview import (
     DEFAULT_ARCHIVE_ROOT, plan_archive_paths, verify_member_destinations,
 )
@@ -23,7 +24,7 @@ from taxonomy_review.taxonomy_topology_view import (
     scaled_px,
 )
 
-STAGES = ("1. 分類擴增成果 ZIP", "2. 本機爬文成果 ZIP", "3. ChatGPT 清整成果 ZIP")
+STAGES = ("1. 分類擴增成果 ZIP", "2. 智慧正文取得成果 ZIP", "3. AI 清整成果 ZIP")
 
 
 def selected_paths(values):
@@ -70,10 +71,66 @@ def archive_destination_text(report):
     return "\n".join(lines)
 
 
+def attach_adae_preview(report, paths):
+    """Advisory only; bind the audit to the already verified selected ZIP bytes."""
+    archive = report.get("Archive", {})
+    verified = archive.get("ArchiveVerification", {})
+    if not archive.get("PayloadIntegrityVerified") or not all(
+        isinstance(verified.get(stage), dict) and verified[stage].get("ArchiveSha256")
+        for stage in ("Stage1", "Stage2")
+    ):
+        return
+    try:
+        result = audit_stage2(paths[0], paths[1])
+        if any(result.get(stage + "ArchiveSha256") != verified[stage]["ArchiveSha256"]
+               for stage in ("Stage1", "Stage2")):
+            result = {"Status": "INPUT_CHANGED_REVIEW_REQUIRED",
+                      "Issues": [{"Kind": "PREVIEW_ARCHIVE_HASH_MISMATCH"}]}
+    except (OSError, ValueError) as exc:
+        result = {"Status": "AUDIT_UNAVAILABLE", "Error": str(exc), "Issues": []}
+    report["ADAEProvenancePreview"] = {**result, "Approved": False,
+                                      "FilesModified": False, "AdvisoryOnly": True}
+
+
+def adae_preview_text(report):
+    audit = report.get("ADAEProvenancePreview", {})
+    status = audit.get("Status", "NOT_RUN")
+    lines = ["【ADAE 正文取得與來源核對（唯讀）】"]
+    labels = {
+        "BYTE_HASHES_MATCH": "記錄成員雜湊及覆蓋一致",
+        "MISMATCH_REVIEW_REQUIRED": "發現來源／正文差異，請複查",
+        "INPUT_CHANGED_REVIEW_REQUIRED": "核對期間輸入與預覽不一致，請重新預覽",
+        "UNAVAILABLE": "歷史或缺少 ADAE 紀錄，無法核對",
+        "AUDIT_UNAVAILABLE": "無法完成 ADAE 核對",
+        "NOT_RUN": "尚未核對",
+    }
+    lines.append(labels.get(status, "未知狀態，須複查"))
+    if status == "BYTE_HASHES_MATCH":
+        n = audit["ReportedUniqueUrls"]
+        reused = audit["ReportedReusedUrls"]
+        crawled = audit["ReportedCrawlerUrls"]
+        skipped = audit["ReportedNotFetchedUrls"]
+        lines.extend([
+            f"不重複文章網址：{n}；重用 {reused}；爬蟲取得工作 {crawled}；未抓取 {skipped}",
+            f"正文重用率：{reused / n:.1%}" if n else "正文重用率：無資料",
+            f"爬取工作比例：{crawled / n:.1%}" if n else "爬取工作比例：無資料",
+            f"輸出正文檔：{audit['OutputBodyFiles']} 篇（跨類別可有多檔）",
+            "比例按報告中的唯一文章網址計算；爬蟲工作含失敗，非 HTTP 請求次數或實測節省時間。",
+        ])
+    if audit.get("Reason"):
+        lines.append(str(audit["Reason"]))
+    if audit.get("Error"):
+        lines.append(str(audit["Error"]))
+    lines.extend(json.dumps(issue, ensure_ascii=False) for issue in audit.get("Issues", []))
+    lines.append("僅為來源紀錄與位元組核對，非原文真實性、分類品質、AI 身分或入庫核准。")
+    return "\n".join(lines)
+
+
 def run_preview(paths, results, settings=None):
     # No Tk calls in the worker thread; snapshot selected paths and settings.
     try:
         report = preview_task(*paths)
+        attach_adae_preview(report, paths)
         if settings is not None:
             root, domain, topic, day = settings
             try:
@@ -153,6 +210,7 @@ def summary_text(report):
     if "RecordRows" in coverage:
         lines.append(f"紀錄 {coverage['RecordRows']} 筆；原文 {coverage['RawArticles']} 篇；清整 {coverage['CleanedArticles']} 篇")
     lines.extend(json.dumps(item, ensure_ascii=False) for item in coverage.get("Issues", []))
+    lines.append("\n" + adae_preview_text(report))
     lines.append("\n【分類衝突】")
     lines.extend(json.dumps(item, ensure_ascii=False) for item in conflicts)
     if not conflicts:
@@ -283,6 +341,25 @@ def _run_recovery_execute_worker(plan, results):
         results.put(("error", f"交易復原失敗：{type(exc).__name__}: {exc}"))
 
 
+def _run_snapshot_preflight_worker(export_root, runtime_root, archive_root, scan_roots, results):
+    try:
+        plan = exec_svc.prepare_gui_snapshot_export(
+            export_root, runtime_root=runtime_root, archive_root=archive_root,
+            training_scan_roots=scan_roots,
+        )
+        results.put(("snapshot_plan", plan))
+    except Exception as exc:
+        results.put(("error", f"雙表快照匯出前檢查失敗：{exc}"))
+
+
+def _run_snapshot_export_worker(plan, results):
+    try:
+        result = exec_svc.execute_gui_snapshot_export(plan, confirmed=True)
+        results.put(("snapshot_exported", result))
+    except Exception as exc:
+        results.put(("error", f"雙表快照匯出失敗：{exc}"))
+
+
 class ReviewWindow:
     def __init__(self, root):
         # Lazy Tk imports keep headless unit tests dependency-light.
@@ -350,6 +427,10 @@ class ReviewWindow:
             entry = ttk.Entry(fields, textvariable=value, width=12)
             entry.grid(row=0, column=2*i+1, sticky="ew", padx=(0, 8))
             self.archive_inputs.append(entry)
+        self.snapshot_button = ttk.Button(
+            destination, text="匯出已提交雙表快照…", command=self.begin_snapshot_export,
+        )
+        self.snapshot_button.grid(row=3, column=0, columnspan=3, sticky="w", pady=(5, 0))
         actions = ttk.Frame(frame)
         actions.grid(row=6, column=0, columnspan=3, sticky="ew")
         self.start = ttk.Button(actions, text="執行唯讀審核預覽", command=self.begin)
@@ -511,7 +592,7 @@ class ReviewWindow:
         for button in [
             *self.select_buttons, self.start, self.commit_button, self.clear,
             self.root_button, self.runtime_button, self.copy_tab_button,
-            self.kpi_button, self.diag_button, *self.archive_inputs,
+            self.kpi_button, self.diag_button, self.snapshot_button, *self.archive_inputs,
         ]:
             button.configure(state="disabled" if busy else "normal")
         self.topology_button.configure(
@@ -521,6 +602,60 @@ class ReviewWindow:
             self.progress.start(15)
         else:
             self.progress.stop()
+
+    def begin_snapshot_export(self):
+        if self.busy:
+            return
+        from tkinter import filedialog, simpledialog
+        chosen = filedialog.askdirectory(
+            parent=self.root, title="選擇既有隔離快照匯出目錄（須在專案與訓練掃描範圍外）",
+            mustexist=True,
+        )
+        if not chosen:
+            return
+        extra = simpledialog.askstring(
+            "額外訓練掃描根目錄",
+            "歸檔根目錄已自動列入保護。請輸入所有其他訓練掃描根目錄（絕對路徑，以 | 分隔）；"
+            "確定沒有其他根目錄才留空。取消不匯出。",
+            parent=self.root,
+        )
+        if extra is None:
+            return
+        scan_roots = tuple(part.strip() for part in extra.split("|") if part.strip())
+        if any(not Path(part).is_absolute() for part in scan_roots):
+            self.status.set("額外訓練掃描根目錄必須是絕對路徑。")
+            return
+        self.status.set("正在確認已提交雙表版本與隔離匯出位置…")
+        self.set_busy(True, writing=False)
+        threading.Thread(
+            target=_run_snapshot_preflight_worker,
+            args=(chosen, self.runtime_root.get(), self.archive_root.get(), scan_roots, self.results),
+            daemon=True,
+        ).start()
+        self.root.after(80, self.poll)
+
+    def _handle_snapshot_plan(self, plan):
+        roots = "\n".join(str(p) for p in plan["TrainingScanRoots"])
+        details = (
+            f"已提交雙表 VersionId：{plan['VersionId']}\n"
+            f"匯出根目錄：{plan['ExportRoot']}\n"
+            f"受保護訓練掃描根目錄：\n{roots}\n\n"
+            "只匯出不可變雙表與 manifest，不修改基準 CSV、不入庫、不覆寫快照。"
+            "若版本已變更，須重新確認。"
+        )
+        if not _confirm_action_modal(
+            self.root, title="確認雙表快照匯出", heading="匯出已提交版本",
+            details_text=details, checkbox_label="我已列出全部訓練掃描根目錄並確認匯出位置",
+            confirm_label="確認匯出", dpi_scale=self.dpi_scale,
+        ):
+            self.status.set("已取消雙表快照匯出（未寫入）。")
+            return
+        self.status.set("正在匯出已提交雙表快照…")
+        self.set_busy(True, writing=True)
+        threading.Thread(
+            target=_run_snapshot_export_worker, args=(plan, self.results), daemon=True,
+        ).start()
+        self.root.after(80, self.poll)
 
     def begin(self):
         if self.busy:
@@ -691,6 +826,19 @@ class ReviewWindow:
                     self.status.set("唯讀審核完成；歸檔位置需檢查，沒有正式入庫。")
                 else:
                     self.status.set("唯讀預覽完成；任務配對尚未驗證，沒有正式入庫。")
+            elif kind == "snapshot_plan":
+                followup = ("snapshot_plan", value)
+            elif kind == "snapshot_exported":
+                self.set_text(
+                    self.summary,
+                    "已匯出並驗證雙表快照（未修改原基準表）：\n"
+                    f"SnapshotDirectory：{value['SnapshotDirectory']}\n"
+                    f"SnapshotId：{value['SnapshotId']}\n"
+                    f"VersionId：{value['Snapshot']['VersionId']}\n\n"
+                    "請保留上述三項供主系統 Smart Merge 使用。",
+                )
+                self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
+                self.status.set("雙表快照匯出完成；主系統尚未載入。")
             elif kind == "commit_plan":
                 followup = ("commit_plan", value)
             elif kind == "recovery_plan":
@@ -733,7 +881,9 @@ class ReviewWindow:
         finally:
             self.set_busy(False)
         if followup is not None:
-            if followup[0] == "commit_plan":
+            if followup[0] == "snapshot_plan":
+                self._handle_snapshot_plan(followup[1])
+            elif followup[0] == "commit_plan":
                 self._handle_commit_plan(followup[1])
             elif followup[0] == "recovery_plan":
                 self._handle_recovery_plan(followup[1])
@@ -751,7 +901,7 @@ class ReviewWindow:
         if self.write_in_progress:
             messagebox.showwarning(
                 "正式交易進行中",
-                "正式備份、雙表寫入或復原交易正在執行中，請稍候完成再關閉視窗。",
+                "正式備份、雙表寫入、快照匯出或復原交易正在執行中，請待操作完成再關閉視窗。",
                 parent=self.root,
             )
             return

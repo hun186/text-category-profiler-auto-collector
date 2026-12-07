@@ -1,10 +1,9 @@
 # Current status
-- Initialization: UNIVERSAL_ACTIVE (COMPLETE; PR #19 merged `7051fed`; selective multi-tier review policy `ADR-0004` merged in PR #25 `eb520fd`)
-- Verified main: `cd9d82b09368d9e359addc449dfdbe4993e565eb` (PR #38 merged; post-merge CI 47280927925 success)
-- Focus:
-  - ATEI-002: PR #38 historical replay receipt merged. Three genuine historical triples and their report-identified original paired baselines replayed on verified main source; one historical P1/P2 coverage incompatibility found and fixed in isolated candidate (all 3 replays, 169 raw/161 cleaned, zero issues, 11/11 targeted checks). Candidate needs latest Hosted CI + independent review and normal merge gate.
-  - Existing PR #1 now synced to main; HEAD `876c121a41cbd952c39b3c3831fba314eb4f54c0`; both Hosted workflows and current Tier 1 Code Review succeeded; independent security request still lacks completed receipt. No merge until applicable gates verified.
-  - ATEI-003/005: GUI formal execution code merged PR #36; exact Tier 3 human merge approval provenance not independently located, ADR-0005 unchanged; real user-machine Windows GUI and power-loss durability remain open.
-  - ATEI-001/004 cross-repo work outside current authorization.
-- Next action: verify split-format fix CI/review, record merge/post-merge evidence; continue #1 only with current valid gate evidence. Keep formal data unchanged.
-- Updated UTC: 2026-12-04
+- Initialization: UNIVERSAL_ACTIVE (COMPLETE; #19 `7051fed`; ADR-0004 multi-tier review #25 `eb520fd`).
+- Verified work main: `c3daa106146ba41776f8394cab4ab8b1699e91e7` (ATEI-004 GUI export). #47 merged `c3daa106146ba41776f8394cab4ab8b1699e91e7`; exact HEAD `bb7f8685991a66f19d22c4ccee32893a4e1d52a2`, CI 47640532886 (Ubuntu 380 PASS, Windows 379 PASS + 1 SKIP, GUI smoke PASS), formal Codex Code Review CLEAN, no unresolved findings, explicit owner merge approval 2026-12-06. Post-merge run 47645875035 completed: Ubuntu and Windows jobs both PASS.
+- ATEI-004: producer GUI committed-pair export delivered; consumer BL-002 #422 merged `cc557c4d2777ed16d057e736a8824299fb3e6ed3`; consumer main `6dcc411e670c01b3d0386d58dde9272c54e0e1f4` verified. Wire format unchanged. Real committed snapshot / private Windows WorkPool / model / GPU acceptance remains open.
+- ADAE-001–005: #45–#46 merged with main CI PASS; #40–#44 superseded and concluded; #39 historical split-format fix and Windows scraper #1 merged with main CI PASS. Prior evidence retained in handoff and evidence.md.
+- ADAE-006: Native V14 four original Stage1 ZIPs → actual Stage2 reuse-only: ChatGPT High 0/43, Neon Low 0/59, Neon High 1378/1784, Neon Orchestrator 1685/2039 direct URLs reused. All input/output CRC and byte audits PASS, zero socket attempts, unchanged inputs; run 47657953759. Full native triple, semantic cleaning and private Windows GUI still pending. All 48 unselected CLEAN records were <500 chars (2 High / 46 Orchestrator), no unexplained rejection; run 47662689768. See evidence.md; prior legacy replay retained.
+- Next: private user-machine GUI export from ordinary committed pair and consumer Local Only versus Smart Merge acceptance; separately validate a complete native V14 triple if available. No artificial journal initialization for acceptance.
+- Scope: owner approved #47 merge, knowledge update and continued cross-project integration development; no formal data writes, deployment, permission changes or framework migration. Prior #36 approval provenance and real power-loss acceptance remain unverified.
+- Updated UTC: 2026-12-06

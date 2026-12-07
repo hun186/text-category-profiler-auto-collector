@@ -13,7 +13,7 @@
 
 處理方式
 --------
-- 單篇來源會直接下載並抽取正文。
+- 單篇來源預設智慧取得：若 Stage 1 已有可解析正文候選，優先沿用；缺少、過短、衝突或部分正文才交給爬蟲。明確受限不抓取。
 - Bing News 搜尋集合會解析 RSS 與搜尋頁 HTML，合併可取得的候選文章並去重。
 - 搜尋頁本身不會被當成正文保存。
 - 展開後的每篇候選文章會逐一下載，清除廣告、導覽列、推薦區與頁尾等雜訊。
@@ -131,3 +131,67 @@ Windows 輸出
 - 在 240 字元模式下，若類別目錄本身已長到無法容納最短文章檔名，程式會明確報錯；建議把來源 ZIP／輸出位置移到較短路徑，例如 `C:\AT`。
 - 若正式類別 label 含 Windows 不合法字元，程式會拒絕自動替換，以免破壞分類一致性。
 
+
+
+Windows 一鍵啟動：Python 環境建立失敗的處理方式
+--------------------------------------------
+若只顯示 [1/3] Creating local Python environment，代表尚未安裝抓取套件，
+也尚未開始抓取文章；不要先重新整理訓練集 ZIP。
+
+新版 run_scraper.bat 會：
+- 先確認可執行的 Python 3.10+（優先 py -3，否則 python）。
+- 建立 .venv 前保留完整錯誤日誌，並將診斷檔路徑顯示在視窗中。
+- 只有在不存在 .venv 時才建立；若發現殘缺的 .venv，不會刪除或覆寫。
+- 若 .venv 已存在，先確認內部 Python 及 pip 可以執行。
+- 套件安裝只在必要時呼叫 pip install -r，不會每次強制升級 pip。
+
+若出現 [ERROR] Failed at stage，請查看視窗所示的
+%TEMP%\article_scraper_setup_*.log，日誌會列出所選 Python 路徑和失敗訊息。
+若要提供日誌給他人，請先遮蔽本機帳號、私人套件來源、Proxy 或憑證資訊。
+
+已確認案例（Windows CMD 找不到 Python）：
+  where python
+  C:\Users\<使用者>\AppData\Local\Microsoft\WindowsApps\python.exe
+  python --version                 (沒有版本)
+  python -m venv ...               (Exit code: 9009)
+
+此路徑通常是 Windows App Execution Alias，而非實際可執行的 Python。
+先確認電腦是否已有 Anaconda／Miniconda；若有，請開啟 Anaconda Prompt，
+執行 python --version（必須正常顯示 3.10+），再從該視窗執行 BAT。
+若沒有任何 Python 安裝，請到 https://www.python.org/downloads/windows/
+安裝 Python 3.12，若安裝程式提供 Add Python to PATH 請勾選，
+安裝後關閉並重開 CMD，先確認 python --version 能正確顯示版本。
+不要把 WindowsApps 的 python.exe 當成真正的 Python 安裝位置。
+
+常見修復：
+1. Python 找不到／版本太舊：安裝可正常執行的 Python 3.10+，開新 CMD 重試。
+2. venv/ensurepip 報錯：確認 Python 安裝完整、磁碟空間和目錄寫入權限。
+3. Windows 路徑過長：把整個工具資料夾移到較短路徑（例如 C:\AT），
+   但請保留其中的 requirements 與 Python 腳本，避免只搬 BAT。
+4. 現有 .venv 損壞：先停止執行中的工作，把 .venv 改名 .venv_backup 後重試；
+   不要刪除來源 ZIP、已抓取 TXT 或紀錄 CSV。
+5. pip 安裝失敗：檢查日誌中的網路、Proxy、SSL、套件相容性訊息。
+
+僅驗證 Python 環境／套件，不啟動文章抓取：
+  run_scraper.bat --setup-only
+
+給自動化測試使用，可避免執行結束時停在 pause：
+  set ARTICLE_SCRAPER_NO_PAUSE=1
+  call run_scraper.bat --setup-only
+
+
+
+ADAE-1.0 / V14 智慧正文取得
+--------------------------
+A 類使用固定 BODY_START/BODY_END 與 SUMMARY_START/SUMMARY_END 標記（每個完整 ASCII 標記各一行，詳 V14 提詞）。V14 格式錯誤在讀取輸入時明確失敗，不退回舊格式猜測。歷史中文／英文 A 類僅在正文及摘要邊界唯一且已取得正文時重用，仍視為待清校候選。B1/B2 原索引流程維持。
+
+預設拖曳 BAT 即使用 adaptive。進階 CLI：
+  --body-mode adaptive    智慧取得（預設）
+  --body-mode recrawl     強制重新爬取（仍遵守限制）
+  --body-mode reuse-only  僅重用，不展開搜尋索引、不連網抓取
+
+Stage 2 輸出仍為 #T#[label] 正文 TXT、抓取結果.csv、索引展開結果.csv、抓取摘要.txt。抓取結果.csv 追加正文取得方式、重用來源元素據檔與 SHA256、正文來源AI（若可信記錄）、正文SHA256 與正文決策；不改原有欄位及 ZIP 命名。Stage1Reuse 只表示取得候選正文，並不表示乾淨、完整、分類正確或已核准。所有正文一律經 Stage 3 複查，Stage 1 的來源索引仍不得直接入訓練資料。原始 Stage 1 ZIP 不修改。
+
+ADAE 輸入資源限制：ZIP 最多 20,000 個成員；單一 TXT 解壓後最多 8 MiB；所有 TXT 累計解壓後最多 128 MiB（含非來源 TXT）。所有模式及乾跑均在解壓、清除輸出及網路請求前檢查；超限請分批處理，不能靜默截斷。
+
+ADAE GUI（選用）：雙擊 Start_ADAE_GUI.bat，或執行 run_scraper.bat --gui。視窗可選 Stage 1 ZIP、三種取得模式、測試模式及乾跑。GUI 每次在來源 ZIP 同層建立獨立 ADAE_Run_日期時間_隨機尾碼 目錄，內含原命名規則的正文包及紀錄，避免覆蓋舊工作；不使用 --clean-output。原拖曳 BAT 仍維持智慧取得預設與原輸出位置。僅使用既有正文的爬文程序不連網；首次 BAT 初始化／套件安裝本身仍可能需要網路。GUI 執行中阻止一般關窗，若外部終止程序仍應檢查紀錄與部分輸出，不能假定完整。
