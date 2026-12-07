@@ -194,7 +194,7 @@ def _verify_stage_members(archive, dest_root, *, stage, zp):
                     raise ArchivePathError("candidate CSV inside excluded link container")
                 excluded_count += 1
                 continue
-            if zp._label(parts) is not None:
+            if zp._stage1_link_path(parts):
                 excluded_count += 1
                 continue
             if zp._legacy_train_like(parts):

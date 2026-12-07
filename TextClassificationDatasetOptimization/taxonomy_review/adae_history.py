@@ -13,6 +13,9 @@ import struct
 
 from taxonomy_review.adae_provenance_audit import ADAE_FIELDS, REQUIRED, RECORD, SHA, _relative
 from taxonomy_review.ai_service import STANDARD_SERVICES, validate_service
+from taxonomy_review import adae_delivery_history as delivery
+from taxonomy_review.adae_domain_observations import DomainObservations, aggregate_domain_observations
+from taxonomy_review.adae_trial_history import FIELD, TrialObservations, aggregate_trials
 from taxonomy_review.task_zip_plan import (
     ImportPlanError, MAX_ARCHIVE_BYTES, MAX_ENTRIES, _inventory_open, _label, _parts,
 )
@@ -32,7 +35,7 @@ def unavailable(reason):
             "IdentityVerified": False}
 
 
-def parse_report(raw):
+def parse_report(raw, *, trial_observer=None):
     if len(raw) > MAX_REPORT_BYTES:
         raise ImportPlanError("ADAE history report exceeds byte budget")
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
@@ -42,6 +45,8 @@ def parse_report(raw):
     if len(set(header)) != len(header) or not set(REQUIRED) <= set(header):
         raise ImportPlanError("incomplete or duplicate ADAE history fields")
     urls = {}
+    observations = DomainObservations("擷取方法" in header)
+    trials = TrialObservations(FIELD in header)
     output_paths = set()
     rows = 0
     for row in reader:
@@ -75,6 +80,12 @@ def parse_report(raw):
         key = (method, status, service)
         if urls.setdefault(url, key) != key:
             raise ImportPlanError("conflicting acquisition claims for one URL")
+        if method == "Stage2Crawler":
+            observations.add(url, status, row.get("擷取方法", ""))
+        trials.add(url, method, row.get(FIELD, ""))
+    if trial_observer is not None:
+        # Only after all required rows have been validated. No report changes.
+        trial_observer(urls.keys(), trials.urls)
     counts = Counter(v[0] for v in urls.values())
     services = Counter(v[2] for v in urls.values() if v[0] == "Stage1Reuse")
     return {"Status": "REPORT_AVAILABLE", "Scope": SCOPE,
@@ -84,10 +95,12 @@ def parse_report(raw):
             "ReportedNotFetchedUrls": counts["NotFetched"],
             "ReportedSuccessfulCrawlerUrls": sum(v[:2] == ("Stage2Crawler", "成功") for v in urls.values()),
             "ReportedOutputRows": len(output_paths),
-            "ReportedReuseByAIService": dict(sorted(services.items()))}
+            "ReportedReuseByAIService": dict(sorted(services.items())),
+            "DomainObservations": observations.result(),
+            "EngineTrialHistory": trials.result()}
 
 
-def read_archived_report(path, budget):
+def read_archived_report(path, budget, *, trial_observer=None):
     """Read only a bounded result CSV, never extract articles or assert hash validation."""
     if budget["archives"] >= MAX_HISTORY_ARCHIVES or budget["bytes"] >= MAX_HISTORY_REPORT_BYTES:
         return unavailable("HISTORY_SCAN_BUDGET_EXHAUSTED")
@@ -127,10 +140,29 @@ def read_archived_report(path, budget):
                     raw = stream.read(item.file_size + 1)
                 if len(raw) != item.file_size:
                     return unavailable("REPORT_SIZE_MISMATCH")
+                receipt = {"Status":"UNRECORDED"}
+                optional = [i for i in zf.infolist() if not i.is_dir()
+                            and _parts(i)[-1] == delivery.NAME and _label(_parts(i)) is None]
+                if optional:
+                    receipt = {"Status":"INVALID"}
+                    if (len(optional)==1 and optional[0].file_size<=delivery.MAX_BYTES
+                            and budget["bytes"]+optional[0].file_size<=MAX_HISTORY_REPORT_BYTES):
+                        budget["bytes"]+=optional[0].file_size
+                        try:
+                            with zf.open(optional[0]) as stream:
+                                data=stream.read(delivery.MAX_BYTES+1)
+                            if len(data)==optional[0].file_size:
+                                receipt=delivery.parse_delivery(data)
+                        except (ValueError, TypeError, UnicodeError, OSError, RuntimeError,
+                                EOFError, zipfile.BadZipFile, zlib.error, RecursionError):
+                            pass
             after = os.fstat(handle.fileno())
             if (after.st_size, after.st_mtime_ns) != (opened.st_size, opened.st_mtime_ns):
                 return unavailable("ARCHIVE_CHANGED")
-        return parse_report(raw)
+        result = parse_report(raw, trial_observer=trial_observer)
+        if result['Status'] == 'REPORT_AVAILABLE':
+            result['DeliveryEvaluation'] = receipt
+        return result
     except (OSError, ValueError, RuntimeError, EOFError, UnicodeError, zipfile.BadZipFile,
             csv.Error, NotImplementedError, zlib.error, struct.error) as exc:
         return {**unavailable("REPORT_INVALID"), "Detail": str(exc)}
@@ -144,6 +176,9 @@ def aggregate(tasks):
     months = defaultdict(lambda: dict.fromkeys(keys, 0))
     services = Counter()
     statuses = Counter()
+    domain_reports = []
+    trial_reports = []
+    delivery_items = []
     for task in tasks:
         item = task.get("ADAEHistory", unavailable("NO_ARCHIVED_STAGE2"))
         statuses[item["Status"] if item["Status"] == "REPORT_AVAILABLE" else item["Reason"]] += 1
@@ -153,6 +188,9 @@ def aggregate(tasks):
             totals[key] += item[key]
             months[task["Month"]][key] += item[key]
         services.update(item["ReportedReuseByAIService"])
+        domain_reports.append(item.get("DomainObservations"))
+        trial_reports.append(item.get("EngineTrialHistory"))
+        delivery_items.append(item.get("DeliveryEvaluation"))
     def rate(row):
         n = row["ReportedUniqueUrls"]
         return round(100 * row["ReportedReusedUrls"] / n, 2) if n else None
@@ -163,4 +201,7 @@ def aggregate(tasks):
             "Totals": {**totals, "ReuseRatePct": rate(totals)},
             "ByMonth": [{"Month": m, **v, "ReuseRatePct": rate(v)} for m, v in sorted(months.items())],
             "ByAIService": [{"AIService": name, "ReportedReusedUrls": count}
-                            for name, count in sorted(services.items())]}
+                            for name, count in sorted(services.items())],
+            "DomainObservations": aggregate_domain_observations(domain_reports),
+            "EngineTrialHistory": aggregate_trials(trial_reports),
+            "DeliveryEvaluation": delivery.aggregate_delivery(delivery_items)}

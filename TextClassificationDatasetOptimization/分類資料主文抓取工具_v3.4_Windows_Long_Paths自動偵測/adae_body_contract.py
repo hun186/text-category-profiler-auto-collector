@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
 import re
+from adae_body_quality import assess_body
 
 VERSION = "ADAE-1.0"
 MARKERS = ("<<<BODY_START>>>", "<<<BODY_END>>>", "<<<SUMMARY_START>>>", "<<<SUMMARY_END>>>")
@@ -105,7 +106,7 @@ def choose_body(records, *, mode, min_chars, blocked):
     if mode == "recrawl":
         return None, "FORCE_RECRAWL"
     usable = [record for record in records if record.state in REUSABLE
-              and len(record.body) >= min_chars and not blocked(record.body)]
+              and not blocked(record.body) and assess_body(record.body, min_chars).usable]
     distinct = {body_sha256(record.body) for record in usable}
     if len(distinct) > 1:
         return None, "CONFLICTING_STAGE1_BODIES"

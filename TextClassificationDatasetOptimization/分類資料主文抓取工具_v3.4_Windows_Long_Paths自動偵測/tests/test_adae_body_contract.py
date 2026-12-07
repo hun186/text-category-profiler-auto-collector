@@ -116,7 +116,7 @@ class Stage1InputBudgetTests(unittest.TestCase):
 
 
 class ScraperReuseIntegrationTests(unittest.TestCase):
-    def run_case(self, records, mode, expected_fetches):
+    def run_case(self, records, mode, expected_fetches, fetched=None):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             source = root / "source.zip"
@@ -130,7 +130,7 @@ class ScraperReuseIntegrationTests(unittest.TestCase):
                     "--output-zip", str(output_zip), "--log-dir", str(root / "logs"),
                     "--body-mode", mode, "--min-chars", "10"]
             with patch.object(sys, "argv", args), patch.object(scraper, "fetch_one",
-                      return_value=scraper.FetchResult("https://example.org/article", True, BODY, "mock")) as fetch, patch.object(scraper, "fetch_index_one", side_effect=AssertionError("unexpected index request")):
+                      return_value=fetched if fetched is not None else scraper.FetchResult("https://example.org/article", True, BODY, "mock")) as fetch, patch.object(scraper, "fetch_index_one", side_effect=AssertionError("unexpected index request")):
                 scraper.main()
                 self.assertEqual(fetch.call_count, expected_fetches)
             self.assertEqual(source.read_bytes(), original)

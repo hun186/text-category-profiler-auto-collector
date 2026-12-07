@@ -100,10 +100,21 @@ def _label(parts: tuple[str, ...]) -> str | None:
     return labels[0] if labels else None
 
 
+def _stage1_link_path(parts: tuple[str, ...]) -> bool:
+    """Exclude Stage1 source paths; never treat compatibility as training labels."""
+    standard = _label(parts)
+    loose = [p for p in parts[:-1] if p.startswith("#T#") and not LABEL.fullmatch(p)]
+    if loose and (standard is not None or len(loose) != 1 or
+                  not re.fullmatch(r"#T#[^\[\]\r\n]+", loose[0]) or
+                  loose[0][3:] != loose[0][3:].strip()):
+        raise ImportPlanError("ambiguous Stage1 source label path")
+    return standard is not None or bool(loose)
+
+
 def _legacy_train_like(parts: tuple[str, ...]) -> bool:
     name = parts[-1].casefold()
     return (name.endswith((".ai2", ".sql3")) or
-            (name.endswith(".txt") and any("#T#[" in p for p in parts)))
+            (name.endswith(".txt") and any("#T#" in p for p in parts)))
 
 
 def _input_paths(stage1, stage2, stage3):
@@ -126,7 +137,7 @@ def _plan_inventory(first, raw, clean):
         raise ImportPlanError("ambiguous stage 1 candidate files")
     kept, excluded = [], []
     for p in first:
-        if _label(p) is not None:
+        if _stage1_link_path(p):
             excluded.append(p)
         elif _legacy_train_like(p):
             raise ImportPlanError("unexpected train-like file outside stage 1 link subtrees")
@@ -134,6 +145,8 @@ def _plan_inventory(first, raw, clean):
             kept.append(p)
     if any(p in excluded for p in candidates):
         raise ImportPlanError("stage 1 candidate CSV inside excluded link directory")
+    if any(_legacy_train_like(p) and _label(p) is None for p in raw):
+        raise ImportPlanError("unexpected train-like file in stage 2")
     if not any(_label(p) and p[-1].lower().endswith(".txt") for p in raw):
         raise ImportPlanError("stage 2 missing labelled article TXT")
     if any(p[-1] == CLEANING_RECORD for p in raw):
