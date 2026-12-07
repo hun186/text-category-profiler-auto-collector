@@ -13,7 +13,7 @@
 | ADAE-003 | P1 | Done (Code delivery) | ATEI advisory GUI source audit and per-task URL reuse KPI merged in #45. |
 | ADAE-004 | P1 | Done (Code delivery) | Optional Windows scraper GUI, UTF-8 subprocess output, isolated run directories merged in #45; hosted smoke PASS, user-machine use pending. |
 | ADAE-005 | P1 | Done (Code delivery) | Historical report-only KPI and AI source counts merged #46; both P2 fixes and CI/Codex PASS; main push CI 47308099270 and docs-only 47308421340 PASS. |
-| ADAE-006 | P0 | In Progress | Actual native six V14 ZIPs on #68: 6855/6855 parser accepted, 5618 reused offline, all unchanged, CRC and byte audits PASS; prior historical Stage3 pair structural coverage verified. Final #71 replay and actual V15 Stage1/2/3 triple, semantic cleaning, private Windows remain pending. No formal writes. |
+| ADAE-006 | P0 | In Progress | Actual native six V14 ZIPs on #68: 6855/6855 parser accepted, 5618 reused offline, all unchanged, CRC and byte audits PASS; prior historical Stage3 pair structural coverage verified. Final #71 replay PASS (47883612048 + two local originals); historical Stage2/3 payload and coverage PASS (1065 raw/1021 clean), source identity not matched. Actual V15 same-task triple, semantic cleaning and private Windows remain pending. No formal writes. |
 | ADAE-007 | P0 | Done (Code delivery) | Adaptive body-quality gate, ranking and safe fallback merged #65; actual live acquisition not accepted. |
 | ADAE-008 | P1 | Done (Code delivery) | Bounded exact-URL free-access JSON-LD merged #65. |
 | ADAE-009 | P1 | Done (Code delivery) | Opt-in Linux offline renderer merged #65; actual Chromium trusted fixtures pass; OS isolation/lifecycle and live/Windows renderer not accepted. |
@@ -30,4 +30,4 @@
 
 | ADAE-024 | P0 | Done (Code delivery) | Optional V15 history/GUI/Markdown/HTML and schema 3 integrated #71; old tasks not evaluated. |
 
-| ADAE-025 | P0 | Done (Code delivery) | Unified #71 merged 46b9a1d97120603827f3a3efa6ce6a1c82597c3d; 912 PASS/11 skip/0 fail, formal CLEAN/P2 resolved. Actual final-head replay, V15 / Stage3 / private Windows pending. |
+| ADAE-025 | P0 | Done (Code delivery) | Unified #71 merged 46b9a1d97120603827f3a3efa6ce6a1c82597c3d; 912 PASS/11 skip/0 fail, formal CLEAN/P2 resolved. Final-head replay PASS; actual V15 / exact triple / Stage3 semantics / private Windows pending. |
