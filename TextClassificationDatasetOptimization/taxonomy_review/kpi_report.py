@@ -1015,6 +1015,52 @@ def _history_summary(report):
             "不是 HTTP 次數或 AI 服務成功率。")
 
 
+MODEL_NOTE = ("僅依有效歸檔紀錄與操作者自述的 Stage 1 模型、耗時、額度統計。"
+              "直接接受為來源 TXT 解析成功，不代表正文品質或最終入庫。"
+              "比率僅採同時有該資源紀錄的任務；總耗時或額度為零時不計比率。"
+              "不同服務、帳戶及額度單位不可直接視為等價；不提供跨服務成本排名。")
+MODEL_COLUMNS = (
+    ("service", "AI 服務", 130, "w"), ("model", "模型", 155, "w"),
+    ("reasoning", "推理", 85, "w"), ("tasks", "任務數", 75, "e"),
+    ("sources", "來源 TXT", 90, "e"), ("native", "直接接受", 90, "e"),
+    ("compat", "相容接受", 90, "e"), ("nativepct", "原始接受率", 105, "e"),
+    ("compatpct", "相容後接受率", 120, "e"), ("timed", "耗時紀錄任務", 125, "e"),
+    ("seconds", "總耗時（秒）", 110, "e"), ("paired", "有耗時直接接受", 130, "e"),
+    ("rate", "直接接受／分鐘", 130, "e"),
+)
+RESOURCE_COLUMNS = MODEL_COLUMNS[:3] + (
+    ("unit", "額度／費用單位", 145, "w"), ("tasks", "有紀錄／總任務", 135, "e"),
+    ("total", "額度／費用合計", 135, "e"), ("paired", "有額度直接接受", 130, "e"),
+    ("rate", "直接接受／單位", 130, "e"),
+)
+
+
+def _model_comparison(report):
+    """Single presentation source for desktop, Markdown and HTML."""
+    data = report.get("ADAEHistory", {}).get("DeliveryEvaluation", {}).get("ModelObservations", {})
+    def show(value):
+        return "無資料" if value is None else str(value)
+    def pct(value):
+        return "無資料" if value is None else f"{value:.2f}%"
+    models, resources = [], []
+    for m in data.get("ByModel", []):
+        identity = (m["AIService"], m["Model"], show(m["Reasoning"]))
+        models.append(identity + (m["Tasks"], m["SourceTxt"], m["NativeAccepted"],
+                      m["CompatibilityAccepted"], pct(m["NativeAcceptancePct"]),
+                      pct(m["PostCompatibilityAcceptancePct"]), m["ElapsedReportedTasks"],
+                      show(m["ElapsedSecondsTotal"]), m["TimedNativeAccepted"],
+                      show(m["NativeAcceptedPerMinute"])))
+        for q in m["QuotaByUnit"]:
+            resources.append(identity + (q["Unit"], f"{q['ReportedTasks']}/{m['Tasks']}",
+                              q["Total"], q["NativeAccepted"], show(q["NativeAcceptedPerUnit"])))
+    counts = data.get("StatusCounts", {})
+    note = (MODEL_NOTE + f" 模型紀錄：有效 {counts.get('REPORTED', 0)}、"
+            f"未填 {counts.get('UNRECORDED', 0)}、無效 {counts.get('INVALID', 0)}"
+            "（限有可用 Stage 2 報告的任務）。")
+    return note, (("AI 模型交付效益", MODEL_COLUMNS, models),
+                  ("AI 模型額度／費用", RESOURCE_COLUMNS, resources))
+
+
 def render_kpi_markdown(report):
     """Render a Traditional Chinese Markdown KPI report suitable for management review."""
     totals = report["Totals"]
@@ -1123,6 +1169,15 @@ def render_kpi_markdown(report):
             lines.append(f"| {_md_cell(item['AIService'])} | {item['ReportedReusedUrls']} |")
         lines.append("紀錄狀態：" + "、".join(f"{k}={v}" for k, v in h["TaskEvidenceStatusCounts"].items()))
         lines.extend(["", "## Stage1 交付解析效益（歸檔紀錄）", _delivery_summary(report)])
+        note, tables = _model_comparison(report)
+        lines.extend(["", note])
+        for title, columns, rows in tables:
+            lines.extend(["", "## " + title, "| " + " | ".join(c[1] for c in columns) + " |",
+                          "| " + " | ".join("---" for c in columns) + " |"])
+            if not rows:
+                lines.append("（無可用模型／資源紀錄）")
+            for row in rows:
+                lines.append("| " + " | ".join(_md_cell(v) for v in row) + " |")
     lines.append("\n> 本報表為唯讀掃描／統計結果，未修改任何正式基準表或歸檔資料。")
     return "\n".join(lines) + "\n"
 
@@ -1290,6 +1345,16 @@ def render_kpi_html(report, *, title="ATEI 資料擴增與分類演進 KPI 統�
             f"<p>紀錄狀態：{html.escape(str(h['TaskEvidenceStatusCounts']))}</p></section>"
             "<section><h2>Stage1 交付解析效益（歸檔紀錄）</h2>"
             f"<p>{html.escape(_delivery_summary(report))}</p></section>")
+        note, tables = _model_comparison(report)
+        history_section += f"<p>{html.escape(note)}</p>"
+        for heading, columns, rows in tables:
+            headers = "".join(f"<th>{html.escape(c[1])}</th>" for c in columns)
+            body = "".join("<tr>" + "".join(f"<td>{html.escape(str(v))}</td>" for v in row) + "</tr>"
+                           for row in rows)
+            if not rows:
+                body = f"<tr><td colspan='{len(columns)}'>無可用模型／資源紀錄</td></tr>"
+            history_section += (f"<section><h2>{html.escape(heading)}</h2><div class='table-wrap'>"
+                                f"<table><thead><tr>{headers}</tr></thead><tbody>{body}</tbody></table></div></section>")
     warnings_section = ""
     if report.get("Warnings"):
         warn_items = "".join(f"<li>{html.escape(str(w))}</li>" for w in report["Warnings"])
@@ -1444,7 +1509,7 @@ def render_kpi_html(report, *, title="ATEI 資料擴增與分類演進 KPI 統�
 """
 
 
-def _build_treeview_tab(notebook, title, columns, rows, dpi_scale):
+def _build_treeview_tab(notebook, title, columns, rows, dpi_scale, *, note=None):
     """Add a pixel-aligned, scrollable ttk.Treeview tab to the KPI window."""
     from tkinter import ttk
 
@@ -1469,6 +1534,9 @@ def _build_treeview_tab(notebook, title, columns, rows, dpi_scale):
     tree.grid(row=0, column=0, sticky="nsew")
     vbar.grid(row=0, column=1, sticky="ns")
     hbar.grid(row=1, column=0, sticky="ew")
+    if note:
+        ttk.Label(pane, text=note, wraplength=scaled_px(740, dpi_scale), justify="left").grid(
+            row=2, column=0, columnspan=2, sticky="w", pady=(6, 0))
     notebook.add(pane, text=title)
     return tree
 
@@ -1667,6 +1735,10 @@ def open_kpi_window(
              ("compatpct", "相容後接受率 %", 130, "e")),
             [(task["TaskDate"], task["Topic"], *_task_delivery(task))
              for task in report.get("Tasks", [])], dpi_scale)
+
+        note, tables = _model_comparison(report)
+        for heading, columns, rows in tables:
+            _build_treeview_tab(notebook, heading, columns, rows, dpi_scale, note=note)
 
     # Raw Markdown Tab (selectable & copyable).
     md_pane = ttk.Frame(notebook, padding=6)

@@ -87,17 +87,21 @@ def aggregate_models(items):
         key=(o["AIService"],o["Model"],o["Reasoning"] or "")
         g=groups.setdefault(key,{"Tasks":0,"SourceTxt":0,"NativeAccepted":0,
             "CompatibilityAccepted":0,"ElapsedReportedTasks":0,"ElapsedSecondsTotal":Decimal(0),
-            "QuotaByUnit":defaultdict(lambda:{"ReportedTasks":0,"Total":Decimal(0)})})
+            "TimedNativeAccepted":0,"QuotaByUnit":defaultdict(lambda:{"ReportedTasks":0,"Total":Decimal(0),"NativeAccepted":0})})
         g["Tasks"]+=1
         for k in ("SourceTxt","NativeAccepted","CompatibilityAccepted"):
             g[k]+=item[k]
         if o["ElapsedSeconds"] is not None:
             g["ElapsedReportedTasks"]+=1
             g["ElapsedSecondsTotal"]+=Decimal(o["ElapsedSeconds"])
+            g["TimedNativeAccepted"]+=item["NativeAccepted"]
         if o["QuotaConsumed"] is not None:
             q=g["QuotaByUnit"][o["QuotaUnit"]]
             q["ReportedTasks"]+=1
             q["Total"]+=Decimal(o["QuotaConsumed"])
+            q["NativeAccepted"]+=item["NativeAccepted"]
+    def rate(count, denominator, factor=1):
+        return str(round(Decimal(count)*factor/denominator, 2)) if denominator>0 else None
     rows=[]
     for (service,model,reasoning),g in sorted(groups.items()):
         n=g["SourceTxt"]
@@ -106,7 +110,11 @@ def aggregate_models(items):
             "NativeAcceptancePct":round(100*g["NativeAccepted"]/n,2) if n else None,
             "PostCompatibilityAcceptancePct":round(100*(g["NativeAccepted"]+g["CompatibilityAccepted"])/n,2) if n else None,
             "ElapsedSecondsTotal":str(g["ElapsedSecondsTotal"]) if g["ElapsedReportedTasks"] else None,
-            "QuotaByUnit":[{"Unit":u,"ReportedTasks":q["ReportedTasks"],"Total":str(q["Total"])}
+            "TimedNativeAccepted":g["TimedNativeAccepted"],
+            "NativeAcceptedPerMinute":rate(g["TimedNativeAccepted"],g["ElapsedSecondsTotal"],60),
+            "QuotaByUnit":[{"Unit":u,"ReportedTasks":q["ReportedTasks"],"Total":str(q["Total"]),
+                            "NativeAccepted":q["NativeAccepted"],
+                            "NativeAcceptedPerUnit":rate(q["NativeAccepted"],q["Total"])}
                            for u,q in sorted(g["QuotaByUnit"].items())]})
     return {"Scope":"OPERATOR_REPORTED_ARCHIVED_TASKS_NOT_BILLING_OR_QUALITY_VERIFIED",
             "StatusCounts":dict(sorted(status.items())),"ByModel":rows}

@@ -20,4 +20,5 @@
 
 
 | ADAE-017 | P0 | Review | #62 exact HEAD `2886464c` 4/4 Hosted jobs PASS, formal Codex CLEAN; no merge authorization. Real native raw ZIP/Stage3 acceptance separate. |
-| ADAE-018 | P1 | Review | Optional per-task model/resource fields in existing ADAE launcher, existing CLI/receipt validation, synthetic dry-run subprocess tests. Stacked on #62; CI and review pending. Historical comparison GUI separate. |
+| ADAE-018 | P1 | Review | Optional per-task model/resource fields in existing ADAE launcher, existing CLI/receipt validation, synthetic dry-run subprocess tests. #63 exact HEAD 0142d9f6 CI 47757355712 / 47757355631 PASS, Codex CLEAN; no merge authorization. |
+| ADAE-019 | P1 | Review | Existing KPI model comparison GUI and Markdown/HTML; paired parser acceptance / elapsed or quota unit; no semantic-quality or final cost claim. Stacked on #63; fresh CI/Review pending. |

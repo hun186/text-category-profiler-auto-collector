@@ -88,8 +88,12 @@ class DeliveryHistoryTests(unittest.TestCase):
         self.assertEqual(low["NativeAcceptancePct"],33.33)
         self.assertEqual(low["ElapsedReportedTasks"],2)
         self.assertEqual(low["ElapsedSecondsTotal"],"90")
-        self.assertEqual(low["QuotaByUnit"],[{"Unit":"credits","ReportedTasks":2,"Total":"25"},
-                                           {"Unit":"percent","ReportedTasks":1,"Total":"2"}])
+        self.assertEqual(low["TimedNativeAccepted"],1)
+        self.assertEqual(low["NativeAcceptedPerMinute"],"0.67")
+        self.assertEqual(low["QuotaByUnit"],[{"Unit":"credits","ReportedTasks":2,"Total":"25",
+                                               "NativeAccepted":1,"NativeAcceptedPerUnit":"0.04"},
+                                              {"Unit":"percent","ReportedTasks":1,"Total":"2",
+                                               "NativeAccepted":1,"NativeAcceptedPerUnit":"0.50"}])
         self.assertNotIn("QuotaPerQualifiedDocument",low)
 
     def test_invalid_optional_model_preserves_delivery(self):
@@ -99,3 +103,41 @@ class DeliveryHistoryTests(unittest.TestCase):
         self.assertEqual(result["Status"],"REPORTED")
         self.assertEqual(result["AIObservationStatus"],"INVALID")
         self.assertEqual(d.aggregate_delivery([result])["NativeAccepted"],1)
+
+    def test_model_views_use_archived_paired_data_and_keep_zero_distinct(self):
+        from taxonomy_review import kpi_report as k
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            inputs=[("20261201",1,"60","0","credits"),
+                    ("20261202",4,None,None,None),
+                    ("20261203",2,"0","2","USD")]
+            originals={}
+            for date,n,seconds,quota,unit in inputs:
+                folder=root/"Domain"/"Topic"/date
+                folder.mkdir(parents=True)
+                raw=folder/"2. raw.zip"
+                v=receipt(n,0)
+                v.update(SchemaVersion=2,AIObservation={
+                    "Scope":"OPERATOR_REPORTED_STAGE1_NOT_VERIFIED","AIService":"Antigravity",
+                    "Model":"Neon High","Reasoning":"High","ElapsedSeconds":seconds,
+                    "QuotaConsumed":quota,"QuotaUnit":unit})
+                with zipfile.ZipFile(raw,"w") as zf:
+                    zf.writestr("抓取結果.csv",report([row()]))
+                    zf.writestr(d.NAME,json.dumps(v))
+                originals[raw]=raw.read_bytes()
+            result=k.build_kpi_report(root,base_tree=None,base_class=None)
+            note,tables=k._model_comparison(result)
+            model=tables[0][2][0]
+            self.assertEqual(model[3:7],(3,7,7,0))
+            self.assertEqual(model[-4:],(2,"60",3,"3.00"))
+            resources={r[3]:r[4:] for r in tables[1][2]}
+            self.assertEqual(resources["credits"],("1/3","0",1,"無資料"))
+            self.assertEqual(resources["USD"],("1/3","2",2,"1.00"))
+            for rendered in (k.render_kpi_markdown(result),k.render_kpi_html(result)):
+                self.assertIn("AI 模型交付效益",rendered)
+                self.assertIn("Neon High",rendered)
+                self.assertIn("直接接受／分鐘",rendered)
+                self.assertIn("無資料",rendered)
+                self.assertIn("不提供跨服務成本排名",rendered)
+            self.assertEqual(k._model_comparison({})[1][0][2],[])
+            self.assertEqual({raw:raw.read_bytes() for raw in originals},originals)
