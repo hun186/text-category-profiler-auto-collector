@@ -9,6 +9,9 @@ import subprocess
 import sys
 import tempfile
 
+from adae_hidpi import (apply_scaled_window_bounds, configure_hidpi_ui,
+                        enable_windows_dpi_awareness, scaled_px)
+
 MODES = (
     ("智慧取得與整合（預設）", "adaptive"),
     ("強制重新爬取", "recrawl"),
@@ -59,9 +62,10 @@ class Launcher:
         self.output_zip = None
         self.dry = False
         root.title("ADAE 智慧正文取得工具")
-        root.minsize(620, 340)
+        scale = configure_hidpi_ui(root)
+        apply_scaled_window_bounds(root, 740, 380, 620, 340, scale)
         root.columnconfigure(0, weight=1)
-        frame = ttk.Frame(root, padding=14)
+        frame = ttk.Frame(root, padding=scaled_px(14, scale))
         frame.grid(sticky="nsew")
         frame.columnconfigure(0, weight=1)
         self.source = tk.StringVar()
@@ -90,7 +94,7 @@ class Launcher:
         self.start = ttk.Button(frame, text="執行正文取得", command=self.begin)
         self.start.grid(row=8, column=0, sticky="w", pady=10)
         self.controls.append(self.start)
-        ttk.Label(frame, textvariable=self.status, wraplength=580, justify="left").grid(
+        ttk.Label(frame, textvariable=self.status, wraplength=scaled_px(580, scale), justify="left").grid(
             row=9, column=0, columnspan=2, sticky="w")
         root.protocol("WM_DELETE_WINDOW", self.close)
 
@@ -151,6 +155,7 @@ def main(argv=None):
     parser.add_argument("--smoke-test", action="store_true")
     args = parser.parse_args(argv)
     import tkinter as tk
+    enable_windows_dpi_awareness()
     root = tk.Tk()
     if args.smoke_test:
         root.withdraw()
