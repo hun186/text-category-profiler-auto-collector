@@ -25,3 +25,5 @@
 | ADAE-021 | P0 | Review | Restore native ZIP interoperability: first narrow complete-manifest aliases; actual replay after CI and formal review; incomplete manifests and exact basename composite matching remain separate follow-up. No merge authorization. |
 
 | ADAE-022 | P0 | Review | Compact manifest B1 only; bounded exact basename+label+intended+URL lookup, no guess or new body permission. Stacked on #67; fresh CI and actual six ZIP replay required. |
+
+| ADAE-023 | P0 | Review | V15 fixed manifest and agent self-check; retain V14 and receiver compatibility. Independent contract KPI separate from parser path, pending implementation and validation. |
