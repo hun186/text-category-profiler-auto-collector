@@ -43,9 +43,10 @@ def load_source_manifest(zf):
         raise ValueError("來源清單缺少必要欄位或欄位重複")
     aliases = {}
     for canonical, alternatives in {
-        "檔案相對路徑": ("檔案相對路徑", "TXT相對路徑"),
-        "資料類型": ("資料類型", "資料等級"),
-        "原文或索引連結": ("原文或索引連結", "原文／索引連結", "原文/索引連結"),
+        "檔案相對路徑": ("檔案相對路徑", "TXT相對路徑", "檔案路徑", "TXT路徑"),
+        "資料類型": ("資料類型", "資料等級", "資料分級", "類型"),
+        "原文或索引連結": ("原文或索引連結", "原文／索引連結", "原文/索引連結",
+                      "原文連結", "直接URL", "URL"),
     }.items():
         present = [f for f in alternatives if f in fields]
         if len(present) != 1:

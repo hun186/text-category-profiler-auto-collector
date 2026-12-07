@@ -99,3 +99,48 @@ class SourceCompatibilityTests(unittest.TestCase):
                 zf.writestr("來源清單.csv",buf.getvalue())
             with zipfile.ZipFile(path) as zf, self.assertRaisesRegex(ValueError,"唯一"):
                 load_source_manifest(zf)
+
+
+    def test_real_manifest_alias_shapes_preserve_exact_b1_contract(self):
+        # Field names observed in original Neon High, Orchestrator and Medium
+        # deliveries. Only schema names vary; contradictory data still blocks.
+        for path_field, type_field, url_field in (
+                ("檔案路徑", "資料類型", "原文連結"),
+                ("TXT相對路徑", "資料分級", "原文／索引連結"),
+                ("TXT相對路徑", "資料類型", "直接URL"),
+                ("TXT路徑", "類型", "URL")):
+            with self.subTest(path=path_field, kind=type_field, url=url_field):
+                with tempfile.TemporaryDirectory() as td:
+                    path = Path(td)/"original.zip"
+                    text = candidate().replace("#T#Data Centers", "#T#[Data Centers]", 1)
+                    member = "training/#T#[Data Centers]/b.txt"
+                    buf = io.StringIO(newline="")
+                    writer = csv.writer(buf)
+                    writer.writerow((path_field,type_field,"實際標註類別","對應底層類別",
+                                     url_field,"正文取得","正文狀態"))
+                    writer.writerow(("#T#[Data Centers]/b.txt","B1","待正文核驗",LABEL,
+                                     "https://example.org/b","否","ACCESS_RESTRICTED"))
+                    with zipfile.ZipFile(path,"w") as zf:
+                        zf.writestr(member,text)
+                        zf.writestr("來源清單.csv",buf.getvalue())
+                    before = path.read_bytes()
+                    entry, = scraper.read_entries(path)
+                    self.assertEqual(entry.category,LABEL)
+                    self.assertEqual(entry.body_record.state,"ACCESS_RESTRICTED")
+                    self.assertFalse(entry.body_record.body)
+                    self.assertEqual(path.read_bytes(),before)
+
+    def test_multiple_url_aliases_never_silently_choose_one(self):
+        from adae_stage1_compat import load_source_manifest
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"ambiguous.zip"
+            buf=io.StringIO(newline="")
+            writer=csv.writer(buf)
+            writer.writerow((*FIELDS,"URL"))
+            writer.writerow((B,"B1","待正文核驗",LABEL,"https://example.org/b","否",
+                             "ACCESS_RESTRICTED","https://example.org/other"))
+            with zipfile.ZipFile(path,"w") as zf:
+                zf.writestr(B,candidate())
+                zf.writestr("來源清單.csv",buf.getvalue())
+            with zipfile.ZipFile(path) as zf, self.assertRaisesRegex(ValueError,"歧義"):
+                load_source_manifest(zf)
