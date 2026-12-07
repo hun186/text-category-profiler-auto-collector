@@ -71,3 +71,40 @@ class ContractTests(unittest.TestCase):
             z.writestr("來源清單.csv",buf.getvalue())
             for member,text,_ in entries:
                 z.writestr(member,text)
+
+
+    def test_b2_index_language_alias_and_conflicts(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"b2.zip"
+            member,text,row=fixture("B2")
+            for fields,expected in (
+                ("來源語言索引：中文",True),
+                ("語言版本：中文\n來源語言索引：中文",True),
+                ("語言版本：中文\n來源語言索引：英文",False),
+                ("來源語言索引：中文\nIndexed source language: Chinese",False),
+                ("",False)):
+                with self.subTest(fields=fields):
+                    self.write(path,[(member,text.replace("語言版本：中文",fields),row)])
+                    result=evaluate_v15(path)
+                    self.assertEqual(result["Status"],"PASS" if expected else "NONCONFORMING_ROWS",result)
+            # Complete English template metadata, including the B2-specific
+            # language field. The alias is not accepted for A or B1.
+            member="英文/#T#[Data Centers]/B2.txt"
+            english=("#T#[Data Centers]\nRecord type: search-result collection\n"
+                     "Intended fine-grained label: Data Centers\nActual assigned label: Not individually verified\n"
+                     "Source title: Public news index: energy\nSource domain: bing.com\n"
+                     "Publication date: Unconfirmed\nOriginal or index URL: https://www.bing.com/news/search?q=energy\n"
+                     "Body retrieved: no\nBody status: NOT_RETRIEVED\nEnglish candidate classification summary:\nIndex only\n")
+            row=["EN","B2","Data Centers","未完成逐篇核驗","Public news index: energy","bing.com","未確認",
+                 "https://www.bing.com/news/search?q=energy",member,"否","NOT_RETRIEVED","0","",""]
+            for fields,expected in (
+                ("Indexed source language: English\n",True),
+                ("Language version: English\nIndexed source language: English\n",True),
+                ("Language version: English\nIndexed source language: Chinese\n",False)):
+                with self.subTest(fields=fields):
+                    self.write(path,[(member,english.replace("Record type:",fields+"Record type:"),row)])
+                    self.assertEqual(evaluate_v15(path)["Status"],"PASS" if expected else "NONCONFORMING_ROWS")
+            for kind in ("A","B1"):
+                member,text,row=fixture(kind)
+                self.write(path,[(member,text.replace("語言版本：中文","來源語言索引：中文"),row)])
+                self.assertEqual(evaluate_v15(path)["Issues"],{"TXT_METADATA":1})

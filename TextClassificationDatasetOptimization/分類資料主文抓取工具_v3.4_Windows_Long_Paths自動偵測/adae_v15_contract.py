@@ -41,6 +41,31 @@ def header_lines(text):
     return lines,lines[:end]
 
 
+def record_language(head, kind):
+    names=("語言版本","Language version")
+    index_names=("來源語言索引","Indexed source language")
+    mapping={"中文":"ZH","英文":"EN","Chinese":"ZH","English":"EN"}
+    def optional(keys):
+        values=[m[2].strip() for line in head
+                if (m:=re.fullmatch(r"([^：:]+)[：:][ \t]*(.*)",line)) and m[1] in keys]
+        if not values:
+            return None
+        if len(values)!=1 or values[0] not in mapping:
+            raise ValueError("ambiguous language metadata")
+        return mapping[values[0]]
+    primary=optional(names)
+    if kind!="B2":
+        if primary is None:
+            raise ValueError("missing language metadata")
+        return primary
+    indexed=optional(index_names)
+    if primary is None and indexed is None:
+        raise ValueError("missing B2 language metadata")
+    if primary is not None and indexed is not None and primary!=indexed:
+        raise ValueError("conflicting B2 language metadata")
+    return primary or indexed
+
+
 def check_row(member, text, row):
     # This validates structural consistency only; URL authenticity, source
     # rights and actual semantic content verification remain downstream.
@@ -58,8 +83,7 @@ def check_row(member, text, row):
         kind = TYPES[one(head,("記錄類型","Record type"))]
         intended = one(head,INTENDED)
         actual = one(head,ACTUAL)
-        language = {"中文":"ZH","英文":"EN","Chinese":"ZH","English":"EN"}[
-            one(head,("語言版本","Language version"))]
+        language = record_language(head,kind)
         title = one(head,TITLE)
         domain = one(head,("來源網站","Source domain"))
         date = one(head,("發布時間","Publication date"))
