@@ -34,7 +34,7 @@ def unavailable(reason):
             "IdentityVerified": False}
 
 
-def parse_report(raw):
+def parse_report(raw, *, trial_observer=None):
     if len(raw) > MAX_REPORT_BYTES:
         raise ImportPlanError("ADAE history report exceeds byte budget")
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
@@ -82,6 +82,9 @@ def parse_report(raw):
         if method == "Stage2Crawler":
             observations.add(url, status, row.get("擷取方法", ""))
         trials.add(url, method, row.get(FIELD, ""))
+    if trial_observer is not None:
+        # Only after all required rows have been validated. No report changes.
+        trial_observer(urls.keys(), trials.urls)
     counts = Counter(v[0] for v in urls.values())
     services = Counter(v[2] for v in urls.values() if v[0] == "Stage1Reuse")
     return {"Status": "REPORT_AVAILABLE", "Scope": SCOPE,
@@ -96,7 +99,7 @@ def parse_report(raw):
             "EngineTrialHistory": trials.result()}
 
 
-def read_archived_report(path, budget):
+def read_archived_report(path, budget, *, trial_observer=None):
     """Read only a bounded result CSV, never extract articles or assert hash validation."""
     if budget["archives"] >= MAX_HISTORY_ARCHIVES or budget["bytes"] >= MAX_HISTORY_REPORT_BYTES:
         return unavailable("HISTORY_SCAN_BUDGET_EXHAUSTED")
@@ -139,7 +142,7 @@ def read_archived_report(path, budget):
             after = os.fstat(handle.fileno())
             if (after.st_size, after.st_mtime_ns) != (opened.st_size, opened.st_mtime_ns):
                 return unavailable("ARCHIVE_CHANGED")
-        return parse_report(raw)
+        return parse_report(raw, trial_observer=trial_observer)
     except (OSError, ValueError, RuntimeError, EOFError, UnicodeError, zipfile.BadZipFile,
             csv.Error, NotImplementedError, zlib.error, struct.error) as exc:
         return {**unavailable("REPORT_INVALID"), "Detail": str(exc)}
