@@ -1,0 +1,201 @@
+name: ADAE-025 merged native V14 replay
+on:
+  push:
+    branches: [tmp/adae-025-merged-replay-20261208]
+permissions:
+  contents: read
+jobs:
+  native-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測
+            TextClassificationDatasetOptimization/taxonomy_review
+            TextClassificationDatasetOptimization/效能評估
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r "TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測/requirements-core.txt"
+      - name: Replay existing exact original blobs without crawling
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, sys, tempfile, zipfile
+          root = pathlib.Path("TextClassificationDatasetOptimization").resolve()
+          scraper = root / "分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測"
+          sys.path[:0] = [str(scraper), str(root)]
+          attempts = [0]
+          def guard(event, args):
+              if event in ("socket.connect","socket.connect_ex","socket.getaddrinfo","socket.gethostbyname","socket.gethostbyname_ex","socket.sendto"):
+                  attempts[0] += 1
+                  raise RuntimeError("OFFLINE_NETWORK_BLOCKED")
+          sys.addaudithook(guard)
+          import scrape_articles as stage2
+          from adae_delivery_eval import evaluate_source
+          from taxonomy_review.adae_provenance_audit import audit_stage2
+          from taxonomy_review.adae_history import read_archived_report, aggregate
+          inputs = {
+              "ChatGPT High": ("fb331046baecbf9b74333876c0129a6e635cef2b","ChatGPT","GPT","High","355"),
+              "Neon Low": ("6ee0870d33bf065ede28c0ce508b9bb40080daf6","Antigravity","Neon","Low","420"),
+              "Neon High": ("9a53793f03ac9c20beda0604e8920e9edbf1a56d","Antigravity","Neon","High","2040"),
+              "Neon Orchestrator": ("fa8107e9705246bf1ce653878932cfa64903ebe8","Antigravity","Neon","Orchestrator","1740"),
+          }
+          def digest(p):
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+          def blob(p):
+              raw = p.read_bytes()
+              return hashlib.sha1(("blob %d\0" % len(raw)).encode()+raw).hexdigest()
+          paths = {blob(p):p for p in (root/"效能評估").glob("*.zip")}
+          wrapper = """
+          import sys, runpy, os
+          attempts = [0]
+          def guard(event,args):
+              if event in ('socket.connect','socket.connect_ex','socket.getaddrinfo','socket.gethostbyname','socket.gethostbyname_ex','socket.sendto'):
+                  attempts[0] += 1
+                  raise RuntimeError('OFFLINE_NETWORK_BLOCKED')
+          sys.addaudithook(guard)
+          path = sys.argv[1]
+          sys.path.insert(0,os.path.dirname(path))
+          sys.argv = sys.argv[1:]
+          try:
+              runpy.run_path(path,run_name='__main__')
+          finally:
+              print('OFFLINE_ATTEMPTS='+str(attempts[0]),flush=True)
+          """
+          failures = 0
+          histories = []
+          for name,(sha,service,model,reasoning,seconds) in inputs.items():
+              result = {"input":name,"blob":sha}
+              try:
+                  src = paths[sha]
+                  before = digest(src)
+                  with zipfile.ZipFile(src) as z:
+                      infos = z.infolist()
+                      assert len(infos) <= stage2.MAX_STAGE1_MEMBERS
+                      assert sum(i.file_size for i in infos) <= 256*1024*1024
+                      assert z.testzip() is None
+                  from adae_stage1_compat import compatible_record, load_source_manifest
+                  from collections import Counter
+                  categories = Counter()
+                  allowed = ("來源清單缺少必要欄位或欄位重複","來源清單欄位缺少或有歧義","來源清單路徑無法唯一對應 ZIP TXT","來源清單路徑不合法或重複","來源清單超限或列格式錯誤","TXT 首行與分類目錄不一致","來源清單路徑或網址不一致","來源元素據缺少或重複","B1 候選類別或身分不一致","B1 正文取得狀態不明確","B1 來源清單正文狀態不一致","B1 含非候選正文區段","B1 TXT 與來源清單正文狀態衝突","B1 不得宣稱已取得正文","相容來源分類標籤或記錄類型不明確")
+                  def kind(exc):
+                      return next((x for x in allowed if x in str(exc)),type(exc).__name__)
+                  with zipfile.ZipFile(src) as z:
+                      cache = None
+                      manifest_error = None
+                      try:
+                          cache = load_source_manifest(z)
+                      except (ValueError, UnicodeError) as exc:
+                          manifest_error = kind(exc)
+                      result["manifest_error"] = manifest_error
+                      def manifest():
+                          if cache is None:
+                              raise ValueError(manifest_error or "missing")
+                          return cache
+                      for info in z.infolist():
+                          if info.is_dir() or not info.filename.lower().endswith(".txt"):
+                              continue
+                          try:
+                              compatible_record(stage2.decode_text(z.read(info)),info.filename,manifest)
+                          except (ValueError, UnicodeError) as exc:
+                              categories[kind(exc)] += 1
+                      result["compatibility_errors"] = dict(categories)
+                  metrics = evaluate_source(src,stage2.read_entries)
+                  result["delivery"] = metrics
+                  with tempfile.TemporaryDirectory(prefix="adae-replay-") as td:
+                      tmp = pathlib.Path(td)
+                      out = tmp/"stage2.zip"
+                      cmd = [sys.executable,"-c",wrapper,str(scraper/"scrape_articles.py"),
+                             "--input-zip",str(src),"--output-dir",str(tmp/"out"),
+                             "--output-zip",str(out),"--log-dir",str(tmp/"logs"),
+                             "--body-mode","reuse-only","--workers","2",
+                             "--ai-service",service,"--ai-model",model,"--ai-reasoning",reasoning,
+                             "--ai-elapsed-seconds",seconds]
+                      res = subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                                           text=True,encoding="utf-8",errors="replace",timeout=240)
+                      result["exit"] = res.returncode
+                      hits = re.findall(r"OFFLINE_ATTEMPTS=(\d+)",res.stdout)
+                      result["network_attempts"] = int(hits[-1]) if hits else None
+                      assert result["network_attempts"] == 0
+                      if metrics["Status"] != "MEASURED":
+                          assert res.returncode != 0
+                          result["outcome"] = "INPUT_BLOCKED"
+                          failures += 1
+                      else:
+                          assert res.returncode in (0,2) and out.is_file()
+                          with zipfile.ZipFile(out) as z:
+                              assert z.testzip() is None
+                          audit = audit_stage2(src,out)
+                          assert audit["Status"] == "BYTE_HASHES_MATCH" and not audit["Issues"]
+                          result["audit"] = audit["Status"]
+                          for key in ("ReportedUniqueUrls","ReportedReusedUrls","ReportedCrawlerUrls","ReportedNotFetchedUrls","OutputBodyFiles"):
+                              if key in audit:
+                                  result[key] = audit[key]
+                          assert result["ReportedCrawlerUrls"] == 0
+                          history = read_archived_report(out,{"archives":0,"bytes":0})
+                          assert history["Status"] == "REPORT_AVAILABLE"
+                          receipt = history["DeliveryEvaluation"]
+                          assert receipt["Status"] == "REPORTED"
+                          assert receipt["AIObservation"]["ElapsedSeconds"] == seconds
+                          for key in ("SourceTxt","NativeAccepted","CompatibilityAccepted","RejectedSourceTxt"):
+                              assert receipt[key] == metrics[key]
+                          histories.append({"Month":"2026-12","ADAEHistory":history})
+                          result["outcome"] = "OFFLINE_STAGE2_VERIFIED"
+                  result["input_unchanged"] = digest(src) == before
+                  assert result["input_unchanged"]
+              except Exception as exc:
+                  result["outcome"] = "ERROR"
+                  result["error_type"] = type(exc).__name__
+                  failures += 1
+              print("ADAE_RECEIPT "+json.dumps(result,ensure_ascii=True,sort_keys=True),flush=True)
+          print("ADAE_MODEL_AGGREGATE "+json.dumps(aggregate(histories)["DeliveryEvaluation"]["ModelObservations"],ensure_ascii=True,sort_keys=True))
+          assert attempts[0] == 0
+          if failures:
+              raise SystemExit(1)
+          PY
+      - run: git diff --exit-code
+
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測
+            TextClassificationDatasetOptimization/taxonomy_review
+          sparse-checkout-cone-mode: true
+      - name: Copy Python code only (no input data)
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib, shutil, hashlib, json
+          root = pathlib.Path("TextClassificationDatasetOptimization")
+          out = pathlib.Path("source-only")
+          hashes = {}
+          for name in ("taxonomy_review","分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測"):
+              base = root/name
+              for p in sorted(base.rglob("*.py")):
+                  if "tests" in p.relative_to(base).parts or p.is_symlink():
+                      continue
+                  rel = p.relative_to(root)
+                  if len(rel.parts) != 2:
+                      continue
+                  dst=out/rel
+                  dst.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(p,dst)
+                  raw=p.read_bytes()
+                  hashes[str(rel)]=hashlib.sha1(("blob %d\0"%len(raw)).encode()+raw).hexdigest()
+          (out/"git-blob-sha1.json").write_text(json.dumps(hashes,ensure_ascii=False,sort_keys=True),encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adae-025-source-only
+          path: source-only/
+          retention-days: 1
+          if-no-files-found: error
