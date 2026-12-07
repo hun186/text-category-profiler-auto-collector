@@ -102,7 +102,10 @@ class CandidateWireIntegration(unittest.TestCase):
             combined = aggregate([{"Month":"2026-12","ADAEHistory":h}])
             models = combined["DeliveryEvaluation"]["ModelObservations"]["ByModel"]
             self.assertEqual(len(models), 1)
-            self.assertEqual(models[0]["QuotaByUnit"], [{"Unit":"credits","ReportedTasks":1,"Total":"5"}])
+            self.assertEqual(models[0]["QuotaByUnit"], [{"Unit":"credits","ReportedTasks":1,"Total":"5",
+                                                       "NativeAccepted":5,"NativeAcceptedPerUnit":"1.00"}])
+            self.assertEqual(models[0]["TimedNativeAccepted"], 5)
+            self.assertEqual(models[0]["NativeAcceptedPerMinute"], "2.50")
             self.assertEqual(models[0]["NativeAcceptancePct"], 100)
             self.assertEqual(combined["EngineTrialHistory"]["ReceiptStatusCounts"], {"MISSING":1,"VALID":3})
             self.assertEqual(audit_stage2(source,raw)["Status"], "BYTE_HASHES_MATCH")

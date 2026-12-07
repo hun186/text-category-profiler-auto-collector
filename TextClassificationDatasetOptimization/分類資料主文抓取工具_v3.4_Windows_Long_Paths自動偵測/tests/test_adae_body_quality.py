@@ -63,6 +63,18 @@ class BodyQualityTests(unittest.TestCase):
         self.assertEqual(rows[0]["正文決策"], "STAGE1_REUSE")
         self.assertEqual(rows[0]["正文SHA256"], scraper.body_sha256(MIXED.strip() + "\n"))
 
+    def test_mixed_recrawl_explicit_http_restriction_never_reuses(self):
+        for status in (401, 402, 403, 451):
+            with self.subTest(status=status):
+                fetched = scraper.FetchResult("https://example.org/article", False,
+                                              status_code=status, error=f"HTTP {status}")
+                rows, files = fixtures.ScraperReuseIntegrationTests().run_case(
+                    [framed(MIXED)], "adaptive", 1, fetched=fetched)
+                self.assertFalse(files)
+                self.assertEqual(rows[0]["狀態"], "失敗")
+                self.assertEqual(rows[0]["正文品質決策"], "RECRAWL_ACCESS_RESTRICTED")
+                self.assertNotEqual(rows[0]["正文取得方式"], "Stage1Reuse")
+
     def test_mixed_recrawl_worse_preserves_original(self):
         worse = MIXED + "\n" + "\n".join(["登入", "主選單", "搜尋", "會員服務"] * 5)
         fetched = scraper.FetchResult("https://example.org/article", True, worse, "mock")

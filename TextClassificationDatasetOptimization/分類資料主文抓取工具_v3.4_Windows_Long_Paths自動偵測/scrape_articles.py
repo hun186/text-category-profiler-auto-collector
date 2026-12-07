@@ -1636,7 +1636,7 @@ def main() -> int:
                         "RECRAWL_BETTER" if chosen is not None else new_quality.reason)
         if chosen is not None:
             # Do not reinterpret a new explicit access denial as permission to reuse.
-            restricted = (fetched.status_code in (401, 403, 451)
+            restricted = (fetched.status_code in (401, 402, 403, 451)
                           or "robots.txt" in fetched.error or "存取限制" in fetched.error
                           or "ACCESS_NOTICE" in fetched.error)
             if restricted:
