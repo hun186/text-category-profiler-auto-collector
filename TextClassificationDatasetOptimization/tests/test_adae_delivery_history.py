@@ -141,3 +141,51 @@ class DeliveryHistoryTests(unittest.TestCase):
                 self.assertIn("不提供跨服務成本排名",rendered)
             self.assertEqual(k._model_comparison({})[1][0][2],[])
             self.assertEqual({raw:raw.read_bytes() for raw in originals},originals)
+
+    def test_v15_optional_history_weighted_coverage_and_invalid(self):
+        from taxonomy_review import kpi_report as k
+        def v15(s,g,status="NONCONFORMING_ROWS"):
+            return {"Scope":d.V15_SCOPE,"Status":status,"HeaderStatus":"PASS",
+                    "SourceTxt":s,"ManifestRows":s,"CompliantSourceTxt":g,
+                    "ContractCompliancePct":round(100*g/s,2),
+                    "Issues":{} if status=="PASS" else {"CSV_TXT_MISMATCH":s-g}}
+        def item(n,c,contract):
+            v=receipt(n,c)
+            v.update(SchemaVersion=3,AIObservation={"Scope":"OPERATOR_REPORTED_STAGE1_NOT_VERIFIED",
+                "AIService":"ChatGPT","Model":"GPT","Reasoning":"High","ElapsedSeconds":None,
+                "QuotaConsumed":None,"QuotaUnit":None},V15Contract=contract)
+            return d.parse_delivery(json.dumps(v).encode())
+        legacy=d.parse_delivery(json.dumps(receipt(2,0)).encode())
+        a=item(1,0,v15(1,1,"PASS"))
+        b=item(0,3,v15(3,1))
+        invalid=item(1,0,{**v15(1,1,"PASS"),"CompliantSourceTxt":2})
+        result=d.aggregate_delivery([legacy,a,b,invalid])
+        self.assertEqual(result["NativeAccepted"],4)
+        self.assertEqual(result["V15Contract"]["StatusCounts"],
+                         {"PASS":1,"NONCONFORMING_ROWS":1,"INVALID":1,"UNRECORDED":1})
+        self.assertEqual(result["V15Contract"]["ContractCompliancePct"],50)
+        self.assertEqual(result["V15Contract"]["MeasuredSourceTxt"],4)
+        self.assertEqual(invalid["Status"],"REPORTED")
+        model=result["ModelObservations"]["ByModel"][0]
+        self.assertEqual(model["V15Contract"]["ContractCompliancePct"],50)
+        note,tables=k._model_comparison({"ADAEHistory":{"DeliveryEvaluation":result}})
+        self.assertEqual(tables[2][0],"AI 模型 V15 契約")
+        self.assertEqual(tables[2][2][0][-3],"50.00%")
+        self.assertEqual(tables[2][2][0][-1],"50.00%")
+
+    def test_v15_package_rate_includes_header_failure_but_not_unknown(self):
+        header={"Scope":d.V15_SCOPE,"Status":"NONCONFORMING_HEADER","HeaderStatus":"FAIL",
+                "SourceTxt":2,"ManifestRows":None,"CompliantSourceTxt":None,
+                "ContractCompliancePct":None,"Issues":{"HEADER":1}}
+        good={"Scope":d.V15_SCOPE,"Status":"PASS","HeaderStatus":"PASS",
+              "SourceTxt":3,"ManifestRows":3,"CompliantSourceTxt":3,
+              "ContractCompliancePct":100,"Issues":{}}
+        items=[{"V15ContractStatus":"REPORTED","V15Contract":d.validate_v15(header,2)},
+               {"V15ContractStatus":"REPORTED","V15Contract":d.validate_v15(good,3)},
+               {"V15ContractStatus":"INVALID"},{}]
+        r=d.aggregate_contract(items)
+        self.assertEqual(r["PackageCompliancePct"],50)
+        self.assertEqual(r["DeterminatePackageTasks"],2)
+        self.assertEqual(r["ContractCompliancePct"],100)
+        self.assertEqual(r["MeasuredSourceTxt"],3)
+        self.assertIsNone(d.aggregate_contract([{}])["PackageCompliancePct"])

@@ -9,6 +9,67 @@ MAX_BYTES = 8192
 SCOPE = "SOURCE_TXT_PARSER_ACCEPTANCE_NOT_SEMANTIC_QUALITY"
 COUNTS = ("TotalTxt","SourceTxt","NativeAccepted","CompatibilityAccepted","RejectedSourceTxt","AncillaryTxt")
 
+V15_SCOPE = "V15_STRUCTURAL_CONTRACT_NOT_PARSER_ACCEPTANCE_OR_SEMANTIC_QUALITY"
+V15_STATUSES = ("PASS","NONCONFORMING_ROWS","NONCONFORMING_HEADER","NONCONFORMING_MANIFEST","UNAVAILABLE")
+V15_FIELDS = {"Scope","Status","HeaderStatus","SourceTxt","ManifestRows","CompliantSourceTxt","ContractCompliancePct","Issues"}
+
+def validate_v15(v, parser_sources):
+    if not isinstance(v,dict) or set(v)!=V15_FIELDS or v["Scope"]!=V15_SCOPE or v["Status"] not in V15_STATUSES or v["HeaderStatus"] not in ("PASS","FAIL","UNAVAILABLE"):
+        raise ValueError("invalid V15 receipt")
+    issues=v["Issues"]
+    if (not isinstance(issues,dict) or len(issues)>64 or any(
+            not isinstance(k,str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,79}",k)
+            or type(n) is not int or not 1<=n<=40000 for k,n in issues.items())):
+        raise ValueError("invalid V15 issues")
+    s,m,g,p=(v[k] for k in ("SourceTxt","ManifestRows","CompliantSourceTxt","ContractCompliancePct"))
+    if any(n is not None and (type(n) is not int or not 0<=n<=20000) for n in (s,m,g)):
+        raise ValueError("invalid V15 counts")
+    if s is not None and s!=parser_sources:
+        raise ValueError("V15 source count disagrees with parser")
+    status=v["Status"]
+    if status in ("PASS","NONCONFORMING_ROWS"):
+        if s is None or m is None or g is None or g>min(s,m) or v["HeaderStatus"]!="PASS":
+            raise ValueError("invalid V15 measured counts")
+        expected=round(100*g/s,2) if s else None
+        if (p is not None and type(p) not in (float,int)) or p!=expected:
+            raise ValueError("invalid V15 rate")
+        if status=="PASS" and (not s or s!=m or s!=g or issues):
+            raise ValueError("invalid V15 pass")
+        if status=="NONCONFORMING_ROWS" and s and not issues:
+            raise ValueError("missing V15 row issues")
+    else:
+        if any(n is not None for n in (m,g,p)) or not issues:
+            raise ValueError("invalid unmeasured V15 counts")
+        if status=="NONCONFORMING_HEADER" and v["HeaderStatus"]!="FAIL":
+            raise ValueError("invalid V15 header")
+        if status=="NONCONFORMING_MANIFEST" and v["HeaderStatus"]!="UNAVAILABLE":
+            raise ValueError("invalid V15 manifest")
+    return dict(v)
+
+def aggregate_contract(items):
+    status=Counter()
+    sources=good=measured=0
+    for item in items:
+        item=item or {}
+        v=item.get("V15Contract")
+        state=item.get("V15ContractStatus","UNRECORDED")
+        if state!="REPORTED" or v is None:
+            status[state]+=1
+            continue
+        status[v["Status"]]+=1
+        if v["Status"] in ("PASS","NONCONFORMING_ROWS"):
+            measured+=1
+            sources+=v["SourceTxt"]
+            good+=v["CompliantSourceTxt"]
+    known=sum(status[k] for k in ("PASS","NONCONFORMING_ROWS","NONCONFORMING_HEADER","NONCONFORMING_MANIFEST"))
+    return {"Scope":"ARCHIVED_V15_STRUCTURAL_RECEIPTS_NOT_INDEPENDENTLY_VERIFIED",
+            "StatusCounts":dict(sorted(status.items())), "MeasuredTasks":measured,
+            "DeterminatePackageTasks":known, "CompliantPackageTasks":status["PASS"],
+            "PackageCompliancePct":round(100*status["PASS"]/known,2) if known else None,
+            "MeasuredSourceTxt":sources,"CompliantSourceTxt":good,
+            "ContractCompliancePct":round(100*good/sources,2) if sources else None}
+
+
 
 def validate_observation(v):
     keys={"Scope","AIService","Model","Reasoning","ElapsedSeconds","QuotaConsumed","QuotaUnit"}
@@ -54,8 +115,8 @@ def parse_delivery(raw):
     required=set(COUNTS)|{"SchemaVersion","Scope","NativeAcceptancePct",
                           "PostCompatibilityAcceptancePct","BatchExecutable"}
     if (not isinstance(v,dict) or type(v.get("SchemaVersion")) is not int
-            or v["SchemaVersion"] not in (1,2)
-            or set(v)!=(required|({"AIObservation"} if v["SchemaVersion"]==2 else set()))
+            or v["SchemaVersion"] not in (1,2,3)
+            or set(v)!=(required|({1:set(),2:{"AIObservation"},3:{"AIObservation","V15Contract"}}[v["SchemaVersion"]]))
             or v["Scope"]!=SCOPE or v["BatchExecutable"] is not True):
         raise ValueError("invalid delivery receipt")
     if any(type(v[k]) is not int or not 0<=v[k]<=20000 for k in COUNTS):
@@ -64,13 +125,19 @@ def parse_delivery(raw):
     if t!=s+a or s!=n+c+r or n+c==0:
         raise ValueError("inconsistent delivery counts")
     result={"Status":"REPORTED", **{k:v[k] for k in COUNTS}}
-    if v["SchemaVersion"]==2:
+    if v["SchemaVersion"] in (2,3) and (v["SchemaVersion"]==2 or v["AIObservation"] is not None):
         # Invalid optional attribution must not destroy valid delivery counts.
         try:
             result["AIObservation"]=validate_observation(v["AIObservation"])
             result["AIObservationStatus"]="REPORTED"
         except (ValueError, TypeError):
             result["AIObservationStatus"]="INVALID"
+    if v["SchemaVersion"]==3:
+        try:
+            result["V15Contract"]=validate_v15(v["V15Contract"],s)
+            result["V15ContractStatus"]="REPORTED"
+        except (ValueError,TypeError):
+            result["V15ContractStatus"]="INVALID"
     return result
 
 
@@ -89,6 +156,7 @@ def aggregate_models(items):
             "CompatibilityAccepted":0,"ElapsedReportedTasks":0,"ElapsedSecondsTotal":Decimal(0),
             "TimedNativeAccepted":0,"QuotaByUnit":defaultdict(lambda:{"ReportedTasks":0,"Total":Decimal(0),"NativeAccepted":0})})
         g["Tasks"]+=1
+        g.setdefault("ContractItems",[]).append(item)
         for k in ("SourceTxt","NativeAccepted","CompatibilityAccepted"):
             g[k]+=item[k]
         if o["ElapsedSeconds"] is not None:
@@ -110,6 +178,7 @@ def aggregate_models(items):
             "NativeAcceptancePct":round(100*g["NativeAccepted"]/n,2) if n else None,
             "PostCompatibilityAcceptancePct":round(100*(g["NativeAccepted"]+g["CompatibilityAccepted"])/n,2) if n else None,
             "ElapsedSecondsTotal":str(g["ElapsedSecondsTotal"]) if g["ElapsedReportedTasks"] else None,
+            "V15Contract":aggregate_contract(g["ContractItems"]),
             "TimedNativeAccepted":g["TimedNativeAccepted"],
             "NativeAcceptedPerMinute":rate(g["TimedNativeAccepted"],g["ElapsedSecondsTotal"],60),
             "QuotaByUnit":[{"Unit":u,"ReportedTasks":q["ReportedTasks"],"Total":str(q["Total"]),
@@ -134,5 +203,6 @@ def aggregate_delivery(items):
     return {"Scope":"ARCHIVED_PARSER_RECEIPTS_NOT_INDEPENDENTLY_VERIFIED",
             "StatusCounts":dict(sorted(status.items())),**totals,
             "ModelObservations":aggregate_models(items),
+            "V15Contract":aggregate_contract(items),
             "NativeAcceptancePct":round(100*totals["NativeAccepted"]/s,2) if s else None,
             "PostCompatibilityAcceptancePct":round(100*(totals["NativeAccepted"]+totals["CompatibilityAccepted"])/s,2) if s else None}

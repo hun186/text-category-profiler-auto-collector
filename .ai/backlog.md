@@ -21,3 +21,13 @@
 | ADAE-018 | P1 | Done (Code delivery) | Optional model observation fields integrated by #65. |
 | ADAE-019 | P1 | Done (Code delivery) | Model KPI GUI and Markdown/HTML integrated by #65; parser acceptance only, not semantic or verified billing. |
 | ADAE-020 | P0 | Done (Code delivery) | #65 merged 1ed73d7, 908 PASS / 11 SKIP, 0 FAIL, formal CLEAN, P2 resolved; previous candidates concluded. Real native triple, Stage3 and actual Windows acceptance remain ADAE-006. |
+
+| ADAE-021 | P0 | Review | Restore native ZIP interoperability: first narrow complete-manifest aliases; actual replay after CI and formal review; incomplete manifests and exact basename composite matching remain separate follow-up. No merge authorization. |
+
+| ADAE-022 | P0 | Review | Compact manifest B1 only; bounded exact basename+label+intended+URL lookup, no guess or new body permission. Stacked on #67; fresh CI and actual six ZIP replay required. |
+
+| ADAE-023 | P0 | Review | V15 fixed manifest and agent self-check; retain V14 and receiver compatibility. Independent read-only V15 structural KPI checker implemented, fresh CI/Review required; GUI/history integration pending. Six native ZIPs 6855/6855 accepted with candidate #68. |
+
+| ADAE-024 | P0 | Review | Optional V15 evaluation in launcher/CLI, Stage2 receipt schema 3, backwards compatible history and per-model KPI GUI/Markdown/HTML; no new crawler gate. Exact-head CI/Review and real V15 delivery pending. |
+
+| ADAE-025 | P0 | Review | Unified #67–70 candidate against main plus independent V15 preflight logging before parser block and determinate package KPI. Latest full CI/Review and merge authorization pending. Real V15 / Stage3 / user Windows still open. |

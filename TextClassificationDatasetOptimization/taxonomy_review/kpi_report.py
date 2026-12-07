@@ -1034,6 +1034,15 @@ RESOURCE_COLUMNS = MODEL_COLUMNS[:3] + (
     ("rate", "直接接受／單位", 130, "e"),
 )
 
+CONTRACT_COLUMNS = MODEL_COLUMNS[:3] + (
+    ("tasks","總任務",85,"e"),("unrecorded","未評估",90,"e"),
+    ("pass","整包合規",100,"e"),("rows","逐筆不合規",115,"e"),
+    ("header","表頭／清單不合規",145,"e"),("invalid","無效／不可評估",135,"e"),
+    ("measured","逐筆可評估任務",140,"e"),("sources","可評估來源 TXT",140,"e"),
+    ("good","合規來源 TXT",125,"e"),("pct","逐筆契約合規率",145,"e"),
+    ("knownpack","整包可判定任務",145,"e"),("packpct","整包契約合規率",145,"e"),
+)
+
 
 def _model_comparison(report):
     """Single presentation source for desktop, Markdown and HTML."""
@@ -1042,7 +1051,7 @@ def _model_comparison(report):
         return "無資料" if value is None else str(value)
     def pct(value):
         return "無資料" if value is None else f"{value:.2f}%"
-    models, resources = [], []
+    models, resources, contracts = [], [], []
     for m in data.get("ByModel", []):
         identity = (m["AIService"], m["Model"], show(m["Reasoning"]))
         models.append(identity + (m["Tasks"], m["SourceTxt"], m["NativeAccepted"],
@@ -1050,6 +1059,14 @@ def _model_comparison(report):
                       pct(m["PostCompatibilityAcceptancePct"]), m["ElapsedReportedTasks"],
                       show(m["ElapsedSecondsTotal"]), m["TimedNativeAccepted"],
                       show(m["NativeAcceptedPerMinute"])))
+        v=m.get("V15Contract", {})
+        vc=v.get("StatusCounts",{})
+        contracts.append(identity + (m["Tasks"],vc.get("UNRECORDED",0),vc.get("PASS",0),
+                         vc.get("NONCONFORMING_ROWS",0),vc.get("NONCONFORMING_HEADER",0)+vc.get("NONCONFORMING_MANIFEST",0),
+                         vc.get("INVALID",0)+vc.get("UNAVAILABLE",0),v.get("MeasuredTasks",0),
+                         v.get("MeasuredSourceTxt",0),v.get("CompliantSourceTxt",0),
+                         pct(v.get("ContractCompliancePct")),v.get("DeterminatePackageTasks",0),
+                         pct(v.get("PackageCompliancePct"))))
         for q in m["QuotaByUnit"]:
             resources.append(identity + (q["Unit"], f"{q['ReportedTasks']}/{m['Tasks']}",
                               q["Total"], q["NativeAccepted"], show(q["NativeAcceptedPerUnit"])))
@@ -1057,8 +1074,12 @@ def _model_comparison(report):
     note = (MODEL_NOTE + f" 模型紀錄：有效 {counts.get('REPORTED', 0)}、"
             f"未填 {counts.get('UNRECORDED', 0)}、無效 {counts.get('INVALID', 0)}"
             "（限有可用 Stage 2 報告的任務）。")
+    note += (" V15 契約僅統計明確選填 V15 的歸檔紀錄；舊版未評估不算失敗。"
+             "整包合規率包含表頭／清單不合格；逐筆合規率只採可逐筆評估任務。"
+             "無效、不可評估、未評估不列入兩者分母；限已歸檔 Stage 2，未產生 ZIP 的預檢失敗保留於 launcher.log，不計入歷史報表。非正文語意品質。")
     return note, (("AI 模型交付效益", MODEL_COLUMNS, models),
-                  ("AI 模型額度／費用", RESOURCE_COLUMNS, resources))
+                  ("AI 模型額度／費用", RESOURCE_COLUMNS, resources),
+                  ("AI 模型 V15 契約", CONTRACT_COLUMNS, contracts))
 
 
 def render_kpi_markdown(report):
