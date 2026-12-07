@@ -205,3 +205,6 @@ ADAE GUI（選用）：雙擊 Start_ADAE_GUI.bat，或執行 run_scraper.bat --g
 
 【ADAE-009 實驗性隔離離線渲染】
 預設關閉。僅使用者明確選擇 CLI --offline-render 才可能在普通 HTTP HTML 擷取不足／存疑時啟動。Linux 非 root、unshare user/net namespace、Playwright >=1.48 及相容 Chromium 須事前安裝；不會自動安裝或下載。無 OS 網路隔離即放棄渲染，Windows GUI/BAT 行為不變。只渲染已合法取得的 HTML 內嵌腳本；禁止瀏覽目標 URL、額外網路請求、外部腳本與 WebSocket，保留 Chromium sandbox。使用獨立新 context、單一併發槽、輸入／輸出及逾時上限；只取得可見文字候選且必須通過既有品質評估。受限訊號不啟動或不採用，不能與 reuse-only / ignore-robots 併用。離線渲染不是網路動態爬取，不能解決需外部 JS/API 的頁面；尚待真實隔離瀏覽器、安全及 Windows 實機驗收。抓取結果新增選配欄「離線渲染決策」。
+
+【ADAE-018 GUI 選填 AI 執行資訊】
+可在既有 ADAE GUI 填寫 Stage 1 AI 服務、模型、推理強度、耗時秒數、額度／費用數值與單位（例如 credits、USD）。服務與模型須成對，額度與單位須成對；全部留白沿用既有 v1 紀錄。填寫時採既有 CLI 驗證及 v2 Stage1交付評估.json 的 AIObservation；無效輸入在建立執行目錄前拒絕。此為操作者提供的 Stage 1 觀測，並非 AI 帳戶自動查詢或 Stage 2 實測；不得輸入憑證。不同服務／帳戶的額度不保證可直接比較。原拖曳 BAT、正文取得模式及 Stage 3 清校要求不變。

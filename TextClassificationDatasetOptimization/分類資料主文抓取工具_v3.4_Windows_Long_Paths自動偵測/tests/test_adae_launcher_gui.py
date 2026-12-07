@@ -1,11 +1,13 @@
 import tempfile
+import json
 import os
 import sys
 import zipfile
 from pathlib import Path
 import unittest
 from unittest.mock import patch
-from adae_launcher_gui import prepare_run, start_scraper
+from adae_launcher_gui import prepare_run, start_scraper, observation_args
+from adae_delivery_eval import RECEIPT_NAME
 
 
 class ADAELauncherTests(unittest.TestCase):
@@ -68,6 +70,50 @@ class ADAELauncherTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare_run(source, "invalid")
             self.assertEqual(set(Path(td).iterdir()), before)
+
+    def test_optional_observation_validation_before_output_creation(self):
+        self.assertEqual(observation_args(), [])
+        self.assertEqual(observation_args({"service": "  ", "model": ""}), [])
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "source.zip"
+            source.touch()
+            before = set(Path(td).iterdir())
+            for values in ({"service": "ChatGPT"}, {"model": "Neon"},
+                           {"service": "ChatGPT", "model": "GPT", "quota": "3"},
+                           {"service": "ChatGPT", "model": "GPT", "elapsed": "NaN"}):
+                with self.subTest(values=values), self.assertRaises(ValueError):
+                    prepare_run(source, "reuse-only", observation=values)
+                self.assertEqual(set(Path(td).iterdir()), before)
+
+    def test_observation_reaches_actual_dry_run_receipt(self):
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "source.zip"
+            with zipfile.ZipFile(source, "w") as zf:
+                zf.writestr("source.txt", "#T#[Data Centers]\n來源標題（原文）：測試文章\n原文／索引連結：https://example.invalid/article\n")
+            original = source.read_bytes()
+            values = {"service": " Antigravity ", "model": "Neon High",
+                      "reasoning": "High", "elapsed": "420", "quota": "0", "unit": "credits"}
+            for observation in (None, values):
+                command, root, output = prepare_run(source, "reuse-only", dry=True,
+                                                    observation=observation)
+                with (root / "launcher.log").open("wb") as handle:
+                    child = start_scraper(command, handle)
+                    rc = child.wait(timeout=60)
+                self.assertEqual(rc, 0, (root / "launcher.log").read_text(encoding="utf-8"))
+                receipt = json.loads((root / "logs" / RECEIPT_NAME).read_text(encoding="utf-8"))
+                if observation is None:
+                    self.assertEqual(receipt["SchemaVersion"], 1)
+                    self.assertNotIn("AIObservation", receipt)
+                else:
+                    self.assertEqual(receipt["SchemaVersion"], 2)
+                    self.assertEqual(receipt["AIObservation"]["AIService"], "Antigravity")
+                    self.assertEqual(receipt["AIObservation"]["Model"], "Neon High")
+                    self.assertEqual(receipt["AIObservation"]["Reasoning"], "High")
+                    self.assertEqual(receipt["AIObservation"]["ElapsedSeconds"], "420")
+                    self.assertEqual(receipt["AIObservation"]["QuotaConsumed"], "0")
+                    self.assertEqual(receipt["AIObservation"]["QuotaUnit"], "credits")
+                self.assertFalse(output.exists())
+                self.assertEqual(source.read_bytes(), original)
 
     def test_independent_runs_never_reuse_output_root(self):
         with tempfile.TemporaryDirectory() as td:

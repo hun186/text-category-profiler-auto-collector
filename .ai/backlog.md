@@ -18,3 +18,6 @@
 | ADAE-008 | P1 | Review | Stacked on ADAE-007 #50 pending merge authorization. Bounded offline JSON-LD articleBody candidate, explicit free-access declaration and exact URL matching, shared ranking; synthetic regression pending hosted CI and review. No dynamic browser or live retrieval acceptance. |
 | ADAE-009 | P1 | Review | Experimental opt-in Linux OS-network-isolated Playwright offline rendering, visible body only; no live resources or Windows support. Stacked on #51. Hosted policy tests and independent review pending; actual browser isolation/resource acceptance and Windows controlled live fallback remain open. |
 
+
+| ADAE-017 | P0 | Review | #62 exact HEAD `2886464c` 4/4 Hosted jobs PASS, formal Codex CLEAN; no merge authorization. Real native raw ZIP/Stage3 acceptance separate. |
+| ADAE-018 | P1 | Review | Optional per-task model/resource fields in existing ADAE launcher, existing CLI/receipt validation, synthetic dry-run subprocess tests. Stacked on #62; CI and review pending. Historical comparison GUI separate. |
