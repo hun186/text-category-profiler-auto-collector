@@ -260,6 +260,28 @@ MAX_STAGE1_TXT_BYTES = 128 * 1024 * 1024
 
 def read_entries(input_zip: Path) -> list[Entry]:
     entries: list[Entry] = []
+    diagnostics = Counter()
+    examples = defaultdict(list)
+
+    def note(reason, member):
+        diagnostics[reason] += 1
+        if len(examples[reason]) < 3:
+            # Escape control characters in untrusted ZIP member names; cap log size.
+            examples[reason].append(ascii(member)[:240])
+
+    def summary(total):
+        reasons = ("缺少標準分類標籤", "分類標籤疑似缺少中括號",
+                   "缺少來源標題", "缺少來源網址", "標籤不在元素據區")
+        parts = [f"TXT 總數={total}；可辨識={len(entries)}"]
+        for reason in reasons:
+            parts.append(f"{reason}={diagnostics[reason]}")
+            if examples[reason]:
+                parts.append("  範例：" + "；".join(examples[reason]))
+        if diagnostics["分類標籤疑似缺少中括號"]:
+            parts.append("分類標籤須為 #T#[類別名稱]，TXT 首行與分類資料夾應一致；"
+                         "請修正來源副本及相對路徑，不會自動改名或爬取。")
+        return "\n".join(parts)
+
     with zipfile.ZipFile(input_zip) as zf:
         # Preflight ALL members before any decompression or retained records.
         # Bound both object count and total decoded TXT bytes in every mode.
@@ -293,6 +315,28 @@ def read_entries(input_zip: Path) -> list[Entry]:
                 raise ValueError(f"來源 TXT 實際解壓大小超過限制或不符：{member}")
             text = decode_text(raw)
             if not re.search(r"^#T#\[.*?\][ \t]*\r?$", text, re.M):
+                note("缺少標準分類標籤", member)
+                # Diagnostic-only scan of header, not body/summary. A malformed
+                # first-line label is never silently converted into a real label.
+                head_lines = []
+                for line in text.splitlines():
+                    if line in ("<<<BODY_START>>>", "<<<BODY_END>>>", "<<<SUMMARY_START>>>",
+                                "正文：", "正文:", "Body text:", "中文分類摘要：", "中文分類摘要:",
+                                "中文候選分類摘要：", "中文候選分類摘要:",
+                                "English classification summary:", "English candidate classification summary:"):
+                        break
+                    head_lines.append(line)
+                head = "\n".join(head_lines)
+                title = parse_any_field(head, "原文標題", "來源標題（原文）", "來源標題(原文)", "Source title")
+                url = parse_any_field(head, "原文連結", "原文／索引連結", "原文/索引連結",
+                                      "原文或索引連結", "Original or index URL")
+                if not title:
+                    note("缺少來源標題", member)
+                if not url:
+                    note("缺少來源網址", member)
+                first = head_lines[0].strip() if head_lines else ""
+                if first.startswith("#T#") and not first.startswith("#T#[") and first[3:].strip() and title and url:
+                    note("分類標籤疑似缺少中括號", member)
                 continue
             try:
                 record = parse_record(text)
@@ -301,6 +345,7 @@ def read_entries(input_zip: Path) -> list[Entry]:
             text = record.header
             m = re.search(r"^#T#\[(.*?)\]\s*$", text, re.M)
             if not m:
+                note("標籤不在元素據區", member)
                 continue
             category = m.group(1).strip()
             title = parse_any_field(
@@ -311,6 +356,10 @@ def read_entries(input_zip: Path) -> list[Entry]:
                 "原文或索引連結", "Original or index URL",
             ))
             if not title or not url:
+                if not title:
+                    note("缺少來源標題", member)
+                if not url:
+                    note("缺少來源網址", member)
                 if record.version != "legacy":
                     raise ValueError(f"來源 TXT 缺少標題或網址：{member}")
                 continue
@@ -337,8 +386,15 @@ def read_entries(input_zip: Path) -> list[Entry]:
             ))
     if not entries:
         raise ValueError(
-            "ZIP 中沒有找到含 #T#[類別]、來源標題與原文／索引連結的 TXT。"
+            "ZIP 中沒有找到含 #T#[類別]、來源標題與原文／索引連結的 TXT。\n"
+            + summary(len(txt_infos))
         )
+    # Avoid partial execution of a batch with recognizable malformed sources.
+    # Ancillary unlabeled text remains non-source and does not itself block.
+    if diagnostics["分類標籤疑似缺少中括號"]:
+        raise ValueError("來源 ZIP 含疑似格式錯誤的單篇來源，請先修正。\n" + summary(len(txt_infos)))
+    if diagnostics:
+        print("來源 TXT 辨識摘要（略過的資料不會爬取）：\n" + summary(len(txt_infos)), file=sys.stderr)
     return entries
 
 
