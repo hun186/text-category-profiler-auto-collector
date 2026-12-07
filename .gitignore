@@ -16,3 +16,4 @@
 # ATEI interrupted restore and commit drafts
 .atei-pair-restore-*.tmp
 .atei-pair-commit-*.tmp
+/TextClassificationDatasetOptimization/分類資料主文抓取工具_v3.4_Windows_Long_Paths自動偵測/__pycache__
