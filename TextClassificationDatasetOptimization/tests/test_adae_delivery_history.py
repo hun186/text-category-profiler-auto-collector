@@ -66,3 +66,36 @@ class DeliveryHistoryTests(unittest.TestCase):
             by={r["交付評估紀錄狀態"]:r for r in rows}
             self.assertEqual(by["REPORTED"]["原始解析接受率(%)"],"25.0")
             self.assertEqual(by["UNRECORDED"]["原始解析接受率(%)"],"")
+
+
+    def test_models_group_by_service_model_reasoning_and_unit(self):
+        def observed(n,c,service,model,level,seconds,quota,unit):
+            v=receipt(n,c)
+            v.update(SchemaVersion=2,AIObservation={"Scope":"OPERATOR_REPORTED_STAGE1_NOT_VERIFIED",
+                "AIService":service,"Model":model,"Reasoning":level,"ElapsedSeconds":seconds,
+                "QuotaConsumed":quota,"QuotaUnit":unit})
+            return d.parse_delivery(json.dumps(v).encode())
+        items=[observed(0,3,"Antigravity","Carbon","Low","60","20","credits"),
+               observed(1,0,"Antigravity","Carbon","Low",None,"5","credits"),
+               observed(1,1,"Antigravity","Carbon","Low","30","2","percent"),
+               observed(2,0,"Antigravity","Carbon","High","100","8","credits"),
+               observed(1,0,"Other","Carbon","Low",None,"3","credits"),
+               d.parse_delivery(json.dumps(receipt(1,0)).encode())]
+        r=d.aggregate_delivery(items)["ModelObservations"]
+        self.assertEqual(r["StatusCounts"],{"REPORTED":5,"UNRECORDED":1})
+        self.assertEqual(len(r["ByModel"]),3)
+        low=next(x for x in r["ByModel"] if x["AIService"]=="Antigravity" and x["Reasoning"]=="Low")
+        self.assertEqual(low["NativeAcceptancePct"],33.33)
+        self.assertEqual(low["ElapsedReportedTasks"],2)
+        self.assertEqual(low["ElapsedSecondsTotal"],"90")
+        self.assertEqual(low["QuotaByUnit"],[{"Unit":"credits","ReportedTasks":2,"Total":"25"},
+                                           {"Unit":"percent","ReportedTasks":1,"Total":"2"}])
+        self.assertNotIn("QuotaPerQualifiedDocument",low)
+
+    def test_invalid_optional_model_preserves_delivery(self):
+        v=receipt(1,2)
+        v.update(SchemaVersion=2,AIObservation={"invalid":"data"})
+        result=d.parse_delivery(json.dumps(v).encode())
+        self.assertEqual(result["Status"],"REPORTED")
+        self.assertEqual(result["AIObservationStatus"],"INVALID")
+        self.assertEqual(d.aggregate_delivery([result])["NativeAccepted"],1)

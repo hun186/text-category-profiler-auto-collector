@@ -69,6 +69,33 @@ def cost_metrics(quota, unit, qualified_count, elapsed_seconds=None):
             "QuotaPerQualifiedDocument":ratio(q), "SecondsPerQualifiedDocument":ratio(elapsed)}
 
 
+def run_observation(service=None, model=None, reasoning=None, elapsed=None, quota=None, unit=None):
+    """Optional Stage1 task observation; never infer identity or billing."""
+    values = (service, model, reasoning, elapsed, quota, unit)
+    if all(v is None for v in values):
+        return None
+    for value in (service, model):
+        if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9 .+_-]{0,78}[A-Za-z0-9+])?", value):
+            raise ValueError("AI 服務與模型須同時提供有效名稱")
+    if reasoning is not None and (not isinstance(reasoning,str) or
+            not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9 .+_-]{0,38}[A-Za-z0-9+])?",reasoning)):
+        raise ValueError("無效推理等級")
+    cost=cost_metrics(quota,unit,None,elapsed)
+    return {"Scope":"OPERATOR_REPORTED_STAGE1_NOT_VERIFIED", "AIService":service,
+            "Model":model, "Reasoning":reasoning,
+            "ElapsedSeconds":cost.get("ElapsedSeconds"),
+            "QuotaConsumed":cost.get("QuotaConsumed"), "QuotaUnit":unit}
+
+
+def add_run_arguments(parser):
+    parser.add_argument("--ai-service", help="Stage1 AI 服務（選填）")
+    parser.add_argument("--ai-model", help="Stage1 AI 模型（選填）")
+    parser.add_argument("--ai-reasoning", help="Stage1 推理等級（選填）")
+    parser.add_argument("--ai-elapsed-seconds", help="Stage1 實際耗時秒數（選填）")
+    parser.add_argument("--ai-quota", help="Stage1 實際額度消耗（選填）")
+    parser.add_argument("--ai-quota-unit", help="實際額度單位（選填）")
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source",type=Path,required=True)

@@ -29,7 +29,7 @@ import urllib.robotparser
 import zipfile
 from collections import Counter, defaultdict
 import json
-from adae_delivery_eval import delivery_metrics, RECEIPT_NAME
+from adae_delivery_eval import delivery_metrics, RECEIPT_NAME, run_observation, add_run_arguments
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -1278,7 +1278,13 @@ def main() -> int:
             "只會縮短文章檔名，絕不改寫 #T#[正式類別 label]。明確指定本參數時以指定值為準。"
         ),
     )
+    add_run_arguments(parser)
     args = parser.parse_args()
+    try:
+        observation = run_observation(args.ai_service, args.ai_model, args.ai_reasoning,
+                                      args.ai_elapsed_seconds, args.ai_quota, args.ai_quota_unit)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     if args.max_results_per_index < 0:
         parser.error("--max-results-per-index 不可小於 0；0 表示不限")
@@ -1333,6 +1339,8 @@ def main() -> int:
     log_dir.mkdir(parents=True, exist_ok=True)
 
     write_source_manifest(entries, log_dir / "來源清單.csv")
+    if observation is not None:
+        delivery = {**delivery, "SchemaVersion":2, "AIObservation":observation}
     delivery_text = json.dumps(delivery, ensure_ascii=False, indent=2) + "\n"
     write_utf8(log_dir / RECEIPT_NAME, delivery_text)
     write_utf8(output_dir / RECEIPT_NAME, delivery_text)
