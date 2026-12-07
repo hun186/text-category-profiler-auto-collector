@@ -1,0 +1,3 @@
+# ADAE-016 AI 模型與 Stage1 資源紀錄
+
+基於 #60 4fbc5d4d6dd14cb5795c37ddabf44f45a13e1f75（Windows 47739771660、ATEI 47739771658 PASS；正式 Codex Review CLEAN）。新增 Stage2 選填 CLI --ai-service / --ai-model / --ai-reasoning / --ai-elapsed-seconds / --ai-quota / --ai-quota-unit。完全不填時維持 v1 receipt；填寫時 v2 Stage1交付評估.json 內嵌 AIObservation，服務與模型須一起提供，耗時及額度可缺，額度與單位須成對；不推測檔名、帳戶、模型或真實費用。只記 Stage1 任務自述資源，非 Stage2 實測時間。既有歷史 JSON KPI 依服務、模型、推理級別分組；每組依來源 TXT 加權接受率，額度按原始單位分開、列出有數據任務數，無資料不當作0。無最終合格正文分母，故不算單篇成本。不同帳戶或供應商即使同名單位也未必等價；不做跨服務成本排名。測試合成資料，尚無正式使用者實機／真實成本證據。GUI 選填入口及模型比較視圖將接續既有介面；不修改 #57 其他工作階段候選。新 HEAD CI/Review 待驗證；未合併、未正式資料寫入。
