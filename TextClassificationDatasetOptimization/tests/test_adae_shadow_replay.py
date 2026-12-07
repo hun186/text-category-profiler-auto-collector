@@ -68,6 +68,53 @@ class ReplayTests(unittest.TestCase):
             self.assertEqual(r["Totals"]["NoProfileFullScan"],1)
             self.assertEqual(r["Totals"]["EstimatedAvoidedAttempts"],0)
 
+    def test_all_blocked_candidates_preserve_producer_rank_and_baseline_cost(self):
+        # The longer navigation-dominant candidate is unusable even though
+        # every nonempty candidate is blocked. The shorter mixed body wins
+        # the original quality ranking, but neither may be used to early-stop.
+        value = json.loads(receipt())
+        for trial in value["trials"]:
+            trial.update(outcome="BLOCKED", suspect=True,
+                         quality_reason="NAVIGATION_DOMINANT",
+                         effective_chars=2000, noise_chars=100,
+                         selected_static=False)
+        value["trials"][3].update(quality_reason="MIXED_NAVIGATION",
+                                  effective_chars=800, selected_static=True)
+        blocked = json.dumps(value)
+        with tempfile.TemporaryDirectory() as td:
+            train, test = Path(td)/"a.zip", Path(td)/"b.zip"
+            prefix = "https://example.org/"
+            write_archive(train, [(prefix+f"train{i}", receipt()) for i in range(30)])
+            write_archive(test, [(prefix+"blocked", blocked), (prefix+"good", receipt())])
+            result = replay([train], [test])
+            self.assertEqual(result["HoldoutEvidenceCounts"], {"VALID":2})
+            m = result["Totals"]
+            self.assertEqual(m["Evaluated"], 2)
+            self.assertEqual(m["BaselineExtractionUs"], 32000)
+            self.assertEqual(m["BaselineAttempts"], 8)
+            self.assertEqual(m["FallbackFullScan"], 1)
+            self.assertEqual(m["HypotheticalEarlyStop"], 1)
+            self.assertEqual(m["EstimatedAvoidedExtractionUs"], 15000)
+            self.assertEqual(m["EstimatedExtractionTimeSavedPct"], 46.88)
+
+    def test_unblocked_rejected_candidate_precedes_blocked_usable_candidate(self):
+        value = json.loads(receipt())
+        for trial in value["trials"]:
+            trial.update(outcome="BLOCKED", quality_reason="BODY_CANDIDATE",
+                         suspect=False, selected_static=False)
+        value["trials"][1].update(outcome="REJECTED", suspect=True,
+                                  quality_reason="INSUFFICIENT_BODY",
+                                  effective_chars=5, selected_static=True)
+        with tempfile.TemporaryDirectory() as td:
+            train, test = Path(td)/"a.zip", Path(td)/"b.zip"
+            write_archive(train, [("https://example.org/a", json.dumps(value))])
+            write_archive(test, [("https://example.org/b", json.dumps(value))])
+            result = replay([train], [test])
+            self.assertEqual(result["TrainingEvidenceCounts"], {"VALID":1})
+            self.assertEqual(result["HoldoutEvidenceCounts"], {"VALID":1})
+            self.assertEqual(result["Totals"]["BaselineAttempts"], 4)
+            self.assertEqual(result["Totals"]["EstimatedAvoidedAttempts"], 0)
+
     def test_duplicate_archive_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             p=Path(td)/"a.zip"

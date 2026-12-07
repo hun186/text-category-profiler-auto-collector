@@ -1,6 +1,5 @@
 """Offline, read-only holdout replay; no strategy activation or semantic claim."""
 from collections import Counter, defaultdict
-from dataclasses import dataclass
 from pathlib import Path
 import argparse
 import json
@@ -17,7 +16,10 @@ CANDIDATE_OUTCOMES = ("USABLE", "REJECTED", "BLOCKED")
 
 
 def rank(t):
-    return (t["outcome"] != "BLOCKED", t["outcome"] == "USABLE",
+    # The producer ranks access blocking independently from BodyQuality.usable.
+    # BLOCKED overrides outcome but retains the underlying quality reason.
+    body_usable = t["quality_reason"] in ("BODY_CANDIDATE", "MIXED_NAVIGATION")
+    return (t["outcome"] != "BLOCKED", body_usable,
             not t["suspect"], t["effective_chars"] - t["noise_chars"],
             t["effective_chars"], t["engine"] == "trafilatura")
 
