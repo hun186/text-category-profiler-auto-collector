@@ -37,19 +37,53 @@ def load_source_manifest(zf):
     if len(raw) != matches[0].file_size or len(raw) > MAX_MANIFEST_BYTES:
         raise ValueError("來源清單大小不符")
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
-    required = {"檔案相對路徑", "資料類型", "實際標註類別", "對應底層類別",
-                "原文或索引連結", "正文取得", "正文狀態"}
+    required = {"實際標註類別", "對應底層類別", "正文取得", "正文狀態"}
     fields = reader.fieldnames or []
     if len(set(fields)) != len(fields) or not required.issubset(fields):
         raise ValueError("來源清單缺少必要欄位或欄位重複")
+    aliases = {}
+    for canonical, alternatives in {
+        "檔案相對路徑": ("檔案相對路徑", "TXT相對路徑"),
+        "資料類型": ("資料類型", "資料等級"),
+        "原文或索引連結": ("原文或索引連結", "原文／索引連結", "原文/索引連結"),
+    }.items():
+        present = [f for f in alternatives if f in fields]
+        if len(present) != 1:
+            raise ValueError("來源清單欄位缺少或有歧義：" + canonical)
+        aliases[canonical] = present[0]
+
+    # A report may name a path relative to the training-data container.
+    # Match only the actual ZIP members; reject ambiguous suffixes, never
+    # search the filesystem or guess a label. Bound path length and depth.
+    path_index = {}
+    for info in zf.infolist():
+        name = info.filename
+        if info.is_dir() or not name.lower().endswith(".txt"):
+            continue
+        parts = name.split("/")
+        if len(name) > 4096 or len(parts) > 32:
+            raise ValueError("來源 TXT 路徑超限")
+        for i in range(len(parts)-1):
+            suffix = "/".join(parts[i:])
+            if suffix in path_index and path_index[suffix] != name:
+                path_index[suffix] = None
+            else:
+                path_index[suffix] = name
     result = {}
+    seen_paths = set()
     for row in reader:
-        if len(result) >= MAX_MANIFEST_ROWS or None in row or any(v is None for v in row.values()):
+        if len(seen_paths) >= MAX_MANIFEST_ROWS or None in row or any(v is None for v in row.values()):
             raise ValueError("來源清單超限或列格式錯誤")
+        row.update({canonical: row[key] for canonical,key in aliases.items()})
         path = row["檔案相對路徑"]
-        if not path or path in result:
-            raise ValueError("來源清單路徑空白或重複")
-        result[path] = row
+        if (not path or len(path)>4096 or "\\" in path or
+                any(p in ("", ".", "..") for p in path.split("/")) or path in seen_paths):
+            raise ValueError("來源清單路徑不合法或重複")
+        seen_paths.add(path)
+        member = path_index.get(path)
+        if member is None or member in result:
+            raise ValueError("來源清單路徑無法唯一對應 ZIP TXT")
+        result[member] = row
     return result
 
 
@@ -90,7 +124,8 @@ def compatible_record(text, member, manifest):
                 or row["實際標註類別"] not in PENDING or row["對應底層類別"] != label):
             raise ValueError("B1 候選類別或身分不一致")
         retrieved = one(head, ("正文取得", "Body retrieved"))
-        if not re.fullmatch(r"(?:否(?:（原因：[^）\r\n]*）)?|no(?: \([^\r\n]*\))?)", retrieved):
+        if not (retrieved in ("否／尚未取得足夠正文", "no / insufficient substantive body retrieved")
+                or re.fullmatch(r"(?:否(?:（原因：[^）\r\n]*）)?|no(?: \([^\r\n]*\))?)", retrieved)):
             raise ValueError("B1 正文取得狀態不明確")
         state = row["正文狀態"]
         if row["正文取得"] not in ("否", "no") or state not in ("ACCESS_RESTRICTED", "RETRIEVAL_FAILED", "NOT_RETRIEVED", "VERIFIED_ONLY"):
@@ -113,7 +148,7 @@ def compatible_record(text, member, manifest):
         return replace(record, state=state, issue="B1 candidate; source manifest corroborated")
     if (types[0] not in ("單篇來源", "single source") or actual != label
             or row["實際標註類別"] != label or not
-            (row["資料類型"] == "A" or row["資料類型"] == "A（上層補充樣本）")):
+            (row["資料類型"] in ("A", "A（上層補充樣本）", "A（上層補充）"))):
         raise ValueError("A 類來源的實際標註與目錄不一致")
     record = parse_record("#T#[" + label + "]\n" + "\n".join(lines[1:]))
     if (record.version != "ADAE-1.0" or record.state != row["正文狀態"]

@@ -65,3 +65,37 @@ class SourceCompatibilityTests(unittest.TestCase):
             archive(path,conflict=True)
             with self.assertRaisesRegex(ValueError,"相容性核對失敗"):
                 scraper.read_entries(path)
+
+
+    def test_alternative_manifest_columns_and_relative_container_paths(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/"input.zip"
+            text = candidate().replace("#T#Data Centers", "#T#[Data Centers]", 1).replace(
+                "否（原因：HTTP 403）", "否／尚未取得足夠正文")
+            buf = io.StringIO(newline="")
+            writer = csv.writer(buf)
+            writer.writerow(("TXT相對路徑","資料等級","實際標註類別","對應底層類別",
+                             "原文／索引連結","正文取得","正文狀態"))
+            writer.writerow(("#T#[Data Centers]/b.txt","B1","待正文核驗",LABEL,
+                             "https://example.org/b","否","ACCESS_RESTRICTED"))
+            with zipfile.ZipFile(path,"w") as zf:
+                zf.writestr("訓練資料/#T#[Data Centers]/b.txt",text)
+                zf.writestr("來源清單.csv",buf.getvalue())
+            entry, = scraper.read_entries(path)
+            self.assertEqual(entry.body_record.state,"ACCESS_RESTRICTED")
+
+    def test_ambiguous_relative_source_paths_fail(self):
+        from adae_stage1_compat import load_source_manifest
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/"input.zip"
+            buf=io.StringIO(newline="")
+            writer=csv.writer(buf)
+            writer.writerow(FIELDS)
+            writer.writerow(("#T#Data Centers/b.txt","B1","待正文核驗",LABEL,
+                             "https://example.org/b","否","ACCESS_RESTRICTED"))
+            with zipfile.ZipFile(path,"w") as zf:
+                for prefix in ("first","second"):
+                    zf.writestr(prefix+"/#T#Data Centers/b.txt",candidate())
+                zf.writestr("來源清單.csv",buf.getvalue())
+            with zipfile.ZipFile(path) as zf, self.assertRaisesRegex(ValueError,"唯一"):
+                load_source_manifest(zf)
