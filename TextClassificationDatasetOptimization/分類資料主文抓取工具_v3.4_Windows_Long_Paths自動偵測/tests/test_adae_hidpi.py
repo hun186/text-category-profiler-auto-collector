@@ -27,7 +27,7 @@ class ADAEHiDPITests(unittest.TestCase):
         self.assertEqual(scaled_px(580, scale), 870)
         self.assertEqual(apply_scaled_window_bounds(root, 740, 380, 620, 340, scale),
                          (1110, 570, 930, 510))
-        root.geometry.assert_called_once_with("1110x570")
+        root.geometry.assert_not_called()
         root.minsize.assert_called_once_with(930, 510)
 
     def test_bounds_capped_on_small_screen(self):
@@ -39,6 +39,7 @@ class ADAEHiDPITests(unittest.TestCase):
         self.assertLessEqual(h, int(768 * .88))
         self.assertLessEqual(mw, w)
         self.assertLessEqual(mh, h)
+        root.geometry.assert_not_called()
 
     def test_invalid_dpi_fallback(self):
         root = Mock()

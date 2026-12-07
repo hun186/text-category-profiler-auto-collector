@@ -61,7 +61,7 @@ def scaled_px(value, scale):
 
 
 def apply_scaled_window_bounds(win, width, height, min_width, min_height, scale):
-    """Apply DPI-scaled initial geometry and minsize capped to fit the display."""
+    """Apply DPI-scaled minimum size without overriding Tk content-driven geometry."""
     target_w = scaled_px(width, scale)
     target_h = scaled_px(height, scale)
     min_w = scaled_px(min_width, scale)
@@ -79,7 +79,8 @@ def apply_scaled_window_bounds(win, width, height, min_width, min_height, scale)
         target_h = min(target_h, max_h)
         min_w = min(min_w, target_w)
         min_h = min(min_h, target_h)
-    win.geometry(f"{target_w}x{target_h}")
+    # Do not set explicit geometry: wrapped status paths can grow after launch.
+    # Tk must remain free to resize to the requested content height.
     win.minsize(min_w, min_h)
     return (target_w, target_h, min_w, min_h)
 
