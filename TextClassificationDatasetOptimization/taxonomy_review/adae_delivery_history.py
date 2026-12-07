@@ -61,8 +61,11 @@ def aggregate_contract(items):
             measured+=1
             sources+=v["SourceTxt"]
             good+=v["CompliantSourceTxt"]
+    known=sum(status[k] for k in ("PASS","NONCONFORMING_ROWS","NONCONFORMING_HEADER","NONCONFORMING_MANIFEST"))
     return {"Scope":"ARCHIVED_V15_STRUCTURAL_RECEIPTS_NOT_INDEPENDENTLY_VERIFIED",
             "StatusCounts":dict(sorted(status.items())), "MeasuredTasks":measured,
+            "DeterminatePackageTasks":known, "CompliantPackageTasks":status["PASS"],
+            "PackageCompliancePct":round(100*status["PASS"]/known,2) if known else None,
             "MeasuredSourceTxt":sources,"CompliantSourceTxt":good,
             "ContractCompliancePct":round(100*good/sources,2) if sources else None}
 

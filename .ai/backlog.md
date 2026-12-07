@@ -29,3 +29,5 @@
 | ADAE-023 | P0 | Review | V15 fixed manifest and agent self-check; retain V14 and receiver compatibility. Independent read-only V15 structural KPI checker implemented, fresh CI/Review required; GUI/history integration pending. Six native ZIPs 6855/6855 accepted with candidate #68. |
 
 | ADAE-024 | P0 | Review | Optional V15 evaluation in launcher/CLI, Stage2 receipt schema 3, backwards compatible history and per-model KPI GUI/Markdown/HTML; no new crawler gate. Exact-head CI/Review and real V15 delivery pending. |
+
+| ADAE-025 | P0 | Review | Unified #67–70 candidate against main plus independent V15 preflight logging before parser block and determinate package KPI. Latest full CI/Review and merge authorization pending. Real V15 / Stage3 / user Windows still open. |

@@ -170,4 +170,22 @@ class DeliveryHistoryTests(unittest.TestCase):
         self.assertEqual(model["V15Contract"]["ContractCompliancePct"],50)
         note,tables=k._model_comparison({"ADAEHistory":{"DeliveryEvaluation":result}})
         self.assertEqual(tables[2][0],"AI 模型 V15 契約")
+        self.assertEqual(tables[2][2][0][-3],"50.00%")
         self.assertEqual(tables[2][2][0][-1],"50.00%")
+
+    def test_v15_package_rate_includes_header_failure_but_not_unknown(self):
+        header={"Scope":d.V15_SCOPE,"Status":"NONCONFORMING_HEADER","HeaderStatus":"FAIL",
+                "SourceTxt":2,"ManifestRows":None,"CompliantSourceTxt":None,
+                "ContractCompliancePct":None,"Issues":{"HEADER":1}}
+        good={"Scope":d.V15_SCOPE,"Status":"PASS","HeaderStatus":"PASS",
+              "SourceTxt":3,"ManifestRows":3,"CompliantSourceTxt":3,
+              "ContractCompliancePct":100,"Issues":{}}
+        items=[{"V15ContractStatus":"REPORTED","V15Contract":d.validate_v15(header,2)},
+               {"V15ContractStatus":"REPORTED","V15Contract":d.validate_v15(good,3)},
+               {"V15ContractStatus":"INVALID"},{}]
+        r=d.aggregate_contract(items)
+        self.assertEqual(r["PackageCompliancePct"],50)
+        self.assertEqual(r["DeterminatePackageTasks"],2)
+        self.assertEqual(r["ContractCompliancePct"],100)
+        self.assertEqual(r["MeasuredSourceTxt"],3)
+        self.assertIsNone(d.aggregate_contract([{}])["PackageCompliancePct"])

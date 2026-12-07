@@ -1378,6 +1378,15 @@ def main() -> int:
     ).resolve()
     log_dir = args.log_dir.resolve()
 
+    # Independent preflight is recorded even when the parser subsequently
+    # blocks the entire input. The GUI already captures stdout in launcher.log.
+    # Never manufacture a successful Stage2 archive or touch output paths here.
+    contract = None
+    if args.evaluate_v15:
+        from adae_v15_contract import evaluate_v15
+        contract = evaluate_v15(input_zip)
+        print("V15_PREFLIGHT " + json.dumps({"V15Contract":contract,
+              "AIObservation":observation}, ensure_ascii=False, sort_keys=True), flush=True)
     delivery = {}
     entries = read_entries(input_zip, delivery_observation=delivery)
     if args.body_mode == "reuse-only":
@@ -1391,9 +1400,7 @@ def main() -> int:
     write_source_manifest(entries, log_dir / "來源清單.csv")
     if observation is not None:
         delivery = {**delivery, "SchemaVersion":2, "AIObservation":observation}
-    if args.evaluate_v15:
-        from adae_v15_contract import evaluate_v15
-        contract = evaluate_v15(input_zip)
+    if contract is not None:
         delivery = {**delivery, "SchemaVersion":3, "AIObservation":observation,
                     "V15Contract":contract}
         print("V15 結構契約評估（非正文品質）：", contract["Status"])
