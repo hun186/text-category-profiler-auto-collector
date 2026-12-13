@@ -11,6 +11,7 @@
 | ADR-0003 | 唯讀審核引擎獨立移植，禁止執行期跨 repo import | Accepted | 2026-12-02 | `taxonomy_review/`, `hun186/text-category-profiler` | — |
 | ADR-0004 | 採用多層次獨立審查規則（Tier 1 外部審查優先、Tier 2 低風險備援、Tier 3 高風險不降級） | Accepted | 2026-12-03 | `AGENTS.md`, `.ai/CORE.md`, `.ai/DELIVERY.md`, `.ai/project.md`, `.ai/workflows.md` | — |
 | ADR-0005 | 使用者明確授權啟用 GUI 正式執行入庫（保留唯讀預覽與兩階段人工確認、隔離執行期目錄） | Proposed (PR #36) | 2026-12-04 | `taxonomy_review/gui_execution_service.py`, `task_gui.py`, `kpi_report.py` | 滿足 ADR-0002 前置條件後啟用 |
+| ADR-0006 | 選擇性更新通用 AI 框架至 AARM v1.1.0（保留專案專屬規則與唯讀／審查閘門，不自動啟用資源設定、協作或 Log） | Proposed (candidate branch chore/update-framework-aarm-v1.1.0) | 2026-12-13 | AGENTS.md, .ai/CORE.md, .ai/DELIVERY.md, .ai/UPDATE_FRAMEWORK.md 等 16 份共用框架規範 | 延續原始導入 2d56817 與 ADR-0004 (9569bb7) |
 
 ## Decision Records
 
@@ -43,6 +44,12 @@
 - **背景**：ATEI-003 完整交易層（備份、鎖、日誌、前向提交、同 FS 原子不覆蓋發布、崩潰復原、保留帳本與唯讀診斷）已全部合併並通過跨 OS 測試，使用者要求在 GUI 開啟實際入庫能力，同時保留唯讀預覽供操作前試跑。
 - **決策**：透過獨立服務層 `gui_execution_service.py` 串接 `task_commit_coordinator`，保持「執行唯讀審核預覽」完全零寫入；「正式執行入庫…」強制隔離且同磁碟區之執行期目錄（預設 `REPO_ROOT.parent / "ATEI_Runtime"`）、一次性零 CSV 改寫初始化、兩階段預覽＋勾選確認視窗、寫入中關閉防護、背景執行緒引導式當機復原與 best-effort KPI 帳本同步。
 - **後果**：保留所有 ADR-0002 交易不變條件與可復原性；本 PR 屬 Tier 3 高風險，須經 Hosted CI、Tier 1 正式 Codex Review 零 findings 與明確人工核准始得合併。
+
+### ADR-0006：選擇性更新通用 AI 框架至 AARM v1.1.0（源自 hun186/ai-project-md-template@f54014f）
+- **狀態**：`Proposed`（2026-12-13 使用者確認啟動更新準備；待完成 L1–L6 驗收〔含 Codex L5 實機冷啟動〕、最新 HEAD Hosted CI、Tier 1 正式 Codex Review 與綁定候選 SHA 之人工合併核准後轉為 `Accepted`；正式完成前 `.ai/project.md` 維持原正式紀錄不提前改寫）
+- **背景**：先前有效框架為原始導入 `2d568174d0b1a5d5202ce8ccb842b89568a15655`（PR #19 `7051fed`）與 2026-12-03 選擇性更新 `9569bb775f3c543e5ef1f16660a80601a4105e08`（PR #25 `eb520fd`，`ADR-0004`）。中央模板發布正式 Stable Release `v1.1.0`（`f54014f2b0108a57444774dbd41027a91bc63852`，`template/` tree `4781fe38cbd11f297e85d578d827fcc7cb869ed9`），新增自適應治理、工程效益治理（EVCG）、版本通道與非破壞性回退（AG-008–011）、自適應知識濃縮與智慧 checkpoint（AG-001–003）及選用資源／協作／活動紀錄規範。
+- **決策**：於隔離分支 `chore/update-framework-aarm-v1.1.0`（基準 `main` @ `46b9a1d97120603827f3a3efa6ce6a1c82597c3d`）三方比對整合 `AGENTS.md`（新增 `## 啟動前置規範` 並完整保留原有強制載入與 4 項專案專屬核心規則），原樣採用 15 份共用框架規範（10 份更新、5 份新增）。保留原有 `CLAUDE.md`、`GEMINI.md`、`.github/copilot-instructions.md`、全部專案知識／狀態／記憶／契約／工作流／產品程式與基準 CSV 唯讀閘門，不建立 `.ai/resource-profile.md` 或 `.ai/logs/framework/`，不自動啟用協作、不改寫 `.gitignore`，且零檔案退役。
+- **後果**：強化唯讀零寫入、跨代理人證據保真、高風險更新六層驗收與非破壞性回退能力；所有原有 Tier 1–3 獨立審查與 ADR-0001–0005 限制不降級；合併前須完成 Codex L5 冷啟動與綁定人工核准，異常時可透過 `git revert` 單獨安全回退框架變更而不影響產品程式與專案知識。
 
 ## 維護規則
 
