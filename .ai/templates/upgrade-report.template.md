@@ -1,6 +1,9 @@
 # Upgrade acceptance report
 - Target repo / production branch / baseline SHA:
 - Source template SHA / tested candidate SHA / report version:
+- Effective acceptance policy / approved impact scope / matrix revision:
+- Necessary platforms, verified adoption scope, retired/optional/unverified platform limitations:
+- Reused evidence (original pins and limitations) vs newly executed cases; invalidated evidence:
 - Independent evaluator and actual session evidence / limitations:
 | Gate | Required count | Passed | Failed | Unverified / blocked | Evidence | Result |
 |---|---:|---:|---:|---:|---|---|
