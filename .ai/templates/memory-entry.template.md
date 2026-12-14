@@ -3,7 +3,7 @@
 - 目標：`<the observable result requested>`
 - 結果：`<what is now true; avoid step-by-step narration>`
 - 重要範圍：`<modules / contracts / data affected>`
-- 驗證：`<commands or evidence actually completed, summarized>`
+- 驗證：`<commands or evidence actually completed, summarized; preserve original source, target SHA/scope, method and verification status; relayed reports remain reported>`
 - 未驗證／限制：`<none, or the exact blocked check and impact>`
 - 後續：`<none, handoff, KI-* or BL-* reference>`
 
