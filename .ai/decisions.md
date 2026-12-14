@@ -11,7 +11,7 @@
 | ADR-0003 | 唯讀審核引擎獨立移植，禁止執行期跨 repo import | Accepted | 2026-12-02 | `taxonomy_review/`, `hun186/text-category-profiler` | — |
 | ADR-0004 | 採用多層次獨立審查規則（Tier 1 外部審查優先、Tier 2 低風險備援、Tier 3 高風險不降級） | Accepted | 2026-12-03 | `AGENTS.md`, `.ai/CORE.md`, `.ai/DELIVERY.md`, `.ai/project.md`, `.ai/workflows.md` | — |
 | ADR-0005 | 使用者明確授權啟用 GUI 正式執行入庫（保留唯讀預覽與兩階段人工確認、隔離執行期目錄） | Proposed (PR #36) | 2026-12-04 | `taxonomy_review/gui_execution_service.py`, `task_gui.py`, `kpi_report.py` | 滿足 ADR-0002 前置條件後啟用 |
-| ADR-0006 | 選擇性更新通用 AI 框架至 AARM v1.1.3（含 Resource Stability、Minimum Intervention、A1 自適應範圍與品牌中立審查；保留專案專屬規則與唯讀／審查閘門，不自動啟用資源設定、協作或 Log，不以候選自我授權） | Proposed (candidate branch `chore/update-framework-aarm-v1.1.3`) | 2026-12-14 | `AGENTS.md`, `.ai/CORE.md`, `.ai/DELIVERY.md`, `.ai/PROMPTS.md`, `.ai/UPDATE_FRAMEWORK.md`, `.ai/UPGRADE_VERIFICATION.md` 等 18 份共用框架規範／範本 | 延續原始導入 `2d56817` 與 `ADR-0004` (`9569bb7`)；取代未合併之 `v1.1.0` 候選 PR #73、`v1.1.1` 候選 PR #74 與 `v1.1.2` 候選 PR #75（完整保留歷史證據） |
+| ADR-0006 | 選擇性更新通用 AI 框架至 AARM v1.1.3（含 Resource Stability、Minimum Intervention、A1 自適應範圍與品牌中立審查；保留專案專屬規則與唯讀／審查閘門，不自動啟用資源設定、協作或 Log，不以候選自我授權） | Accepted (PR #76 `364f2ad`) | 2026-12-14 | `AGENTS.md`, `.ai/CORE.md`, `.ai/DELIVERY.md`, `.ai/PROMPTS.md`, `.ai/UPDATE_FRAMEWORK.md`, `.ai/UPGRADE_VERIFICATION.md` 等 18 份共用框架規範／範本 | 延續原始導入 `2d56817` 與 `ADR-0004` (`9569bb7`)；取代已關閉之 `v1.1.0` PR #73、`v1.1.1` PR #74 與 `v1.1.2` PR #75（完整保留歷史證據） |
 
 ## Decision Records
 
@@ -46,7 +46,7 @@
 - **後果**：保留所有 ADR-0002 交易不變條件與可復原性；本 PR 屬 Tier 3 高風險，須經 Hosted CI、Tier 1 正式 Codex Review 零 findings 與明確人工核准始得合併。
 
 ### ADR-0006：選擇性更新通用 AI 框架至 AARM v1.1.3（源自 `hun186/ai-project-md-template@0293f35b`）
-- **狀態**：`Proposed`（2026-12-14 使用者明確指定更新至 `v1.1.3`；現行有效驗收治理仍為 `main` `2d56817` + `ADR-0004` `9569bb7`，候選不得自我授權；待完成適用驗收、獨立核對、最新 HEAD Hosted CI、Tier 1 外部獨立審查與綁定候選 SHA 之人工合併核准後轉為 `Accepted`；正式完成前 `.ai/project.md` 維持原正式紀錄不提前改寫）
+- **狀態**：`Accepted`（2026-12-14 經前瞻 Part A 授權、獨立稽核 `28ef5805` `AUDIT_PASS`、最新 HEAD `7b10449` Hosted CI 與 Tier 1 Codex Review 零 findings、綁定 Part B 人工合併核准並合併 PR #76 至 `main` `364f2ad`，且完成 `main` 合併後 smoke `0f7995c8` `SMOKE_PASS`）
 - **背景**：上游正式發布 Stable `v1.1.3`（`0293f35bb868787f653a2c5b1075a8174a6e010a`，`template/` tree `e9ec59e1e03a0cf662d543e8ecd93afb27fd7d02`，2026-12-14T04:39:18Z），在 `v1.1.2`（`Minimum Intervention`）基礎上僅於 `template/.ai/UPGRADE_VERIFICATION.md` 強化逐斷言證據重用準則（以有效義務／斷言而非整檔為單位，明確基準／候選與靜態／實機不可互代）並新增「資源界線與工具預檢」（累計資源界線、監控工具隔離副本正負控制與輸出置於監控範圍外防止自觸發、異常停止與污染證據不得僅過濾即視為有效），同時保留全部既有安全、權限、獨立審查與高風險驗收閘門。
 - **決策**：自 `main`（`46b9a1d`）建立獨立候選分支 `chore/update-framework-aarm-v1.1.3`，選擇性同步 17 份共用框架／範本檔並三方整合 `AGENTS.md`（保留 100% 專案專屬核心規則與全部既有平台入口）；不建立 `.ai/resource-profile.md` 或 `.ai/logs/framework/`；完整保留未合併之 PR #73（`v1.1.0` @ `4595a72`）、PR #74（`v1.1.1` @ `1a84c67`）與 PR #75（`v1.1.2` @ `7b3ac4d`）及其歷史證據。
 - **後果**：本更新涉及強制載入與交付閘門，屬 Tier 3 高風險；必須完成 `v1.1.3` 資源預檢與實測（含補齊 `T-09` 關鍵案例基準／候選各 3 次獨立執行）與獨立核對、最新 HEAD Hosted CI、Tier 1 Codex GitHub Bot Review 零 findings、前瞻 A1 平台範圍核准（Part A）及綁定候選 SHA 之 L6 正式合併核准（Part B）後方可合併。

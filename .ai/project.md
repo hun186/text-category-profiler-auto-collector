@@ -7,7 +7,7 @@
 - AI 框架來源：`hun186/ai-project-md-template`
 - 框架狀態：`UNIVERSAL_ACTIVE`（已完成一次性跨平台遷移、L1–L6 驗收、人工核准、正式切換 PR #19 `7051fed` 與 `main` 最終煙霧驗證）
 - 已導入框架 Commit SHA：`2d568174d0b1a5d5202ce8ccb842b89568a15655`
-- 選擇性框架更新：`2026-12-03` 採用 `hun186/ai-project-md-template@9569bb775f3c543e5ef1f16660a80601a4105e08`（`.ai/CORE.md`、`.ai/DELIVERY.md` 多層次獨立審查規範，見 `ADR-0004`）
+- 選擇性框架更新：`2026-12-03` 採用 `hun186/ai-project-md-template@9569bb775f3c543e5ef1f16660a80601a4105e08`（`.ai/CORE.md`、`.ai/DELIVERY.md` 多層次獨立審查規範，見 `ADR-0004`）；`2026-12-14` 採用 Stable `v1.1.3`（`0293f35bb868787f653a2c5b1075a8174a6e010a`，PR #76 `364f2ad`，見 `ADR-0006`；共用框架與 Antigravity 實機及 repo-state 接續已驗收，其他平台實機與跨平台實機切換維持 `UNVERIFIED`）
 - 初始化狀態：`COMPLETE`
 - 最後查證日期：`2026-12-03`
 - 查證基準：`hun186/text-category-profiler-auto-collector` `main` @ `a62bc9e7a5d53e4639c29607aee24e05b1a57615`
