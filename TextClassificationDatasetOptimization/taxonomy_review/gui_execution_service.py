@@ -59,6 +59,32 @@ class GuiCommitBlockedByRevisionsError(GuiExecutionError):
         self.revision_count = int(revision_count)
 
 
+def _clean_cell(value):
+    return "" if value is None else str(value).strip()
+
+
+def extract_revision_label(row_map, row):
+    """Extract ClassLabel consistently without falling back to 檔案定位 when ClassLabel column exists."""
+    if "ClassLabel" in row_map:
+        label = _clean_cell(row_map["ClassLabel"])
+    elif row:
+        label = _clean_cell(row[0])
+    else:
+        label = ""
+    return label or "（未標示 ClassLabel）"
+
+
+def format_revision_summary_line(index, columns, row):
+    """Compact single-line preview of one revision row for the main summary tab."""
+    row_map = {col: (row[i] if i < len(row) else "") for i, col in enumerate(columns)}
+    label = extract_revision_label(row_map, row)
+    field = _clean_cell(row_map.get("修改欄位"))
+    reason = _clean_cell(row_map.get("修訂原因"))
+    field_part = f"（修改欄位：{field}）" if field else ""
+    reason_part = f"｜{reason[:60]}{'…' if len(reason) > 60 else ''}" if reason else ""
+    return f"{index}. {label}{field_part}{reason_part}"
+
+
 def classify_classtable_suggestions(report):
     """Split ClassTable proposals into new-node additions, old-node supplements, and revisions.
 
@@ -83,10 +109,9 @@ def classify_classtable_suggestions(report):
         for label in sorted(proposed_meta)
         if label not in new_nodes
     ]
-    old_node_identical = [
+    identical_existing = [
         (label, identical_meta[label])
         for label in sorted(identical_meta)
-        if label not in new_nodes
     ]
     rev_block = delta.get("ExplicitRevisionReviewOnly") or {}
     rev_columns = tuple(rev_block.get("Columns") or ())
@@ -126,7 +151,7 @@ def classify_classtable_suggestions(report):
     return {
         "NewNodeAdditions": new_node_additions,
         "OldNodeSupplements": old_node_supplements,
-        "OldNodeIdentical": old_node_identical,
+        "IdenticalExisting": identical_existing,
         "RevisionColumns": rev_columns,
         "RevisionRows": rev_rows,
         "MetadataConflicts": metadata_conflicts,
@@ -162,16 +187,14 @@ def suggestions_tab_title(report):
 def _format_revision_row_lines(index, total, columns, row):
     row_map = {col: (row[i] if i < len(row) else "") for i, col in enumerate(columns)}
     handled = set()
-    label = (row_map.get("ClassLabel") or "").strip()
     if "ClassLabel" in row_map:
         handled.add("ClassLabel")
-    elif row:
-        label = str(row[0]).strip()
-    header_parts = [f"[{index}/{total}] {label or '（未標示 ClassLabel）'}"]
+    label = extract_revision_label(row_map, row)
+    header_parts = [f"[{index}/{total}] {label}"]
     for key, title in (("修改欄位", "修改欄位"), ("審核狀態", "審核狀態")):
         if key in row_map:
             handled.add(key)
-            val = row_map[key].strip()
+            val = _clean_cell(row_map[key])
             if val:
                 header_parts.append(f"{title}：{val}")
     lines = ["  ｜  ".join(header_parts)]
@@ -189,8 +212,8 @@ def _format_revision_row_lines(index, total, columns, row):
             handled.add(orig_col)
         if has_new:
             handled.add(new_col)
-        orig_val = row_map.get(orig_col, "").strip()
-        new_val = row_map.get(new_col, "").strip()
+        orig_val = _clean_cell(row_map.get(orig_col))
+        new_val = _clean_cell(row_map.get(new_col))
         if not orig_val and not new_val:
             continue
         if orig_val == new_val:
@@ -205,14 +228,14 @@ def _format_revision_row_lines(index, total, columns, row):
     for key in ("修訂原因", "實際來源或例證", "檔案定位"):
         if key in row_map:
             handled.add(key)
-            val = row_map[key].strip()
+            val = _clean_cell(row_map[key])
             if val:
                 lines.append(f"    • {key}：{val}")
 
     for col in columns:
         if col in handled:
             continue
-        val = row_map.get(col, "").strip()
+        val = _clean_cell(row_map.get(col))
         if val:
             lines.append(f"    • {col}：{val}")
     return lines
@@ -225,15 +248,16 @@ def format_classtable_suggestions_text(report):
     rev_rows = info["RevisionRows"]
     rev_cols = info["RevisionColumns"]
     old_sup = info["OldNodeSupplements"]
-    old_same = info["OldNodeIdentical"]
+    identical_existing = info["IdenticalExisting"]
     new_add = info["NewNodeAdditions"]
     meta_conflicts = info["MetadataConflicts"]
 
     lines = [
         "【第一階段 ClassTable 候選與建議總覽】",
         f"- ClassTable_既有條目修訂建議.csv：{'已附檔' if files['revisions'] else '未附檔'}（{len(rev_rows)} 筆需人工審閱；不會自動覆寫，會阻擋正式入庫）",
-        f"- ClassTable_既有節點補充建議.csv：{'已附檔' if files['old_node_metadata'] else '未附檔'}（預計補入 {len(old_sup)} 筆；既有相同 {len(old_same)} 筆）",
+        f"- ClassTable_既有節點補充建議.csv：{'已附檔' if files['old_node_metadata'] else '未附檔'}（預計補入 {len(old_sup)} 筆）",
         f"- ClassTable_新增條目.csv：{'已附檔' if files['new_metadata'] else '未附檔'}（新節點預計新增 {len(new_add)} 筆）",
+        f"- 既有基準完全一致（無異動重播，可來自新增條目或既有節點補充）：{len(identical_existing)} 筆",
     ]
     if info["Alerts"]:
         lines.append("\n【⚠ 重要提醒】")
@@ -265,8 +289,6 @@ def format_classtable_suggestions_text(report):
                 lines.append(f"    • Notes：{meta['Notes']}")
     else:
         lines.append("（本任務無需新增的既有節點補充條目。）")
-    if old_same:
-        lines.append(f"\n（另有 {len(old_same)} 筆既有節點條目與基準表完全一致，屬無異動重播。）")
 
     lines.append("\n" + "=" * 64)
     lines.append(f"三、新節點 ClassTable 新增條目（ClassTable_新增條目.csv，預計新增 {len(new_add)} 筆）")
@@ -733,6 +755,10 @@ def prepare_gui_commit_plan(
                 "Approved": False,
             }
         rev_count = len(suggestions["RevisionRows"])
+        other_conflicts = [
+            c for c in (review_report["TaxonomyDelta"].get("Conflicts") or [])
+            if not (isinstance(c, dict) and c.get("Kind") == "EXPLICIT_METADATA_REVISION_REVIEW_REQUIRED")
+        ]
         msg_lines = [
             f"偵測到 {rev_count} 筆「ClassTable_既有條目修訂建議.csv」，依純加法保護規則已阻擋正式入庫（未修改任何檔案）。",
         ]
@@ -740,6 +766,12 @@ def prepare_gui_commit_plan(
             msg_lines.append(
                 f"⚠ 異常大量提醒：本次修訂建議高達 {rev_count} 筆（≥ {HIGH_VOLUME_SUGGESTION_THRESHOLD} 筆），請特別留意是否異常。"
             )
+        if other_conflicts:
+            msg_lines.append(
+                f"⚠ 另偵測到 {len(other_conflicts)} 項其他分類／中繼資料衝突，請一併檢視「審核摘要」分頁。"
+            )
+        if review_report.get("ArchiveDestination", {}).get("Status") == "DESTINATION_REVIEW_REQUIRED":
+            msg_lines.append("⚠ 歸檔目的路徑亦有異常，請一併檢視「歸檔位置預覽」分頁。")
         msg_lines.append("已將所有修訂明細展開於「ClassTable 建議與修訂」分頁，請人工審閱並處理完成後再重新執行。")
         raise GuiCommitBlockedByRevisionsError(
             "\n".join(msg_lines),

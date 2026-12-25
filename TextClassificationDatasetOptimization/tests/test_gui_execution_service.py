@@ -468,6 +468,95 @@ class GuiExecutionServiceTests(unittest.TestCase):
         self.assertIn("異常大量提醒", details)
         self.assertEqual(exec_svc.suggestions_tab_title(exc.report), "ClassTable 建議與修訂 (⚠修訂 10)")
 
+    def test_identical_replay_without_old_node_file_is_not_misattributed(self):
+        report = {
+            "TaxonomyDelta": {
+                "InputSha256": {"edges": "e", "new_metadata": "nm"},
+                "NewGraphNodes": [],
+                "ProposedMetadataAdditions": {},
+                "IdenticalExistingMetadata": {
+                    "Grid": {"CT": "電網", "Explanation": "說明", "Notes": NOTE},
+                },
+                "Conflicts": [],
+            },
+        }
+        sugg = exec_svc.classify_classtable_suggestions(report)
+        self.assertEqual(len(sugg["IdenticalExisting"]), 1)
+        text = exec_svc.format_classtable_suggestions_text(report)
+        self.assertIn("- ClassTable_既有節點補充建議.csv：未附檔（預計補入 0 筆）", text)
+        self.assertIn("既有基準完全一致（無異動重播，可來自新增條目或既有節點補充）：1 筆", text)
+        self.assertNotIn("另有 1 筆既有節點條目", text)
+
+    def test_blank_12col_classlabel_custom_columns_and_metadata_conflicts_formatting(self):
+        cols = ("檔案定位", "ClassLabel", "修改欄位", "修訂原因", "自訂欄")
+        rows = [
+            ("review-only（差異審核檔）", "", "Explanation", "空白類別測試", "額外值"),
+            ("review-only（差異審核檔）", "   ", "CT", None, None),
+        ]
+        old_sup = {
+            f"Old{i:02d}": {"CT": f"舊類別{i}", "Explanation": f"補充說明{i}", "Notes": NOTE}
+            for i in range(1, 12)
+        }
+        report = {
+            "TaxonomyDelta": {
+                "InputSha256": {"old_node_metadata": "o", "revisions": "r"},
+                "NewGraphNodes": [],
+                "ProposedMetadataAdditions": old_sup,
+                "IdenticalExistingMetadata": {},
+                "ExplicitRevisionReviewOnly": {"Columns": cols, "Rows": rows},
+                "Conflicts": [
+                    {"Kind": "EXPLICIT_METADATA_REVISION_REVIEW_REQUIRED", "Count": 2},
+                    {"Kind": "EXISTING_METADATA_DIFFERS_OR_ORPHAN", "Label": "Energy"},
+                ],
+            },
+        }
+        self.assertEqual(
+            exec_svc.suggestions_tab_title(report),
+            "ClassTable 建議與修訂 (⚠修訂 2／補充 11)",
+        )
+        # Blank/whitespace ClassLabel must NOT fall back to 檔案定位 ("review-only...")
+        line1 = exec_svc.format_revision_summary_line(1, cols, rows[0])
+        line2 = exec_svc.format_revision_summary_line(2, cols, rows[1])
+        self.assertIn("（未標示 ClassLabel）", line1)
+        self.assertNotIn("review-only", line1)
+        self.assertIn("（未標示 ClassLabel）", line2)
+
+        text = exec_svc.format_classtable_suggestions_text(report)
+        self.assertIn("異常大量提醒：既有節點補充建議高達 11 筆", text)
+        self.assertIn("自訂欄：額外值", text)
+        self.assertIn("四、ClassTable 中繼資料衝突項目（共 1 項）", text)
+        self.assertIn("EXISTING_METADATA_DIFFERS_OR_ORPHAN", text)
+
+    def test_revisions_with_cooccurring_cycle_and_existing_dest_surfaces_all_warnings(self):
+        exec_svc.initialize_baseline_runtime(
+            self.runtime, baseline_dir=self.live, archive_root=self.archive, confirmed=True
+        )
+        # Pre-create destination directory so DESTINATION_REVIEW_REQUIRED triggers too.
+        existing_dest = self.archive / "能源安全" / "複合衝突" / "20261204"
+        existing_dest.mkdir(parents=True)
+        s1 = self.zips / "1. Multi_分類擴增成果.zip"
+        s2 = self.zips / "2. Multi_爬文結果.zip"
+        s3 = self.zips / "3. Multi_清整結果.zip"
+        _write_zip(s1, {
+            INPUT_NAMES["edges"]: _csv_bytes(TREE_HEADERS, [("Energy", "Root", "20261204", "contains", NOTE)]),
+            INPUT_NAMES["revisions"]: _csv_bytes(("ClassLabel", "修訂原因"), [("Energy", "測試修訂")]),
+            "report.md": b"# stage 1",
+        })
+        _write_zip(s2, {"#T#[Energy]/raw.txt": b"raw"})
+        _write_zip(s3, {
+            "#T#[Energy]/clean1.txt": "清整正文".encode("utf-8"),
+            "文本清校處理紀錄.csv": b"log",
+        })
+        with self.assertRaises(exec_svc.GuiCommitBlockedByRevisionsError) as ctx:
+            exec_svc.prepare_gui_commit_plan(
+                s1, s2, s3,
+                domain="能源安全", topic="複合衝突", task_date="20261204",
+                runtime_root=self.runtime, archive_root=self.archive, baseline_dir=self.live,
+            )
+        msg = str(ctx.exception)
+        self.assertIn("其他分類／中繼資料衝突", msg)
+        self.assertIn("歸檔目的路徑亦有異常", msg)
+
 
 if __name__ == "__main__":
     unittest.main()

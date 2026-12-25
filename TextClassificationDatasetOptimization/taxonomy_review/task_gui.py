@@ -219,13 +219,7 @@ def summary_text(report):
     if rev_rows:
         lines.append("\n【既有條目修訂建議（來自 ClassTable_既有條目修訂建議.csv — 阻擋自動入庫）】")
         for idx, row in enumerate(rev_rows[:5], 1):
-            row_map = {col: (row[i] if i < len(row) else "") for i, col in enumerate(rev_cols)}
-            label = (row_map.get("ClassLabel") or (row[0] if row else "（未標示）")).strip()
-            field = (row_map.get("修改欄位") or "").strip()
-            reason = (row_map.get("修訂原因") or "").strip()
-            field_part = f"（修改欄位：{field}）" if field else ""
-            reason_part = f"｜{reason[:60]}{'…' if len(reason) > 60 else ''}" if reason else ""
-            lines.append(f"{idx}. {label}{field_part}{reason_part}")
+            lines.append(exec_svc.format_revision_summary_line(idx, rev_cols, row))
         if len(rev_rows) > 5:
             lines.append(f"…其餘 {len(rev_rows) - 5} 筆完整對照請切換至「ClassTable 建議與修訂」分頁檢視。")
         else:
@@ -501,7 +495,9 @@ class ReviewWindow:
         notebook = ttk.Notebook(frame)
         notebook.grid(row=8, column=0, columnspan=3, sticky="nsew")
         self.notebook = notebook
-        self.summary = self.make_text(notebook, "審核摘要", wrap="word")
+        self.summary_pane, self.summary = self.make_text(
+            notebook, "審核摘要", wrap="word", return_pane=True,
+        )
         self.suggestions_pane, self.suggestions = self.make_text(
             notebook, "ClassTable 建議與修訂", wrap="word", return_pane=True,
         )
@@ -541,6 +537,11 @@ class ReviewWindow:
         widget.delete("1.0", "end")
         widget.insert("1.0", value)
 
+    def _select_summary_tab(self):
+        pane = getattr(self, "summary_pane", None)
+        if pane is not None:
+            self.notebook.select(pane)
+
     def _populate_report(self, report):
         self.last_report = report
         self.set_text(self.summary, summary_text(report))
@@ -557,6 +558,7 @@ class ReviewWindow:
         self.notebook.tab(self.suggestions_pane, text=exec_svc.suggestions_tab_title(None))
         self.set_text(self.details, "")
         self.set_text(self.destination, "")
+        self._select_summary_tab()
         self.status.set("已清除先前結果；可執行「唯讀審核預覽」或「正式執行入庫…」。")
 
     def choose(self, index):
@@ -636,6 +638,7 @@ class ReviewWindow:
             return
         self.set_text(self.summary, text)
         self.set_text(self.details, json.dumps(report, ensure_ascii=False, indent=2))
+        self._select_summary_tab()
         self.status.set(f"唯讀交易健康診斷完成：{report['OverallStatus']}（未建立鎖檔或修改任何資料）。")
         if report["OverallStatus"] == "RECOVERY_REQUIRED":
             self._prompt_guided_recovery()
@@ -901,6 +904,7 @@ class ReviewWindow:
                     "請保留上述三項供主系統 Smart Merge 使用。",
                 )
                 self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
+                self._select_summary_tab()
                 self.status.set("雙表快照匯出完成；主系統尚未載入。")
             elif kind == "revision_blocked":
                 self._populate_report(value["Report"])
@@ -928,6 +932,7 @@ class ReviewWindow:
                     "現在可再次點擊「正式執行入庫…」進行實際任務差異確認與入庫。",
                 )
                 self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
+                self._select_summary_tab()
                 self.status.set("基準表交易初始化完成（原雙表未修改）；請再點一次「正式執行入庫…」。")
             elif kind == "committed":
                 report = value["TaskReviewReport"]
@@ -941,6 +946,7 @@ class ReviewWindow:
                     f"已完成三階段歸檔發布：\n{value['CommitResult']['ArchivePublication']['TaskDirectory']}\n\n"
                     f"KPI 帳本同步：{value['KpiLedgerSync'].get('Status', 'N/A')}",
                 )
+                self._select_summary_tab()
                 self.status.set("正式執行入庫完成！雙表已備份並更新，三階段歸檔已原子發布。")
             elif kind == "recovered":
                 self.set_text(
@@ -948,6 +954,7 @@ class ReviewWindow:
                     "中斷交易復原完成！\n" + json.dumps(value["RecoveryResult"], ensure_ascii=False, indent=2),
                 )
                 self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
+                self._select_summary_tab()
                 self.status.set("中斷交易復原完成；基準表與歸檔狀態已一致。")
             else:
                 self.last_report = None
@@ -955,6 +962,7 @@ class ReviewWindow:
                 self.set_text(self.summary, value)
                 self.set_text(self.suggestions, "")
                 self.notebook.tab(self.suggestions_pane, text=exec_svc.suggestions_tab_title(None))
+                self._select_summary_tab()
         finally:
             self.set_busy(False)
         if followup is not None:
