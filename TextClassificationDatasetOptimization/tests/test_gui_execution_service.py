@@ -354,6 +354,120 @@ class GuiExecutionServiceTests(unittest.TestCase):
         self.assertIn("已綁定的備份目錄不一致", str(ctx.exception))
         self.assertEqual(list(self.archive.iterdir()), [])
 
+    def test_old_node_supplements_distinguished_in_confirmation_and_committed_additively(self):
+        # Add an existing TopicTree node "LegacyNode" that is NOT yet in ClassTable!
+        base_tree = _csv_bytes(TREE_HEADERS, [
+            ("Root", "Energy", "20260101", "contains", "seed"),
+            ("Energy", "LegacyNode", "20260101", "contains", "seed"),
+        ])
+        (self.live / TREE_NAME).write_bytes(base_tree)
+        exec_svc.initialize_baseline_runtime(
+            self.runtime, baseline_dir=self.live, archive_root=self.archive, confirmed=True
+        )
+        s1 = self.zips / "1. OldNode_分類擴增成果.zip"
+        s2 = self.zips / "2. OldNode_爬文結果.zip"
+        s3 = self.zips / "3. OldNode_清整結果.zip"
+        _write_zip(s1, {
+            INPUT_NAMES["edges"]: _csv_bytes(TREE_HEADERS, [("Energy", "Grid", "20261204", "contains", NOTE)]),
+            INPUT_NAMES["new_metadata"]: _csv_bytes(HEADERS, [("Grid", "電網韌性", "電網擴建", NOTE)]),
+            INPUT_NAMES["old_node_metadata"]: _csv_bytes(
+                HEADERS, [("LegacyNode", "舊節點補寫", "既有節點缺少的說明", NOTE)]
+            ),
+            "report.md": b"# stage 1",
+        })
+        _write_zip(s2, {"#T#[Grid]/raw.txt": b"raw"})
+        _write_zip(s3, {
+            "#T#[Grid]/clean1.txt": "清整正文".encode("utf-8"),
+            "文本清校處理紀錄.csv": b"log",
+        })
+
+        plan = exec_svc.prepare_gui_commit_plan(
+            s1, s2, s3,
+            domain="能源安全", topic="既有節點補寫測試", task_date="20261204",
+            runtime_root=self.runtime, archive_root=self.archive, baseline_dir=self.live,
+        )
+        self.assertEqual(plan["Status"], "READY_FOR_CONFIRMATION")
+        self.assertIn("新節點 1 筆 ＋ 既有節點補充 1 筆", plan["ConfirmationText"])
+        self.assertIn("ClassTable_既有節點補充建議.csv", plan["ConfirmationText"])
+        self.assertIn("LegacyNode", plan["ConfirmationText"])
+
+        sugg_text = exec_svc.format_classtable_suggestions_text(plan["TaskReviewReport"])
+        self.assertIn("舊節點補寫", sugg_text)
+        self.assertEqual(exec_svc.suggestions_tab_title(plan["TaskReviewReport"]), "ClassTable 建議與修訂 (補充 1)")
+
+        committed = exec_svc.execute_gui_commit_plan(plan, confirmed=True)
+        self.assertEqual(committed["Status"], "COMMITTED")
+        self.assertIn("新節點 1 筆／既有節點補充 1 筆", committed["SummaryText"])
+        self.assertIn("舊節點補寫", (self.live / CLASS_NAME).read_text(encoding="utf-8-sig"))
+
+    def test_revision_suggestions_block_formal_commit_with_zero_writes_and_rich_12col_details(self):
+        exec_svc.initialize_baseline_runtime(
+            self.runtime, baseline_dir=self.live, archive_root=self.archive, confirmed=True
+        )
+        orig_tree = (self.live / TREE_NAME).read_bytes()
+        orig_class = (self.live / CLASS_NAME).read_bytes()
+        rev_headers = (
+            "檔案定位", "ClassLabel", "修改欄位", "原CT", "建議新CT",
+            "原Explanation", "建議新Explanation", "原Notes", "建議Notes",
+            "修訂原因", "實際來源或例證", "審核狀態",
+        )
+        rev_rows = [
+            (
+                "review-only（差異審核檔，非正式四欄ClassTable）",
+                "Climate And Resource Security",
+                "Explanation",
+                "氣候與資源安全",
+                "氣候與資源安全",
+                "與「Climate and Resource Security」僅英文大小寫不同；請確認是否應在TopicTree整併。",
+                "",
+                "AI新增｜來源=TopicTree.csv",
+                "AI補充｜日期=2026-12-03｜理由=過時整併提醒已不適用",
+                "小寫變體已完全不存在，保留將誤導審核者",
+                "2-1.TopicTree_old.csv全域精確與不分大小寫比對",
+                "待人工審核",
+            ),
+        ]
+        # Add 9 more rows to reach HIGH_VOLUME_SUGGESTION_THRESHOLD (10) and verify anomaly alert!
+        for i in range(2, 11):
+            rev_rows.append((
+                "review-only", f"Node{i}", "Explanation", f"類別{i}", f"類別{i}",
+                f"舊說明{i}", f"新說明{i}", "舊備註", "新備註", f"原因{i}", "來源比對", "待人工審核",
+            ))
+        s1 = self.zips / "1. Rev_分類擴增成果.zip"
+        s2 = self.zips / "2. Rev_爬文結果.zip"
+        s3 = self.zips / "3. Rev_清整結果.zip"
+        _write_zip(s1, {
+            INPUT_NAMES["edges"]: _csv_bytes(TREE_HEADERS, [("Energy", "Grid", "20261204", "contains", NOTE)]),
+            INPUT_NAMES["new_metadata"]: _csv_bytes(HEADERS, [("Grid", "電網韌性", "電網擴建", NOTE)]),
+            INPUT_NAMES["revisions"]: _csv_bytes(rev_headers, rev_rows),
+            "report.md": b"# stage 1",
+        })
+        _write_zip(s2, {"#T#[Grid]/raw.txt": b"raw"})
+        _write_zip(s3, {
+            "#T#[Grid]/clean1.txt": "清整正文".encode("utf-8"),
+            "文本清校處理紀錄.csv": b"log",
+        })
+
+        with self.assertRaises(exec_svc.GuiCommitBlockedByRevisionsError) as ctx:
+            exec_svc.prepare_gui_commit_plan(
+                s1, s2, s3,
+                domain="能源安全", topic="修訂阻擋測試", task_date="20261204",
+                runtime_root=self.runtime, archive_root=self.archive, baseline_dir=self.live,
+            )
+        exc = ctx.exception
+        self.assertEqual(exc.revision_count, 10)
+        self.assertIn("異常大量提醒", str(exc))
+        self.assertEqual((self.live / TREE_NAME).read_bytes(), orig_tree)
+        self.assertEqual((self.live / CLASS_NAME).read_bytes(), orig_class)
+        self.assertEqual(list(self.archive.iterdir()), [])
+
+        details = exec_svc.format_classtable_suggestions_text(exc.report)
+        self.assertIn("Climate And Resource Security", details)
+        self.assertIn("（留空／建議清除或改寫）", details)
+        self.assertIn("CT（維持不變）：氣候與資源安全", details)
+        self.assertIn("異常大量提醒", details)
+        self.assertEqual(exec_svc.suggestions_tab_title(exc.report), "ClassTable 建議與修訂 (⚠修訂 10)")
+
 
 if __name__ == "__main__":
     unittest.main()

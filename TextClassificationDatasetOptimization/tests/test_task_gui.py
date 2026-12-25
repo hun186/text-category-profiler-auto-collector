@@ -259,5 +259,62 @@ class GuiAdapterTests(unittest.TestCase):
         self.assertEqual(destroyed, [])
         self.assertEqual(len(warnings), 1)
 
+    def test_summary_surfaces_old_node_supplements_revisions_and_high_volume_alerts(self):
+        rev_cols = ("ClassLabel", "修改欄位", "原Explanation", "建議新Explanation", "修訂原因")
+        rev_rows = [(f"Label{i}", "Explanation", f"舊{i}", "", f"原因{i}") for i in range(1, 12)]
+        report = {
+            "Archive": {
+                "PayloadIntegrityVerified": True,
+                "Stage1": {"ExcludeFiles": []},
+                "Stage2": {"MemberFiles": 1},
+                "Stage3": {"LabelledTextFiles": 1, "Labels": ["NewA"]},
+            },
+            "TaxonomyDelta": {
+                "InputSha256": {
+                    "new_metadata": "a", "old_node_metadata": "b", "revisions": "c",
+                },
+                "Conflicts": [{"Kind": "EXPLICIT_METADATA_REVISION_REVIEW_REQUIRED", "Count": 11}],
+                "ProposedEdgeAdditions": [("Root", "NewA", "20261204", "contains", "n")],
+                "NewGraphNodes": ["NewA"],
+                "ProposedMetadataAdditions": {
+                    "NewA": {"CT": "新類別A", "Explanation": "新說明", "Notes": "n"},
+                    "OldRoot": {"CT": "既有根補寫", "Explanation": "既有節點補充說明", "Notes": "n"},
+                },
+                "IdenticalExistingEdges": [],
+                "IdenticalExistingMetadata": {},
+                "ExplicitRevisionReviewOnly": {"Columns": rev_cols, "Rows": rev_rows},
+            },
+        }
+        text = task_gui.summary_text(report)
+        self.assertIn("ClassTable 新增條目（新節點）：1 筆", text)
+        self.assertIn("ClassTable 既有節點補充建議：1 筆", text)
+        self.assertIn("ClassTable 既有條目修訂建議：11 筆", text)
+        self.assertIn("異常大量提醒", text)
+        self.assertIn("既有根補寫", text)
+        self.assertIn("Label1（修改欄位：Explanation）", text)
+        self.assertIn("其餘 6 筆完整對照請切換至「ClassTable 建議與修訂」分頁", text)
+
+    def test_preflight_worker_forwards_revision_blocked_event(self):
+        from taxonomy_review import gui_execution_service as exec_svc
+
+        q = Queue()
+        fake_report = {"TaxonomyDelta": {}}
+        err = exec_svc.GuiCommitBlockedByRevisionsError(
+            "blocked by revisions", report=fake_report, revision_count=3
+        )
+        with patch.object(exec_svc, "prepare_gui_commit_plan", side_effect=err):
+            task_gui._run_commit_preflight_worker(
+                ("s1.zip", "s2.zip", "s3.zip"),
+                ("/tmp/arch", "D", "T", "20261204"),
+                "/tmp/runtime",
+                q,
+            )
+        kind, payload = q.get_nowait()
+        self.assertEqual(kind, "revision_blocked")
+        self.assertEqual(payload["RevisionCount"], 3)
+        self.assertIs(payload["Report"], fake_report)
+        self.assertEqual(payload["Message"], "blocked by revisions")
+
+
 
 
