@@ -166,6 +166,11 @@ def run_preview(paths, results, settings=None):
 def summary_text(report):
     archive, delta = report["Archive"], report["TaxonomyDelta"]
     conflicts = delta["Conflicts"]
+    suggestions = exec_svc.classify_classtable_suggestions(report)
+    new_meta = suggestions["NewNodeAdditions"]
+    old_sup = suggestions["OldNodeSupplements"]
+    rev_rows = suggestions["RevisionRows"]
+    rev_cols = suggestions["RevisionColumns"]
     pairing = report.get("TaskPairing", {})
     coverage = report.get("CleaningCoverage", {})
     coverage_label = {
@@ -188,18 +193,37 @@ def summary_text(report):
         f"第三階段正文：{archive['Stage3']['LabelledTextFiles']} 篇",
         f"TopicTree 新增關係：{len(delta['ProposedEdgeAdditions'])} 筆",
         f"TopicTree 新圖節點：{len(delta['NewGraphNodes'])} 個",
-        f"ClassTable 新增條目：{len(delta['ProposedMetadataAdditions'])} 筆",
+        f"ClassTable 新增條目（新節點）：{len(new_meta)} 筆",
+        f"ClassTable 既有節點補充建議：{len(old_sup)} 筆（無衝突時正式入庫會一併補入）",
+        f"ClassTable 既有條目修訂建議：{len(rev_rows)} 筆（不自動覆寫，將阻擋正式入庫）",
         f"既有相同關係：{len(delta['IdenticalExistingEdges'])} 筆",
         f"既有相同 metadata：{len(delta['IdenticalExistingMetadata'])} 筆",
         f"待處理衝突：{len(conflicts)} 項",
-        "",
-        "【新增關係（候選）】",
     ]
+    if suggestions["Alerts"]:
+        lines.append("\n【⚠ 重要提醒】")
+        lines.extend(f"- {alert}" for alert in suggestions["Alerts"])
+    lines.extend(["", "【新增關係（候選）】"])
     lines.extend(f"{row[0]}  →  {row[1]}  ({row[3]})"
                  for row in delta["ProposedEdgeAdditions"])
-    lines.append("\n【新增 ClassTable 候選】")
-    lines.extend(f"{label}  —  {value['CT']}"
-                 for label, value in delta["ProposedMetadataAdditions"].items())
+    lines.append("\n【新增 ClassTable（新節點）】")
+    lines.extend(f"{label}  —  {value['CT']}" for label, value in new_meta)
+    if old_sup:
+        lines.append("\n【既有節點補充建議（來自 ClassTable_既有節點補充建議.csv，將一併補入）】")
+        for label, value in old_sup[:8]:
+            exp = (value.get("Explanation") or "").strip()
+            exp_suffix = f"｜{exp[:48]}{'…' if len(exp) > 48 else ''}" if exp else ""
+            lines.append(f"{label}  —  {value['CT']}{exp_suffix}")
+        if len(old_sup) > 8:
+            lines.append(f"…其餘 {len(old_sup) - 8} 筆請切換至「ClassTable 建議與修訂」分頁檢視完整明細。")
+    if rev_rows:
+        lines.append("\n【既有條目修訂建議（來自 ClassTable_既有條目修訂建議.csv — 阻擋自動入庫）】")
+        for idx, row in enumerate(rev_rows[:5], 1):
+            lines.append(exec_svc.format_revision_summary_line(idx, rev_cols, row))
+        if len(rev_rows) > 5:
+            lines.append(f"…其餘 {len(rev_rows) - 5} 筆完整對照請切換至「ClassTable 建議與修訂」分頁檢視。")
+        else:
+            lines.append("（完整欄位對照與修訂理由請見「ClassTable 建議與修訂」分頁。）")
     lines.append("\n【清整正文分類】")
     lines.extend(archive["Stage3"]["Labels"])
     lines.append("\n【任務配對紀錄】")
@@ -298,6 +322,15 @@ def _run_commit_preflight_worker(paths, settings, runtime_root, results):
             archive_root=archive_root,
         )
         results.put(("commit_plan", plan))
+    except exec_svc.GuiCommitBlockedByRevisionsError as exc:
+        results.put((
+            "revision_blocked",
+            {
+                "Report": exc.report,
+                "Message": str(exc),
+                "RevisionCount": exc.revision_count,
+            },
+        ))
     except Exception as exc:
         results.put(("error", f"正式執行前檢查失敗：{type(exc).__name__}: {exc}"))
 
@@ -462,7 +495,12 @@ class ReviewWindow:
         notebook = ttk.Notebook(frame)
         notebook.grid(row=8, column=0, columnspan=3, sticky="nsew")
         self.notebook = notebook
-        self.summary = self.make_text(notebook, "審核摘要", wrap="word")
+        self.summary_pane, self.summary = self.make_text(
+            notebook, "審核摘要", wrap="word", return_pane=True,
+        )
+        self.suggestions_pane, self.suggestions = self.make_text(
+            notebook, "ClassTable 建議與修訂", wrap="word", return_pane=True,
+        )
         self.details = self.make_text(notebook, "完整差異與驗證紀錄", wrap="word", monospace=True)
         self.destination = self.make_text(notebook, "歸檔位置預覽", wrap="word")
         ttk.Label(
@@ -473,7 +511,7 @@ class ReviewWindow:
             var.trace_add("write", lambda *_: self.invalidate())
         root.protocol("WM_DELETE_WINDOW", self.close)
 
-    def make_text(self, notebook, title, wrap, *, monospace=False):
+    def make_text(self, notebook, title, wrap, *, monospace=False, return_pane=False):
         from tkinter import ttk
         pane = ttk.Frame(notebook)
         pane.columnconfigure(0, weight=1)
@@ -489,6 +527,8 @@ class ReviewWindow:
         bar.grid(row=0, column=1, sticky="ns")
         notebook.add(pane, text=title)
         self._copy_tab_callbacks[str(pane)] = copy_all
+        if return_pane:
+            return pane, widget
         return widget
 
     @staticmethod
@@ -497,12 +537,28 @@ class ReviewWindow:
         widget.delete("1.0", "end")
         widget.insert("1.0", value)
 
+    def _select_summary_tab(self):
+        pane = getattr(self, "summary_pane", None)
+        if pane is not None:
+            self.notebook.select(pane)
+
+    def _populate_report(self, report):
+        self.last_report = report
+        self.set_text(self.summary, summary_text(report))
+        self.set_text(self.suggestions, exec_svc.format_classtable_suggestions_text(report))
+        self.notebook.tab(self.suggestions_pane, text=exec_svc.suggestions_tab_title(report))
+        self.set_text(self.details, json.dumps(report, ensure_ascii=False, indent=2))
+        self.set_text(self.destination, archive_destination_text(report))
+
     def invalidate(self):
         self.last_report = None
         self.topology_button.configure(state="disabled")
         self.set_text(self.summary, "")
+        self.set_text(self.suggestions, "")
+        self.notebook.tab(self.suggestions_pane, text=exec_svc.suggestions_tab_title(None))
         self.set_text(self.details, "")
         self.set_text(self.destination, "")
+        self._select_summary_tab()
         self.status.set("已清除先前結果；可執行「唯讀審核預覽」或「正式執行入庫…」。")
 
     def choose(self, index):
@@ -582,6 +638,7 @@ class ReviewWindow:
             return
         self.set_text(self.summary, text)
         self.set_text(self.details, json.dumps(report, ensure_ascii=False, indent=2))
+        self._select_summary_tab()
         self.status.set(f"唯讀交易健康診斷完成：{report['OverallStatus']}（未建立鎖檔或修改任何資料）。")
         if report["OverallStatus"] == "RECOVERY_REQUIRED":
             self._prompt_guided_recovery()
@@ -781,10 +838,7 @@ class ReviewWindow:
 
         # Populate the read-only tabs with the exact preview being confirmed.
         report = plan["TaskReviewReport"]
-        self.last_report = report
-        self.set_text(self.summary, summary_text(report))
-        self.set_text(self.details, json.dumps(report, ensure_ascii=False, indent=2))
-        self.set_text(self.destination, archive_destination_text(report))
+        self._populate_report(report)
         self.topology_button.configure(state="normal")
 
         ok = _confirm_action_modal(
@@ -818,12 +872,24 @@ class ReviewWindow:
         followup = None
         try:
             if kind == "result":
-                self.last_report = value
-                self.set_text(self.summary, summary_text(value))
-                self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
-                self.set_text(self.destination, archive_destination_text(value))
-                if value.get("ArchiveDestination", {}).get("Status") == "DESTINATION_REVIEW_REQUIRED":
+                self._populate_report(value)
+                sugg = exec_svc.classify_classtable_suggestions(value)
+                rev_n = len(sugg["RevisionRows"])
+                old_n = len(sugg["OldNodeSupplements"])
+                if rev_n:
+                    hv = "（⚠ 異常大量）" if sugg["HighVolumeRevisions"] else ""
+                    self.status.set(
+                        f"唯讀預覽完成；⚠ 偵測到 {rev_n} 筆「ClassTable_既有條目修訂建議」{hv}，"
+                        "將阻擋正式入庫，請先切換至「ClassTable 建議與修訂」分頁檢視。"
+                    )
+                elif value.get("ArchiveDestination", {}).get("Status") == "DESTINATION_REVIEW_REQUIRED":
                     self.status.set("唯讀審核完成；歸檔位置需檢查，沒有正式入庫。")
+                elif old_n:
+                    hv = "（⚠ 異常大量）" if sugg["HighVolumeOldNodeSupplements"] else ""
+                    self.status.set(
+                        f"唯讀預覽完成；偵測到 {old_n} 筆「ClassTable_既有節點補充建議」{hv}"
+                        "（正式入庫會一併補入），尚未正式入庫。"
+                    )
                 else:
                     self.status.set("唯讀預覽完成；任務配對尚未驗證，沒有正式入庫。")
             elif kind == "snapshot_plan":
@@ -838,7 +904,17 @@ class ReviewWindow:
                     "請保留上述三項供主系統 Smart Merge 使用。",
                 )
                 self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
+                self._select_summary_tab()
                 self.status.set("雙表快照匯出完成；主系統尚未載入。")
+            elif kind == "revision_blocked":
+                self._populate_report(value["Report"])
+                self.notebook.select(self.suggestions_pane)
+                rev_n = value["RevisionCount"]
+                self.status.set(
+                    f"已阻擋正式入庫（未修改任何檔案）：偵測到 {rev_n} 筆「ClassTable_既有條目修訂建議」，"
+                    "請檢視「ClassTable 建議與修訂」分頁並人工處理完再重跑。"
+                )
+                followup = ("revision_blocked", value)
             elif kind == "commit_plan":
                 followup = ("commit_plan", value)
             elif kind == "recovery_plan":
@@ -856,16 +932,21 @@ class ReviewWindow:
                     "現在可再次點擊「正式執行入庫…」進行實際任務差異確認與入庫。",
                 )
                 self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
+                self._select_summary_tab()
                 self.status.set("基準表交易初始化完成（原雙表未修改）；請再點一次「正式執行入庫…」。")
             elif kind == "committed":
-                self.last_report = value["TaskReviewReport"]
+                report = value["TaskReviewReport"]
+                self.last_report = report
                 self.set_text(self.summary, value["SummaryText"])
+                self.set_text(self.suggestions, exec_svc.format_classtable_suggestions_text(report))
+                self.notebook.tab(self.suggestions_pane, text=exec_svc.suggestions_tab_title(report))
                 self.set_text(self.details, json.dumps(value["CommitResult"], ensure_ascii=False, indent=2))
                 self.set_text(
                     self.destination,
                     f"已完成三階段歸檔發布：\n{value['CommitResult']['ArchivePublication']['TaskDirectory']}\n\n"
                     f"KPI 帳本同步：{value['KpiLedgerSync'].get('Status', 'N/A')}",
                 )
+                self._select_summary_tab()
                 self.status.set("正式執行入庫完成！雙表已備份並更新，三階段歸檔已原子發布。")
             elif kind == "recovered":
                 self.set_text(
@@ -873,11 +954,15 @@ class ReviewWindow:
                     "中斷交易復原完成！\n" + json.dumps(value["RecoveryResult"], ensure_ascii=False, indent=2),
                 )
                 self.set_text(self.details, json.dumps(value, ensure_ascii=False, indent=2))
+                self._select_summary_tab()
                 self.status.set("中斷交易復原完成；基準表與歸檔狀態已一致。")
             else:
                 self.last_report = None
                 self.status.set("操作未完成或檢查未通過，請檢視摘要訊息。")
                 self.set_text(self.summary, value)
+                self.set_text(self.suggestions, "")
+                self.notebook.tab(self.suggestions_pane, text=exec_svc.suggestions_tab_title(None))
+                self._select_summary_tab()
         finally:
             self.set_busy(False)
         if followup is not None:
@@ -885,6 +970,13 @@ class ReviewWindow:
                 self._handle_snapshot_plan(followup[1])
             elif followup[0] == "commit_plan":
                 self._handle_commit_plan(followup[1])
+            elif followup[0] == "revision_blocked":
+                from tkinter import messagebox
+                messagebox.showwarning(
+                    "正式入庫已阻擋 — 偵測到既有條目修訂建議",
+                    followup[1]["Message"],
+                    parent=self.root,
+                )
             elif followup[0] == "recovery_plan":
                 self._handle_recovery_plan(followup[1])
             elif followup[0] == "recovery_preflight_error":

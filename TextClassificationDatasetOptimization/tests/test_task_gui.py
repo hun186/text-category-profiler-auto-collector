@@ -259,5 +259,219 @@ class GuiAdapterTests(unittest.TestCase):
         self.assertEqual(destroyed, [])
         self.assertEqual(len(warnings), 1)
 
+    def test_summary_surfaces_old_node_supplements_revisions_and_high_volume_alerts(self):
+        rev_cols = ("ClassLabel", "修改欄位", "原Explanation", "建議新Explanation", "修訂原因")
+        rev_rows = [(f"Label{i}", "Explanation", f"舊{i}", "", f"原因{i}") for i in range(1, 12)]
+        report = {
+            "Archive": {
+                "PayloadIntegrityVerified": True,
+                "Stage1": {"ExcludeFiles": []},
+                "Stage2": {"MemberFiles": 1},
+                "Stage3": {"LabelledTextFiles": 1, "Labels": ["NewA"]},
+            },
+            "TaxonomyDelta": {
+                "InputSha256": {
+                    "new_metadata": "a", "old_node_metadata": "b", "revisions": "c",
+                },
+                "Conflicts": [{"Kind": "EXPLICIT_METADATA_REVISION_REVIEW_REQUIRED", "Count": 11}],
+                "ProposedEdgeAdditions": [("Root", "NewA", "20261204", "contains", "n")],
+                "NewGraphNodes": ["NewA"],
+                "ProposedMetadataAdditions": {
+                    "NewA": {"CT": "新類別A", "Explanation": "新說明", "Notes": "n"},
+                    "OldRoot": {"CT": "既有根補寫", "Explanation": "既有節點補充說明", "Notes": "n"},
+                },
+                "IdenticalExistingEdges": [],
+                "IdenticalExistingMetadata": {},
+                "ExplicitRevisionReviewOnly": {"Columns": rev_cols, "Rows": rev_rows},
+            },
+        }
+        text = task_gui.summary_text(report)
+        self.assertIn("ClassTable 新增條目（新節點）：1 筆", text)
+        self.assertIn("ClassTable 既有節點補充建議：1 筆", text)
+        self.assertIn("ClassTable 既有條目修訂建議：11 筆", text)
+        self.assertIn("異常大量提醒", text)
+        self.assertIn("既有根補寫", text)
+        self.assertIn("Label1（修改欄位：Explanation）", text)
+        self.assertIn("其餘 6 筆完整對照請切換至「ClassTable 建議與修訂」分頁", text)
 
+    def test_preflight_worker_forwards_revision_blocked_event(self):
+        from taxonomy_review import gui_execution_service as exec_svc
 
+        q = Queue()
+        fake_report = {"TaxonomyDelta": {}}
+        err = exec_svc.GuiCommitBlockedByRevisionsError(
+            "blocked by revisions", report=fake_report, revision_count=3
+        )
+        with patch.object(exec_svc, "prepare_gui_commit_plan", side_effect=err):
+            task_gui._run_commit_preflight_worker(
+                ("s1.zip", "s2.zip", "s3.zip"),
+                ("/tmp/arch", "D", "T", "20261204"),
+                "/tmp/runtime",
+                q,
+            )
+        kind, payload = q.get_nowait()
+        self.assertEqual(kind, "revision_blocked")
+        self.assertEqual(payload["RevisionCount"], 3)
+        self.assertIs(payload["Report"], fake_report)
+        self.assertEqual(payload["Message"], "blocked by revisions")
+
+    def test_summary_handles_blank_12col_classlabel_and_high_volume_old_supplements(self):
+        rev_cols = ("檔案定位", "ClassLabel", "修改欄位", "修訂原因")
+        rev_rows = [
+            ("review-only（差異審核檔）", "", "Explanation", "原因1"),
+            ("review-only（差異審核檔）", "   ", "CT", "原因2"),
+        ]
+        old_sup = {
+            f"Legacy{i:02d}": {"CT": f"既有{i}", "Explanation": f"補充{i}", "Notes": "n"}
+            for i in range(1, 11)
+        }
+        report = {
+            "Archive": {
+                "PayloadIntegrityVerified": True,
+                "Stage1": {"ExcludeFiles": []},
+                "Stage2": {"MemberFiles": 1},
+                "Stage3": {"LabelledTextFiles": 1, "Labels": ["Legacy01"]},
+            },
+            "TaxonomyDelta": {
+                "InputSha256": {"old_node_metadata": "o", "revisions": "r"},
+                "Conflicts": [{"Kind": "EXPLICIT_METADATA_REVISION_REVIEW_REQUIRED", "Count": 2}],
+                "ProposedEdgeAdditions": [],
+                "NewGraphNodes": [],
+                "ProposedMetadataAdditions": old_sup,
+                "IdenticalExistingEdges": [],
+                "IdenticalExistingMetadata": {},
+                "ExplicitRevisionReviewOnly": {"Columns": rev_cols, "Rows": rev_rows},
+            },
+        }
+        text = task_gui.summary_text(report)
+        self.assertIn("1. （未標示 ClassLabel）（修改欄位：Explanation）", text)
+        self.assertIn("2. （未標示 ClassLabel）（修改欄位：CT）", text)
+        self.assertNotIn("1. review-only", text)
+        self.assertIn("其餘 2 筆請切換至「ClassTable 建議與修訂」分頁", text)
+        self.assertIn("異常大量提醒：既有節點補充建議高達 10 筆", text)
+
+    def test_poll_revision_blocked_switches_tab_and_subsequent_error_restores_summary_focus(self):
+        import sys
+        import types
+
+        class FakeText:
+            def __init__(self):
+                self.value = ""
+
+            def configure(self, **_kw):
+                pass
+
+            def delete(self, _s, _e):
+                self.value = ""
+
+            def insert(self, _i, val):
+                self.value = val
+
+        class FakeNotebook:
+            def __init__(self):
+                self.selected = "summary-pane"
+                self.tab_titles = {"suggestions-pane": "ClassTable 建議與修訂"}
+
+            def select(self, pane=None):
+                if pane is not None:
+                    self.selected = pane
+                return self.selected
+
+            def tab(self, pane, text=None):
+                if text is not None:
+                    self.tab_titles[pane] = text
+                return self.tab_titles.get(pane, "")
+
+        class FakeVar:
+            def __init__(self):
+                self.val = ""
+
+            def set(self, v):
+                self.val = v
+
+            def get(self):
+                return self.val
+
+        class FakeWidget:
+            def __init__(self):
+                self.state = "normal"
+
+            def configure(self, **kw):
+                if "state" in kw:
+                    self.state = kw["state"]
+
+            def start(self, *_a):
+                pass
+
+            def stop(self):
+                pass
+
+        warnings = []
+        fake_mb = types.ModuleType("tkinter.messagebox")
+        fake_mb.showwarning = lambda title, msg, **_kw: warnings.append((title, msg))
+        fake_tk = types.ModuleType("tkinter")
+        fake_tk.messagebox = fake_mb
+
+        win = object.__new__(task_gui.ReviewWindow)
+        win.root = object()
+        win.results = Queue()
+        win.busy = True
+        win.write_in_progress = False
+        win.last_report = None
+        win.summary_pane = "summary-pane"
+        win.suggestions_pane = "suggestions-pane"
+        win.notebook = FakeNotebook()
+        win.summary = FakeText()
+        win.suggestions = FakeText()
+        win.details = FakeText()
+        win.destination = FakeText()
+        win.status = FakeVar()
+        win.select_buttons = []
+        win.archive_inputs = []
+        for name in (
+            "start", "commit_button", "clear", "root_button", "runtime_button",
+            "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
+            "topology_button", "progress",
+        ):
+            setattr(win, name, FakeWidget())
+
+        rev_report = {
+            "Archive": {
+                "PayloadIntegrityVerified": True,
+                "Stage1": {"ExcludeFiles": []},
+                "Stage2": {"MemberFiles": 1},
+                "Stage3": {"LabelledTextFiles": 1, "Labels": ["A"]},
+            },
+            "TaxonomyDelta": {
+                "InputSha256": {"revisions": "r"},
+                "Conflicts": [{"Kind": "EXPLICIT_METADATA_REVISION_REVIEW_REQUIRED", "Count": 1}],
+                "ProposedEdgeAdditions": [],
+                "NewGraphNodes": [],
+                "ProposedMetadataAdditions": {},
+                "IdenticalExistingEdges": [],
+                "IdenticalExistingMetadata": {},
+                "ExplicitRevisionReviewOnly": {"Columns": ("ClassLabel",), "Rows": [("NodeX",)]},
+            },
+        }
+        win.results.put(("revision_blocked", {"Report": rev_report, "Message": "blocked", "RevisionCount": 1}))
+        with patch.dict(sys.modules, {"tkinter": fake_tk, "tkinter.messagebox": fake_mb}):
+            win.poll()
+        self.assertEqual(win.notebook.selected, "suggestions-pane")
+        self.assertEqual(win.notebook.tab_titles["suggestions-pane"], "ClassTable 建議與修訂 (⚠修訂 1)")
+        self.assertIn("NodeX", win.suggestions.value)
+        self.assertEqual(win.topology_button.state, "normal")
+        self.assertEqual(len(warnings), 1)
+
+        # Subsequent error must clear suggestions, reset tab badge, AND restore focus to summary_pane!
+        win.results.put(("error", "模擬失敗"))
+        win.poll()
+        self.assertEqual(win.notebook.selected, "summary-pane")
+        self.assertEqual(win.suggestions.value, "")
+        self.assertEqual(win.notebook.tab_titles["suggestions-pane"], "ClassTable 建議與修訂")
+        self.assertEqual(win.summary.value, "模擬失敗")
+        self.assertEqual(win.topology_button.state, "disabled")
+
+        # invalidate() from suggestions tab also restores summary focus cleanly.
+        win.notebook.select("suggestions-pane")
+        win.invalidate()
+        self.assertEqual(win.notebook.selected, "summary-pane")

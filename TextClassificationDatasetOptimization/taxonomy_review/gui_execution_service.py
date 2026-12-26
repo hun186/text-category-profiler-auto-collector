@@ -43,10 +43,276 @@ from taxonomy_review.paired_writer_lock import PairLockBusy, pair_writer_lock
 
 DEFAULT_RUNTIME_DIR_NAME = "ATEI_Runtime"
 LOCK_TIMEOUT_SECONDS = 5.0
+HIGH_VOLUME_SUGGESTION_THRESHOLD = 10
 
 
 class GuiExecutionError(ValueError):
     pass
+
+
+class GuiCommitBlockedByRevisionsError(GuiExecutionError):
+    """Raised when ClassTable_既有條目修訂建議.csv is non-empty and blocks formal commit."""
+
+    def __init__(self, message, *, report, revision_count):
+        super().__init__(message)
+        self.report = report
+        self.revision_count = int(revision_count)
+
+
+def _clean_cell(value):
+    return "" if value is None else str(value).strip()
+
+
+def extract_revision_label(row_map, row):
+    """Extract ClassLabel consistently without falling back to 檔案定位 when ClassLabel column exists."""
+    if "ClassLabel" in row_map:
+        label = _clean_cell(row_map["ClassLabel"])
+    elif row:
+        label = _clean_cell(row[0])
+    else:
+        label = ""
+    return label or "（未標示 ClassLabel）"
+
+
+def format_revision_summary_line(index, columns, row):
+    """Compact single-line preview of one revision row for the main summary tab."""
+    row_map = {col: (row[i] if i < len(row) else "") for i, col in enumerate(columns)}
+    label = extract_revision_label(row_map, row)
+    field = _clean_cell(row_map.get("修改欄位"))
+    reason = _clean_cell(row_map.get("修訂原因"))
+    field_part = f"（修改欄位：{field}）" if field else ""
+    reason_part = f"｜{reason[:60]}{'…' if len(reason) > 60 else ''}" if reason else ""
+    return f"{index}. {label}{field_part}{reason_part}"
+
+
+def classify_classtable_suggestions(report):
+    """Split ClassTable proposals into new-node additions, old-node supplements, and revisions.
+
+    Relies solely on existing `paired_delta_plan` output fields without altering core
+    transaction rules: `NewGraphNodes` and existing `old_nodes` are strictly disjoint,
+    so any entry in `ProposedMetadataAdditions` whose label is NOT in `NewGraphNodes`
+    originated from `ClassTable_既有節點補充建議.csv`.
+    """
+    delta = (report or {}).get("TaxonomyDelta") or {}
+    new_nodes = set(delta.get("NewGraphNodes") or [])
+    proposed_meta = delta.get("ProposedMetadataAdditions") or {}
+    identical_meta = delta.get("IdenticalExistingMetadata") or {}
+    input_hashes = delta.get("InputSha256") or {}
+
+    new_node_additions = [
+        (label, proposed_meta[label])
+        for label in sorted(proposed_meta)
+        if label in new_nodes
+    ]
+    old_node_supplements = [
+        (label, proposed_meta[label])
+        for label in sorted(proposed_meta)
+        if label not in new_nodes
+    ]
+    identical_existing = [
+        (label, identical_meta[label])
+        for label in sorted(identical_meta)
+    ]
+    rev_block = delta.get("ExplicitRevisionReviewOnly") or {}
+    rev_columns = tuple(rev_block.get("Columns") or ())
+    rev_rows = [tuple(row) for row in (rev_block.get("Rows") or ())]
+    conflicts = list(delta.get("Conflicts") or [])
+    metadata_conflicts = [
+        item for item in conflicts
+        if isinstance(item, dict) and item.get("Kind") in (
+            "EXISTING_METADATA_DIFFERS_OR_ORPHAN",
+            "DUPLICATE_METADATA_PROPOSAL",
+            "METADATA_SCOPE_MISMATCH",
+        )
+    ]
+
+    alerts = []
+    if rev_rows:
+        alerts.append(
+            f"偵測到 {len(rev_rows)} 筆「ClassTable_既有條目修訂建議.csv」："
+            "依純加法保護規則不會自動覆寫既有列，將阻擋正式入庫，請檢視「ClassTable 建議與修訂」分頁並人工處理完再重跑。"
+        )
+    if len(rev_rows) >= HIGH_VOLUME_SUGGESTION_THRESHOLD:
+        alerts.append(
+            f"異常大量提醒：既有條目修訂建議高達 {len(rev_rows)} 筆"
+            f"（達到異常提醒門檻 {HIGH_VOLUME_SUGGESTION_THRESHOLD} 筆），請確認是否為 AI 過度掃描或基準版本不一致。"
+        )
+    if old_node_supplements:
+        alerts.append(
+            f"偵測到 {len(old_node_supplements)} 筆「ClassTable_既有節點補充建議.csv」"
+            "（為既有 TopicTree 節點補寫 ClassTable）：無衝突時正式入庫將一併附加寫入 2-2.ClassTable_old.csv，請核對內容。"
+        )
+    if len(old_node_supplements) >= HIGH_VOLUME_SUGGESTION_THRESHOLD:
+        alerts.append(
+            f"異常大量提醒：既有節點補充建議高達 {len(old_node_supplements)} 筆"
+            f"（達到異常提醒門檻 {HIGH_VOLUME_SUGGESTION_THRESHOLD} 筆），請特別確認是否符合本次任務範圍。"
+        )
+
+    return {
+        "NewNodeAdditions": new_node_additions,
+        "OldNodeSupplements": old_node_supplements,
+        "IdenticalExisting": identical_existing,
+        "RevisionColumns": rev_columns,
+        "RevisionRows": rev_rows,
+        "MetadataConflicts": metadata_conflicts,
+        "FilesPresent": {
+            "new_metadata": "new_metadata" in input_hashes,
+            "old_node_metadata": "old_node_metadata" in input_hashes,
+            "revisions": "revisions" in input_hashes,
+        },
+        "HighVolumeRevisions": len(rev_rows) >= HIGH_VOLUME_SUGGESTION_THRESHOLD,
+        "HighVolumeOldNodeSupplements": len(old_node_supplements) >= HIGH_VOLUME_SUGGESTION_THRESHOLD,
+        "Alerts": alerts,
+    }
+
+
+def suggestions_tab_title(report):
+    """Return dynamic notebook tab title highlighting revision/supplement counts."""
+    base = "ClassTable 建議與修訂"
+    if not report:
+        return base
+    info = classify_classtable_suggestions(report)
+    rev_n = len(info["RevisionRows"])
+    old_n = len(info["OldNodeSupplements"])
+    parts = []
+    if rev_n:
+        parts.append(f"⚠修訂 {rev_n}")
+    if old_n:
+        parts.append(f"補充 {old_n}")
+    if not parts:
+        return base
+    return f"{base} ({'／'.join(parts)})"
+
+
+def _format_revision_row_lines(index, total, columns, row):
+    row_map = {col: (row[i] if i < len(row) else "") for i, col in enumerate(columns)}
+    handled = set()
+    if "ClassLabel" in row_map:
+        handled.add("ClassLabel")
+    label = extract_revision_label(row_map, row)
+    header_parts = [f"[{index}/{total}] {label}"]
+    for key, title in (("修改欄位", "修改欄位"), ("審核狀態", "審核狀態")):
+        if key in row_map:
+            handled.add(key)
+            val = _clean_cell(row_map[key])
+            if val:
+                header_parts.append(f"{title}：{val}")
+    lines = ["  ｜  ".join(header_parts)]
+
+    for field_name, orig_col, new_col in (
+        ("CT", "原CT", "建議新CT"),
+        ("Explanation", "原Explanation", "建議新Explanation"),
+        ("Notes", "原Notes", "建議Notes"),
+    ):
+        has_orig = orig_col in row_map
+        has_new = new_col in row_map
+        if not (has_orig or has_new):
+            continue
+        if has_orig:
+            handled.add(orig_col)
+        if has_new:
+            handled.add(new_col)
+        orig_val = _clean_cell(row_map.get(orig_col))
+        new_val = _clean_cell(row_map.get(new_col))
+        if not orig_val and not new_val:
+            continue
+        if orig_val == new_val:
+            lines.append(f"    • {field_name}（維持不變）：{orig_val}")
+        elif orig_val and not new_val:
+            lines.append(f"    • 原 {field_name}：{orig_val}")
+            lines.append(f"    • 建議新 {field_name}：（留空／建議清除或改寫）")
+        else:
+            lines.append(f"    • 原 {field_name}：{orig_val or '（原為空）'}")
+            lines.append(f"    • 建議新 {field_name}：{new_val}")
+
+    for key in ("修訂原因", "實際來源或例證", "檔案定位"):
+        if key in row_map:
+            handled.add(key)
+            val = _clean_cell(row_map[key])
+            if val:
+                lines.append(f"    • {key}：{val}")
+
+    for col in columns:
+        if col in handled:
+            continue
+        val = _clean_cell(row_map.get(col))
+        if val:
+            lines.append(f"    • {col}：{val}")
+    return lines
+
+
+def format_classtable_suggestions_text(report):
+    """Render complete, human-readable details for all ClassTable Stage 1 CSVs."""
+    info = classify_classtable_suggestions(report)
+    files = info["FilesPresent"]
+    rev_rows = info["RevisionRows"]
+    rev_cols = info["RevisionColumns"]
+    old_sup = info["OldNodeSupplements"]
+    identical_existing = info["IdenticalExisting"]
+    new_add = info["NewNodeAdditions"]
+    meta_conflicts = info["MetadataConflicts"]
+
+    lines = [
+        "【第一階段 ClassTable 候選與建議總覽】",
+        f"- ClassTable_既有條目修訂建議.csv：{'已附檔' if files['revisions'] else '未附檔'}（{len(rev_rows)} 筆需人工審閱；不會自動覆寫，會阻擋正式入庫）",
+        f"- ClassTable_既有節點補充建議.csv：{'已附檔' if files['old_node_metadata'] else '未附檔'}（預計補入 {len(old_sup)} 筆）",
+        f"- ClassTable_新增條目.csv：{'已附檔' if files['new_metadata'] else '未附檔'}（新節點預計新增 {len(new_add)} 筆）",
+        f"- 既有基準完全一致（無異動重播，可來自新增條目或既有節點補充）：{len(identical_existing)} 筆",
+    ]
+    if info["Alerts"]:
+        lines.append("\n【⚠ 重要提醒】")
+        for alert in info["Alerts"]:
+            lines.append(f"- {alert}")
+
+    lines.append("\n" + "=" * 64)
+    lines.append(f"一、既有條目修訂建議（ClassTable_既有條目修訂建議.csv，共 {len(rev_rows)} 筆）")
+    lines.append("=" * 64)
+    if rev_rows:
+        lines.append("※ 系統保護既有基準列不被覆蓋；請逐筆人工審閱以下明細，決定是否手動調整基準表或重跑任務：")
+        for idx, row in enumerate(rev_rows, 1):
+            lines.append("")
+            lines.extend(_format_revision_row_lines(idx, len(rev_rows), rev_cols, row))
+    else:
+        lines.append("（本任務無既有條目修訂建議。）")
+
+    lines.append("\n" + "=" * 64)
+    lines.append(f"二、既有節點補充建議（ClassTable_既有節點補充建議.csv，預計補入 {len(old_sup)} 筆）")
+    lines.append("=" * 64)
+    if old_sup:
+        lines.append("※ 以下為 TopicTree 已存在但 ClassTable 缺漏之節點，正式入庫無衝突時將一併附加寫入 2-2.ClassTable_old.csv：")
+        for idx, (label, meta) in enumerate(old_sup, 1):
+            lines.append("")
+            lines.append(f"[{idx}/{len(old_sup)}] {label}  —  {meta.get('CT', '')}")
+            if meta.get("Explanation"):
+                lines.append(f"    • Explanation：{meta['Explanation']}")
+            if meta.get("Notes"):
+                lines.append(f"    • Notes：{meta['Notes']}")
+    else:
+        lines.append("（本任務無需新增的既有節點補充條目。）")
+
+    lines.append("\n" + "=" * 64)
+    lines.append(f"三、新節點 ClassTable 新增條目（ClassTable_新增條目.csv，預計新增 {len(new_add)} 筆）")
+    lines.append("=" * 64)
+    if new_add:
+        for idx, (label, meta) in enumerate(new_add, 1):
+            lines.append("")
+            lines.append(f"[{idx}/{len(new_add)}] {label}  —  {meta.get('CT', '')}")
+            if meta.get("Explanation"):
+                lines.append(f"    • Explanation：{meta['Explanation']}")
+            if meta.get("Notes"):
+                lines.append(f"    • Notes：{meta['Notes']}")
+    else:
+        lines.append("（本任務無新節點 ClassTable 新增條目。）")
+
+    if meta_conflicts:
+        import json
+        lines.append("\n" + "=" * 64)
+        lines.append(f"四、ClassTable 中繼資料衝突項目（共 {len(meta_conflicts)} 項）")
+        lines.append("=" * 64)
+        for item in meta_conflicts:
+            lines.append(json.dumps(item, ensure_ascii=False))
+
+    return "\n".join(lines)
 
 
 def default_runtime_root():
@@ -471,6 +737,48 @@ def prepare_gui_commit_plan(
     archive_hashes = {
         k: verification[k]["ArchiveSha256"] for k in ("Stage1", "Stage2", "Stage3")
     }
+    suggestions = classify_classtable_suggestions(review_report)
+    if suggestions["RevisionRows"]:
+        try:
+            dest_preview = verify_member_destinations(
+                stage1, stage2, stage3, domain, topic, task_date,
+                archive_root=arch,
+                expected_archive_hashes=archive_hashes,
+                zip_payload_verified=bool(review_report["Archive"]["PayloadIntegrityVerified"]),
+            )
+            review_report["ArchiveDestination"] = {"Status": "DESTINATION_PREVIEW", **dest_preview}
+        except (OSError, ValueError) as exc:
+            review_report["ArchiveDestination"] = {
+                "Status": "DESTINATION_REVIEW_REQUIRED",
+                "Error": str(exc),
+                "FilesModified": False,
+                "Approved": False,
+            }
+        rev_count = len(suggestions["RevisionRows"])
+        other_conflicts = [
+            c for c in (review_report["TaxonomyDelta"].get("Conflicts") or [])
+            if not (isinstance(c, dict) and c.get("Kind") == "EXPLICIT_METADATA_REVISION_REVIEW_REQUIRED")
+        ]
+        msg_lines = [
+            f"偵測到 {rev_count} 筆「ClassTable_既有條目修訂建議.csv」，依純加法保護規則已阻擋正式入庫（未修改任何檔案）。",
+        ]
+        if suggestions["HighVolumeRevisions"]:
+            msg_lines.append(
+                f"⚠ 異常大量提醒：本次修訂建議高達 {rev_count} 筆（≥ {HIGH_VOLUME_SUGGESTION_THRESHOLD} 筆），請特別留意是否異常。"
+            )
+        if other_conflicts:
+            msg_lines.append(
+                f"⚠ 另偵測到 {len(other_conflicts)} 項其他分類／中繼資料衝突，請一併檢視「審核摘要」分頁。"
+            )
+        if review_report.get("ArchiveDestination", {}).get("Status") == "DESTINATION_REVIEW_REQUIRED":
+            msg_lines.append("⚠ 歸檔目的路徑亦有異常，請一併檢視「歸檔位置預覽」分頁。")
+        msg_lines.append("已將所有修訂明細展開於「ClassTable 建議與修訂」分頁，請人工審閱並處理完成後再重新執行。")
+        raise GuiCommitBlockedByRevisionsError(
+            "\n".join(msg_lines),
+            report=review_report,
+            revision_count=rev_count,
+        )
+
     member_dest = verify_member_destinations(
         stage1, stage2, stage3, domain, topic, task_date,
         archive_root=arch,
@@ -534,6 +842,7 @@ def format_commit_confirmation_text(plan):
     preview = plan["TaskCommitPreview"]
     report = plan["TaskReviewReport"]
     delta = report["TaxonomyDelta"]
+    suggestions = classify_classtable_suggestions(report)
     pairing = report.get("TaskPairing", {})
     coverage = report.get("CleaningCoverage", {})
     member_summary = plan["MemberDestination"].get("MemberSummary", {})
@@ -542,6 +851,8 @@ def format_commit_confirmation_text(plan):
         if preview["Mode"] == "TAXONOMY_AND_ARCHIVE"
         else "僅三階段歸檔發布，雙表零變更 (ARCHIVE_ONLY)"
     )
+    new_meta_n = len(suggestions["NewNodeAdditions"])
+    old_sup_n = len(suggestions["OldNodeSupplements"])
     lines = [
         "【正式執行入庫 — 最後人工確認摘要】",
         f"執行模式：{mode_label}",
@@ -551,8 +862,23 @@ def format_commit_confirmation_text(plan):
         "",
         "【雙表預期異動】",
         f"- TopicTree 新增關係：{len(delta['ProposedEdgeAdditions'])} 條（新節點 {len(delta['NewGraphNodes'])} 個）",
-        f"- ClassTable 新增條目：{len(delta['ProposedMetadataAdditions'])} 筆",
+        f"- ClassTable 新增條目總計：{len(delta['ProposedMetadataAdditions'])} 筆"
+        f"（新節點 {new_meta_n} 筆 ＋ 既有節點補充 {old_sup_n} 筆）",
         f"- 實際將改寫的基準檔：{', '.join(preview.get('FilesToUpdate', [])) or '（無，零改寫）'}",
+    ]
+    if old_sup_n:
+        sample_labels = [label for label, _ in suggestions["OldNodeSupplements"][:8]]
+        more = f"…等共 {old_sup_n} 筆（完整明細見「ClassTable 建議與修訂」分頁）" if old_sup_n > 8 else ""
+        lines.append(
+            f"- ⚠ 含「ClassTable_既有節點補充建議.csv」{old_sup_n} 筆（將一併寫入）："
+            f"{', '.join(sample_labels)}{more}"
+        )
+        if suggestions["HighVolumeOldNodeSupplements"]:
+            lines.append(
+                f"- ⚠ 異常大量提醒：既有節點補充高達 {old_sup_n} 筆"
+                f"（≥ {HIGH_VOLUME_SUGGESTION_THRESHOLD} 筆），請確認是否符合預期！"
+            )
+    lines.extend([
         "",
         "【三階段歸檔計畫】",
         f"- Stage 1 保留報告／CSV：{member_summary.get('Stage1KeptFiles', '?')} 檔（排除連結子樹 {member_summary.get('Stage1ExcludedFiles', '?')} 檔）",
@@ -562,7 +888,7 @@ def format_commit_confirmation_text(plan):
         "【人工核對提醒】",
         f"- 任務配對狀態：{pairing.get('Status', 'UNKNOWN')}（既有紀錄僅供輔助，請確認三個 ZIP 屬同一任務）",
         f"- 清校覆蓋狀態：{coverage.get('Status', 'UNKNOWN')}",
-    ]
+    ])
     for warn in plan["MemberDestination"].get("Warnings", []):
         lines.append(f"- 歸檔路徑提醒：{warn}")
     lines.extend([
@@ -663,6 +989,7 @@ def execute_gui_commit_plan(plan, *, confirmed=False):
 
 def format_commit_result_text(plan, commit_result, kpi_sync):
     delta = plan["TaskReviewReport"]["TaxonomyDelta"]
+    suggestions = classify_classtable_suggestions(plan["TaskReviewReport"])
     ret_sync = commit_result.get("RetentionSync") or {}
     if ret_sync.get("Synchronized"):
         ret_label = "已同步"
@@ -678,7 +1005,8 @@ def format_commit_result_text(plan, commit_result, kpi_sync):
         f"雙表世代 (Generation)：{commit_result.get('Generation', '-')}",
         f"原始雙表備份目錄：{plan['RuntimePaths']['BackupRoot']}",
         f"TopicTree 新增關係：{len(delta['ProposedEdgeAdditions'])} 條（新節點 {len(delta['NewGraphNodes'])} 個）",
-        f"ClassTable 新增條目：{len(delta['ProposedMetadataAdditions'])} 筆",
+        f"ClassTable 新增條目：{len(delta['ProposedMetadataAdditions'])} 筆"
+        f"（新節點 {len(suggestions['NewNodeAdditions'])} 筆／既有節點補充 {len(suggestions['OldNodeSupplements'])} 筆）",
         f"Stage 3 清整正文：{plan['TaskReviewReport']['Archive']['Stage3']['LabelledTextFiles']} 篇",
         f"備份保留帳本同步：{ret_label}",
         f"KPI 持久化帳本同步：{kpi_sync.get('Status', 'N/A')}",
