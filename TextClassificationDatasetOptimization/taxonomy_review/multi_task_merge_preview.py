@@ -14,8 +14,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 from queue import Empty, Queue
+import stat
+import sys
 import threading
 
 from taxonomy_review import paired_delta_plan as delta
@@ -106,6 +109,32 @@ def validate_stage1_zip_paths(paths, *, max_tasks: int = MAX_MERGE_TASKS) -> lis
     return resolved_items
 
 
+def _read_regular_csv_bytes(path: Path, label: str) -> bytes:
+    with path.open("rb") as handle:
+        mode = os.fstat(handle.fileno()).st_mode
+        if not stat.S_ISREG(mode):
+            raise MultiTaskMergePreviewError(f"基準 {label} 必須為一般檔案：{path}")
+        raw = handle.read(delta.MAX_CSV_BYTES + 1)
+    if len(raw) > delta.MAX_CSV_BYTES:
+        raise MultiTaskMergePreviewError(
+            f"基準 {label} 檔案超過大小上限（{delta.MAX_CSV_BYTES} bytes）：{path}"
+        )
+    return raw
+
+
+def _safe_write(stream, text: str) -> None:
+    """Write text safely to streams whose encoding cannot represent all Unicode chars."""
+    encoding = getattr(stream, "encoding", None)
+    if encoding:
+        try:
+            text.encode(encoding)
+        except UnicodeEncodeError:
+            text = text.encode(encoding, errors="replace").decode(encoding)
+        except LookupError:
+            pass
+    stream.write(text)
+
+
 def preview_stage1_zips_merge(
     stage1_paths,
     *,
@@ -118,10 +147,11 @@ def preview_stage1_zips_merge(
     try:
         base_tree_path = Path(base_tree).resolve(strict=True)
         base_class_path = Path(base_class).resolve(strict=True)
-        base_pair = make_pair_version(
-            base_tree_path.read_bytes(),
-            base_class_path.read_bytes(),
-        )
+        base_tree_bytes = _read_regular_csv_bytes(base_tree_path, "TopicTree")
+        base_class_bytes = _read_regular_csv_bytes(base_class_path, "ClassTable")
+        base_pair = make_pair_version(base_tree_bytes, base_class_bytes)
+    except MultiTaskMergePreviewError:
+        raise
     except (OSError, ValueError) as exc:
         raise MultiTaskMergePreviewError(f"無法讀取基準雙表檔案：{exc}") from exc
 
@@ -133,6 +163,8 @@ def preview_stage1_zips_merge(
     total_revisions = 0
     total_old_supplements = 0
     tasks_with_revisions: list[str] = []
+    hv_revision_tasks: list[str] = []
+    hv_old_supplement_tasks: list[str] = []
 
     for task_id, path in validated:
         try:
@@ -161,6 +193,10 @@ def preview_stage1_zips_merge(
         total_old_supplements += old_sup_count
         if rev_count:
             tasks_with_revisions.append(task_id)
+        if suggestions["HighVolumeRevisions"]:
+            hv_revision_tasks.append(task_id)
+        if suggestions["HighVolumeOldNodeSupplements"]:
+            hv_old_supplement_tasks.append(task_id)
 
         for row in task_delta.get("IdenticalExistingEdges") or []:
             row_key = tuple(row)
@@ -253,6 +289,8 @@ def preview_stage1_zips_merge(
             "TotalRevisionSuggestions": total_revisions,
             "TotalOldNodeSupplements": total_old_supplements,
             "TasksWithRevisions": tasks_with_revisions,
+            "HighVolumeRevisionTasks": hv_revision_tasks,
+            "HighVolumeOldNodeSupplementTasks": hv_old_supplement_tasks,
         },
         "TopologyPreview": topology_preview,
         "CommitEligible": False,
@@ -335,6 +373,14 @@ def format_merge_summary_text(bundle: dict) -> str:
     total_rev = sugg.get("TotalRevisionSuggestions", 0)
     total_old = sugg.get("TotalOldNodeSupplements", 0)
     rev_tasks = sugg.get("TasksWithRevisions") or []
+    hv_rev_tasks = sugg.get("HighVolumeRevisionTasks") or []
+    hv_old_tasks = sugg.get("HighVolumeOldNodeSupplementTasks") or []
+    added_line = (
+        f"合併後預計新增：TopicTree 邊 {added.get('TopicTree', 0)} 條、"
+        f"ClassTable 條目 {added.get('ClassTable', 0)} 筆"
+        if status == "MERGE_READY_FOR_HUMAN_REVIEW"
+        else "合併後預計新增：（已阻擋，未產生合併候選）"
+    )
 
     lines = [
         "【ATEI-006 多任務三方合併唯讀預覽摘要】",
@@ -345,8 +391,7 @@ def format_merge_summary_text(bundle: dict) -> str:
         f"基準 ClassTable：{base.get('ClassPath', '')}",
         f"任務數量：{len(order)}；序列化順序：{' → '.join(order)}",
         "",
-        f"合併後預計新增：TopicTree 邊 {added.get('TopicTree', 0)} 條、"
-        f"ClassTable 條目 {added.get('ClassTable', 0)} 筆",
+        added_line,
         f"跨任務重複且完全相同（已明確揭露）：邊 {len(shared_edges)} 條、"
         f"ClassTable {len(shared_meta)} 筆",
         f"衝突筆數：{len(conflicts)} 筆",
@@ -360,16 +405,24 @@ def format_merge_summary_text(bundle: dict) -> str:
             f"{'通過' if report.get('ReplayNoOpVerified') else '未通過'}",
         ])
     if total_rev:
+        hv_note = (
+            f"（⚠ 異常大量任務：{', '.join(hv_rev_tasks)}）"
+            if hv_rev_tasks else ""
+        )
         lines.extend([
             "",
-            f"⚠ 注意：共偵測到 {total_rev} 筆「ClassTable_既有條目修訂建議.csv」"
-            f"（涉及任務：{', '.join(rev_tasks)}）。"
+            f"⚠ 注意：共偵測到 {total_rev} 筆「ClassTable_既有條目修訂建議.csv」（各任務合計）"
+            f"（涉及任務：{', '.join(rev_tasks)}）{hv_note}。"
             "受影響任務在正式入庫時仍會被阻擋，須人工處理完修訂建議後再重跑。",
         ])
     if total_old:
+        hv_old_note = (
+            f" ⚠ 異常大量任務：{', '.join(hv_old_tasks)}。"
+            if hv_old_tasks else ""
+        )
         lines.append(
-            f"ℹ 提示：共包含 {total_old} 筆「ClassTable_既有節點補充建議.csv」"
-            "（無衝突時逐任務正式入庫將附加寫入 2-2.ClassTable_old.csv，請核對明細）。"
+            f"ℹ 提示：共包含 {total_old} 筆「ClassTable_既有節點補充建議.csv」（各任務合計）"
+            f"（無衝突時逐任務正式入庫將附加寫入 2-2.ClassTable_old.csv，請核對明細）。{hv_old_note}"
         )
     lines.extend([
         "",
@@ -521,7 +574,6 @@ def open_multi_task_merge_window(
         widget.configure(state="normal")
         widget.delete("1.0", "end")
         widget.insert("1.0", value)
-        widget.configure(state="disabled")
 
     def invalidate_results() -> None:
         state["last_bundle"] = None
@@ -585,7 +637,7 @@ def open_multi_task_merge_window(
         if not indices:
             return
         for idx in indices:
-            removed = Path(selected_paths.pop(idx)).resolve()
+            removed = Path(selected_paths.pop(idx))
             seen_resolved.discard(removed)
         refresh_listbox()
         invalidate_results()
@@ -601,6 +653,7 @@ def open_multi_task_merge_window(
             selected_paths[idx - 1], selected_paths[idx] = selected_paths[idx], selected_paths[idx - 1]
         refresh_listbox([idx - 1 for idx in indices])
         invalidate_results()
+        status_var.set("已調整任務順序並清除先前結果；請重新執行「執行唯讀合併預覽」。")
 
     def move_down() -> None:
         if state["busy"]:
@@ -612,6 +665,7 @@ def open_multi_task_merge_window(
             selected_paths[idx + 1], selected_paths[idx] = selected_paths[idx], selected_paths[idx + 1]
         refresh_listbox([idx + 1 for idx in indices])
         invalidate_results()
+        status_var.set("已調整任務順序並清除先前結果；請重新執行「執行唯讀合併預覽」。")
 
     def clear_all() -> None:
         if state["busy"]:
@@ -703,15 +757,31 @@ def open_multi_task_merge_window(
                 set_text(json_txt, json.dumps(value, ensure_ascii=False, indent=2))
                 notebook.select(summary_pane)
                 if value["Status"] == "MERGE_READY_FOR_HUMAN_REVIEW":
-                    rev_n = value["SuggestionsSummary"]["TotalRevisionSuggestions"]
-                    rev_note = f"（⚠ 含 {rev_n} 筆既有條目修訂建議）" if rev_n else ""
+                    sugg = value["SuggestionsSummary"]
+                    rev_n = sugg["TotalRevisionSuggestions"]
+                    old_n = sugg["TotalOldNodeSupplements"]
+                    hv_rev = bool(sugg.get("HighVolumeRevisionTasks"))
+                    hv_old = bool(sugg.get("HighVolumeOldNodeSupplementTasks"))
+                    notes = []
+                    if rev_n:
+                        notes.append(f"⚠ 含 {rev_n} 筆既有條目修訂建議" + ("（異常大量）" if hv_rev else ""))
+                    if old_n:
+                        notes.append(f"含 {old_n} 筆既有節點補充建議" + ("（⚠ 異常大量）" if hv_old else ""))
+                    note_text = f"（{'；'.join(notes)}）" if notes else ""
                     status_var.set(
-                        f"唯讀合併預覽完成：無衝突{rev_note}；可點擊「檢視合併後分類拓撲圖」。"
+                        f"唯讀合併預覽完成：無衝突{note_text}；可點擊「檢視合併後分類拓撲圖」。"
                     )
                 else:
                     conflict_n = len(value["MergeReport"]["Conflicts"])
+                    sugg = value["SuggestionsSummary"]
+                    rev_n = sugg["TotalRevisionSuggestions"]
+                    hv_rev = bool(sugg.get("HighVolumeRevisionTasks"))
+                    rev_note = (
+                        f"（⚠ 含 {rev_n} 筆既有條目修訂建議" + ("，異常大量" if hv_rev else "") + "）"
+                        if rev_n else ""
+                    )
                     status_var.set(
-                        f"唯讀合併預覽已阻擋：偵測到 {conflict_n} 筆衝突，請切換至「任務明細與衝突」檢視。"
+                        f"唯讀合併預覽已阻擋：偵測到 {conflict_n} 筆衝突{rev_note}，請切換至「任務明細與衝突」檢視。"
                     )
             else:
                 invalidate_results()
@@ -785,11 +855,12 @@ def main(argv=None) -> int:
             base_class=args.base_class or DEFAULT_CSV,
         )
     except (OSError, MultiTaskMergePreviewError) as exc:
-        parser.exit(2, f"ERROR: {exc}\n")
+        _safe_write(sys.stderr, f"ERROR: {exc}\n")
+        parser.exit(2)
     if args.summary:
-        print(format_merge_summary_text(bundle))
-        print("\n" + "=" * 60 + "\n")
-        print(format_merge_details_text(bundle))
+        _safe_write(sys.stdout, format_merge_summary_text(bundle) + "\n")
+        _safe_write(sys.stdout, "\n" + "=" * 60 + "\n\n")
+        _safe_write(sys.stdout, format_merge_details_text(bundle) + "\n")
     else:
         print(json.dumps(bundle, ensure_ascii=True, indent=2))
     return 0

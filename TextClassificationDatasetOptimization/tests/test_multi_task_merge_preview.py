@@ -400,3 +400,326 @@ class MultiTaskMergePreviewTests(unittest.TestCase):
         with redirect_stderr(err2), self.assertRaises(SystemExit) as cm2:
             mmp.main([str(z1), "--base-tree", str(self.base_tree), "--base-class", str(self.base_class)])
         self.assertEqual(cm2.exception.code, 2)
+
+    def test_cli_summary_and_errors_safe_on_cp950_and_cp1252(self):
+        z_rev = write_stage1_zip(
+            self.root / "rev_warn.zip",
+            [("A", "RV1", "20261226", "contains", "AI新增")],
+            new_meta=[("RV1", "修一", "", NOTE_A)],
+            revisions=(
+                ("ClassLabel", "修訂原因", "審核狀態"),
+                [(f"Node{i}", "原因", "待人工審核") for i in range(10)],
+            ),
+        )
+        z_old = write_stage1_zip(
+            self.root / "old_sup.zip",
+            [("B", "OS1", "20261226", "contains", "AI新增")],
+            new_meta=[("OS1", "補一", "", NOTE_B)],
+            old_node_meta=[("C", "丙", "補充說明", NOTE_C)],
+        )
+        bundle = mmp.preview_stage1_zips_merge(
+            [z_rev, z_old], base_tree=self.base_tree, base_class=self.base_class,
+        )
+        self.assertEqual(bundle["SuggestionsSummary"]["HighVolumeRevisionTasks"], ["rev_warn"])
+        summary = mmp.format_merge_summary_text(bundle)
+        self.assertIn("已阻擋，未產生合併候選", summary)
+        self.assertIn("各任務合計", summary)
+        self.assertIn("異常大量任務：rev_warn", summary)
+
+        for enc in ("cp950", "cp1252"):
+            buf = io.BytesIO()
+            stream = io.TextIOWrapper(buf, encoding=enc, errors="strict")
+            with redirect_stdout(stream):
+                rc = mmp.main([
+                    str(z_rev), str(z_old),
+                    "--base-tree", str(self.base_tree),
+                    "--base-class", str(self.base_class),
+                    "--summary",
+                ])
+            stream.flush()
+            self.assertEqual(rc, 0)
+            decoded = buf.getvalue().decode(enc)
+            self.assertIn("rev_warn", decoded)
+
+            err_buf = io.BytesIO()
+            err_stream = io.TextIOWrapper(err_buf, encoding=enc, errors="strict")
+            with redirect_stderr(err_stream), self.assertRaises(SystemExit) as cm:
+                mmp.main([
+                    str(z_rev),
+                    "--base-tree", str(self.base_tree),
+                    "--base-class", str(self.base_class),
+                ])
+            err_stream.flush()
+            self.assertEqual(cm.exception.code, 2)
+            self.assertIn("ERROR:", err_buf.getvalue().decode(enc))
+
+    def test_high_volume_old_node_supplements_in_summary_and_shared_wording(self):
+        extra_nodes = [f"OldExtra{i}" for i in range(10)]
+        self.base_tree.write_bytes(
+            csv_bytes(TREE_HEADERS, [
+                ("Root", "A", "20200101", "contains", "old"),
+                ("Root", "B", "20200101", "contains", "old"),
+                ("Root", "C", "20200101", "contains", "old"),
+                *[("Root", name, "20200101", "contains", "old") for name in extra_nodes],
+            ])
+        )
+        z1 = write_stage1_zip(
+            self.root / "hv_old1.zip",
+            [("A", "H1", "20261226", "contains", "AI新增")],
+            new_meta=[("H1", "高一", "", NOTE_A)],
+            old_node_meta=[(name, name, "補", NOTE_A) for name in extra_nodes],
+        )
+        z2 = write_stage1_zip(
+            self.root / "hv_old2.zip",
+            [("B", "H2", "20261226", "contains", "AI新增")],
+            new_meta=[("H2", "高二", "", NOTE_B)],
+            old_node_meta=[("C", "丙", "補", NOTE_B)],
+        )
+        bundle = mmp.preview_stage1_zips_merge(
+            [z1, z2], base_tree=self.base_tree, base_class=self.base_class,
+        )
+        self.assertEqual(bundle["Status"], "MERGE_READY_FOR_HUMAN_REVIEW")
+        self.assertEqual(bundle["SuggestionsSummary"]["TotalOldNodeSupplements"], 11)
+        self.assertEqual(bundle["SuggestionsSummary"]["HighVolumeOldNodeSupplementTasks"], ["hv_old1"])
+        summary = mmp.format_merge_summary_text(bundle)
+        self.assertIn("共包含 11 筆「ClassTable_既有節點補充建議.csv」（各任務合計）", summary)
+        self.assertIn("異常大量任務：hv_old1", summary)
+
+    def test_baseline_bounded_read_and_validation_edge_cases(self):
+        z1 = write_stage1_zip(
+            self.root / "dir1" / "a.zip",
+            [("A", "A1", "20261226", "contains", "AI新增")],
+            new_meta=[("A1", "甲一", "", NOTE_A)],
+        )
+        z2 = write_stage1_zip(
+            self.root / "dir2" / "a.zip",
+            [("B", "B1", "20261226", "contains", "AI新增")],
+            new_meta=[("B1", "乙一", "", NOTE_B)],
+        )
+        z3 = write_stage1_zip(
+            self.root / "dir3" / "a#2.zip",
+            [("C", "C1", "20261226", "contains", "AI新增")],
+            new_meta=[("C1", "丙一", "", NOTE_C)],
+        )
+        self.assertEqual(
+            [tid for tid, _ in mmp.validate_stage1_zip_paths([z1, z2, z3])],
+            ["a", "a#2", "a#2#2"],
+        )
+        self.assertEqual(
+            [tid for tid, _ in mmp.validate_stage1_zip_paths([z3, z1, z2])],
+            ["a#2", "a", "a#3"],
+        )
+        with self.assertRaises(mmp.MultiTaskMergePreviewError):
+            mmp.validate_stage1_zip_paths([z1, "   "])
+        with self.assertRaises(mmp.MultiTaskMergePreviewError):
+            mmp.validate_stage1_zip_paths([z1, z2], max_tasks=True)
+
+        # Oversized baseline rejected via MAX_CSV_BYTES bound
+        big_tree = self.root / "big_tree.csv"
+        big_tree.write_bytes(b"x" * (delta.MAX_CSV_BYTES + 1))
+        with self.assertRaises(mmp.MultiTaskMergePreviewError) as ctx:
+            mmp.preview_stage1_zips_merge(
+                [z1, z2], base_tree=big_tree, base_class=self.base_class,
+            )
+        self.assertIn("上限", str(ctx.exception))
+
+        # Missing baseline rejected cleanly
+        with self.assertRaises(mmp.MultiTaskMergePreviewError):
+            mmp.preview_stage1_zips_merge(
+                [z1, z2], base_tree=self.root / "no_tree.csv", base_class=self.base_class,
+            )
+
+        # Symlink pointing to same ZIP rejected as duplicate
+        link = self.root / "alias_a.zip"
+        try:
+            link.symlink_to(z1)
+        except OSError:
+            pass
+        else:
+            with self.assertRaises(mmp.MultiTaskMergePreviewError):
+                mmp.validate_stage1_zip_paths([z1, link])
+
+    def test_gui_window_text_state_reorder_status_remove_and_poll_alerts(self):
+        import types
+        import sys
+        from unittest import mock
+
+        created_texts = []
+        created_buttons = {}
+        created_vars = []
+        after_callbacks = []
+
+        class FakeWidget:
+            def __init__(self, *args, **kwargs):
+                self.kwargs = dict(kwargs)
+                self.state = kwargs.get("state", "normal")
+                self.command = kwargs.get("command")
+                if "text" in kwargs:
+                    created_buttons[kwargs["text"]] = self
+
+            def pack(self, *a, **k): pass
+            def grid(self, *a, **k): pass
+            def columnconfigure(self, *a, **k): pass
+            def rowconfigure(self, *a, **k): pass
+            def configure(self, **kw):
+                self.kwargs.update(kw)
+                if "state" in kw:
+                    self.state = kw["state"]
+                if "command" in kw:
+                    self.command = kw["command"]
+            def start(self, *a): pass
+            def stop(self): pass
+            def set(self, *a): pass
+            def yview(self, *a): pass
+            def xview(self, *a): pass
+            def add(self, *a, **k): pass
+            def select(self, *a): return ""
+
+        class FakeText(FakeWidget):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                self.state_history = [self.state]
+                self.content = ""
+                created_texts.append(self)
+
+            def configure(self, **kw):
+                super().configure(**kw)
+                if "state" in kw:
+                    self.state_history.append(kw["state"])
+
+            def delete(self, *a): self.content = ""
+            def insert(self, _idx, val): self.content = val
+            def get(self, *a): return self.content
+
+        class FakeListbox(FakeWidget):
+            def __init__(self, *a, **k):
+                super().__init__(*a, **k)
+                self.items = []
+                self.selected = []
+
+            def delete(self, *a):
+                self.items.clear()
+                self.selected.clear()
+
+            def insert(self, _idx, val): self.items.append(val)
+            def curselection(self): return tuple(self.selected)
+            def selection_set(self, idx): self.selected.append(idx)
+
+        class FakeVar:
+            def __init__(self, master=None, value=""):
+                self.value = value
+                created_vars.append(self)
+
+            def set(self, val): self.value = val
+            def get(self): return self.value
+
+        class FakeToplevel(FakeWidget):
+            def title(self, *a): pass
+            def winfo_exists(self): return True
+            def after(self, _ms, cb): after_callbacks.append(cb)
+
+        fake_tk = types.SimpleNamespace(
+            Toplevel=FakeToplevel, StringVar=FakeVar, Listbox=FakeListbox, Text=FakeText,
+        )
+        fake_ttk = types.SimpleNamespace(
+            Frame=FakeWidget, LabelFrame=FakeWidget, Scrollbar=FakeWidget,
+            Button=FakeWidget, Progressbar=FakeWidget, Label=FakeWidget, Notebook=FakeWidget,
+        )
+        fake_tk.ttk = fake_ttk
+        fake_tk.filedialog = types.SimpleNamespace(askopenfilenames=lambda **k: ())
+        fake_tk.messagebox = types.SimpleNamespace(showwarning=lambda *a, **k: None)
+
+        z1 = write_stage1_zip(
+            self.root / "g1.zip",
+            [("A", "G1", "20261226", "contains", "AI新增")],
+            new_meta=[("G1", "圖一", "", NOTE_A)],
+        )
+        z2 = write_stage1_zip(
+            self.root / "g2.zip",
+            [("B", "G2", "20261226", "contains", "AI新增")],
+            new_meta=[("G2", "圖二", "", NOTE_B)],
+        )
+
+        # Capture the last Listbox instance created
+        listbox_ref = []
+        orig_lb_init = FakeListbox.__init__
+
+        def track_lb(self, *a, **k):
+            orig_lb_init(self, *a, **k)
+            listbox_ref.append(self)
+
+        FakeListbox.__init__ = track_lb
+
+        with mock.patch.dict(sys.modules, {
+            "tkinter": fake_tk,
+            "tkinter.ttk": fake_ttk,
+            "tkinter.filedialog": fake_tk.filedialog,
+            "tkinter.messagebox": fake_tk.messagebox,
+        }), mock.patch.object(mmp, "get_dpi_scale", return_value=1.0), \
+             mock.patch.object(mmp, "apply_scaled_window_bounds"), \
+             mock.patch.object(mmp, "configure_readonly_copyable_text", return_value=lambda: None), \
+             mock.patch.object(mmp, "run_merge_preview_worker") as worker:
+
+            mmp.open_multi_task_merge_window(
+                object(), initial_paths=[str(z1), str(z2)],
+                base_tree=self.base_tree, base_class=self.base_class,
+            )
+            status = created_vars[0]
+            lb = listbox_ref[0]
+
+            # Run preview and simulate completion with high-volume old-node supplements
+            created_buttons["執行唯讀合併預覽"].command()
+            worker_args = worker.call_args[0]
+            results_q = worker_args[1]
+            results_q.put(("result", {
+                "Status": "MERGE_READY_FOR_HUMAN_REVIEW",
+                "MergePreviewId": "mp-1",
+                "CommonBase": {"TreePath": "t", "ClassPath": "c", "VersionId": "v1"},
+                "InputTasks": [],
+                "MergeReport": {
+                    "Status": "MERGE_READY_FOR_HUMAN_REVIEW",
+                    "SerializedTaskOrder": ["g1", "g2"],
+                    "AddedRows": {"TopicTree": 2, "ClassTable": 2},
+                    "SharedIdenticalEdgeAdditions": [],
+                    "SharedIdenticalMetadataAdditions": [],
+                    "Conflicts": [],
+                    "SequentialCommitSteps": [],
+                    "SequentialCommitEquivalenceVerified": True,
+                    "ReplayNoOpVerified": True,
+                    "MergedCandidateVersionId": "v2",
+                },
+                "SuggestionsSummary": {
+                    "TotalRevisionSuggestions": 0,
+                    "TotalOldNodeSupplements": 12,
+                    "TasksWithRevisions": [],
+                    "HighVolumeRevisionTasks": [],
+                    "HighVolumeOldNodeSupplementTasks": ["g1"],
+                },
+                "TopologyPreview": {"TaxonomyDelta": {}},
+            }))
+            after_callbacks.pop(0)()
+
+            # 1. Text widgets must NEVER transition to state="disabled"
+            for txt in created_texts:
+                self.assertNotIn("disabled", txt.state_history)
+            # 2. Status bar must surface old-node supplement count & high-volume flag
+            self.assertIn("含 12 筆既有節點補充建議", status.value)
+            self.assertIn("異常大量", status.value)
+
+            # 3. Reordering must invalidate results AND update status_var
+            lb.selected = [1]
+            created_buttons["上移"].command()
+            self.assertIn("已調整任務順序", status.value)
+            self.assertEqual(created_buttons["檢視合併後分類拓撲圖"].state, "disabled")
+
+            lb.selected = [0]
+            created_buttons["下移"].command()
+            self.assertIn("已調整任務順序", status.value)
+
+            # 4. Removing must NOT call Path.resolve() again
+            lb.selected = [0]
+            with mock.patch.object(Path, "resolve", side_effect=AssertionError("must not resolve on remove")):
+                created_buttons["移除選取"].command()
+            self.assertIn("已移除選取項目", status.value)
+            self.assertEqual(len(lb.items), 1)
+
