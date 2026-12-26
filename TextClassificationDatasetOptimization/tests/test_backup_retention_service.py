@@ -283,3 +283,130 @@ class BackupRetentionServiceTests(unittest.TestCase):
                 svc.prepare_prune_backups_plan(
                     baseline_dir=self.live, archive_root=self.archive, training_scan_roots=[self.scan],
                 )
+
+        # Pending pair transaction rejected fail-closed
+        orig_inspect = svc.coord.inspect_task_state
+
+        def pending_state(lease):
+            info = orig_inspect(lease)
+            info["PairState"]["State"]["Pending"] = {"TxId": "pending"}
+            return info
+
+        with mock.patch.object(svc.coord, "inspect_task_state", side_effect=pending_state):
+            with self.assertRaises(svc.BackupRetentionServiceError):
+                svc.prepare_set_retain_count_plan(5, baseline_dir=self.live)
+            with self.assertRaises(svc.BackupRetentionServiceError):
+                svc.prepare_prune_backups_plan(
+                    baseline_dir=self.live, archive_root=self.archive, training_scan_roots=[self.scan],
+                )
+
+    def test_tampered_plans_and_current_retain_mismatch_do_not_mutate_disk(self):
+        self._init_runtime(retain=2)
+        self._commit_generation(1)
+        vid = self.versions[0]
+        retention_file = self.live / retention.RETENTION_STATE_NAME
+        before_bytes = retention_file.read_bytes()
+
+        pin_plan = svc.prepare_pin_backup_plan(vid, baseline_dir=self.live)
+        for bad_patch in (
+            {"PairStateId": None},
+            {"RetentionStateId": None},
+            {"PairStateId": "BAD"},
+            {"RetentionStateId": "BAD"},
+        ):
+            bad = {**pin_plan, **bad_patch}
+            with self.assertRaises(svc.BackupRetentionServiceError):
+                svc.execute_pin_backup_plan(bad, confirmed=True)
+        for missing_key in ("VersionId", "BaselineDirectory", "PairStateId", "RetentionStateId"):
+            bad = {k: v for k, v in pin_plan.items() if k != missing_key}
+            with self.assertRaises(svc.BackupRetentionServiceError):
+                svc.execute_pin_backup_plan(bad, confirmed=True)
+
+        # CurrentRetain mismatch must reject before writing retention ledger
+        retain_plan = svc.prepare_set_retain_count_plan(5, baseline_dir=self.live)
+        tampered_retain = {**retain_plan, "CurrentRetain": 9}
+        with self.assertRaises(svc.BackupRetentionServiceError) as ctx:
+            svc.execute_set_retain_count_plan(tampered_retain, confirmed=True)
+        self.assertIn("保留上限已變更", str(ctx.exception))
+        self.assertEqual(retention_file.read_bytes(), before_bytes)
+
+        missing_curr = {k: v for k, v in retain_plan.items() if k != "CurrentRetain"}
+        with self.assertRaises(svc.BackupRetentionServiceError):
+            svc.execute_set_retain_count_plan(missing_curr, confirmed=True)
+        self.assertEqual(retention_file.read_bytes(), before_bytes)
+
+        # Tampered PRUNE plans
+        self._commit_generation(2)
+        self._commit_generation(3)
+        pin_p = svc.prepare_pin_backup_plan(self.versions[0], baseline_dir=self.live)
+        svc.execute_pin_backup_plan(pin_p, confirmed=True)
+        prune_plan = svc.prepare_prune_backups_plan(
+            baseline_dir=self.live, archive_root=self.archive, training_scan_roots=[self.scan],
+        )
+        for missing_key in ("CommittedVersionId", "PrunePreviewId", "VersionsToPrune", "ArchiveRoot", "TrainingScanRoots"):
+            bad = {k: v for k, v in prune_plan.items() if k != missing_key}
+            with self.assertRaises(svc.BackupRetentionServiceError):
+                svc.execute_prune_backups_plan(bad, confirmed=True)
+        for bad_list in ([], "not-a-list", [self.versions[1], self.versions[1]], ["BAD"]):
+            bad = {**prune_plan, "VersionsToPrune": bad_list}
+            with self.assertRaises(svc.BackupRetentionServiceError):
+                svc.execute_prune_backups_plan(bad, confirmed=True)
+        bad_committed = {**prune_plan, "CommittedVersionId": "0" * 64}
+        with self.assertRaises(svc.BackupRetentionServiceError):
+            svc.execute_prune_backups_plan(bad_committed, confirmed=True)
+        self.assertTrue((self.backup / f"pair-{self.versions[1]}.zip").is_file())
+
+        # Direct helper check: _require_healthy_retention_context requires IDs when requested
+        with pair_writer_lock(self.live) as lease:
+            with self.assertRaises(svc.BackupRetentionServiceError):
+                svc._require_healthy_retention_context(
+                    lease, expected_pair_state_id=None, expected_retention_state_id="a" * 64,
+                    require_expected_ids=True,
+                )
+
+    def test_prune_drift_rejected_after_pin(self):
+        self._init_runtime(retain=2)
+        self._commit_generation(1)
+        self._commit_generation(2)
+        self._commit_generation(3)
+        prune_plan = svc.prepare_prune_backups_plan(
+            baseline_dir=self.live, archive_root=self.archive, training_scan_roots=[self.scan],
+        )
+        self.assertEqual(prune_plan["Status"], "READY_FOR_CONFIRMATION")
+        pin_p = svc.prepare_pin_backup_plan(prune_plan["VersionsToPrune"][0], baseline_dir=self.live)
+        svc.execute_pin_backup_plan(pin_p, confirmed=True)
+        with self.assertRaises(svc.BackupRetentionServiceError):
+            svc.execute_prune_backups_plan(prune_plan, confirmed=True)
+        for vid in prune_plan["VersionsToPrune"]:
+            self.assertTrue((self.backup / f"pair-{vid}.zip").is_file())
+
+    def test_orphan_sidecar_and_scan_root_normalization(self):
+        orphan = self.root / "orphan"
+        orphan.mkdir()
+        (orphan / journal.STATE_NAME).write_text("{}", encoding="utf-8")
+        with self.assertRaises(svc.BackupRetentionServiceError) as ctx:
+            svc.prepare_sync_retention_plan(baseline_dir=orphan)
+        self.assertIn("缺少寫入鎖檔", str(ctx.exception))
+        self.assertNotIn("尚未初始化", str(ctx.exception))
+
+        # Empty tuple allowed
+        arch, roots = svc._normalize_prune_scan_roots(self.archive, ())
+        self.assertEqual(arch, self.archive.resolve())
+        self.assertEqual(roots, (self.archive.resolve(),))
+
+        # Parent traversal rejected
+        with self.assertRaises(svc.BackupRetentionServiceError):
+            svc._normalize_prune_scan_roots(self.archive, [str(self.scan / ".." / "scan")])
+
+        # Symlink rejected when supported by OS
+        sym_scan = self.root / "sym_scan"
+        try:
+            sym_scan.symlink_to(self.scan, target_is_directory=True)
+        except OSError:
+            pass
+        else:
+            with self.assertRaises(svc.BackupRetentionServiceError):
+                svc._normalize_prune_scan_roots(self.archive, [sym_scan])
+            with self.assertRaises(svc.BackupRetentionServiceError):
+                svc._validate_baseline_dir(sym_scan)
+

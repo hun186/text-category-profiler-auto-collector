@@ -57,20 +57,21 @@ def _require_nonblank_path(value, label: str) -> Path | str:
 def _validate_baseline_dir(baseline_dir: Path | str) -> Path:
     checked = _require_nonblank_path(baseline_dir, "baseline_dir")
     try:
-        return _root(checked)
+        _root(checked)
+        return diag_mod._directory(checked)
     except (ValueError, OSError) as exc:
         raise BackupRetentionServiceError(f"無法存取基準表目錄：{baseline_dir}（{exc}）") from exc
 
 
-def _validate_version_id(version_id: str) -> str:
+def _validate_version_id(version_id: str, label: str = "VersionId") -> str:
     if not isinstance(version_id, str) or not store.VERSION.fullmatch(version_id):
-        raise BackupRetentionServiceError("VersionId 必須為 64 位元小寫十六進位字串。")
+        raise BackupRetentionServiceError(f"{label} 必須為 64 位元小寫十六進位字串。")
     return version_id
 
 
-def _validate_retain(retain) -> int:
+def _validate_retain(retain, label: str = "保留上限") -> int:
     if type(retain) is not int or not 1 <= retain <= 512:
-        raise BackupRetentionServiceError("保留上限必須為介於 1 與 512 之間的整數。")
+        raise BackupRetentionServiceError(f"{label}必須為介於 1 與 512 之間的整數。")
     return retain
 
 
@@ -81,12 +82,57 @@ def _require_plan(plan, expected_action: str) -> dict:
         raise BackupRetentionServiceError(
             f"無效或尚未通過預覽的確認計畫（預期 Action={expected_action}）。"
         )
+    for key in ("BaselineDirectory",):
+        if key not in plan:
+            raise BackupRetentionServiceError(f"確認計畫缺少必要欄位：{key}")
+        _require_nonblank_path(plan[key], key)
+    for key in ("PairStateId", "RetentionStateId"):
+        if key not in plan:
+            raise BackupRetentionServiceError(f"確認計畫缺少必要欄位：{key}")
+        _validate_version_id(plan[key], key)
+
+    if expected_action in ("PIN", "UNPIN"):
+        if "VersionId" not in plan:
+            raise BackupRetentionServiceError("確認計畫缺少必要欄位：VersionId")
+        _validate_version_id(plan["VersionId"], "VersionId")
+    elif expected_action == "SET_RETAIN":
+        for key in ("CurrentRetain", "NewRetain"):
+            if key not in plan:
+                raise BackupRetentionServiceError(f"確認計畫缺少必要欄位：{key}")
+            _validate_retain(plan[key], key)
+    elif expected_action == "PRUNE":
+        for key in ("ArchiveRoot", "TrainingScanRoots", "CommittedVersionId", "PrunePreviewId", "VersionsToPrune"):
+            if key not in plan:
+                raise BackupRetentionServiceError(f"確認計畫缺少必要欄位：{key}")
+        _require_nonblank_path(plan["ArchiveRoot"], "ArchiveRoot")
+        _validate_version_id(plan["CommittedVersionId"], "CommittedVersionId")
+        _validate_version_id(plan["PrunePreviewId"], "PrunePreviewId")
+        raw_roots = plan["TrainingScanRoots"]
+        if not isinstance(raw_roots, (list, tuple)):
+            raise BackupRetentionServiceError("確認計畫欄位 TrainingScanRoots 必須為路徑序列。")
+        to_prune = plan["VersionsToPrune"]
+        if not isinstance(to_prune, (list, tuple)) or not to_prune:
+            raise BackupRetentionServiceError("確認計畫欄位 VersionsToPrune 必須為非空清單。")
+        seen = set()
+        for vid in to_prune:
+            _validate_version_id(vid, "VersionsToPrune 項目")
+            if vid in seen:
+                raise BackupRetentionServiceError("確認計畫欄位 VersionsToPrune 不可包含重複版本。")
+            seen.add(vid)
     return plan
 
 
 @contextmanager
 def _open_existing_lock(base_dir: Path):
     if not os.path.lexists(base_dir / diag_mod.LOCK_NAME):
+        if any(
+            os.path.lexists(base_dir / name)
+            for name in diag_mod.SIDECARS
+            if name != diag_mod.LOCK_NAME
+        ):
+            raise BackupRetentionServiceError(
+                "基準目錄存在交易狀態檔但缺少寫入鎖檔，已拒絕備份保留管理。"
+            )
         raise BackupRetentionServiceError(
             "基準目錄尚未初始化交易日誌與備份保留帳本，無法執行備份保留管理。"
         )
@@ -106,7 +152,11 @@ def _require_healthy_retention_context(
     *,
     expected_pair_state_id: str | None = None,
     expected_retention_state_id: str | None = None,
+    require_expected_ids: bool = False,
 ):
+    if require_expected_ids:
+        _validate_version_id(expected_pair_state_id, "PairStateId")
+        _validate_version_id(expected_retention_state_id, "RetentionStateId")
     task_info = coord.inspect_task_state(lease)
     pair_info = task_info["PairState"]
     pair_body = pair_info["State"]
@@ -227,6 +277,7 @@ def execute_pin_backup_plan(plan: dict, *, confirmed: bool = False) -> dict:
                 lease,
                 expected_pair_state_id=checked["PairStateId"],
                 expected_retention_state_id=checked["RetentionStateId"],
+                require_expected_ids=True,
             )
             updated = retention.pin_backup_version(
                 lease,
@@ -300,6 +351,7 @@ def execute_unpin_backup_plan(plan: dict, *, confirmed: bool = False) -> dict:
                 lease,
                 expected_pair_state_id=checked["PairStateId"],
                 expected_retention_state_id=checked["RetentionStateId"],
+                require_expected_ids=True,
             )
             updated = retention.unpin_backup_version(
                 lease,
@@ -369,11 +421,17 @@ def execute_set_retain_count_plan(plan: dict, *, confirmed: bool = False) -> dic
     new_retain = _validate_retain(checked["NewRetain"])
     try:
         with _open_existing_lock(base_dir) as lease:
-            _require_healthy_retention_context(
+            _, ret_record, _ = _require_healthy_retention_context(
                 lease,
                 expected_pair_state_id=checked["PairStateId"],
                 expected_retention_state_id=checked["RetentionStateId"],
+                require_expected_ids=True,
             )
+            actual_retain = ret_record["State"]["RetainCompleteVersions"]
+            if checked["CurrentRetain"] != actual_retain:
+                raise BackupRetentionServiceError(
+                    f"目前保留上限已變更（計畫預期 {checked['CurrentRetain']} 版，實際 {actual_retain} 版），請重新預覽並確認。"
+                )
             updated = retention.set_retain_count(
                 lease,
                 expected_retention_state_id=checked["RetentionStateId"],
@@ -460,6 +518,7 @@ def execute_sync_retention_plan(plan: dict, *, confirmed: bool = False) -> dict:
                 lease,
                 expected_pair_state_id=checked["PairStateId"],
                 expected_retention_state_id=checked["RetentionStateId"],
+                require_expected_ids=True,
             )
             updated = retention.record_committed_version(
                 lease,
@@ -577,6 +636,7 @@ def execute_prune_backups_plan(plan: dict, *, confirmed: bool = False) -> dict:
                 lease,
                 expected_pair_state_id=checked["PairStateId"],
                 expected_retention_state_id=checked["RetentionStateId"],
+                require_expected_ids=True,
             )
             current = retention.preview_backup_pruning(
                 lease,
@@ -586,6 +646,7 @@ def execute_prune_backups_plan(plan: dict, *, confirmed: bool = False) -> dict:
                 archive_root=arch,
             )
             if (current["PrunePreviewId"] != checked["PrunePreviewId"]
+                    or current["CommittedVersionId"] != checked["CommittedVersionId"]
                     or list(current["VersionsToPrune"]) != list(checked["VersionsToPrune"])):
                 raise BackupRetentionServiceError(
                     "裁剪預覽狀態或候選清單已變更，已拒絕刪除；請重新預覽並確認。"

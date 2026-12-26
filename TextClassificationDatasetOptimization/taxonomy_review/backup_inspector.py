@@ -1,4 +1,4 @@
-"""ATEI-003 strictly read-only backup inventory, retention & pair version diff inspector.
+"""ATEI-003 backup inventory, retention & pair version diff inspector.
 
 Provides CLI and GUI front ends over existing read-only APIs:
 - `transaction_diagnostics.diagnose_baseline_state` (baseline-linked, locked read)
@@ -6,11 +6,15 @@ Provides CLI and GUI front ends over existing read-only APIs:
 - `paired_version_store.load_pair_version` (cryptographically verified pair loader)
 
 Safety guarantees:
-- 100% strictly read-only: zero writes, zero lock-file creation, zero journal/backup/CSV
+- `inspect_backups_readonly`, `compare_backup_versions`, and the CLI are 100%
+  strictly read-only: zero writes, zero lock-file creation, zero journal/backup/CSV
   mutations, and zero deletion capability (`PruningAllowed=False`, `FilesDeleted=False`,
   `FilesModified=False`, `Approved=False`).
 - Never reads `.atei-pair-state.json` or `.atei-backup-retention.json` outside the writer
   lock; baseline-linked inspection always delegates to `diagnose_baseline_state`.
+- The GUI (`open_backup_inspector_window`) additionally exposes human-confirmed
+  retention management actions delegated exclusively to `backup_retention_service`
+  (two-phase read-only preflight -> explicit checkbox modal -> locked re-verification).
 """
 from __future__ import annotations
 
@@ -857,8 +861,15 @@ def _confirm_retention_action_modal(
 
     win.protocol("WM_DELETE_WINDOW", on_cancel)
     win.bind("<Escape>", lambda _e: on_cancel())
-    win.grab_set()
-    cancel_btn.focus_set()
+    win.update_idletasks()
+    try:
+        win.wait_visibility()
+        if not win.winfo_exists():
+            return False
+        win.grab_set()
+        cancel_btn.focus_set()
+    except tk.TclError:
+        return False
     parent.wait_window(win)
     return accepted[0]
 
@@ -878,7 +889,7 @@ def run_retention_execute_worker(fn, plan: dict, results: Queue) -> None:
         result = fn(plan, confirmed=True)
         results.put(("retention_done", result))
     except Exception as exc:
-        results.put(("retention_error", f"{type(exc).__name__}: {exc}"))
+        results.put(("retention_execute_error", f"{type(exc).__name__}: {exc}"))
 
 
 _RETENTION_EXECUTE_MAP = {
@@ -1144,12 +1155,15 @@ def open_backup_inspector_window(
             confirm_label=confirm_label,
             dpi_scale=scale,
         ):
-            status_var.set("已取消操作（未修改保留帳本或任何備份檔）。")
+            if win.winfo_exists():
+                status_var.set("已取消操作（未修改保留帳本或任何備份檔）。")
+            return
+        if not win.winfo_exists():
             return
         set_busy(True, writing=True)
         status_var.set("正在於寫入鎖保護下執行保留管理操作，請勿關閉視窗…")
         threading.Thread(
-            target=run_retention_execute_worker, args=(exec_fn, plan, results), daemon=True,
+            target=run_retention_execute_worker, args=(exec_fn, plan, results), daemon=False,
         ).start()
         win.after(80, poll)
 
@@ -1223,6 +1237,9 @@ def open_backup_inspector_window(
             elif kind == "retention_error":
                 status_var.set(f"保留管理操作失敗（未改變既有盤點檢視）：{value}")
                 followup = ("retention_error", value)
+            elif kind == "retention_execute_error":
+                status_var.set(f"保留管理寫入／裁剪失敗（磁碟狀態可能已部分變更，正在重新盤點）：{value}")
+                followup = ("retention_execute_error", value)
             else:
                 state["backup_root"] = None
                 state["last_bundle"] = None
@@ -1256,6 +1273,14 @@ def open_backup_inspector_window(
                 status_var.set(done_msg + " 正在重新盤點…")
             elif f_kind == "retention_error":
                 messagebox.showerror("備份保留管理失敗", str(f_val), parent=win)
+            elif f_kind == "retention_execute_error":
+                start_inspect(None)
+                status_var.set(f"保留管理寫入／裁剪失敗（磁碟狀態可能已部分變更，正在重新盤點）：{f_val}")
+                messagebox.showerror(
+                    "備份保留管理執行失敗",
+                    f"執行期間發生錯誤，磁碟狀態可能已部分變更，已自動重新盤點以反映最新狀態：\n\n{f_val}",
+                    parent=win,
+                )
 
     def start_inspect(standalone_root: str | None) -> None:
         if state["busy"]:
@@ -1317,6 +1342,8 @@ def open_backup_inspector_window(
             maxvalue=512,
             parent=win,
         )
+        if not win.winfo_exists():
+            return
         if chosen is None:
             return
         start_retention_plan(
@@ -1343,12 +1370,25 @@ def open_backup_inspector_window(
             "確定沒有其他根目錄才留空。取消不裁剪。",
             parent=win,
         )
+        if not win.winfo_exists():
+            return
         if extra is None:
             return
-        scan_roots = tuple(part.strip() for part in extra.split("|") if part.strip())
-        if any(not Path(part).is_absolute() for part in scan_roots):
-            status_var.set("額外訓練掃描根目錄必須是絕對路徑。")
-            return
+        if extra == "":
+            scan_roots = ()
+        else:
+            raw_parts = [part.strip() for part in extra.split("|")]
+            if any(not part for part in raw_parts):
+                msg = "額外訓練掃描根目錄不可包含空白區段；確定沒有其他根目錄才請完全留空。"
+                status_var.set(msg)
+                messagebox.showwarning("額外訓練掃描根目錄格式無效", msg, parent=win)
+                return
+            if any(not Path(part).is_absolute() for part in raw_parts):
+                msg = "額外訓練掃描根目錄必須全部為絕對路徑。"
+                status_var.set(msg)
+                messagebox.showwarning("額外訓練掃描根目錄格式無效", msg, parent=win)
+                return
+            scan_roots = tuple(raw_parts)
         start_retention_plan(
             ret_svc.prepare_prune_backups_plan,
             {

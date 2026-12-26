@@ -938,5 +938,237 @@ class BackupInspectorTests(unittest.TestCase):
             protocols["WM_DELETE_WINDOW"]()
             self.assertEqual(destroyed, [True])
 
+    def test_gui_retention_execute_error_daemon_scan_roots_and_eligibility(self):
+        # 1. Worker emits retention_execute_error (distinct from retention_error)
+        q_exec = Queue()
 
+        def boom(_plan, *, confirmed=False):
+            raise RuntimeError("partial failure")
 
+        bi.run_retention_execute_worker(boom, {"Action": "PRUNE"}, q_exec)
+        err_kind, err_msg = q_exec.get_nowait()
+        self.assertEqual(err_kind, "retention_execute_error")
+        self.assertIn("partial failure", err_msg)
+
+        created_buttons = {}
+        after_callbacks = []
+        warnings = []
+        errors = []
+        created_vars = []
+        thread_calls = []
+        win_alive = [True]
+
+        class FakeWidget:
+            def __init__(self, *args, **kwargs):
+                self.kwargs = dict(kwargs)
+                self.state = kwargs.get("state", "normal")
+                self.text = kwargs.get("text")
+                self.command = kwargs.get("command")
+                if self.text is not None:
+                    created_buttons[self.text] = self
+
+            def pack(self, *a, **k): pass
+            def grid(self, *a, **k): pass
+            def columnconfigure(self, *a, **k): pass
+            def rowconfigure(self, *a, **k): pass
+            def configure(self, **kw):
+                self.kwargs.update(kw)
+                if "state" in kw:
+                    self.state = kw["state"]
+                if "text" in kw:
+                    self.text = kw["text"]
+                if "command" in kw:
+                    self.command = kw["command"]
+            def start(self, *a): pass
+            def stop(self): pass
+            def set(self, *a): pass
+            def yview(self, *a): pass
+            def xview(self, *a): pass
+            def add(self, *a, **k): pass
+            def select(self, *a): return ""
+            def bind(self, *a, **k): pass
+            def delete(self, *a): pass
+            def insert(self, *a): pass
+
+        class FakeTreeview(FakeWidget):
+            def __init__(self, *a, **k):
+                super().__init__(*a, **k)
+                self.rows = {}
+            def heading(self, *a, **k): pass
+            def column(self, *a, **k): pass
+            def get_children(self): return list(self.rows)
+            def delete(self, iid): self.rows.pop(iid, None)
+            def insert(self, _p, _idx, iid, values): self.rows[iid] = values
+            def selection(self): return ()
+
+        class FakeVar:
+            def __init__(self, master=None, value=""):
+                self.value = value
+                created_vars.append(self)
+            def set(self, val): self.value = val
+            def get(self): return self.value
+
+        class FakeToplevel(FakeWidget):
+            def title(self, *a): pass
+            def winfo_exists(self): return win_alive[0]
+            def after(self, _ms, cb): after_callbacks.append(cb)
+            def protocol(self, *a): pass
+            def destroy(self): win_alive[0] = False
+
+        class FakeThread:
+            def __init__(self, *, target, args=(), daemon=None):
+                thread_calls.append({"target": target, "args": args, "daemon": daemon})
+            def start(self): pass
+
+        askstring_values = []
+        askinteger_values = []
+
+        def fake_askstring(*a, **k):
+            return askstring_values.pop(0)
+
+        def fake_askinteger(*a, **k):
+            val, close_win = askinteger_values.pop(0)
+            if close_win:
+                win_alive[0] = False
+            return val
+
+        fake_tk = types.SimpleNamespace(Toplevel=FakeToplevel, StringVar=FakeVar, Text=FakeWidget)
+        fake_ttk = types.SimpleNamespace(
+            Frame=FakeWidget, LabelFrame=FakeWidget, Scrollbar=FakeWidget,
+            Button=FakeWidget, Progressbar=FakeWidget, Label=FakeWidget,
+            Notebook=FakeWidget, Treeview=FakeTreeview,
+        )
+        fake_tk.ttk = fake_ttk
+        fake_tk.filedialog = types.SimpleNamespace(askdirectory=lambda **k: "")
+        fake_tk.messagebox = types.SimpleNamespace(
+            showwarning=lambda *a, **k: warnings.append(a),
+            showerror=lambda *a, **k: errors.append(a),
+        )
+        fake_tk.simpledialog = types.SimpleNamespace(
+            askinteger=fake_askinteger,
+            askstring=fake_askstring,
+        )
+
+        def make_bundle(scope, overall, *, owner_ok=True, ret_init=True, ret_valid=True,
+                        recovery_req=False, prune_count=1):
+            return {
+                "InspectionScope": scope,
+                "OverallStatus": overall,
+                "BaselineDirectory": str(self.live),
+                "BackupRoot": str(self.backup),
+                "LivePair": None,
+                "Diagnostics": {
+                    "BackupOwner": {"Verified": owner_ok},
+                    "RecoveryRequired": recovery_req,
+                    "Errors": [],
+                },
+                "Inventory": {
+                    "VerifiedCount": 1, "RetentionTarget": 2, "CountAboveTarget": prune_count,
+                    "Issues": [], "ProtectedVersionsNotVerified": [],
+                },
+                "Versions": [],
+                "UnrecognizedEntries": [],
+                "RetentionSummary": {
+                    "Initialized": ret_init, "Valid": ret_valid, "RetainCompleteVersions": 2,
+                    "HistoryLength": 1, "PinnedVersionIds": [], "PrunedCount": 0,
+                },
+                "PruneAdvisory": {"PruneCandidateCount": prune_count, "UntrackedVerifiedVersions": []},
+            }
+
+        with mock.patch.dict(sys.modules, {
+            "tkinter": fake_tk,
+            "tkinter.ttk": fake_ttk,
+            "tkinter.filedialog": fake_tk.filedialog,
+            "tkinter.messagebox": fake_tk.messagebox,
+            "tkinter.simpledialog": fake_tk.simpledialog,
+        }), mock.patch.object(bi, "get_dpi_scale", return_value=1.0), \
+             mock.patch.object(bi, "apply_scaled_window_bounds"), \
+             mock.patch.object(bi, "configure_readonly_copyable_text", return_value=lambda: None), \
+             mock.patch.object(bi.threading, "Thread", FakeThread), \
+             mock.patch.object(bi, "_confirm_retention_action_modal", return_value=True) as modal:
+
+            bi.open_backup_inspector_window(
+                object(), baseline_dir=self.live, archive_root=self.archive,
+            )
+            results_q = thread_calls[-1]["args"][1]
+            pin_btn = created_buttons["釘選版本…"]
+            retain_btn = created_buttons["調整保留上限…"]
+            sync_btn = created_buttons["同步保留帳本…"]
+            prune_btn = created_buttons["裁剪過期備份…"]
+
+            # 2. _retention_mgmt_eligible rejects standalone, RecoveryRequired, uninitialized, invalid
+            for bad_bundle in (
+                make_bundle("STANDALONE_BACKUP_ROOT", "STANDALONE_INVENTORY_OK"),
+                make_bundle("BASELINE_LINKED", "HEALTHY_PRUNE_ADVISORY", recovery_req=True),
+                make_bundle("BASELINE_LINKED", "HEALTHY_PRUNE_ADVISORY", ret_init=False),
+                make_bundle("BASELINE_LINKED", "HEALTHY_PRUNE_ADVISORY", ret_valid=False),
+            ):
+                results_q.put(("inspect_result", bad_bundle))
+                after_callbacks.pop(0)()
+                for b in (pin_btn, retain_btn, sync_btn, prune_btn):
+                    self.assertEqual(b.state, "disabled")
+                created_buttons["重新掃描（唯讀）"].command()
+
+            # Load eligible bundle
+            results_q.put(("inspect_result", make_bundle("BASELINE_LINKED", "HEALTHY_PRUNE_ADVISORY")))
+            after_callbacks.pop(0)()
+            self.assertEqual(prune_btn.state, "normal")
+
+            # 3. Malformed pipe segments and relative paths warn and do not launch worker
+            before_threads = len(thread_calls)
+            for bad_input in (" | ", "   ", "|||", f"{self.scan}||{self.archive}", "relative/path"):
+                warnings.clear()
+                askstring_values.append(bad_input)
+                prune_btn.command()
+                self.assertEqual(len(warnings), 1, f"Expected warning for {bad_input!r}")
+                self.assertEqual(len(thread_calls), before_threads)
+
+            # 4. Exact empty string passes training_scan_roots=()
+            askstring_values.append("")
+            prune_btn.command()
+            self.assertEqual(len(thread_calls), before_threads + 1)
+            self.assertEqual(thread_calls[-1]["target"], bi.run_retention_plan_worker)
+            self.assertEqual(thread_calls[-1]["args"][1]["training_scan_roots"], ())
+
+            # 5. Confirm launches execute worker with daemon=False
+            results_q.put(("retention_plan", {
+                "Status": "READY_FOR_CONFIRMATION", "Action": "PRUNE", "ConfirmationText": "prune",
+            }))
+            after_callbacks.pop(0)()
+            self.assertEqual(thread_calls[-1]["target"], bi.run_retention_execute_worker)
+            self.assertIs(thread_calls[-1]["daemon"], False)
+
+            # 6. retention_execute_error triggers automatic refresh and error dialog
+            before_refresh = len(thread_calls)
+            results_q.put(("retention_execute_error", "RuntimeError: disk full"))
+            after_callbacks.pop(0)()
+            self.assertEqual(len(errors), 1)
+            self.assertIn("可能已部分變更", errors[0][1])
+            self.assertEqual(len(thread_calls), before_refresh + 1)
+            self.assertEqual(thread_calls[-1]["target"], bi.run_backup_inspect_worker)
+            self.assertIn("可能已部分變更", created_vars[1].value)
+
+            # Complete refresh to leave idle
+            results_q.put(("inspect_result", make_bundle("BASELINE_LINKED", "HEALTHY_PRUNE_ADVISORY")))
+            after_callbacks.pop(0)()
+
+            # 7. Window destroyed during modal does not launch execute worker
+            def close_in_modal(*a, **k):
+                win_alive[0] = False
+                return True
+
+            modal.side_effect = close_in_modal
+            askstring_values.append("")
+            prune_btn.command()
+            before_modal = len(thread_calls)
+            results_q.put(("retention_plan", {
+                "Status": "READY_FOR_CONFIRMATION", "Action": "PRUNE", "ConfirmationText": "prune",
+            }))
+            after_callbacks.pop(0)()
+            self.assertEqual(len(thread_calls), before_modal)
+
+            # 8. Window destroyed during askinteger does not launch plan worker
+            win_alive[0] = True
+            askinteger_values.append((5, True))
+            retain_btn.command()
+            self.assertEqual(len(thread_calls), before_modal)
