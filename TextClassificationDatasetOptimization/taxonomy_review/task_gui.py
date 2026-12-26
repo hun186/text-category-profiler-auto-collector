@@ -14,6 +14,7 @@ from taxonomy_review.archive_path_preview import (
     DEFAULT_ARCHIVE_ROOT, plan_archive_paths, verify_member_destinations,
 )
 from taxonomy_review import gui_execution_service as exec_svc
+from taxonomy_review.backup_inspector import open_backup_inspector_window
 from taxonomy_review.kpi_report import open_kpi_window
 from taxonomy_review.multi_task_merge_preview import open_multi_task_merge_window
 from taxonomy_review.taxonomy_topology_view import (
@@ -545,6 +546,10 @@ class ReviewWindow:
             dest_tools, text="多任務合併預覽…", command=self.show_multi_task_merge,
         )
         self.merge_preview_button.pack(side="left", padx=(8, 0))
+        self.backup_inspector_button = ttk.Button(
+            dest_tools, text="備份盤點與版本比對…", command=self.show_backup_inspector,
+        )
+        self.backup_inspector_button.pack(side="left", padx=(8, 0))
         actions = ttk.Frame(frame)
         actions.grid(row=6, column=0, columnspan=3, sticky="ew")
         self.start = ttk.Button(actions, text="執行唯讀審核預覽", command=self.begin)
@@ -701,6 +706,21 @@ class ReviewWindow:
                 initial_paths = None
         open_multi_task_merge_window(self.root, initial_paths=initial_paths)
 
+    def show_backup_inspector(self):
+        if self.busy:
+            return
+        initial_backup_root = None
+        runtime_var = getattr(self, "runtime_root", None)
+        if runtime_var is not None and runtime_var.get().strip():
+            candidate = exec_svc.runtime_subdirectories(runtime_var.get().strip())["BackupRoot"]
+            if candidate.is_dir():
+                initial_backup_root = str(candidate)
+        open_backup_inspector_window(
+            self.root,
+            archive_root=self.archive_root.get(),
+            initial_backup_root=initial_backup_root,
+        )
+
     def copy_current_tab(self):
         if self.busy:
             return
@@ -745,7 +765,8 @@ class ReviewWindow:
             *self.select_buttons, self.start, self.commit_button, self.clear,
             self.root_button, self.runtime_button, self.copy_tab_button,
             self.kpi_button, self.diag_button, self.snapshot_button,
-            self.merge_preview_button, *self.archive_inputs,
+            self.merge_preview_button, self.backup_inspector_button,
+            *self.archive_inputs,
         ]:
             button.configure(state="disabled" if busy else "normal")
         self.topology_button.configure(
