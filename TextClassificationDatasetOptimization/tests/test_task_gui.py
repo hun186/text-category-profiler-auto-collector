@@ -475,3 +475,203 @@ class GuiAdapterTests(unittest.TestCase):
         win.notebook.select("suggestions-pane")
         win.invalidate()
         self.assertEqual(win.notebook.selected, "summary-pane")
+
+    def test_selected_preview_paths_modes_and_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = [Path(tmp) / f"s{i}.zip" for i in range(3)]
+            for path in p:
+                path.touch()
+            self.assertEqual(
+                task_gui.selected_preview_paths([str(p[0]), "", ""]),
+                (p[0].resolve(), None, None),
+            )
+            self.assertEqual(
+                task_gui.selected_preview_paths([str(p[0]), str(p[1]), ""]),
+                (p[0].resolve(), p[1].resolve(), None),
+            )
+            self.assertEqual(
+                task_gui.selected_preview_paths([str(x) for x in p]),
+                tuple(x.resolve() for x in p),
+            )
+            # Empty Stage 1, Stage 3 without Stage 2, and duplicates must all fail closed.
+            for bad in (
+                ["", "", ""],
+                ["", str(p[1]), ""],
+                [str(p[0]), "", str(p[2])],
+                [str(p[0]), str(p[0]), ""],
+                [str(p[0])],
+            ):
+                with self.assertRaises(ValueError):
+                    task_gui.selected_preview_paths(bad)
+
+    def test_run_preview_partial_stage1_and_stage12_dispatch(self):
+        p1, p2 = Path("/tmp/s1.zip"), Path("/tmp/s2.zip")
+        q = Queue()
+        fake_s1 = {"PreviewScope": "STAGE1_ONLY", "CommitEligible": False}
+        with patch.object(task_gui, "preview_partial_task", return_value=dict(fake_s1)) as partial, \
+                patch.object(task_gui, "attach_adae_preview") as adae, \
+                patch.object(task_gui, "verify_member_destinations") as dest:
+            task_gui.run_preview((p1, None, None), q, settings=("/arch", "D", "T", "20261226"))
+        partial.assert_called_once_with(p1, None)
+        adae.assert_not_called()
+        dest.assert_not_called()
+        kind, rep = q.get_nowait()
+        self.assertEqual(kind, "result")
+        self.assertEqual(rep["ArchiveDestination"]["Status"], "PARTIAL_PREVIEW_STAGE3_PENDING")
+        self.assertIn("提早唯讀預覽", task_gui.archive_destination_text(rep))
+
+        fake_s12 = {"PreviewScope": "STAGE1_AND_STAGE2", "CommitEligible": False}
+        with patch.object(task_gui, "preview_partial_task", return_value=dict(fake_s12)) as partial, \
+                patch.object(task_gui, "attach_adae_preview") as adae, \
+                patch.object(task_gui, "verify_member_destinations") as dest:
+            task_gui.run_preview((p1, p2, None), q, settings=None)
+        partial.assert_called_once_with(p1, p2)
+        adae.assert_called_once()
+        dest.assert_not_called()
+        kind2, rep2 = q.get_nowait()
+        self.assertEqual(kind2, "result")
+        self.assertIn("尚未選取第三階段", task_gui.archive_destination_text(rep2))
+
+    def test_summary_and_topology_support_stage1_and_stage12_reports(self):
+        from taxonomy_review.taxonomy_topology_view import build_topology_graph
+
+        s1_report = {
+            "PreviewScope": "STAGE1_ONLY",
+            "Archive": {
+                "PayloadIntegrityVerified": True,
+                "Stage1": {"ExcludeFiles": ["links/a.txt"]},
+                "Stage2": None,
+                "Stage3": None,
+            },
+            "TaskPairing": {"Status": "STAGE1_ONLY_PAIRING_NOT_APPLICABLE"},
+            "CleaningCoverage": {"Status": "STAGE3_NOT_PROVIDED"},
+            "TaxonomyDelta": {
+                "InputSha256": {"edges": "e", "revisions": "r"},
+                "Conflicts": [{"Kind": "EXPLICIT_METADATA_REVISION_REVIEW_REQUIRED", "Count": 1}],
+                "ProposedEdgeAdditions": [("Root", "NewA", "20261221", "contains", "n")],
+                "NewGraphNodes": ["NewA"],
+                "ProposedMetadataAdditions": {"NewA": {"CT": "新類別A", "Explanation": "x", "Notes": "n"}},
+                "IdenticalExistingEdges": [],
+                "IdenticalExistingMetadata": {},
+                "ExplicitRevisionReviewOnly": {"Columns": ("ClassLabel",), "Rows": [("Root",)]},
+            },
+        }
+        txt1 = task_gui.summary_text(s1_report)
+        self.assertIn("提早唯讀預覽完成（僅第 1 階段", txt1)
+        self.assertIn("僅第一階段預覽，尚無配對對象", txt1)
+        self.assertIn("尚未選取第三階段（略過清校覆蓋檢查）", txt1)
+        self.assertIn("（僅第一階段預覽，尚無正文分類。）", txt1)
+        self.assertIn("ClassTable 既有條目修訂建議：1 筆", txt1)
+        graph = build_topology_graph(s1_report)
+        self.assertEqual(graph["Summary"]["NewNodeCount"], 1)
+
+        s12_report = {
+            **s1_report,
+            "PreviewScope": "STAGE1_AND_STAGE2",
+            "Archive": {
+                "PayloadIntegrityVerified": True,
+                "Stage1": {"ExcludeFiles": []},
+                "Stage2": {"MemberFiles": 10, "LabelledTextFiles": 8, "Labels": ["NewA"]},
+                "Stage3": None,
+            },
+            "TaskPairing": {"Status": "STAGE1_STAGE2_SOURCE_NAME_MATCHES_STAGE3_PENDING"},
+            "ADAEProvenancePreview": {
+                "Status": "BYTE_HASHES_MATCH",
+                "ReportedUniqueUrls": 8,
+                "ReportedReusedUrls": 6,
+                "ReportedCrawlerUrls": 2,
+                "ReportedNotFetchedUrls": 0,
+                "OutputBodyFiles": 8,
+            },
+        }
+        txt12 = task_gui.summary_text(s12_report)
+        self.assertIn("提早唯讀預覽完成（第 1＋2 階段", txt12)
+        self.assertIn("第一、二階段來源檔名吻合", txt12)
+        self.assertIn("第二階段原始正文 8 篇", txt12)
+        self.assertIn("【第二階段原始正文分類（尚未清整）】", txt12)
+        self.assertIn("正文重用率：75.0%", txt12)
+
+    def test_poll_early_preview_status_messages(self):
+        class FakeText:
+            def configure(self, **_kw): pass
+            def delete(self, _s, _e): pass
+            def insert(self, _i, _v): pass
+
+        class FakeNotebook:
+            def select(self, _p=None): return "summary"
+            def tab(self, _p, text=None): pass
+
+        class FakeVar:
+            def __init__(self): self.val = ""
+            def set(self, v): self.val = v
+
+        class FakeWidget:
+            def configure(self, **_kw): pass
+            def start(self, *_a): pass
+            def stop(self): pass
+
+        win = object.__new__(task_gui.ReviewWindow)
+        win.root = object()
+        win.results = Queue()
+        win.busy = True
+        win.write_in_progress = False
+        win.last_report = None
+        win.summary_pane = "summary"
+        win.suggestions_pane = "suggestions"
+        win.notebook = FakeNotebook()
+        for attr in ("summary", "suggestions", "details", "destination"):
+            setattr(win, attr, FakeText())
+        win.status = FakeVar()
+        win.select_buttons = []
+        win.archive_inputs = []
+        for name in (
+            "start", "commit_button", "clear", "root_button", "runtime_button",
+            "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
+            "topology_button", "progress",
+        ):
+            setattr(win, name, FakeWidget())
+
+        clean_s12 = {
+            "PreviewScope": "STAGE1_AND_STAGE2",
+            "Archive": {
+                "PayloadIntegrityVerified": True,
+                "Stage1": {"ExcludeFiles": []},
+                "Stage2": {"MemberFiles": 2, "LabelledTextFiles": 1, "Labels": ["A"]},
+                "Stage3": None,
+            },
+            "TaskPairing": {"Status": "STAGE1_STAGE2_SOURCE_NAME_MATCHES_STAGE3_PENDING", "Issues": []},
+            "CleaningCoverage": {"Status": "STAGE3_NOT_PROVIDED"},
+            "ADAEProvenancePreview": {"Status": "BYTE_HASHES_MATCH", "ReportedUniqueUrls": 1,
+                                      "ReportedReusedUrls": 1, "ReportedCrawlerUrls": 0,
+                                      "ReportedNotFetchedUrls": 0, "OutputBodyFiles": 1},
+            "TaxonomyDelta": {
+                "Conflicts": [], "ProposedEdgeAdditions": [], "NewGraphNodes": [],
+                "ProposedMetadataAdditions": {}, "IdenticalExistingEdges": [],
+                "IdenticalExistingMetadata": {},
+            },
+        }
+        win.results.put(("result", clean_s12))
+        win.poll()
+        self.assertIn("第 1＋2 階段提早唯讀預覽完成", win.status.val)
+        self.assertIn("ADAE 雜湊核對一致", win.status.val)
+
+        mismatch_s12 = {
+            **clean_s12,
+            "ADAEProvenancePreview": {"Status": "MISMATCH_REVIEW_REQUIRED", "Issues": [{"Kind": "DIFF"}]},
+        }
+        win.results.put(("result", mismatch_s12))
+        win.poll()
+        self.assertIn("ADAE 來源／正文核對發現差異", win.status.val)
+
+        clean_s1 = {
+            **clean_s12,
+            "PreviewScope": "STAGE1_ONLY",
+            "Archive": {"PayloadIntegrityVerified": True, "Stage1": {"ExcludeFiles": []},
+                        "Stage2": None, "Stage3": None},
+            "ADAEProvenancePreview": {},
+        }
+        win.results.put(("result", clean_s1))
+        win.poll()
+        self.assertIn("第 1 階段提早唯讀預覽完成", win.status.val)
+        self.assertIn("可先檢視分類拓撲與 ClassTable 建議", win.status.val)
+

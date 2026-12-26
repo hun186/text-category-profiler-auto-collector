@@ -18,6 +18,29 @@ def _stamp(value):
     return match.group(1) if match else None
 
 
+def _check_stage1_source_ref(raw, stage1):
+    refs = raw.get("抓取摘要.txt", [])
+    issues, unavailable = [], []
+    if len(refs) > 1:
+        issues.append({"Kind": "AMBIGUOUS_CRAWLER_RECORD", "Record": "抓取摘要.txt"})
+    values = refs[0].get("SourceArchiveReferences", []) if len(refs) == 1 else []
+    source_match = None
+    if len(values) == 1 and values[0]:
+        expected, actual = _basename(values[0]), _basename(stage1)
+        if expected.lower().endswith(".zip") and actual.lower().endswith(".zip"):
+            source_match = expected == actual
+            if not source_match:
+                issues.append({"Kind": "SOURCE_ARCHIVE_NAME_DIFFERS",
+                               "Recorded": expected, "Selected": actual})
+        else:
+            unavailable.append({"Kind": "SOURCE_ARCHIVE_NAME_UNRECOGNIZED"})
+    elif len(values) > 1:
+        issues.append({"Kind": "AMBIGUOUS_SOURCE_ARCHIVE_REFERENCE"})
+    elif len(refs) <= 1:
+        unavailable.append({"Kind": "SOURCE_ARCHIVE_REFERENCE_MISSING"})
+    return source_match, issues, unavailable
+
+
 def assess_pairing(archive, stage1, stage2, stage3):
     """Corroborate existing provenance, never claim authenticated task identity."""
     if archive.get("PayloadIntegrityVerified") is not True:
@@ -36,22 +59,12 @@ def assess_pairing(archive, stage1, stage2, stage3):
         else:
             matches.append(name)
 
-    refs = raw.get("抓取摘要.txt", [])
-    values = refs[0].get("SourceArchiveReferences", []) if len(refs) == 1 else []
-    source_match = None
-    if len(values) == 1 and values[0]:
-        expected, actual = _basename(values[0]), _basename(stage1)
-        if expected.lower().endswith(".zip") and actual.lower().endswith(".zip"):
-            source_match = expected == actual
-            if not source_match:
-                issues.append({"Kind": "SOURCE_ARCHIVE_NAME_DIFFERS",
-                               "Recorded": expected, "Selected": actual})
-        else:
-            unavailable.append({"Kind": "SOURCE_ARCHIVE_NAME_UNRECOGNIZED"})
-    elif len(values) > 1:
-        issues.append({"Kind": "AMBIGUOUS_SOURCE_ARCHIVE_REFERENCE"})
-    else:
-        unavailable.append({"Kind": "SOURCE_ARCHIVE_REFERENCE_MISSING"})
+    source_match, src_issues, src_unavailable = _check_stage1_source_ref(raw, stage1)
+    # Avoid duplicating AMBIGUOUS_CRAWLER_RECORD already added in the loop above.
+    for item in src_issues:
+        if item not in issues:
+            issues.append(item)
+    unavailable.extend(src_unavailable)
 
     raw_stamp, clean_stamp = _stamp(stage2), _stamp(stage3)
     stamp_match = None
@@ -76,3 +89,26 @@ def assess_pairing(archive, stage1, stage2, stage3):
             "PackageTimestampMatches": stamp_match,
             "Issues": issues, "UnavailableEvidence": unavailable,
             "SameTaskVerified": False, "RequiresBatchConfirmation": True}
+
+
+def assess_stage1_stage2_pairing(archive, stage1, stage2):
+    """Advisory Stage 1 <-> Stage 2 source archive name check before Stage 3 exists."""
+    if archive.get("PayloadIntegrityVerified") is not True:
+        raise ValueError("pairing requires payload-verified archive evidence")
+    verification = archive.get("ArchiveVerification", {})
+    if "Stage2" not in verification:
+        raise ValueError("Stage 1+2 pairing requires verified Stage 2 archive evidence")
+    raw = verification["Stage2"].get("CrawlerRecords", {})
+    source_match, issues, unavailable = _check_stage1_source_ref(raw, stage1)
+    if issues:
+        status = "MISMATCH_REVIEW_REQUIRED"
+    elif source_match:
+        status = "STAGE1_STAGE2_SOURCE_NAME_MATCHES_STAGE3_PENDING"
+    else:
+        status = "INSUFFICIENT_EVIDENCE"
+    return {"Status": status, "MatchingCrawlerRecords": [],
+            "SourceArchiveNameMatches": source_match,
+            "PackageTimestampMatches": None,
+            "Issues": issues, "UnavailableEvidence": unavailable,
+            "SameTaskVerified": False, "Stage3Pending": True,
+            "RequiresBatchConfirmation": True}
