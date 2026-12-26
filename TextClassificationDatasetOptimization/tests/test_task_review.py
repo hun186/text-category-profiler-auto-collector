@@ -109,3 +109,82 @@ class UnifiedTaskTests(unittest.TestCase):
         with mock.patch.object(review, "build_delta_plan_from_bytes", side_effect=changed):
             with self.assertRaisesRegex(review.ImportPlanError, "hash mismatch"):
                 review.preview_task(*self.paths, self.tree, self.meta)
+
+    def test_partial_preview_stage1_only_is_readonly_and_not_commit_eligible(self):
+        self.write()
+        before = {p: p.read_bytes() for p in self.root.iterdir()}
+        r = review.preview_partial_task(self.paths[0], base_tree=self.tree, base_class=self.meta)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.root.iterdir()})
+        self.assertEqual(r["PreviewScope"], "STAGE1_ONLY")
+        self.assertEqual(r["IncludedStages"], ["Stage1"])
+        self.assertEqual(r["Mode"], "READ_ONLY_STAGE1_PREVIEW")
+        self.assertEqual(r["Status"], "EARLY_PREVIEW_READY_STAGE3_PENDING")
+        self.assertFalse(r["CommitEligible"])
+        self.assertNotIn("TaskPreviewId", r)
+        self.assertIn("PartialPreviewId", r)
+        self.assertTrue(r["Archive"]["PayloadIntegrityVerified"])
+        self.assertIsNone(r["Archive"]["Stage2"])
+        self.assertIsNone(r["Archive"]["Stage3"])
+        self.assertEqual(r["TaskPairing"]["Status"], "STAGE1_ONLY_PAIRING_NOT_APPLICABLE")
+        self.assertEqual(r["CleaningCoverage"]["Status"], "STAGE3_NOT_PROVIDED")
+        self.assertEqual(r["TaxonomyDelta"]["NewGraphNodes"], ["New"])
+        self.assertFalse(r["Approved"])
+        self.assertFalse(r["FilesModified"])
+
+    def test_partial_preview_stage1_and_stage2_checks_source_name_and_payload(self):
+        stage1 = self.root / "AI_DataCenter_20261221.zip"
+        stage2 = self.root / "Article_Text_Package_20261222_100107.zip"
+        with zipfile.ZipFile(stage1, "w", compression=zipfile.ZIP_DEFLATED) as z:
+            for name, body in self.first.items():
+                z.writestr(name, body)
+        with zipfile.ZipFile(stage2, "w", compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr("#T#[New]/raw.txt", b"original body")
+            z.writestr("抓取摘要.txt", "來源元素據：AI_DataCenter_20261221.zip\n".encode("utf-8"))
+
+        r = review.preview_partial_task(stage1, stage2, self.tree, self.meta)
+        self.assertEqual(r["PreviewScope"], "STAGE1_AND_STAGE2")
+        self.assertEqual(r["IncludedStages"], ["Stage1", "Stage2"])
+        self.assertEqual(r["Status"], "EARLY_PREVIEW_READY_STAGE3_PENDING")
+        self.assertEqual(r["TaskPairing"]["Status"], "STAGE1_STAGE2_SOURCE_NAME_MATCHES_STAGE3_PENDING")
+        self.assertTrue(r["TaskPairing"]["SourceArchiveNameMatches"])
+        self.assertEqual(r["Archive"]["Stage2"]["LabelledTextFiles"], 1)
+        self.assertEqual(r["Archive"]["Stage2"]["Labels"], ["New"])
+        self.assertFalse(r["CommitEligible"])
+        self.assertNotIn("TaskPreviewId", r)
+
+        # Mismatched source archive name raises MISMATCH_REVIEW_REQUIRED
+        stage2_bad_ref = self.root / "Stage2_Mismatch.zip"
+        with zipfile.ZipFile(stage2_bad_ref, "w", compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr("#T#[New]/raw.txt", b"original body")
+            z.writestr("抓取摘要.txt", "來源元素據：Other_Stage1.zip\n".encode("utf-8"))
+        r2 = review.preview_partial_task(stage1, stage2_bad_ref, self.tree, self.meta)
+        self.assertEqual(r2["Status"], "REVIEW_TASK_PAIRING_MISMATCH")
+        self.assertEqual(r2["TaskPairing"]["Status"], "MISMATCH_REVIEW_REQUIRED")
+        self.assertFalse(r2["TaskPairing"]["SourceArchiveNameMatches"])
+
+        # Cleaned package rejected as Stage 2; identical Stage 1/Stage 2 rejected
+        self.write()
+        with self.assertRaisesRegex(review.ImportPlanError, "cleaned package"):
+            review.preview_partial_task(stage1, self.paths[2], self.tree, self.meta)
+        with self.assertRaisesRegex(review.ImportPlanError, "distinct"):
+            review.preview_partial_task(stage1, stage1, self.tree, self.meta)
+
+    def test_partial_preview_candidate_hash_mismatch_fails_closed(self):
+        self.write()
+        original = review.build_delta_plan_from_bytes
+
+        def changed(*args, **kwargs):
+            result = original(*args, **kwargs)
+            result["InputSha256"]["edges"] = "f" * 64
+            return result
+
+        with mock.patch.object(review, "build_delta_plan_from_bytes", side_effect=changed):
+            with self.assertRaisesRegex(review.ImportPlanError, "hash mismatch"):
+                review.preview_partial_task(self.paths[0], base_tree=self.tree, base_class=self.meta)
+
+    def test_cli_stage3_without_stage2_rejected(self):
+        self.write()
+        with self.assertRaises(SystemExit) as ctx:
+            review.main(["--stage1", str(self.paths[0]), "--stage3", str(self.paths[2])])
+        self.assertNotEqual(ctx.exception.code, 0)
+

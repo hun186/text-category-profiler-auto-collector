@@ -8,7 +8,7 @@ from queue import Empty, Queue
 import threading
 
 from taxonomy_review.class_table_metadata import DEFAULT_CSV, DEFAULT_TREE
-from taxonomy_review.task_review import preview_task
+from taxonomy_review.task_review import preview_partial_task, preview_task
 from taxonomy_review.adae_provenance_audit import audit_stage2
 from taxonomy_review.archive_path_preview import (
     DEFAULT_ARCHIVE_ROOT, plan_archive_paths, verify_member_destinations,
@@ -36,6 +36,32 @@ def selected_paths(values):
     return paths
 
 
+def selected_preview_paths(values):
+    """Allow Stage 1 only, Stage 1+2, or full 3-stage read-only preview."""
+    if len(values) != 3:
+        raise ValueError("請選取第一階段 ZIP（可單獨預覽第一階段、第一＋二階段，或完整三階段）。")
+    if not values[0]:
+        raise ValueError("請至少選取第一階段 ZIP（可單獨預覽第一階段、第一＋二階段，或完整三階段）。")
+    if values[2] and not values[1]:
+        raise ValueError("選取第三階段 ZIP 時，須同時選取第一與第二階段 ZIP 才能進行完整三階段預覽。")
+    if all(values):
+        return selected_paths(values)
+    resolved = []
+    seen = set()
+    for val in values:
+        if not val:
+            resolved.append(None)
+            continue
+        p = Path(val).resolve(strict=True)
+        if not p.is_file() or p.suffix.lower() != ".zip":
+            raise ValueError("請選取存在的 ZIP 檔案。")
+        if p in seen:
+            raise ValueError("不同階段不可選取同一個 ZIP 檔案。")
+        seen.add(p)
+        resolved.append(p)
+    return tuple(resolved)
+
+
 def archive_settings(root, domain, topic, day):
     # All blank means taxonomy-only preview. Never guess the operation date.
     if not any((domain, topic, day)):
@@ -48,7 +74,11 @@ def archive_settings(root, domain, topic, day):
 def archive_destination_text(report):
     plan = report.get("ArchiveDestination")
     if plan is None:
+        if report.get("PreviewScope") in ("STAGE1_ONLY", "STAGE1_AND_STAGE2"):
+            return "目前為提早唯讀預覽（尚未選取第三階段 ZIP），歸檔目標與正式入庫須選齊三階段。"
         return "未設定歸檔位置；本次僅進行分類審核。"
+    if plan.get("Status") == "PARTIAL_PREVIEW_STAGE3_PENDING":
+        return "提早唯讀預覽模式（尚未選取第三階段 ZIP）：\n" + plan["Error"]
     if plan.get("Status") == "DESTINATION_REVIEW_REQUIRED":
         return "歸檔位置需檢查（尚未建立目錄）：\n" + plan["Error"]
     lines = ["歸檔位置唯讀預覽（尚未建立目錄）", plan["TaskDirectory"], ""]
@@ -129,6 +159,21 @@ def adae_preview_text(report):
 def run_preview(paths, results, settings=None):
     # No Tk calls in the worker thread; snapshot selected paths and settings.
     try:
+        is_full_three = len(paths) == 3 and paths[1] is not None and paths[2] is not None
+        if not is_full_three:
+            stage1, stage2 = paths[0], paths[1]
+            report = preview_partial_task(stage1, stage2)
+            if stage2 is not None:
+                attach_adae_preview(report, (stage1, stage2))
+            if settings is not None:
+                report["ArchiveDestination"] = {
+                    "Status": "PARTIAL_PREVIEW_STAGE3_PENDING",
+                    "Error": "目前為提早唯讀預覽（尚未選取第三階段 ZIP），歸檔位置完整驗證與正式入庫須選齊三階段 ZIP。",
+                    "FilesModified": False,
+                    "Approved": False,
+                }
+            results.put(("result", report))
+            return
         report = preview_task(*paths)
         attach_adae_preview(report, paths)
         if settings is not None:
@@ -165,6 +210,9 @@ def run_preview(paths, results, settings=None):
 
 def summary_text(report):
     archive, delta = report["Archive"], report["TaxonomyDelta"]
+    scope = report.get("PreviewScope")
+    stage2 = archive.get("Stage2")
+    stage3 = archive.get("Stage3")
     conflicts = delta["Conflicts"]
     suggestions = exec_svc.classify_classtable_suggestions(report)
     new_meta = suggestions["NewNodeAdditions"]
@@ -177,20 +225,39 @@ def summary_text(report):
         "COVERAGE_CONSISTENT": "清校紀錄與原始／輸出檔名一致",
         "COVERAGE_REVIEW_REQUIRED": "發現紀錄與檔案差異",
         "COVERAGE_UNAVAILABLE": "紀錄缺失、歧義或格式不支援",
+        "STAGE3_NOT_PROVIDED": "尚未選取第三階段（略過清校覆蓋檢查）",
     }.get(coverage.get("Status"), "尚未驗證")
     pairing_label = {
         "CORROBORATED_NOT_VERIFIED": "既有紀錄互相吻合，仍須人工確認",
+        "STAGE1_STAGE2_SOURCE_NAME_MATCHES_STAGE3_PENDING": "第一、二階段來源檔名吻合（第三階段待補，仍須人工確認）",
+        "STAGE1_ONLY_PAIRING_NOT_APPLICABLE": "僅第一階段預覽，尚無配對對象",
         "MISMATCH_REVIEW_REQUIRED": "發現配對差異，請檢查選取檔案",
         "INSUFFICIENT_EVIDENCE": "既有紀錄不足，須人工確認",
     }.get(pairing.get("Status"), "尚未驗證")
+    if scope == "STAGE1_ONLY":
+        heading = "提早唯讀預覽完成（僅第 1 階段；第 2／3 階段待補，尚未入庫）"
+    elif scope == "STAGE1_AND_STAGE2":
+        heading = "提早唯讀預覽完成（第 1＋2 階段；第 3 階段待補，尚未入庫）"
+    else:
+        heading = "唯讀預覽完成（尚未入庫）"
+    stage2_line = (
+        f"第二階段：保留 ZIP，不解壓縮（{stage2['MemberFiles']} 個成員）"
+        if isinstance(stage2, dict) else "第二階段：（未選取）"
+    )
+    if isinstance(stage3, dict):
+        stage3_line = f"第三階段正文：{stage3['LabelledTextFiles']} 篇"
+    elif isinstance(stage2, dict) and "LabelledTextFiles" in stage2:
+        stage3_line = f"第三階段正文：（尚未選取；第二階段原始正文 {stage2['LabelledTextFiles']} 篇）"
+    else:
+        stage3_line = "第三階段正文：（尚未選取）"
     lines = [
-        "唯讀預覽完成（尚未入庫）",
-        f"三階段是否同一任務：{pairing_label}，請勿視為正式核准。",
+        heading,
+        f"任務配對檢查：{pairing_label}，請勿視為正式核准。",
         f"清校紀錄覆蓋檢查：{coverage_label}（不代表語意驗證）",
         f"ZIP 內容完整性：{'通過' if archive['PayloadIntegrityVerified'] else '未驗證'}",
         f"第一階段排除連結檔：{len(archive['Stage1']['ExcludeFiles'])} 個",
-        f"第二階段：保留 ZIP，不解壓縮（{archive['Stage2']['MemberFiles']} 個成員）",
-        f"第三階段正文：{archive['Stage3']['LabelledTextFiles']} 篇",
+        stage2_line,
+        stage3_line,
         f"TopicTree 新增關係：{len(delta['ProposedEdgeAdditions'])} 筆",
         f"TopicTree 新圖節點：{len(delta['NewGraphNodes'])} 個",
         f"ClassTable 新增條目（新節點）：{len(new_meta)} 筆",
@@ -224,8 +291,15 @@ def summary_text(report):
             lines.append(f"…其餘 {len(rev_rows) - 5} 筆完整對照請切換至「ClassTable 建議與修訂」分頁檢視。")
         else:
             lines.append("（完整欄位對照與修訂理由請見「ClassTable 建議與修訂」分頁。）")
-    lines.append("\n【清整正文分類】")
-    lines.extend(archive["Stage3"]["Labels"])
+    if isinstance(stage3, dict):
+        lines.append("\n【清整正文分類】")
+        lines.extend(stage3["Labels"])
+    elif isinstance(stage2, dict) and stage2.get("Labels"):
+        lines.append("\n【第二階段原始正文分類（尚未清整）】")
+        lines.extend(stage2["Labels"])
+    else:
+        lines.append("\n【正文分類】")
+        lines.append("（僅第一階段預覽，尚無正文分類。）")
     lines.append("\n【任務配對紀錄】")
     lines.extend(f"一致：{name}" for name in pairing.get("MatchingCrawlerRecords", []))
     lines.extend(json.dumps(item, ensure_ascii=False) for item in pairing.get("Issues", []))
@@ -409,7 +483,7 @@ class ReviewWindow:
         self.paths = [tk.StringVar(master=root) for _ in STAGES]
         self.status = tk.StringVar(
             master=root,
-            value="請選取三個 ZIP；可先「執行唯讀審核預覽」，確認無誤後再點「正式執行入庫…」。",
+            value="可選取第 1 階段或第 1＋2 階段提早「執行唯讀審核預覽」；選齊三階段後可「正式執行入庫…」。",
         )
         root.title("ATEI 智慧分類審核與入庫工具")
         apply_scaled_window_bounds(root, 1120, 780, 800, 560, self.dpi_scale)
@@ -505,7 +579,7 @@ class ReviewWindow:
         self.destination = self.make_text(notebook, "歸檔位置預覽", wrap="word")
         ttk.Label(
             frame,
-            text="「執行唯讀審核預覽」不修改任何檔案；「正式執行入庫…」須通過衝突檢查、雙表自動備份與人工勾選確認後才會寫入。文字區可選取複製。",
+            text="「執行唯讀審核預覽」支援第 1、第 1＋2 或完整三階段（不修改任何檔案）；「正式執行入庫…」須選齊三階段並通過衝突檢查、備份與人工勾選確認。",
         ).grid(row=9, column=0, columnspan=3, sticky="w", pady=(8, 0))
         for var in (self.archive_root, self.runtime_root, self.domain, self.topic, self.task_date):
             var.trace_add("write", lambda *_: self.invalidate())
@@ -719,13 +793,18 @@ class ReviewWindow:
             return
         self.invalidate()
         try:
-            paths = selected_paths([value.get() for value in self.paths])
+            paths = selected_preview_paths([value.get() for value in self.paths])
             settings = archive_settings(self.archive_root.get(), self.domain.get(),
                                         self.topic.get(), self.task_date.get())
         except (OSError, ValueError) as exc:
             self.status.set(f"輸入有誤：{exc}")
             return
-        self.status.set("正在驗證 ZIP 及分類差異，尚未修改任何資料。")
+        if paths[1] is None:
+            self.status.set("正在進行第 1 階段提早唯讀預覽（驗證 ZIP 與雙表差異），尚未修改任何資料。")
+        elif paths[2] is None:
+            self.status.set("正在進行第 1＋2 階段提早唯讀預覽（驗證 ZIP、雙表差異與來源核對），尚未修改任何資料。")
+        else:
+            self.status.set("正在驗證三階段 ZIP 及分類差異，尚未修改任何資料。")
         self.set_busy(True, writing=False)
         threading.Thread(target=run_preview, args=(paths, self.results, settings), daemon=True).start()
         self.root.after(80, self.poll)
@@ -876,20 +955,35 @@ class ReviewWindow:
                 sugg = exec_svc.classify_classtable_suggestions(value)
                 rev_n = len(sugg["RevisionRows"])
                 old_n = len(sugg["OldNodeSupplements"])
+                scope = value.get("PreviewScope")
+                prefix = {
+                    "STAGE1_ONLY": "第 1 階段提早唯讀預覽完成（尚未入庫）",
+                    "STAGE1_AND_STAGE2": "第 1＋2 階段提早唯讀預覽完成（尚未入庫）",
+                }.get(scope, "唯讀預覽完成")
+                adae_status = (value.get("ADAEProvenancePreview") or {}).get("Status")
                 if rev_n:
                     hv = "（⚠ 異常大量）" if sugg["HighVolumeRevisions"] else ""
                     self.status.set(
-                        f"唯讀預覽完成；⚠ 偵測到 {rev_n} 筆「ClassTable_既有條目修訂建議」{hv}，"
+                        f"{prefix}；⚠ 偵測到 {rev_n} 筆「ClassTable_既有條目修訂建議」{hv}，"
                         "將阻擋正式入庫，請先切換至「ClassTable 建議與修訂」分頁檢視。"
                     )
                 elif value.get("ArchiveDestination", {}).get("Status") == "DESTINATION_REVIEW_REQUIRED":
                     self.status.set("唯讀審核完成；歸檔位置需檢查，沒有正式入庫。")
+                elif adae_status in ("MISMATCH_REVIEW_REQUIRED", "INPUT_CHANGED_REVIEW_REQUIRED"):
+                    self.status.set(f"{prefix}；⚠ ADAE 來源／正文核對發現差異，請檢視摘要。")
+                elif value.get("TaskPairing", {}).get("Issues"):
+                    self.status.set(f"{prefix}；⚠ 任務配對發現差異，請檢查選取檔案。")
                 elif old_n:
                     hv = "（⚠ 異常大量）" if sugg["HighVolumeOldNodeSupplements"] else ""
                     self.status.set(
-                        f"唯讀預覽完成；偵測到 {old_n} 筆「ClassTable_既有節點補充建議」{hv}"
+                        f"{prefix}；偵測到 {old_n} 筆「ClassTable_既有節點補充建議」{hv}"
                         "（正式入庫會一併補入），尚未正式入庫。"
                     )
+                elif scope == "STAGE1_ONLY":
+                    self.status.set(f"{prefix}；可先檢視分類拓撲與 ClassTable 建議，待第 2／3 階段備妥後再執行正式入庫。")
+                elif scope == "STAGE1_AND_STAGE2":
+                    adae_note = "ADAE 雜湊核對一致；" if adae_status == "BYTE_HASHES_MATCH" else ""
+                    self.status.set(f"{prefix}；{adae_note}待第 3 階段備妥後再執行正式入庫。")
                 else:
                     self.status.set("唯讀預覽完成；任務配對尚未驗證，沒有正式入庫。")
             elif kind == "snapshot_plan":

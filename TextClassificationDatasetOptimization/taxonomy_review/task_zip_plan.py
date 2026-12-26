@@ -129,7 +129,7 @@ def plan_three_stage(stage1: Path, stage2: Path, stage3: Path) -> dict:
     return _plan_inventory(*[_inventory(p) for p in _input_paths(stage1, stage2, stage3)])
 
 
-def _plan_inventory(first, raw, clean):
+def _plan_stage1(first):
     candidates = [p for p in first if p[-1] in CANDIDATES]
     if not any(p[-1] == "新增邊.csv" for p in candidates):
         raise ImportPlanError("stage 1 missing 新增邊.csv")
@@ -145,12 +145,37 @@ def _plan_inventory(first, raw, clean):
             kept.append(p)
     if any(p in excluded for p in candidates):
         raise ImportPlanError("stage 1 candidate CSV inside excluded link directory")
-    if any(_legacy_train_like(p) and _label(p) is None for p in raw):
-        raise ImportPlanError("unexpected train-like file in stage 2")
-    if not any(_label(p) and p[-1].lower().endswith(".txt") for p in raw):
+    return {
+        "Action": "EXTRACT_WITH_LINK_SUBTREES_EXCLUDED",
+        "CandidateFiles": ["/".join(p) for p in candidates],
+        "KeepFiles": ["/".join(p) for p in kept],
+        "ExcludeFiles": ["/".join(p) for p in excluded],
+    }
+
+
+def _plan_stage2(raw):
+    raw_texts = []
+    for p in raw:
+        label = _label(p)
+        if _legacy_train_like(p) and label is None:
+            raise ImportPlanError("unexpected train-like file in stage 2")
+        if label and p[-1].lower().endswith(".txt"):
+            raw_texts.append(label)
+    if not raw_texts:
         raise ImportPlanError("stage 2 missing labelled article TXT")
     if any(p[-1] == CLEANING_RECORD for p in raw):
         raise ImportPlanError("stage 2 appears to be a cleaned package")
+    return {
+        "Action": "COPY_ZIP_UNEXTRACTED",
+        "MemberFiles": len(raw),
+        "LabelledTextFiles": len(raw_texts),
+        "Labels": sorted(set(raw_texts)),
+    }
+
+
+def _plan_inventory(first, raw, clean):
+    stage1_plan = _plan_stage1(first)
+    stage2_plan = _plan_stage2(raw)
     if not any(p[-1] == CLEANING_RECORD for p in clean):
         raise ImportPlanError("stage 3 missing cleaning record")
     texts = []
@@ -165,11 +190,8 @@ def _plan_inventory(first, raw, clean):
     return {
         "SchemaVersion": 1,
         "Mode": "READ_ONLY_ZIP_INVENTORY",
-        "Stage1": {"Action": "EXTRACT_WITH_LINK_SUBTREES_EXCLUDED",
-                   "CandidateFiles": ["/".join(p) for p in candidates],
-                   "KeepFiles": ["/".join(p) for p in kept],
-                   "ExcludeFiles": ["/".join(p) for p in excluded]},
-        "Stage2": {"Action": "COPY_ZIP_UNEXTRACTED", "MemberFiles": len(raw)},
+        "Stage1": stage1_plan,
+        "Stage2": {"Action": stage2_plan["Action"], "MemberFiles": stage2_plan["MemberFiles"]},
         "Stage3": {"Action": "EXTRACT_CLEANED_PACKAGE",
                    "LabelledTextFiles": len(texts),
                    "Labels": sorted({t["label"] for t in texts})},
@@ -442,6 +464,62 @@ def verify_three_stage(stage1, stage2, stage3):
         "CandidateSha256": {name: hashlib.sha256(data).hexdigest()
                             for name, data in sorted(candidate_bytes.items())},
     })
+    return report, candidate_bytes
+
+
+def verify_partial_stages(stage1, stage2=None):
+    """Verify Stage 1 (and optional Stage 2) payloads without requiring Stage 3.
+
+    Strictly read-only; returns (report, candidate_bytes) from the same opened handles.
+    """
+    raw_inputs = (stage1,) if stage2 is None else (stage1, stage2)
+    paths = [Path(p).resolve(strict=True) for p in raw_inputs]
+    if len(set(paths)) != len(paths) or any(not p.is_file() for p in paths):
+        raise ImportPlanError("distinct regular ZIP inputs required")
+    stage_names = ("Stage1",) if stage2 is None else ("Stage1", "Stage2")
+    try:
+        with ExitStack() as stack:
+            handles = [stack.enter_context(p.open("rb")) for p in paths]
+            if any(not stat.S_ISREG(os.fstat(h.fileno()).st_mode) for h in handles):
+                raise ImportPlanError("regular ZIP inputs required")
+            hashes = [_archive_hash(h) for h in handles]
+            archives = [stack.enter_context(zipfile.ZipFile(h)) for h in handles]
+            inventories = [_inventory_open(z) for z in archives]
+            stage1_plan = _plan_stage1(inventories[0])
+            stage2_plan = _plan_stage2(inventories[1]) if stage2 is not None else None
+            stats = {}
+            candidate_bytes = {}
+            names = set(stage1_plan["CandidateFiles"])
+            for stage, archive, handle, digest in zip(stage_names, archives, handles, hashes):
+                verified, captured, _ = _verify_members(archive, handle, stage, names)
+                stats[stage] = {"ArchiveSha256": digest, **verified}
+                candidate_bytes.update(captured)
+            if set(candidate_bytes) != {name.rsplit("/", 1)[-1] for name in names}:
+                raise ImportPlanError("candidate capture mismatch")
+            if hashes != [_archive_hash(h) for h in handles]:
+                raise ImportPlanError("ZIP changed during verification")
+    except (zipfile.BadZipFile, NotImplementedError, RuntimeError, EOFError,
+            UnicodeError, zlib.error, struct.error) as exc:
+        raise ImportPlanError(f"ZIP payload verification failed: {exc}") from exc
+    mode = ("READ_ONLY_STAGE1_STAGE2_ZIP_PAYLOAD_VERIFICATION"
+            if stage2 is not None else "READ_ONLY_STAGE1_ZIP_PAYLOAD_VERIFICATION")
+    report = {
+        "SchemaVersion": 1,
+        "Mode": mode,
+        "IncludedStages": list(stage_names),
+        "Stage1": stage1_plan,
+        "Stage2": stage2_plan,
+        "Stage3": None,
+        "PayloadIntegrityVerified": True,
+        "ArchiveVerification": stats,
+        "CandidateSha256": {name: hashlib.sha256(data).hexdigest()
+                            for name, data in sorted(candidate_bytes.items())},
+        "SameTaskVerified": False,
+        "TaxonomyCompatibilityVerified": False,
+        "RequiresBatchConfirmation": True,
+        "TrainingManifestRequired": False,
+        "FilesModified": False,
+    }
     return report, candidate_bytes
 
 
