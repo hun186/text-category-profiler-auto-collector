@@ -431,7 +431,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "topology_button", "progress",
+            "merge_preview_button", "topology_button", "progress",
         ):
             setattr(win, name, FakeWidget())
 
@@ -627,7 +627,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "topology_button", "progress",
+            "merge_preview_button", "topology_button", "progress",
         ):
             setattr(win, name, FakeWidget())
 
@@ -674,4 +674,78 @@ class GuiAdapterTests(unittest.TestCase):
         win.poll()
         self.assertIn("第 1 階段提早唯讀預覽完成", win.status.val)
         self.assertIn("可先檢視分類拓撲與 ClassTable 建議", win.status.val)
+
+    def test_show_multi_task_merge_and_set_busy(self):
+        class FakeVar:
+            def __init__(self, val=""):
+                self.val = val
+
+            def get(self):
+                return self.val
+
+        class FakeWidget:
+            def __init__(self):
+                self.state = None
+
+            def configure(self, **kw):
+                if "state" in kw:
+                    self.state = kw["state"]
+
+            def start(self, *_args):
+                pass
+
+            def stop(self):
+                pass
+
+        win = object.__new__(task_gui.ReviewWindow)
+        win.root = object()
+        win.busy = False
+        win.write_in_progress = False
+        win.last_report = None
+        win.select_buttons = []
+        win.archive_inputs = []
+        for name in (
+            "start", "commit_button", "clear", "root_button", "runtime_button",
+            "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
+            "merge_preview_button", "topology_button", "progress",
+        ):
+            setattr(win, name, FakeWidget())
+
+        win.set_busy(True)
+        self.assertEqual(win.merge_preview_button.state, "disabled")
+        win.set_busy(False)
+        self.assertEqual(win.merge_preview_button.state, "normal")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            stage1 = Path(tmp) / "stage1.zip"
+            stage1.write_bytes(b"PK")
+            not_zip = Path(tmp) / "notes.txt"
+            not_zip.write_text("hi", encoding="utf-8")
+
+            with patch.object(task_gui, "open_multi_task_merge_window") as opener:
+                win.paths = [FakeVar(str(stage1))]
+                win.show_multi_task_merge()
+                opener.assert_called_once_with(win.root, initial_paths=[str(stage1.resolve())])
+
+            with patch.object(task_gui, "open_multi_task_merge_window") as opener:
+                win.paths = [FakeVar("")]
+                win.show_multi_task_merge()
+                opener.assert_called_once_with(win.root, initial_paths=None)
+
+            with patch.object(task_gui, "open_multi_task_merge_window") as opener:
+                win.paths = [FakeVar(str(not_zip))]
+                win.show_multi_task_merge()
+                opener.assert_called_once_with(win.root, initial_paths=None)
+
+            with patch.object(task_gui, "open_multi_task_merge_window") as opener:
+                win.paths = [FakeVar(str(Path(tmp) / "missing.zip"))]
+                win.show_multi_task_merge()
+                opener.assert_called_once_with(win.root, initial_paths=None)
+
+            with patch.object(task_gui, "open_multi_task_merge_window") as opener:
+                win.busy = True
+                win.paths = [FakeVar(str(stage1))]
+                win.show_multi_task_merge()
+                opener.assert_not_called()
+
 

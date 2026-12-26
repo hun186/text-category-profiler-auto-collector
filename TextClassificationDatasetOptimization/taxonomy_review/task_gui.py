@@ -15,6 +15,7 @@ from taxonomy_review.archive_path_preview import (
 )
 from taxonomy_review import gui_execution_service as exec_svc
 from taxonomy_review.kpi_report import open_kpi_window
+from taxonomy_review.multi_task_merge_preview import open_multi_task_merge_window
 from taxonomy_review.taxonomy_topology_view import (
     apply_scaled_window_bounds,
     configure_hidpi_ui,
@@ -534,10 +535,16 @@ class ReviewWindow:
             entry = ttk.Entry(fields, textvariable=value, width=12)
             entry.grid(row=0, column=2*i+1, sticky="ew", padx=(0, 8))
             self.archive_inputs.append(entry)
+        dest_tools = ttk.Frame(destination)
+        dest_tools.grid(row=3, column=0, columnspan=3, sticky="w", pady=(5, 0))
         self.snapshot_button = ttk.Button(
-            destination, text="匯出已提交雙表快照…", command=self.begin_snapshot_export,
+            dest_tools, text="匯出已提交雙表快照…", command=self.begin_snapshot_export,
         )
-        self.snapshot_button.grid(row=3, column=0, columnspan=3, sticky="w", pady=(5, 0))
+        self.snapshot_button.pack(side="left")
+        self.merge_preview_button = ttk.Button(
+            dest_tools, text="多任務合併預覽…", command=self.show_multi_task_merge,
+        )
+        self.merge_preview_button.pack(side="left", padx=(8, 0))
         actions = ttk.Frame(frame)
         actions.grid(row=6, column=0, columnspan=3, sticky="ew")
         self.start = ttk.Button(actions, text="執行唯讀審核預覽", command=self.begin)
@@ -680,6 +687,20 @@ class ReviewWindow:
             return
         open_topology_window(self.root, self.last_report)
 
+    def show_multi_task_merge(self):
+        if self.busy:
+            return
+        initial_paths = None
+        stage1_val = self.paths[0].get().strip()
+        if stage1_val:
+            try:
+                p = Path(stage1_val).resolve(strict=True)
+                if p.is_file() and p.suffix.lower() == ".zip":
+                    initial_paths = [str(p)]
+            except OSError:
+                initial_paths = None
+        open_multi_task_merge_window(self.root, initial_paths=initial_paths)
+
     def copy_current_tab(self):
         if self.busy:
             return
@@ -723,7 +744,8 @@ class ReviewWindow:
         for button in [
             *self.select_buttons, self.start, self.commit_button, self.clear,
             self.root_button, self.runtime_button, self.copy_tab_button,
-            self.kpi_button, self.diag_button, self.snapshot_button, *self.archive_inputs,
+            self.kpi_button, self.diag_button, self.snapshot_button,
+            self.merge_preview_button, *self.archive_inputs,
         ]:
             button.configure(state="disabled" if busy else "normal")
         self.topology_button.configure(
