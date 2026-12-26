@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
@@ -99,13 +100,77 @@ def _read_regular_csv_bytes(path: Path, label: str) -> bytes:
     return raw
 
 
-def _inspect_live_pair_safe(baseline_dir: Path) -> dict | None:
-    """Best-effort bounded read of live baseline pair for standalone comparison tagging."""
+def _capture_live_pair_readonly(
+    base_tree: Path | str,
+    base_class: Path | str,
+) -> store.PairVersion:
+    """Capture a consistent live baseline pair under existing no-create writer lock(s)."""
+    raw_tree = Path(_require_nonblank_path(base_tree, "base_tree"))
+    raw_class = Path(_require_nonblank_path(base_class, "base_class"))
     try:
-        base_dir = Path(baseline_dir).resolve(strict=True)
-        tree_bytes = _read_regular_csv_bytes(base_dir / store.TREE_NAME, "TopicTree")
-        class_bytes = _read_regular_csv_bytes(base_dir / store.CLASS_NAME, "ClassTable")
-        pair = store.make_pair_version(tree_bytes, class_bytes)
+        tree_dir = _root(raw_tree.parent)
+        class_dir = _root(raw_class.parent)
+    except (ValueError, OSError) as exc:
+        raise BackupInspectorError(f"基準表所在目錄無效：{exc}") from exc
+    tree_path = tree_dir / raw_tree.name
+    class_path = class_dir / raw_class.name
+
+    lock_dirs = [tree_dir] if class_dir == tree_dir else [tree_dir, class_dir]
+    unlocked_dirs: list[Path] = []
+    with ExitStack() as stack:
+        for lock_dir in lock_dirs:
+            if os.path.lexists(lock_dir / diag_mod.LOCK_NAME):
+                try:
+                    stack.enter_context(diag_mod._existing_writer_lock(lock_dir, timeout=0.0))
+                except diag_mod.PairLockBusy as exc:
+                    raise BackupInspectorError(
+                        "目前有另一個 ATEI 寫入／復原交易正在持有基準目錄鎖，"
+                        "已拒絕讀取可能不一致的現行雙表；請稍後再試。"
+                    ) from exc
+                except (FileNotFoundError, diag_mod.PairLockError, OSError) as exc:
+                    raise BackupInspectorError(
+                        f"基準目錄寫入鎖異常，無法安全讀取現行雙表：{exc}"
+                    ) from exc
+            else:
+                if any(
+                    os.path.lexists(lock_dir / name)
+                    for name in diag_mod.SIDECARS
+                    if name != diag_mod.LOCK_NAME
+                ):
+                    raise BackupInspectorError(
+                        "基準目錄存在交易狀態檔但缺少寫入鎖檔，已拒絕讀取現行雙表。"
+                    )
+                unlocked_dirs.append(lock_dir)
+
+        first = (
+            _read_regular_csv_bytes(tree_path, "TopicTree"),
+            _read_regular_csv_bytes(class_path, "ClassTable"),
+        )
+        pair = store.make_pair_version(*first)
+        second = (
+            _read_regular_csv_bytes(tree_path, "TopicTree"),
+            _read_regular_csv_bytes(class_path, "ClassTable"),
+        )
+        if first != second:
+            raise BackupInspectorError(
+                "讀取期間現行基準雙表發生變更，已拒絕產出可能混合世代的比對結果。"
+            )
+        for lock_dir in unlocked_dirs:
+            if any(os.path.lexists(lock_dir / name) for name in diag_mod.SIDECARS):
+                raise BackupInspectorError(
+                    "讀取期間基準目錄建立寫入鎖或交易狀態檔，已拒絕產出可能不一致的結果；請重新比對。"
+                )
+        return pair
+
+
+def _inspect_live_pair_safe(baseline_dir: Path) -> dict | None:
+    """Best-effort locked & bounded read of live baseline pair for comparison tagging."""
+    try:
+        base_dir = Path(baseline_dir)
+        pair = _capture_live_pair_readonly(
+            base_dir / store.TREE_NAME,
+            base_dir / store.CLASS_NAME,
+        )
     except (BackupInspectorError, OSError, ValueError):
         return None
     return {
@@ -424,9 +489,7 @@ def compare_backup_versions(
         target_label = f"備份版本 {tgt_vid[:12]}"
     else:
         try:
-            tree_bytes = _read_regular_csv_bytes(Path(base_tree), "TopicTree")
-            class_bytes = _read_regular_csv_bytes(Path(base_class), "ClassTable")
-            target_pair = store.make_pair_version(tree_bytes, class_bytes)
+            target_pair = _capture_live_pair_readonly(base_tree, base_class)
         except BackupInspectorError:
             raise
         except (OSError, ValueError) as exc:

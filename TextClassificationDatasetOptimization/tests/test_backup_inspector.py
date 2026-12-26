@@ -657,3 +657,62 @@ class BackupInspectorTests(unittest.TestCase):
         with self.assertRaises(bi.BackupInspectorError):
             bi.inspect_backups_readonly(baseline_dir=self.live, archive_root="   ")
 
+    def test_live_pair_capture_respects_writer_lock_recheck_and_sidecars(self):
+        versions = self._init_committed_history()
+
+        # 1. Busy writer lock rejects live-baseline diff and returns None in safe helper
+        with pair_writer_lock(self.live):
+            with self.assertRaises(bi.BackupInspectorError) as ctx:
+                bi.compare_backup_versions(
+                    self.backup, versions[0],
+                    base_tree=self.live / TREE_NAME,
+                    base_class=self.live / CLASS_NAME,
+                )
+            self.assertIn("鎖", str(ctx.exception))
+            self.assertIsNone(bi._inspect_live_pair_safe(self.live))
+
+        # 2. Idle existing writer lock succeeds without mutating live or backup files
+        live_before = {p.name: p.read_bytes() for p in self.live.iterdir()}
+        diff = bi.compare_backup_versions(
+            self.backup, versions[0],
+            base_tree=self.live / TREE_NAME,
+            base_class=self.live / CLASS_NAME,
+        )
+        self.assertEqual(diff["TargetKind"], "LIVE_BASELINE")
+        self.assertEqual(live_before, {p.name: p.read_bytes() for p in self.live.iterdir()})
+
+        # 3. Mid-read CSV mutation detected by double-read recheck
+        orig_read = bi._read_regular_csv_bytes
+        calls = {"n": 0}
+
+        def mutating_read(path, label):
+            data = orig_read(path, label)
+            calls["n"] += 1
+            if calls["n"] == 3:
+                return data + b"\n"
+            return data
+
+        with mock.patch.object(bi, "_read_regular_csv_bytes", side_effect=mutating_read):
+            with self.assertRaises(bi.BackupInspectorError) as ctx2:
+                bi.compare_backup_versions(
+                    self.backup, versions[0],
+                    base_tree=self.live / TREE_NAME,
+                    base_class=self.live / CLASS_NAME,
+                )
+            self.assertIn("發生變更", str(ctx2.exception))
+
+        # 4. Sidecar present without persistent writer lock fails closed
+        orphan_dir = self.root / "orphan_sidecar"
+        orphan_dir.mkdir()
+        (orphan_dir / TREE_NAME).write_bytes(self.base.tree_bytes)
+        (orphan_dir / CLASS_NAME).write_bytes(self.base.class_bytes)
+        (orphan_dir / journal.STATE_NAME).write_bytes(b"{}")
+        with self.assertRaises(bi.BackupInspectorError) as ctx3:
+            bi.compare_backup_versions(
+                self.backup, versions[0],
+                base_tree=orphan_dir / TREE_NAME,
+                base_class=orphan_dir / CLASS_NAME,
+            )
+        self.assertIn("缺少寫入鎖檔", str(ctx3.exception))
+
+
