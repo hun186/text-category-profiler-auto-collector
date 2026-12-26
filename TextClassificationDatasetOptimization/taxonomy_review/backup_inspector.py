@@ -29,7 +29,7 @@ from taxonomy_review import paired_delta_plan as delta
 from taxonomy_review import paired_transaction_journal as journal
 from taxonomy_review import paired_version_store as store
 from taxonomy_review import transaction_diagnostics as diag_mod
-from taxonomy_review.archive_path_preview import DEFAULT_ARCHIVE_ROOT
+from taxonomy_review.archive_path_preview import DEFAULT_ARCHIVE_ROOT, _root
 from taxonomy_review.class_table_metadata import DEFAULT_CSV, DEFAULT_TREE
 from taxonomy_review.taxonomy_topology_view import (
     apply_scaled_window_bounds,
@@ -117,14 +117,33 @@ def _inspect_live_pair_safe(baseline_dir: Path) -> dict | None:
     }
 
 
+def _require_nonblank_path(value, label: str) -> Path | str:
+    if isinstance(value, str):
+        if not value.strip():
+            raise BackupInspectorError(f"{label} 不可為空白字串。")
+        return value
+    if isinstance(value, os.PathLike):
+        raw = os.fspath(value)
+        if not raw or (isinstance(raw, str) and not raw.strip()):
+            raise BackupInspectorError(f"{label} 不可為空白路徑。")
+        return value
+    raise BackupInspectorError(f"{label} 必須為有效路徑。")
+
+
 def _normalized_scan_roots(archive_root: Path | str, training_scan_roots=None) -> tuple[Path, ...]:
-    roots = [Path(archive_root).resolve(strict=False)]
-    if training_scan_roots:
+    arch = _root(_require_nonblank_path(archive_root, "archive_root"))
+    roots = [arch]
+    if training_scan_roots is not None:
+        if isinstance(training_scan_roots, (str, bytes, os.PathLike)):
+            raise BackupInspectorError(
+                "training_scan_roots 必須為路徑序列，不可直接傳入單一字串或路徑物件。"
+            )
         for item in training_scan_roots:
-            if item:
-                resolved = Path(item).resolve(strict=False)
-                if resolved not in roots:
-                    roots.append(resolved)
+            if item is None:
+                continue
+            resolved = _root(_require_nonblank_path(item, "training_scan_roots 項目"))
+            if resolved not in roots:
+                roots.append(resolved)
     return tuple(roots)
 
 
@@ -217,18 +236,27 @@ def inspect_backups_readonly(
     training_scan_roots=None,
     retain: int | None = None,
 ) -> dict:
-    """Strictly read-only backup inventory & retention status report."""
+    """Strictly read-only backup inventory & retention status report.
+
+    In baseline-linked mode, `diagnose_baseline_state` runs under the existing
+    writer lock and a follow-up read-only `inspect_backup_inventory` call enriches
+    package metadata; if a writer commits concurrently between the two reads,
+    `Versions`/`Inventory` may reflect a slightly newer non-atomic snapshot.
+    """
     _validate_retain(retain)
     try:
-        base_dir = Path(baseline_dir).resolve(strict=True)
-    except OSError as exc:
+        base_dir = _root(_require_nonblank_path(baseline_dir, "baseline_dir"))
+    except BackupInspectorError:
+        raise
+    except (ValueError, OSError) as exc:
         raise BackupInspectorError(f"無法存取基準表目錄：{baseline_dir}（{exc}）") from exc
 
     if backup_root is not None:
+        checked_backup_root = _require_nonblank_path(backup_root, "backup_root")
         retain_target = retain if retain is not None else store.DEFAULT_RETAIN_COMPLETE_VERSIONS
         try:
             inventory = inv.inspect_backup_inventory(
-                backup_root, protected_version_ids=(), retain=retain_target,
+                checked_backup_root, protected_version_ids=(), retain=retain_target,
             )
         except (inv.BackupInventoryError, ValueError, OSError) as exc:
             raise BackupInspectorError(f"無法盤點備份目錄：{backup_root}（{exc}）") from exc
@@ -260,8 +288,13 @@ def inspect_backups_readonly(
         }
 
     # Baseline-linked mode: always delegate locked reads to diagnose_baseline_state.
-    arch = Path(archive_root).resolve(strict=False)
-    scan_roots = _normalized_scan_roots(arch, training_scan_roots)
+    try:
+        scan_roots = _normalized_scan_roots(archive_root, training_scan_roots)
+        arch = scan_roots[0]
+    except BackupInspectorError:
+        raise
+    except (ValueError, OSError) as exc:
+        raise BackupInspectorError(f"無效的歸檔或訓練掃描根目錄：{exc}") from exc
     try:
         diag = diag_mod.diagnose_baseline_state(
             base_dir,
@@ -276,6 +309,7 @@ def inspect_backups_readonly(
     live_vid = live_pair["VersionId"] if isinstance(live_pair, dict) else None
     pair_j = diag.get("PairJournal") or {}
     owner = diag.get("BackupOwner") or {}
+    owner_verified = bool(owner.get("Verified"))
     ret = diag.get("BackupRetention")
     advisory = diag.get("PruneAdvisory")
     bound_root = pair_j.get("BackupRoot") or owner.get("BackupRoot")
@@ -285,34 +319,36 @@ def inspect_backups_readonly(
     versions: list[dict] = []
     unrecognized: list[str] = []
     if bound_root:
-        protected_ids = tuple((diag.get("BackupInventory") or {}).get("ProtectedVersionIds") or ())
-        retain_target = (
-            retain
-            if retain is not None
-            else ((ret or {}).get("RetainCompleteVersions") or store.DEFAULT_RETAIN_COMPLETE_VERSIONS)
-        )
-        try:
-            inventory = inv.inspect_backup_inventory(
-                bound_root,
-                protected_version_ids=protected_ids,
-                retain=retain_target,
-            )
-        except (inv.BackupInventoryError, ValueError, OSError) as exc:
-            inventory_error = f"{type(exc).__name__}: {exc}"
+        if not owner_verified:
+            inventory_error = "備份擁有權驗證失敗（BackupOwner.Verified=False），已拒絕掃描未驗證目錄。"
         else:
-            owner_verified = bool(owner.get("Verified"))
-            unrecognized = [
-                name for name in inventory["UnrecognizedEntries"]
-                if not (owner_verified and name == journal.BACKUP_OWNER_NAME)
-            ]
-            versions = _annotate_versions(
-                inventory["VerifiedVersions"],
-                current_committed_id=pair_j.get("CommittedVersionId"),
-                live_version_id=live_vid,
-                pinned_ids=set((ret or {}).get("PinnedVersionIds") or ()),
-                prune_ids=set((advisory or {}).get("VersionsToPrune") or ()),
-                untracked_ids=set((advisory or {}).get("UntrackedVerifiedVersions") or ()),
+            protected_ids = tuple((diag.get("BackupInventory") or {}).get("ProtectedVersionIds") or ())
+            retain_target = (
+                retain
+                if retain is not None
+                else ((ret or {}).get("RetainCompleteVersions") or store.DEFAULT_RETAIN_COMPLETE_VERSIONS)
             )
+            try:
+                inventory = inv.inspect_backup_inventory(
+                    bound_root,
+                    protected_version_ids=protected_ids,
+                    retain=retain_target,
+                )
+            except (inv.BackupInventoryError, ValueError, OSError) as exc:
+                inventory_error = f"{type(exc).__name__}: {exc}"
+            else:
+                unrecognized = [
+                    name for name in inventory["UnrecognizedEntries"]
+                    if name != journal.BACKUP_OWNER_NAME
+                ]
+                versions = _annotate_versions(
+                    inventory["VerifiedVersions"],
+                    current_committed_id=pair_j.get("CommittedVersionId"),
+                    live_version_id=live_vid,
+                    pinned_ids=set((ret or {}).get("PinnedVersionIds") or ()),
+                    prune_ids=set((advisory or {}).get("VersionsToPrune") or ()),
+                    untracked_ids=set((advisory or {}).get("UntrackedVerifiedVersions") or ()),
+                )
 
     return {
         "SchemaVersion": 1,
@@ -372,8 +408,10 @@ def compare_backup_versions(
         tgt_vid = None
 
     try:
-        resolved_backup = Path(backup_root).resolve(strict=True)
+        resolved_backup = _root(_require_nonblank_path(backup_root, "backup_root"))
         source_pair = store.load_pair_version(resolved_backup, src_vid)
+    except BackupInspectorError:
+        raise
     except (OSError, ValueError, RuntimeError, EOFError) as exc:
         raise BackupInspectorError(f"無法載入來源備份版本 {src_vid[:12]}：{exc}") from exc
 
@@ -466,6 +504,7 @@ def format_backup_summary_text(bundle: dict) -> str:
     issues = (inv_data or {}).get("Issues") or []
     unrecognized = bundle.get("UnrecognizedEntries") or []
 
+    diag = bundle.get("Diagnostics")
     lines = [
         "【ATEI-003 備份盤點與保留狀態唯讀總覽】",
         f"檢視模式：{scope_label}",
@@ -482,14 +521,45 @@ def format_backup_summary_text(bundle: dict) -> str:
     else:
         lines.append("現行基準雙表：無法讀取或不存在")
 
+    if isinstance(diag, dict):
+        owner = diag.get("BackupOwner")
+        if isinstance(owner, dict) and owner.get("Verified") is False:
+            lines.append("⚠ 備份擁有權驗證失敗（BackupOwner.Verified=False）")
+        if diag.get("RecoveryRequired"):
+            lines.append("⚠ 偵測到未完成交易（RecoveryRequired=True）")
+        rec_action = diag.get("RecommendedAction")
+        if rec_action:
+            lines.append(f"建議處置：{rec_action}")
+        errors = diag.get("Errors") or []
+        if errors:
+            lines.append("")
+            lines.append("【診斷異常／阻擋項目】")
+            for item in errors:
+                if isinstance(item, dict):
+                    lines.append(
+                        f"- [{item.get('Stage', '?')}] {item.get('ErrorType', 'Error')}: {item.get('Message', '')}"
+                    )
+                else:
+                    lines.append(f"- {item}")
+
     if bundle.get("InventoryError"):
         lines.extend(["", f"⚠ 備份目錄盤點失敗：{bundle['InventoryError']}"])
     elif isinstance(inv_data, dict):
+        ledger_cap = (
+            ret.get("RetainCompleteVersions")
+            if isinstance(ret, dict) and ret.get("Initialized") and ret.get("Valid", True)
+            else None
+        )
+        override_note = (
+            f"；本次盤點覆寫，保留帳本上限為 {ledger_cap} 版"
+            if ledger_cap is not None and inv_data["RetentionTarget"] != ledger_cap
+            else ""
+        )
         lines.extend([
             "",
             f"已驗證備份版本數：{inv_data['VerifiedCount']} 個"
             f"（保留目標上限：{inv_data['RetentionTarget']} 版；"
-            f"超出目標：{inv_data['CountAboveTarget']} 版）",
+            f"超出目標：{inv_data['CountAboveTarget']} 版{override_note}）",
         ])
         missing_prot = inv_data.get("ProtectedVersionsNotVerified") or []
         if missing_prot:
@@ -534,13 +604,15 @@ def format_backup_summary_text(bundle: dict) -> str:
 def format_backup_inventory_text(bundle: dict) -> str:
     """Format Traditional Chinese per-version details, issues, and unrecognized entries."""
     versions = bundle.get("Versions") or []
-    inv_data = bundle.get("Inventory") or {}
-    issues = inv_data.get("Issues") or []
+    inv_error = bundle.get("InventoryError")
+    inv_data = bundle.get("Inventory")
+    issues = (inv_data or {}).get("Issues") or []
     unrecognized = bundle.get("UnrecognizedEntries") or []
+    unavailable = bool(inv_error) or not isinstance(inv_data, dict)
 
     lines = ["【1. 已驗證備份版本明細】"]
-    if bundle.get("InventoryError"):
-        lines.append(f"無法盤點：{bundle['InventoryError']}")
+    if inv_error:
+        lines.append(f"無法盤點：{inv_error}")
     elif not versions:
         lines.append("目前無已驗證的備份版本。")
     else:
@@ -553,7 +625,9 @@ def format_backup_inventory_text(bundle: dict) -> str:
             ])
 
     lines.extend(["", "【2. 異常項目】"])
-    if not issues:
+    if unavailable:
+        lines.append("（無法盤點）")
+    elif not issues:
         lines.append("無異常項目。")
     else:
         for idx, issue in enumerate(issues, 1):
@@ -563,7 +637,9 @@ def format_backup_inventory_text(bundle: dict) -> str:
             lines.append(f"{idx}. [{label}] {issue.get('Name', '')}{err}")
 
     lines.extend(["", "【3. 未識別檔案／目錄】"])
-    if not unrecognized:
+    if unavailable:
+        lines.append("（無法盤點）")
+    elif not unrecognized:
         lines.append("無未識別項目。")
     else:
         for idx, name in enumerate(unrecognized, 1):
@@ -635,7 +711,7 @@ def run_backup_inspect_worker(kwargs: dict, results: Queue) -> None:
         bundle = inspect_backups_readonly(**kwargs)
         results.put(("inspect_result", bundle))
     except Exception as exc:
-        results.put(("error", f"{type(exc).__name__}: {exc}"))
+        results.put(("inspect_error", f"{type(exc).__name__}: {exc}"))
 
 
 def run_version_diff_worker(kwargs: dict, results: Queue) -> None:
@@ -644,7 +720,7 @@ def run_version_diff_worker(kwargs: dict, results: Queue) -> None:
         diff_report = compare_backup_versions(**kwargs)
         results.put(("diff_result", diff_report))
     except Exception as exc:
-        results.put(("error", f"{type(exc).__name__}: {exc}"))
+        results.put(("diff_error", f"{type(exc).__name__}: {exc}"))
 
 
 def open_backup_inspector_window(
@@ -835,10 +911,16 @@ def open_backup_inspector_window(
                         f"基準目錄連動模式（唯讀）：{bound or '尚未綁定備份目錄'}"
                     )
                     if not bound and initial_backup_root:
-                        status_var.set(
-                            f"基準目錄尚未初始化（{value['OverallStatus']}）；"
-                            f"可點「選擇備份目錄…」檢視 {initial_backup_root}。"
-                        )
+                        if value["OverallStatus"] == "UNINITIALIZED_READ_ONLY_BASELINE":
+                            status_var.set(
+                                f"基準目錄尚未初始化（{value['OverallStatus']}）；"
+                                f"可點「選擇備份目錄…」檢視 {initial_backup_root}。"
+                            )
+                        else:
+                            status_var.set(
+                                f"基準目錄唯讀檢查狀態：{value['OverallStatus']}（未取得已驗證綁定備份目錄）；"
+                                f"可點「選擇備份目錄…」檢視 {initial_backup_root}。"
+                            )
                     else:
                         status_var.set(
                             f"唯讀盤點完成：{value['OverallStatus']}｜"
@@ -854,10 +936,23 @@ def open_backup_inspector_window(
                     if value["Identical"]
                     else f"版本差異比對完成：{value['SourceVersionId'][:12]} vs {value['TargetLabel']}（唯讀）。"
                 )
+            elif kind == "diff_error":
+                state["last_diff"] = None
+                set_text(diff_txt, str(value))
+                notebook.select(diff_pane)
+                status_var.set("唯讀版本差異比對失敗，請檢視「版本差異比對」分頁。")
             else:
+                state["backup_root"] = None
+                state["last_bundle"] = None
+                state["last_diff"] = None
+                populate_treeview([])
                 set_text(summary_txt, str(value))
+                set_text(inv_txt, "")
+                set_text(diff_txt, "")
+                set_text(json_txt, "")
+                mode_var.set("備份盤點失敗（唯讀）")
                 notebook.select(summary_pane)
-                status_var.set("唯讀備份檢查失敗，請檢視總覽訊息。")
+                status_var.set("唯讀備份盤點失敗，已清除先前結果，請檢視總覽訊息。")
         finally:
             if win.winfo_exists():
                 set_busy(False)
@@ -977,6 +1072,13 @@ def main(argv=None) -> int:
                 b_root = bundle.get("BackupRoot")
                 if not b_root:
                     raise BackupInspectorError("基準目錄尚未綁定備份目錄；請改以 --backup-root 指定。")
+                owner_verified = bool(
+                    ((bundle.get("Diagnostics") or {}).get("BackupOwner") or {}).get("Verified")
+                )
+                if not owner_verified:
+                    raise BackupInspectorError(
+                        "基準目錄綁定之備份擁有權驗證失敗，已拒絕自動使用；若確認須唯讀檢查請改以 --backup-root 指定。"
+                    )
             diff_report = compare_backup_versions(
                 b_root,
                 args.diff_version,

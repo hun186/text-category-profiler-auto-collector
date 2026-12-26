@@ -324,8 +324,16 @@ class BackupInspectorTests(unittest.TestCase):
         q_err = Queue()
         bi.run_backup_inspect_worker({"baseline_dir": self.root / "missing"}, q_err)
         kind, err_payload = q_err.get_nowait()
-        self.assertEqual(kind, "error")
+        self.assertEqual(kind, "inspect_error")
         self.assertIn("BackupInspectorError", err_payload)
+
+        q_derr = Queue()
+        bi.run_version_diff_worker(
+            {"backup_root": self.backup, "source_version_id": "BAD"}, q_derr,
+        )
+        kind, derr_payload = q_derr.get_nowait()
+        self.assertEqual(kind, "diff_error")
+        self.assertIn("BackupInspectorError", derr_payload)
 
         # CLI JSON & --summary on strict cp950 and cp1252 streams
         out_json = io.StringIO()
@@ -534,5 +542,118 @@ class BackupInspectorTests(unittest.TestCase):
 
             # 4. Switching to standalone directory updates target root & triggers inspect
             inspect_worker.reset_mock()
+            after_callbacks.clear()
             created_buttons["選擇備份目錄…"].command()
             self.assertEqual(inspect_worker.call_args[0][0]["backup_root"], str(self.backup))
+
+            # 5. diff_error isolates message to diff tab without clearing valid summary/treeview
+            summary_before = created_texts[0].content
+            results_q.put(("diff_error", "BackupInspectorError: bad diff"))
+            after_callbacks.pop(0)()
+            self.assertEqual(created_texts[0].content, summary_before)
+            self.assertIn("bad diff", created_texts[2].content)
+            self.assertEqual(len(tv.rows), 2)
+
+            # 6. inspect_error clears stale backup_root, treeview, detail/diff/json tabs, and disables diff buttons
+            created_buttons["重新掃描（唯讀）"].command()
+            results_q.put(("inspect_error", "BackupInspectorError: missing root"))
+            after_callbacks.pop(0)()
+            self.assertIn("missing root", created_texts[0].content)
+            self.assertEqual(created_texts[1].content, "")
+            self.assertEqual(created_texts[2].content, "")
+            self.assertEqual(created_texts[3].content, "")
+            self.assertEqual(len(tv.rows), 0)
+            self.assertEqual(created_vars[0].value, "備份盤點失敗（唯讀）")
+            self.assertEqual(diff_live_btn.state, "disabled")
+            self.assertEqual(diff_pair_btn.state, "disabled")
+
+            # 7. INTEGRITY_STOP without bound root must NOT claim uninitialized
+            created_vars.clear()
+            after_callbacks.clear()
+            bi.open_backup_inspector_window(
+                object(), baseline_dir=self.live, archive_root=self.archive,
+                initial_backup_root=str(self.backup),
+            )
+            results_q2 = inspect_worker.call_args[0][1]
+            results_q2.put(("inspect_result", {
+                "InspectionScope": "BASELINE_LINKED",
+                "OverallStatus": "INTEGRITY_STOP",
+                "BaselineDirectory": str(self.live),
+                "BackupRoot": None,
+                "LivePair": None,
+                "Diagnostics": {"BackupOwner": {"Verified": False}, "Errors": [{"Stage": "backup_owner", "ErrorType": "JournalError", "Message": "tampered"}]},
+                "Inventory": None,
+                "InventoryError": None,
+                "Versions": [],
+                "UnrecognizedEntries": [],
+                "RetentionSummary": None,
+                "PruneAdvisory": None,
+            }))
+            after_callbacks.pop(0)()
+            self.assertNotIn("尚未初始化", created_vars[1].value)
+            self.assertIn("INTEGRITY_STOP", created_vars[1].value)
+
+    def test_owner_unverified_symlink_backup_root_retain_override_and_paths(self):
+        versions = self._init_committed_history()
+
+        # 1. Retain override note shown distinctly when ledger cap differs
+        bundle_ov = bi.inspect_backups_readonly(
+            baseline_dir=self.live, archive_root=self.archive,
+            training_scan_roots=[self.scan], retain=5,
+        )
+        summary_ov = bi.format_backup_summary_text(bundle_ov)
+        self.assertIn("保留目標上限：5 版", summary_ov)
+        self.assertIn("保留帳本上限為 2 版", summary_ov)
+
+        # 2. Unverified BackupOwner refuses scanning bound_root & refuses CLI auto-root
+        with mock.patch.object(
+            journal, "verify_backup_owner",
+            side_effect=journal.JournalError("owner mismatch"),
+        ):
+            bundle_bad = bi.inspect_backups_readonly(
+                baseline_dir=self.live, archive_root=self.archive,
+                training_scan_roots=[self.scan],
+            )
+            self.assertEqual(bundle_bad["OverallStatus"], "INTEGRITY_STOP")
+            self.assertIsNone(bundle_bad["Inventory"])
+            self.assertEqual(bundle_bad["Versions"], [])
+            self.assertIn("BackupOwner.Verified=False", bundle_bad["InventoryError"])
+            summary_bad = bi.format_backup_summary_text(bundle_bad)
+            inv_bad = bi.format_backup_inventory_text(bundle_bad)
+            self.assertIn("備份擁有權驗證失敗", summary_bad)
+            self.assertIn("owner mismatch", summary_bad)
+            self.assertIn("（無法盤點）", inv_bad)
+            self.assertNotIn("無異常項目。", inv_bad)
+            self.assertNotIn("無未識別項目。", inv_bad)
+
+            err_buf = io.StringIO()
+            with redirect_stderr(err_buf), self.assertRaises(SystemExit) as cm:
+                bi.main([
+                    "--baseline-dir", str(self.live),
+                    "--archive-root", str(self.archive),
+                    "--diff-version", versions[0],
+                ])
+            self.assertEqual(cm.exception.code, 2)
+            self.assertIn("擁有權驗證失敗", err_buf.getvalue())
+
+        # 3. Symlinked backup_root rejected by compare_backup_versions
+        sym_backup = self.root / "sym_backup"
+        try:
+            sym_backup.symlink_to(self.backup, target_is_directory=True)
+        except OSError:
+            pass
+        else:
+            with self.assertRaises(bi.BackupInspectorError):
+                bi.compare_backup_versions(sym_backup, versions[0], target_version_id=versions[1])
+
+        # 4. Single string training_scan_roots and blank paths rejected
+        with self.assertRaises(bi.BackupInspectorError):
+            bi.inspect_backups_readonly(
+                baseline_dir=self.live, archive_root=self.archive,
+                training_scan_roots=str(self.scan),
+            )
+        with self.assertRaises(bi.BackupInspectorError):
+            bi.inspect_backups_readonly(baseline_dir=self.live, backup_root="")
+        with self.assertRaises(bi.BackupInspectorError):
+            bi.inspect_backups_readonly(baseline_dir=self.live, archive_root="   ")
+
