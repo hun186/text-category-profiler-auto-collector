@@ -201,13 +201,15 @@ def _normalize_prune_scan_roots(
             "請明確提供 training_scan_roots（路徑序列；無額外掃描目錄時請傳入空集合）。"
         )
     try:
-        arch = _root(arch_raw)
+        _root(arch_raw)
+        arch = diag_mod._directory(arch_raw)
         roots = [arch]
         for item in training_scan_roots:
             checked = _require_nonblank_path(item, "training_scan_roots 項目")
             if not Path(checked).is_absolute():
                 raise BackupRetentionServiceError(f"額外訓練掃描根目錄必須為絕對路徑：{checked}")
-            resolved = _root(checked)
+            _root(checked)
+            resolved = diag_mod._directory(checked)
             if resolved not in roots:
                 roots.append(resolved)
     except BackupRetentionServiceError:
