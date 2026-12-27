@@ -820,5 +820,31 @@ class GuiAdapterTests(unittest.TestCase):
                 win.show_backup_inspector()
                 opener.assert_not_called()
 
-
-
+    def test_archive_destination_text_reports_stripped_wrapper_dirs(self):
+        report = {
+            "ArchiveDestination": {
+                "Status": "DESTINATION_PREVIEW",
+                "TaskDirectory": "/archive/能源安全/主題/20261222",
+                "Stages": [
+                    {"Stage": 1, "Destination": "/archive/1"},
+                    {"Stage": 2, "Destination": "/archive/2.zip"},
+                    {"Stage": 3, "Destination": "/archive/3"},
+                ],
+                "MemberDestinationPathsVerified": True,
+                "MemberSummary": {
+                    "Stage1KeptFiles": 5,
+                    "Stage1ExcludedFiles": 2,
+                    "Stage1StrippedWrapperDir": "WrapStage1",
+                    "Stage3ExtractedFiles": 10,
+                    "Stage3StrippedWrapperDir": "Article_Text_Package_20261222_100107(1)_Cleaned",
+                    "MaxDestinationUtf16Units": 140,
+                },
+                "Warnings": [],
+            },
+        }
+        text = task_gui.archive_destination_text(report)
+        self.assertIn("已自動去除第 1 階段多餘單層外殼資料夾：WrapStage1", text)
+        self.assertIn(
+            "已自動去除第 3 階段多餘單層外殼資料夾：Article_Text_Package_20261222_100107(1)_Cleaned",
+            text,
+        )

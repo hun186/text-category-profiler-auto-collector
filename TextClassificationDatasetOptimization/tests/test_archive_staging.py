@@ -163,3 +163,31 @@ class ArchiveStagingTests(unittest.TestCase):
                 self.assertEqual(Path(report["Stages"][0]["StagedPath"]).name,
                                  Path(self.plan["Stages"][0]["Destination"]).name)
         self.assertEqual(list(self.scratch.iterdir()), [])
+
+    def test_strips_single_wrapper_dir_and_preserves_single_label_dir(self):
+        s1_wrap = "Stage1_Wrap"
+        s3_wrap = "Article_Text_Package_20261222_100107(1)_Cleaned"
+        self.first = {f"{s1_wrap}/{k}": v for k, v in self.first.items()}
+        self.clean = {f"{s3_wrap}/{k}": v for k, v in self.clean.items()}
+        self.write()
+        with self.stage() as report:
+            a, _, c = [Path(s["StagedPath"]) for s in report["Stages"]]
+            self.assertEqual(report["Stages"][0]["StrippedWrapperDir"], s1_wrap)
+            self.assertEqual(report["Stages"][0]["ExcludedFiles"], 3)
+            self.assertEqual({p.name for p in a.iterdir()}, {"新增邊.csv", "report.md"})
+            self.assertEqual(report["Stages"][2]["StrippedWrapperDir"], s3_wrap)
+            self.assertFalse((c / s3_wrap).exists())
+            self.assertEqual((c / "#T#[A]/clean.txt").read_bytes(), "正文".encode())
+            self.assertTrue((c / "文本清校處理紀錄.csv").is_file())
+
+        # Single-category Stage 3 ZIP with all files inside #T#[OnlyLabel]/ preserves label folder
+        self.clean = {
+            "#T#[OnlyLabel]/clean.txt": "單類別".encode(),
+            "#T#[OnlyLabel]/文本清校處理紀錄.csv": b"legacy record",
+        }
+        self.write()
+        with self.stage() as report:
+            _, _, c = [Path(s["StagedPath"]) for s in report["Stages"]]
+            self.assertIsNone(report["Stages"][2]["StrippedWrapperDir"])
+            self.assertEqual((c / "#T#[OnlyLabel]/clean.txt").read_bytes(), "單類別".encode())
+
