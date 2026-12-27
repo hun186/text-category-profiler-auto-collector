@@ -1,0 +1,53 @@
+New investors include Taikisha and NTT Finance as ZutaCore targets new Z₂O partner solutions in 2027.
+
+California-based ZutaCore has expanded its Series C funding round to $125 million to support the global deployment and manufacturing of waterless, direct-to-chip, two-phase liquid cooling technology for AI data centers. New investors include Mitsubishi Chemical through Diamond Edge Ventures, Taikisha, NTT Finance, Banpu Group through its Corporate Venture Capital, NextLeap Ventures and OurCrowd.
+
+The funding round was originally backed by Mitsubishi Electric, Carrier Ventures and Samsung Electronics through Samsung Ventures. The investors represent several industries, including HVAC and thermal systems, semiconductors, advanced materials, data center operations and engineering.
+
+ZutaCore’s Z₂O reference architecture uses a single two-phase loop from the chip to Munters SyCool heat rejection, eliminating chillers, cooling towers, coolant distribution units (CDUs) and the facility water loop. The system has a modeled annualized partial power usage effectiveness (pPUE) of 1.03, corresponding to cooling overhead of approximately 3% of IT power. The model assumes a saturation temperature of 43 °C (109.4 °F), an 80/20 liquid-to-air cooling split and 100% IT load.
+
+The company’s Two-Phase Matrix Flow Boiling technology, integrated into OmniTherm cold plates as thin as 11.6 mm (0.46 in), is designed to maintain stable and uniform temperatures in multi-kilowatt processors. Deployments are underway on the NVIDIA RTX PRO 6000 Blackwell Server Edition. ZutaCore also reports more than 80 HyperCool deployments across the Americas, Europe and Asia.
+
+The additional funding will support global delivery and manufacturing expansion with OEM and infrastructure partners, the introduction of new Z₂O partner solutions in 2027, and the integration of Two-Phase Matrix Flow Boiling technology into chip packages and, ultimately, silicon.
+
+“AI is asking more of the world’s data centers than ever before, and we cannot meet that demand by using more water and more energy to cool it,” said Erez Freibach, Chairman and CEO of ZutaCore. “Two-phase cooling lets AI grow sustainably.”
+
+One email a day. Trusted by 3,700+ RACHP professionals in 100+ countries.
+
+More on Data Center Cooling
+
+LG Brazil Addresses Data Center Cooling Challenges as AI Expands
+
+LG’s portfolio includes chillers, air handlers and controls designed to improve energy efficiency, depending on system design and operating conditions.
+
+Sanhua releases component manual for data center liquid cooling
+
+The guide identifies heat exchanger models for in-row and in-rack coolant distribution units and outlines applications in single-phase and two-phase
+
+Tongfei Refrigeration to Invest CNY 650 Million in Liquid Cooling in China
+
+The Hebei facility is expected to begin operations within 24 months of construction starting and reach full capacity within a further 12 months.
+
+AI data center liquid cooling market to reach $20.39 billion by 2032
+
+Direct-to-chip cooling is forecast to lead by market value, while the 150 kW and above segment is projected to grow fastest at 78% annually.
+
+Carrier Japan expands data center chiller business in Japan and overseas
+
+The AquaForce 30XFZ offers up to 2,100 kW of cooling, while the modular USX line has secured its first overseas data center order from a South Korean firm.
+
+Data Center Cooling Tower Market to Reach $2.44 Billion by 2035
+
+Hybrid and adiabatic coolers are forecast to be the fastest-growing segment, rising from 25% of market value in 2025 to 37% in 2035.
+
+BITZER’s Martin Büchsel: “Whenever possible, go natural”
+
+At Chillventa 2026 in Nuremberg, Sergei Mukminov, Editor-in-Chief of Refindustry.com, spoke with Martin Büchsel, Chief Sales and Marketing Officer of the BITZER Group, about some of the key developments shaping the HVAC+R industry. Büchsel discusses how BITZER is responding to different regulatory speeds across global markets, the growing role of natural and low-GWP refrigerants, and
+
+Data Center Cooling: The Site Decides the System, the Operator Decides the Refrigerant
+
+The first part of this series traced a chain of decisions from public data and disclosed projects: what a site can supply in power, water, and demand for waste heat sets the cooling architecture, and the architecture narrows the refrigerant. This part puts that chain to six people who build and supply the equipment. The
+
+Chillventa 2026 Preview: Key Technologies Ahead of the October Show
+
+Update, 30 October 2026: Chillventa 2026 is over. Read what exhibitors told us at the stands in our post-show report, Chillventa 2026: What Exhibitors Said About Proving Efficiency in the Field. For the policy debate from the day before the show, see our CONGRESS report. Exhibitors arriving in Nuremberg on 13 to 15 October are

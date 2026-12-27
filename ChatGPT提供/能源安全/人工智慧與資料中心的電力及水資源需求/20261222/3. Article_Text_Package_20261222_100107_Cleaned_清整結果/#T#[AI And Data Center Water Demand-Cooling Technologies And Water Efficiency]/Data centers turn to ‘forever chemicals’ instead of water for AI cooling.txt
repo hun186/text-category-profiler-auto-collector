@@ -1,0 +1,33 @@
+The tech industry's thirst for AI computing power is driving adoption of PFAS-based immersion cooling, trading one environmental headache for another
+
+Fri 18 Sep 2026 · 03:13 EDT · 3 min read
+
+The AI boom has a heat problem. The chips powering large language models and generative AI run so hot that traditional air conditioning and water-based cooling can barely keep up. So data center operators are turning to an unlikely solution: submerging servers in synthetic fluorocarbon liquids that never break down in the environment.
+
+How boiling computers became a feature, not a bug
+
+The technology is called two-phase immersion cooling. Server components get dunked in a specially engineered dielectric fluid, essentially a liquid that doesn’t conduct electricity. As chips generate heat, the fluid boils at a low temperature, absorbs the thermal energy, rises as vapor, then condenses back into liquid and drips down to repeat the cycle.
+
+Chemours, one of the leading manufacturers, markets its Opteon 2P50 fluid with some genuinely impressive claims. The company says the system can cut cooling energy consumption by more than 90% and reduce water use to near zero. Data center footprints could shrink by up to 60%, since you no longer need massive cooling towers and air handling units taking up real estate.
+
+Nvidia has cited efficiency gains of up to 300x with advanced cooling solutions. For an industry that has faced mounting criticism over water consumption in drought-prone regions, the appeal is obvious.
+
+The PFAS problem nobody wants to talk about
+
+PFAS earned their “forever chemicals” nickname because their carbon-fluorine bonds are among the strongest in organic chemistry. They don’t degrade naturally in the environment. That persistence is precisely what makes them useful as cooling fluids, they remain chemically stable at extreme temperatures, but it’s also what makes environmental advocates deeply uncomfortable.
+
+Environmental assessments cite a 0.7% annual evaporative loss rate from these cooling systems. Communities in North Carolina and Virginia have already raised alarms about PFAS contamination risks near existing chemical manufacturing and data center facilities. Earthjustice has challenged the EPA’s expedited review process for these cooling chemicals, arguing that fast-tracking approval for persistent, potentially toxic substances contradicts basic precautionary principles.
+
+Big tech’s careful dance around the F-word
+
+Microsoft has publicly committed to reducing water consumption at its data centers by 31-52%, with some facilities targeting near-zero on-site water use. Nvidia touts its cooling efficiency breakthroughs. Amazon is exploring low- or zero-water alternatives.
+
+Traditional air cooling cannot handle rack power densities that have climbed from 10-15 kilowatts a few years ago to 100 kilowatts or more per rack today.
+
+A September 2026 report from ChemSec, which tracks chemical industry sustainability, found that nearly all top PFAS producers, including Arkema and Daikin, are planning capacity expansions specifically tied to AI data center demand. 3M, which was historically a dominant player in PFAS dielectric fluids, has exited the market entirely, shifting reliance to companies like Chemours.
+
+What this means for the cooling technology market
+
+No major commercial deployments of the latest generation PFAS cooling fluids have been publicly confirmed as of mid-2026. The gap between announced capability and actual deployment suggests that regulatory uncertainty, community opposition, or both are creating friction in the rollout timeline.
+
+The regulatory risk cuts both ways. If environmental challenges succeed in tightening PFAS oversight, or if a contamination incident at a data center facility generates public backlash, the entire product category could face restrictions. That possibility is already pushing some operators to hedge their bets by investing in alternative cooling approaches that avoid PFAS entirely.

@@ -1,0 +1,37 @@
+With AI usage on the rise, data centers are consuming increasing amounts of electricity to keep up with demand. While newer cooling technologies are helping some operators reduce the amount of water used inside the facilities, the growing power requirements of AI can create another, less visible water dependency tied directly to the power infrastructure.
+
+While the numbers suggest that on-site use of water resources might be on the decline due to efficiency in usage, recent studies show an increase in indirect water usage due to rising electricity demand and consumption. This means increased pressure on water resources in areas already facing drought-like conditions.
+
+However, the overall picture is slightly more complicated, as the water drawn for power generation does not necessarily mean a permanent loss of resources.
+
+AI data centers push US electricity demand to new highs
+
+The current estimate of the electricity required to run AI data centers is becoming too big to ignore.
+
+A recent report from Lawrence Berkeley National Laboratory estimates that by 2030, US data centers could consume 649 TWh of electricity. The researchers' estimate puts the possible range of total US electricity consumption between 9.5% and 15.3%. This is up from the estimated 6.7% to 12.0% previously projected to be reached by 2028.
+
+With hundreds of new data centers planned in the US and around the world, the consumption of water is becoming a major talking point. This is also giving rise to increased calls for regulation of AI data centers, as loopholes in existing policies can be used to circumvent rules and get priority access.
+
+One such instance was in the UK, where data centers were designated as Critical National Infrastructure in September 2024, putting them on par with energy, water, and other critical infrastructure.
+
+Questions are now being raised about whether this distinction could potentially translate to water priority for the data centers in the event of a drought or water scarcity. No official statement has been made.
+
+Back in August 2025, residents of Pima County in Tucson, Arizona, protested against the construction of Project Blue, a $3.6 billion data center, due to concerns over the usage of municipal water resources. Tucson City Council initially voted no, prompting a fresh review of the current regulations and data center plans for the project.
+
+AI companies push back with water replenishment claims
+
+As AI companies face heat over the water consumption of data centers, companies like Microsoft have launched water conservation initiatives to scale back on water usage.
+
+According to Microsoft's official blog, the tech giant is committing to a 40% decrease in water-use intensity by its data centers by 2030. The blog also reports that as of 2025, Microsoft has reduced its water-use intensity by 25%. This is achieved by adopting new cooling technologies and efficient systems.
+
+Other AI companies have also countered claims of high water usage by stating that a significant proportion of the water used by data centers is recycled or recirculated, lowering overall water usage.
+
+AI's hidden water footprint might be hard to measure, but high usage is still an issue
+
+According to a report by the USGS, the annual US thermoelectric power plant consumption trend between 2008 and 2020 fell by 278 million liters/day. The withdrawals declined by 14,335 million liters/day.
+
+But at the same time, a report by Ceres estimates that data centers across seven US states require roughly 3.4 trillion gallons of fresh water withdrawals annually. That equates to 10.4 million acre-feet, substantially more than the average 8 million acre-feet of the usual annual urban water demand in California.
+
+But while water consumption seems to be falling due to shifts in climate conditions and other factors, more and more cities are being hit by water shortages and drought-like conditions, as rivers run dry and reservoirs run low.
+
+This puts strain on water resources that are already projected to be in decline. The increase in data centers might just end up exacerbating the problem, even as their consumption falls and the setups become more efficient.

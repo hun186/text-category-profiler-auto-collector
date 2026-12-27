@@ -1,0 +1,75 @@
+Durham has just 75 days of easily accessible water remaining if no rain falls, and Falls Lake has dropped to its lowest level since the drought crisis of 2007.
+
+As water supplies dwindle across the Triangle, some residents are pointing the finger at a rapidly growing industry: data centers.
+
+Comments on recent WRAL social media posts about the drought have raised concerns about the facilities consuming large amounts of drinking water. But water consumption figures provided by Raleigh and Durham show that other customers account for much more of the cities' water demand.
+
+Drought is caused by a lack of precipitation, but water consumption can determine how long communities' supplies last.
+
+How much water do Durham's data centers use?
+
+Durham officials have identified six customers with facilities that could be classified as data centers.
+
+Four of those facilities collectively consume approximately 1.88 million gallons of water per month, accounting for just 0.2% of the city's overall water use.
+
+At the other two facilities, officials cannot distinguish water used to cool data centers from water used for other purposes.
+
+Data center water consumption also tends to increase during the hotter summer months, according to the city.
+
+Residential customers account for the largest share of Durham's water demand:
+
+Commercial and industrial: 36.6%
+
+Institutional, including schools and places of worship: 11.4%
+
+Durham estimates it has 145 days of total water supply remaining, including 75 days of easily accessible water. Those projections are based on a 30-day running average of demand on the city's reservoirs and assume no rainfall.
+
+Who uses the most water in Raleigh?
+
+In Raleigh, nearly two-thirds of water demand comes from residential customers. Just 4% goes to the entire industrial category.
+
+Raleigh Water official Ed Buchan said the utility serves a handful of traditional data centers, including facilities that handle banking information, but no large-scale generative AI data centers.
+
+“But we don't really have any significant demand from industrial customers, and certainly none from generative AI,” Buchan said. “So that is not an issue in our service area.”
+
+Despite the Triangle's rapid population growth, Raleigh's water demand has increased relatively modestly over the past two decades.
+
+In 2007, Raleigh Water's average demand was 52 million gallons per day. Today, it's about 60 million gallons per day, including water supplied to additional wholesale customers.
+
+Buchan attributes that trend in part to more efficient household appliances and conservation habits that developed during the previous drought crisis.
+
+One of the biggest drivers of additional water demand during the summer is lawn irrigation, which can account for 17 million to 18 million gallons of water per day.
+
+Not all data centers use the same amount of water
+
+Water consumption can vary significantly depending on how a data center is designed and cooled.
+
+Cooling towers and evaporative cooling systems can consume large amounts of water, while closed-loop systems and air cooling can substantially reduce water consumption.
+
+Durham officials said a proposed data center in Research Triangle Park would use city water for standard office needs but not for cooling. Instead, the facility has proposed using reclaimed water from Durham County.
+
+Officials also said data centers would be subject to the same drought-related water restrictions as other customers.
+
+Can North Carolina handle future data center demand?
+
+In Richmond County, where Amazon Web Services is developing a massive data center campus, economic development officials say they evaluated the project's water needs alongside engineers and public works staff.
+
+“We're not having to expand our water treatment plant,” a Richmond County economic development official told WRAL earlier this year. “We have plenty of capacity to supply AWS at peak buildout in the hottest days of the summer.”
+
+Amazon is also funding water distribution infrastructure upgrades needed to serve the campus, according to county officials.
+
+Those assessments are based on projected demand, rather than actual water consumption from a fully operational campus.
+
+In the Triangle, both Raleigh and Durham have temporarily paused approvals for certain new data center developments as they consider regulations for future projects. Raleigh's moratorium lasts six months, while Durham's lasts nine months.
+
+Buchan said Raleigh Water has contacted utilities across the country that already serve large data centers to learn how they manage the industry's water demand.
+
+While the available figures do not indicate that data centers are a major driver of current water demand in Raleigh or Durham, the industry's rapid expansion raises a longer-term question: how much additional demand can North Carolina's water systems handle, particularly during prolonged drought?
+
+Water officials urge conservation
+
+Raleigh Water is encouraging customers to conserve water even though mandatory restrictions have not been implemented.
+
+Buchan recommends reducing lawn irrigation, taking shorter showers and checking homes for leaks.
+
+“That said, the whole region is clearly in a very serious drought situation,” Buchan said. “So we would ask our customers and anybody listening to this to try to conserve water, no matter where you're at.”

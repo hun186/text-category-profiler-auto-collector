@@ -1,0 +1,57 @@
+Landmark federal permitting reform legislation signed into law earlier this month will make data centers pay more for electricity. But beyond the high price tag, the law’s most significant impact on the industry may be how it changes the way developers compete for power in the first place.
+
+Industry players tell Bisnow that they expect measures intended to shield consumers from rising utility bills to reshape the geography of data center development and potentially drive consolidation across the sector. Additionally, they say the legislation will accelerate the industry’s embrace of privately developed “behind-the-meter” power generation, not just as an alternative to the grid but as a means of connecting to it faster.
+
+“Behind-the-meter could evolve from being a Band-Aid to try to get temporary power and a workaround for grid constraints to becoming a commercial advantage when securing grid access,” said Mona Dajani, an artificial intelligence infrastructure attorney with Cooley.
+
+Data centers are a central focus of the Bipartisan American Affordability and Jobs Act, or BAAJA. The law aims to accelerate the construction of power plants and transmission lines, allowing more data centers to connect to regional grids faster, and it mandates that data centers shoulder a greater share of the cost of grid infrastructure built to meet their demand. BAAJA also gives states additional authority to dictate how developers acquire power.
+
+Much of the public discourse surrounding BAAJA and data centers has focused on its ratepayer protections, enacted amid a rising tide of anti-data center sentiment driven, in part, by concerns that households and businesses are effectively subsidizing data center development through their utility bills.
+
+Under the new law, data centers will pay grid costs that would not have been incurred without their demand, not just upgrades that benefit them exclusively.
+
+For developers and operators, cost increases resulting from the law’s passage are expected to be significant. Research firm Rhodium Group projects that BAAJA could raise the price of grid power for a data center by between 88% and 102%. A separate analysis from consultancy Grid Strategies projects that the legislation will generate $35B more in payments from data centers over the next decade than under previous policy, and changes to the legislation since the report’s publication could push that figure higher.
+
+These higher costs will likely change developer behavior, industry executives say.
+
+Developers have historically been willing to pay a premium for electricity if it means getting facilities to market faster. But a dramatic increase in what is already the largest operating expense for data centers could elevate the importance of regional differences in electricity and transmission costs when it comes to site selection, increasing price sensitivity and steering development toward less expensive markets.
+
+“Under BAAJA, the cost of that electricity transmission now is a much bigger part of data center economics,” said Matt Kramer, a partner at Weinberg, Wheeler, Hudgins, Gunn & Dial. “It's certainly a key component now when determining whether a data center project makes sense.”
+
+The law could also put smaller, less experienced developers without institutional backing at a disadvantage.
+
+BAAJA requires that utility agreements allow for continued recovery of infrastructure costs even if a data center stops purchasing electricity before those investments have been paid off, effectively turning power contracts into debt-like obligations.
+
+Developers are already contending with significant new upfront capital requirements to secure their place in utility interconnection queues. Taking on additional long-term financial obligations long before breaking ground presents financing challenges for firms pursuing more speculative projects that have yet to ink an investment-grade tenant or partner, Dajani said.
+
+Companies with massive balance sheets at their disposal will be able to navigate these new liabilities far more easily.
+
+“Economically, those obligations behave like debt — BAAJA shifts that risk earlier in the development cycle before the project is generating revenue or even financeable, and there’s several significant implications from that,” Dajani said. “The barrier of entry gets higher and more difficult. It's going to affect debt capacity and the returns, and it’s definitely going to benefit those developers that have stronger balance sheets. You'll see a lot of consolidation.”
+
+Across the data center sector, there is widespread expectation that BAAJA will accelerate the proliferation of behind-the-meter and on-site power generation.
+
+A rarity in the data center sector prior to the AI boom, privately developed generation — largely fueled by natural gas — has emerged as an increasingly common way to circumvent yearslong wait times for power from utilities. Research firm Clearview identified 109 behind-the-meter projects totaling around 123 gigawatts in late October.
+
+“I've been having a lot of conversations about this over the last week,” said Pranav Sharma, vice president at FM Intellium, an insurer specializing in physical data center and power equipment. “A lot of data center companies were already looking at behind-the-meter power. This does incentivize them further to take a look at it as a potential opportunity, so we expect to see more.”
+
+The prospect of increased adoption of behind-the-meter power was a cause for alarm among environmental groups opposed to the BAAJA legislation. Groups like the Natural Resources Defense Council argued that streamlined permitting for natural gas pipelines would facilitate the construction of privately operated fossil fuel power plants, which studies indicate produce more emissions per megawatt than utility power.
+
+“Multiple sections of BAAJA expedite permitting for gas pipelines, which will speed delivery of fuel to data centers building on-site power generation facilities,” NRDC said in a written statement in the days before the Senate's passage of the bill. “Data center developers also indicate that they expect to have permanent on-site gas resources, even once transmission bottlenecks improve.”
+
+But industry insiders who spoke with Bisnow questioned whether faster permitting would fundamentally impact the appeal of behind-the-meter power for data centers, as utilities also stand to benefit from shortening the permitting timeline.
+
+Instead, they point to provisions in BAAJA that they say will push developers toward behind-the-meter by fundamentally transforming the process through which data centers secure grid connections.
+
+Traditionally, data centers looking for grid power were connected on a first-come, first-served basis. BAAJA explicitly empowers states to treat data centers differently from other large electricity users and move away from the first-come, first-served model. States can establish competitive bidding processes for scarce electrical capacity or make connections contingent on developers taking steps like procuring private generation or making projects “flexible” by accepting restrictions on electricity consumption.
+
+“This first-come, first-serve model is now giving way to a state's ability to say: Who do we want this power to go to? Which projects will best benefit communities? Which projects will pose the least amount of incremental increase in rates?” Kramer said. “It’s going to be very interesting to see who is chosen by these states.”
+
+While the criteria for securing power are likely to differ dramatically between states, developers may increasingly find themselves competing over what their projects can offer utilities, other ratepayers and the broader grid system. Bringing independent generation to the table, experts say, could give developers an edge in these competitions for grid access, allowing them to offer utilities greater flexibility in managing demand, contribute to grid reliability and even supply electricity to other customers.
+
+“The behind-the-meter generation will give certain developers competitive advantages,” Dajani said. “It allows some developers to reduce their reliance on the grid and make their applications more attractive to utilities rather than simply serving as an alternative to grid power.”
+
+Still, not everyone in the industry believes that BAAJA will meaningfully change the trajectory of behind-the-meter adoption, which is already being driven by the massive scale of the sector’s power needs.
+
+Emilio Vicens, CEO of on-site and behind-the-meter power producer Gray Oak Power, said the data center sector has no choice but to turn to private generation, as no grid operator is capable of delivering the gigawatts of power the industry needs. This reality effectively renders any regulatory changes irrelevant, he says, as this is a shift that would be happening anyway.
+
+“When we're talking about power at the scale that we're seeing, I just don't believe there’s a way to address it without a significant component of behind-the-meter,” Vicens said. “You’re asking a city or a distribution company to add a gigawatt load for a hyperscaler in the vicinity of a city, and that's just not going to happen. You’re going to have to bring your own power in some way or form.”

@@ -1,0 +1,123 @@
+Aerial images show turbines and engines rising beside data centers across the country. The planned power plants could produce more than 11 times New York City's peak electricity demand.
+
+By Amy O'Kruk and Clare Duffy, CNN
+
+Published December 9, 2026
+
+Images: Nearmap and Google Earth
+
+In 2014, a 20-acre plot of land along Morse Road in a rural corner of New Albany, Ohio, was home to farmland and a small cluster of buildings.
+
+Just over a decade later, the green expanse has been replaced by the “Socrates South” power plant — 15 gas turbines and seven gas engines — that helps fuel Meta’s nearby Prometheus data center.
+
+The plant has a capacity of about 278 megawatts, enough to meet the average electricity demand of about 235,000 US homes.
+
+Meta has called Prometheus its “most ambitious AI infrastructure project” to date. Multiple buildings will ultimately hold a “supercluster” of around 1 million GPU chips to train Meta’s foundation AI model, the backbone of its consumer agent, Muse, among other tools.
+
+The project is also an example of a growing trend: data center operators building their own power plants, many of them natural gas plants, rather than waiting to rely on the local grid.
+
+These “behind-the-meter” plants make it possible for new data centers to get up and running faster than if they’d waited for a traditional grid connection, amid big tech’s trillion-dollar race to build computing infrastructure to advance AI. They’ve also been touted by tech firms and lawmakers as a way to prevent straining the grid and spiking nearby residents’ utility bills, concerns that have driven data center backlash in some parts of the country.
+
+But some advocates worry these private power plants are going up without sufficient regulatory oversight or community input. They say the plants risk polluting local environments, harming residents and setting back the country’s clean energy transition.
+
+Noah Malik, a 26-year-old resident of New Albany who grew up in the area, said the rise of nearby behind-the-meter power plants like Socrates South has recently caused him to question: “Do I want to raise kids here? Would I want to be living here for 40 years?”
+
+Aerial images show how these plants have changed the landscape in various areas across the country over the past decade.
+
+In 2014, this field next to a Boeing facility outside Salt Lake City sat empty.
+
+Today, it’s home to a power plant that will help fuel a 1.5 million-square-foot AI data center campus being built by data center operator Novva.
+
+The power plant was announced in 2024 and is running less than two years later.
+
+At maximum output, its 72 gas engines can generate 238 megawatts of power, enough to meet the average electricity demand of about 201,000 US homes.
+
+The AI era is ushering in even more ambitious power projects. In 2014, this site in Southaven, Mississippi, held an old, inactive gas power plant.
+
+Now it’s filled with gas turbines powering xAI’s Colossus 2 data center just across the state line in Memphis.
+
+Dozens of turbines are visible from above, capable of producing about 2,800 megawatts of capacity — enough to power about 2.4 million US homes.
+
+It's an approach that's catching on across the tech industry. Market intelligence firm Cleanview has identified more than 125 behind-the-meter gas power plants that have been built or are planned for use by data centers across the United States for Meta, xAI, Microsoft, Amazon Web Services, Google and others.
+
+If those not yet operating are completed as planned, the new plants could together produce more than 125 gigawatts of electricity — the equivalent of New York City’s peak power usage more than 11 times over, according to Cleanview Founder and CEO Michael Thomas.
+
+“A year ago, virtually no data center developers were building their own power plants. Today, almost a third of all planned data centers are expected to have a power plant on-site,” Thomas told CNN, adding that some of these plants "will be larger than anything the country has ever built.”
+
+The nonprofit Global Energy Monitor similarly reported this year that the United States nearly tripled its gas-fired power capacity in development last year, surpassing China, and that one-third of that capacity is slated to power on-site data centers.
+
+Most planned power plants will come online in 2027 and 2028
+
+Operating data center power plants account for about 5 gigawatts of capacity, a fraction of the roughly 127 gigawatts planned. Each of the highlighted plants would be larger than all currently operating plants combined.
+
+Note: Excludes plants with incomplete data, one plant announced in 2019 and two expected to start operating in 2031 (31 excluded of 129). Sources: Cleanview, US Energy Information Administration (2024 average residential use)
+
+AI data centers — massive warehouses the size of multiple football fields, full of racks and racks of powerful chips — are more energy intensive than those built for older generations of internet and cloud computing technology.
+
+Many in the tech industry believe that America needs more AI data centers, and fast, to ensure the technology can continue its rapid pace of development and the United States can stay ahead in the AI race. And they don’t want to wait the years it can take to establish a new grid connection to power them.
+
+It can take between two and a half and seven years for a data center to come online with a traditional grid connection. By comparison, behind-the-grid power plants get a new data center up and running in around 18 months, according to a report from the Carnegie Endowment for International Peace.
+
+Private power could get a data center running years sooner
+
+Note: Northern Virginia figure is reported time in the grid connection queue.Source: Carnegie Endowment for International Peace analysis of April 2026 Epoch AI data
+
+The gas-powered turbines often used for these behind-the-meter power plants emit pollutants harmful to human health. In many cases, experts say data center operators aren’t using the most efficient machinery, but rather mobile generators or turbines repurposed from aircraft or ships.
+
+“You worry about particulate matter emissions... pollutants that are known health hazards,” Malik said. He added that he also worries about “massive amounts of greenhouse gas emissions, which might not make us sick locally, but is making the planet sick because we're putting a crazy amount of carbon in the atmosphere to meet the energy demands of AI data centers. And that's, I think, going to crush our climate goals.”
+
+Asked about concerns around its behind-the-meter power plants in New Albany, a Meta spokesperson pointed to Williams, the company that builds and operates the plants and which Meta says must comply with air quality and permitting requirements. They added that Meta invests in adding clean energy to the grid and minimizing water use, and pays for the energy its data centers use.
+
+“The Socrates project underwent rigorous environmental review and permitting through established regulatory processes involving the Ohio Power Siting Board and Ohio EPA. The project is subject to ongoing environmental requirements,” Williams Director of Strategic Communications Alex Schott said in a statement. Schott added that “protecting the health and safety of our employees, contractors and neighboring communities is central” to its projects and that Socrates uses “modern emissions-control technologies.”
+
+Meta said in its annual sustainability report last month that it is “re-evaluating” its target to reach net zero emissions and become water positive by 2030 because of massive demand for AI infrastructure, despite its ongoing efforts to reduce emissions.
+
+“We're in this rat race to build (data centers) as fast as possible at whatever cost is necessary, and when that's the case, environmental considerations go out the window,” said Sasha Luccioni, co-founder and chief scientific officer at research and advisory firm Sustainable AI Group.
+
+Two ways to power a data center
+
+Grid power can travel hundreds of miles from power plants to a data center. A behind-the-meter plant makes the electricity on the same campus, from gas piped in.
+
+Note: Drawings are illustrative and not to scale.Sources: US EIA; Barroso, Hölzle and Ranganathan, The Datacenter as a Computer (2026); Ohio Power Siting Board; Solar Turbines; Caterpillar; Tesla
+
+The projects have drawn the ire of environmental and community groups.
+
+In April, the NAACP sued Elon Musk’s xAI, accusing it of operating a power plant with dozens of unpermitted gas turbines to power its Colossus 2 data center in Memphis, Tennessee, in violation of the Clean Air Act. Nearby residents have raised alarms that the project threatens the health of a majority-Black, economically disadvantaged community that was already subject to industrial pollution.
+
+xAI rejects most of the claims, although it admits that the turbines emit nitrogen oxide and formaldehyde. A federal judge in October denied the company’s bid to dismiss the lawsuit, despite encouragement from the US Justice Department to toss the claims.
+
+xAI did not respond to a request for comment on this story.
+
+Behind-the-meter power plants are sometimes considered short-term solutions to get data centers up and running quickly as they wait for a grid connection. xAI has, for example, referred to the turbines powering Colossus 2 as “temporary,” and CEO Elon Musk recently said the data center had established a grid connection that would provide “almost a gigawatt of additional power.”
+
+This approach may mean that communities still bear the cost of their local utility adding the grid connection — the expense of which is often dispersed among rate payers, raising their bills — while dealing with the environmental and health impacts of the temporary plants in the meantime, Luccioni said.
+
+Even as a permanent solution, Malik worries that behind-the-meter plants like those in New Albany won’t deliver on the promise of keeping locals’ utility bills lower — because increased demand for gas from data center operators could contribute to higher prices, affecting consumers.
+
+The behind-the-meter trend is having an outsized impact on a handful of states — most notably Texas, which is home to almost half of the planned capacity of behind-the-meter gas power generation for data centers, according to Cleanview.
+
+Texas leads states planning power plants for data centers
+
+Nearly half of the power plant generating capacity built or planned for data centers is in Texas, as of November 2026.
+
+Mississippi's capacity comes from one operating plant: xAI's Colossus 2 power plant
+
+Texas is emerging as a major hub for data center power plants because of abundant Permian Basin gas, an extensive pipeline network and the state’s favorable regulatory environment.
+
+Note: 13 plants with no capacity listed are not shown. Source: Cleanview
+
+That’s thanks in part to the state’s extensive supply of gas and pipeline infrastructure. Some local advocates are also taking aim at a regulatory regime friendly to behind-the-meter power that they say is outdated and not sufficient to manage the growing trend.
+
+“There are so many loopholes,” said Maggie Elizabeth Hill, who founded the data center watchdog group Don’t Drain Texas. “When you actually look at the laws that we do have, it allows for a lot of freedom as far as corporations and how they can navigate to get their projects off the ground.”
+
+Hill said she’s pressuring state senators to introduce proposed legislation that would block new behind-the-meter power plant projects in Texas, hopeful that the blue wave that swept Texas during the midterms will lead to more crackdowns on data center development. Texas Governor-elect Gina Hinojosa has called for a moratorium on new data center projects, until the state legislature can pass new guardrails.
+
+“It's just so many centrally connected issues when talking about like the data centers and the power plants and the land — it’s just so resource intensive that it's just really going to change areas like Texas where we're known for wide open spaces, we're known for rural areas,” Hill said.
+
+CNN's analysis uses Cleanview's behind-the-meter gas plant tracker of power plants built or proposed to supply US data centers, as of November 30, 2026. Cleanview identifies plants mainly through air permits and state siting records and confirms construction with satellite images. Of the plants that Cleanview tracks, those marked as canceled are not included in this analysis.
+
+Capacity is nameplate capacity: the most power a plant's generators are rated to produce at once.
+
+Cleanview counts a plant as operating once any part of it is running, even if not all of its generators are active yet.
+
+The Carnegie Endowment for International Peace’s time-to-power estimates are based on 20 large US AI data centers. Three other centers, including Meta’s Prometheus, were left out because no construction start date was available.

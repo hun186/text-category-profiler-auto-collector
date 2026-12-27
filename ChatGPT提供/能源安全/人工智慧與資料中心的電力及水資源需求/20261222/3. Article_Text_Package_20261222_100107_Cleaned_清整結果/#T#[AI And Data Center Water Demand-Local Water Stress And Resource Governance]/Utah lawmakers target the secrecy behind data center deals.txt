@@ -1,0 +1,59 @@
+Utah lawmakers want to strip data center developers of tax breaks, ban secret deals with elected officials and make operators give water back to the state, under a proposal led by Rep. Paul Cutler, R-Centerville.
+
+The legislation would follow months of intense backlash — mainly from the far reaches of Utah’s rural counties — over transparency concerns, environmental impacts, and state and federal overreach.
+
+“Data centers will happen, but we can make sure that in Utah only the best projects that respect and protect our natural resources that benefit our local communities happen,” Cutler told the Deseret News.
+
+The legislation is merely a policy framework, unveiled at the Economic Development and Workforce Services Interim Committee on Nov. 18, and will be drafted into a bill after public comment.
+
+Ending secret deals
+
+The bill would ensure that every proposed data center undergoes the same transparent public review process — meaning entities such as the Military Installation Development Authority are barred from proposing data centers or overriding local authorities.
+
+The bill would also ban elected officials from signing nondisclosure agreements related to data center projects.
+
+When asked if this legislation could retroactively “undo” the Stratos Project — backed by celebrity investor Kevin O’Leary and approved by MIDA — Cutler paused for a moment.
+
+Cutler did not say whether the bill would apply to Stratos, which MIDA has already approved.
+
+The Stratos Project, which was approved by MIDA in Box Elder County, is a $100 billion project that would cover about 40,000 acres and require up to 9 gigawatts of power at full buildout. Beginning in April, many Box Elder County residents were vocal in their disapproval of the project — based in part on the premise that residents never had a say.
+
+Whether the legislation will have the power to “undo” proposed projects is still unclear.
+
+“Our intent is to increase local communities’ ability to make their own decisions about whether a data center is appropriate in their community,” Cutler added.
+
+On that front, the bill would promote educating the public and local elected officials.
+
+“A key intent is to make sure we’re very clear about what is the process to get approval for a large industrial project like a data center, and what are the steps that we’ll need to take in terms of informing communities,” he said.
+
+The bill would also require data center developers to provide transparent, verified data on their anticipated impacts before any approval decisions can be made, including water consumption, energy demand, air quality emissions and localized neighborhood factors.
+
+The state would also require annual reports and could perform audits at its discretion.
+
+Paying back the water
+
+Water, a hot topic for the state, is another area lawmakers hope to address. Cutler emphasized that simply tracking water consumption is no longer sufficient — data center developers must actively benefit the region.
+
+“We’re all concerned about water,” Cutler said. “The intent is that data centers will be required to provide benefits — not only to report on what water they use, but to structure their operations in a way that they provide benefits to Utah’s water resources.”
+
+The bill would require closed-loop cooling systems as opposed to the traditional evaporative cooling techniques, which use almost half a gallon per kilowatt-hour of heat. Closed-loop cooling systems use significantly less.
+
+Operators would have to replenish the water they consume. Developers would buy water rights, use less than their allotted amount, and donate the rest to areas like the Great Salt Lake. Personal property taxes on servers and hardware would also be directed to the lake’s preservation expenses.
+
+The goal, lawmakers say, is to turn bare-minimum compliance into good stewardship.
+
+“I’ve had a lot of conversations with data center developers, and I’ve had to explain to them that compliance with the law is not a best management practice. So that is just compliance with the law,” said Tim Davis, executive director of the Utah Department of Environmental Quality. “We will do our jobs regardless.”
+
+Keeping the money local
+
+Under prior legislation, data center developers received tax incentives and tax breaks. In 2020, S.B. 114 changed the sales and use tax exemption for certain data centers. However, under the proposed model, tax incentives would be curbed or eliminated.
+
+“The majority of tax money that comes from data centers should stay local to that local community because that’s where the biggest impact is,” Cutler said.
+
+The framework outlines local protections, which require developers to partner with local institutions to provide workforce training, guarantee that massive projects would not increase utility rates for local ratepayers, and pay back public utility funds.
+
+“We will have additional guidelines around economic growth — especially for rural areas, as the rural folks have told us this is important to us,” he added. Those guidelines are intended to “ensure that local communities receive the benefits that they’re expecting, that we have workforce training and employment opportunities available.”
+
+Cutler said that although policies have been thoroughly designed, writing up draft legislation “is going to take a while.” The timeline hinges on public comment and hearings, caucus response and stakeholder engagement.
+
+“We can’t control what happens in Wyoming or in Canada or in Mexico or other parts of the world, but we can control what happens in Utah,” he added.

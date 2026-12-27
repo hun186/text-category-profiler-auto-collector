@@ -1,0 +1,41 @@
+Japan's biggest utility is betting that power-hungry data centers can help pay for reactor restarts, grid upgrades and the Fukushima cleanup
+
+Thu 26 Nov 2026 · 18:18 EST · 3 min read
+
+Tokyo Electric Power Company Holdings wants to spend ¥10.2 trillion through fiscal 2035 on power grids and nuclear plants. The pitch is simple: build the capacity, and the AI data centers will come.
+
+For a utility still defined by the 2011 Fukushima Daiichi disaster, this is a change in tone. After years of crisis management, TEPCO is now trying to sell itself as the main electricity supplier for Japan’s AI buildout.
+
+The plan splits into two major buckets. TEPCO has earmarked ¥4.9 trillion for upgrading its transmission and distribution networks, the wires and substations that carry power from plants to customers.
+
+Another ¥2.5 trillion is set aside for nuclear upgrades and capacity expansion. Together, those two lines make up most of the headline figure.
+
+The demand forecast behind it is aggressive. TEPCO expects electricity sales to data centers to climb nearly eightfold, from about 43 billion kilowatt-hours in fiscal 2027 to around 340 billion kWh by 2035.
+
+The financial side of the forecast matters just as much. TEPCO projects that EBITDA after decommissioning payments could nearly double to ¥1.44 trillion. EBITDA is a rough measure of operating cash generation before interest, taxes and accounting write-downs.
+
+TEPCO needs that extra cash. It has to keep covering costs tied to the Fukushima Daiichi meltdown, a cleanup that has been estimated to cost ¥23 trillion industry-wide.
+
+And ¥10.2 trillion may not be the final tally. Cumulative spending may exceed ¥15 trillion by fiscal 2040, according to the plan’s longer-range outlook.
+
+Reactors, delays and a SoftBank-shaped question mark
+
+The nuclear side has moved forward, slowly. Unit 6 at the Kashiwazaki-Kariwa plant restarted in April 2026, the first TEPCO reactor to come back online since Fukushima.
+
+Unit 7 at the same site has been pushed back. TEPCO recently announced delays tied to construction problems with a required antiterrorism facility, and the reactor is now targeted for restart around April 2031.
+
+That is a long wait for a company whose growth story leans heavily on carbon-free generation. TEPCO aims to lift its carbon-free power share to 60% by 2040, up from around 20% in 2024.
+
+Funding is also unresolved. On November 25, 2026, TEPCO disclosed that it is negotiating with five investor groups, SoftBank among them, about potential capital alliances.
+
+No definitive agreements have been made public. So for now, TEPCO has a list of possible partners and no signed deals.
+
+What this means for TEPCO and Japan’s power market
+
+For investors, the projected jump in EBITDA to ¥1.44 trillion is the number to watch. It ties the AI story directly to TEPCO’s ability to keep paying for Fukushima without leaning harder on the state or ratepayers.
+
+The Unit 7 delay shows how a single construction issue at a security facility can push a reactor’s timeline back by years.
+
+The plan also says something about Japan’s energy policy. TEPCO presents nuclear power as a way to meet both decarbonization goals and AI’s demand for electricity, two pressures that are often treated as being in tension.
+
+What to watch next: any finalized deal from the five investor groups, progress on the Kashiwazaki-Kariwa antiterrorism facility, and whether actual data center sales in fiscal 2027 land near the 43 billion kWh starting point. That early figure will be the first real test of whether the eightfold forecast is a plan or a hope.

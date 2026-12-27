@@ -1,0 +1,53 @@
+Vineland, New Jersey, residents sued Microsoft, Nebius and DataOne on Dec. 2 over 62 gas generators at an AI data center.
+
+Bloom Energy's 328 MW of fuel cells are replacing those temporary generators.
+
+The contract carries up to $2.6 billion in service fees, spread over three 10-year phases.
+
+The suit pushes the companies to finish the switch, though it could also reach the fuel cells.
+
+Residents of Vineland, New Jersey, filed a federal class action on Dec. 2 against Microsoft (MSFT:NASDAQ), Nebius (NBIS:NASDAQ) and DataOne, the site's owner, over the noise, vibration and pollution from 62 gas generators at the AI data center Nebius runs for Microsoft.
+
+Most coverage treats that as a Microsoft and Nebius problem. But the permanent power at Vineland is coming from Bloom Energy (BE:NYSE) fuel cells, and the suit pressures everyone to finish the switch.
+
+The Generators Were the Stopgap
+
+The plaintiffs' lawyers say 16 generators were running by October 2025 and all 62 by June 2026. The suit seeks damages and an order to stop operating unless the defendants can do it without harming the community. New Jersey had already fined DataOne $1.07 million in September for running the engines without air permits, and DataOne called them a temporary measure until its Bloom fuel cells are operational.
+
+As SemiAnalysis put it, "permitting forced an emergency pivot away from combustion generation to 328 MW of Bloom fuel cells."
+
+On Nov. 12, Nebius pushed the rest of Microsoft's capacity at the site to the second quarter of 2027, cut its December run-rate target of $7 billion to $9 billion to more than $7 billion by February, and guided 2026 revenue to the low end of its range. SemiAnalysis also reports that DataOne has started retiring the generators early.
+
+Bloom Gets Paid for the Fix
+
+Bloom and Nebius announced the fuel-cell deal on May 20. Aman Joshi, Bloom's chief commercial officer, said it "helps deliver a community-friendly, high-performance solution at scale."
+
+Vineland could use one of those right now.
+
+On Bloom's Oct. 22 earnings call, CEO KR Sridhar said the first block of fuel-cell power at Vineland was ready for customer use.
+
+Nebius's filing puts the guaranteed capacity at about 250 MW and the fees at up to $2.6 billion over three 10-year phases. That's roughly a decade of revenue, so capacity is the better measure: 328 MW is about a fifth of the roughly 1.5 GW Bloom had deployed in January.
+
+TIKR Tracks 29 Analysts on Bloom Energy. How Many Say "Buy"?
+
+See the full breakdown of Buy, Hold, and Sell ratings on Bloom Energy, along with Wall Street's revenue and earnings estimates, all in one place. More than 500,000 investors use TIKR to research stocks like this one. See Bloom Energy's Analyst Ratings
+
+Analysts expect Bloom's revenue to climb from $2.02 billion in 2025 to $10.6 billion in 2028:
+
+The deal dates to May, so those estimates have had months to take it in.
+
+Bloom's gross margin also rose to 34% in the third quarter of 2026 from 29% a year earlier:
+
+The Suit Could Slow Bloom Down Too
+
+The city already halted fuel-cell work once, on Aug. 10, for starting before approval, and the planning board approved the fuel-cell build, DataOne's Phase II, a week later. The residents' lawyers point to that Phase II and its 2,080 fuel-cell modules, so a court order could reach the equipment Bloom is paid to install.
+
+Still, I think the suit helps Bloom more than it hurts. The harm it describes comes from the gas generators and the facility's cooling systems, and the fuel cells are what let those generators shut off. Every month the generators run adds legal exposure and delayed revenue for Nebius and DataOne, so both want the fuel cells up fast.
+
+The test is the second quarter of 2027, when Nebius expects to hand Microsoft the rest of its capacity. If the generators are still running then, the fix is late.
+
+So What Is Bloom Energy Stock Actually Worth?
+
+TIKR lets you forecast the future price of any stock in less than a minute. Just enter a few assumptions into TIKR's valuation model and see what Bloom Energy could be worth. Start from Wall Street consensus estimates, or adjust the inputs to reflect your own view of the business. It's free to use.
+
+Value Bloom Energy for free

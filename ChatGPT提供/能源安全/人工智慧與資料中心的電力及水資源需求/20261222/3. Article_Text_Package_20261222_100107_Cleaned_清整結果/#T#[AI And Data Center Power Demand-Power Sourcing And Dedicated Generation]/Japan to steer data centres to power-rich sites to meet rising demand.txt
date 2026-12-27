@@ -1,0 +1,15 @@
+A pair of 31-metre-tall (102 feet) data centres, from the second-floor window of the house of Susumu Goto, 76, in Kashiwa, northeast of Tokyo, Japan November 16, 2026. REUTERS/Issei Kato
+
+TOKYO: Japan's government will step up efforts to attract data centres by directing operators to sites with readily available power, including power plant and substation premises, Industry Minister Ryosei Akazawa said on Wednesday (Dec 2).
+
+To rapidly secure power infrastructure for expected AI data centre demand of more than 10 gigawatts over the next five years, the government will maximise use of existing power grids and supply capacity, guide suitable site selection and develop new power sources and grids for longer-term demand.
+
+The government will introduce priority areas for data centre development, Akazawa said at a Green Transformation (GX) Implementation Council meeting attended by Prime Minister Sanae Takaichi.
+
+It will also revise rules governing electricity use from battery storage facilities to facilitate power supplies to data centres.
+
+To meet rising demand, the government will accelerate construction of new power plants by shortening environmental assessment periods for qualifying projects, doubling LNG-fired capacity offered under long-term decarbonised power auctions to seek up to 55 GW over the next seven years, and doubling gas-turbine supply capacity.
+
+The government will consider the necessary financing and regulatory measures and incorporate them into its Power GX Strategy, due later this month.
+
+Takaichi said expanding domestic data centre construction would be the biggest driver of additional electricity demand under the government's growth strategy. She instructed Akazawa to quantify the demand and required power supply and reflect the measures in the growth strategy implementation plan due by year-end.

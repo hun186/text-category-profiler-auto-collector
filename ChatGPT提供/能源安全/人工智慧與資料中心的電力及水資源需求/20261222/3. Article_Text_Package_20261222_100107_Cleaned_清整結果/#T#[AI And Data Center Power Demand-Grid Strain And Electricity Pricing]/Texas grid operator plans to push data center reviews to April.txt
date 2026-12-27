@@ -1,0 +1,25 @@
+ERCOT's review of large power loads, mostly data centers, is slowing as a state-ordered audit of its interconnection queue continues.
+
+Wed 16 Dec 2026 · 18:41 EST · 2 min read
+
+The Texas grid plans to delay its reviews of data center power requests until April. Utility Dive reported on the slowdown at the Electric Reliability Council of Texas, better known as ERCOT.
+
+What is holding things up
+
+The delay ties back to an audit and verification process ordered by Governor Greg Abbott. His August 3 directive was aimed at concerns about grid reliability, energy use and public funding.
+
+At the center of it is ERCOT’s Batch Zero interconnection study. It works like a master seating chart: it shapes transmission planning and decides how power is allocated across projects waiting in the queue.
+
+The study had been tied to an April 9, 2027, deadline. ERCOT officials have said they are still assessing a revised timeline for its results.
+
+On December 10, ERCOT disclosed that 18 of 362 projects had been disqualified. The disqualified projects represented approximately 11.2 gigawatts of capacity, while 344 projects totaling about 180 GW stayed eligible.
+
+A queue that dwarfs the grid
+
+The numbers explain the caution. ERCOT’s queue holds roughly 474 GW of interconnection requests, mostly from data centers.
+
+That is more than five times the grid’s peak demand of around 91 GW.
+
+While verification continues, ERCOT has paused energization approvals for large loads of 75 MW or more. The Texas Commission on Environmental Quality lifted its environmental permit pauses in mid-November, so the grid review is now the main bottleneck.
+
+The next thing to watch is ERCOT’s revised Batch Zero timeline. It will show how long this pause lasts and how many of those 344 eligible projects actually reach the grid.

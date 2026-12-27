@@ -1,0 +1,5 @@
+The Federal Energy Regulatory Commission on Thursday accepted PJM Interconnection’s updated grid rules for connecting data centers and other large energy users to power plants.
+
+FERC Chair Laura Swett (R) said the commission is accepting PJM’s compliance filing, saying FERC is offering clarifications on how PJM treats large loads like data centers with “behind-the-meter generation that affects many manufacturers and other industries.”
+
+The move is a major positive shift for PJM, which has been critiqued by FERC and state officials for how it’s handled data center policies including ensuring grid resiliency and protecting customers from increased electricity bills.

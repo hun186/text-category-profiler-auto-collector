@@ -1,0 +1,179 @@
+In a July 2026 sample of ChatGPT and Codex requests, OpenAI estimated electricity use of 0.33 watt-hours at the median, 2.7 watt-hours at the 90th percentile and 2.9 watt-hours on average. The average is nearly nine times the median, but that is not a like-for-like comparison of complex and simple tasks. The study was published December 9 and covers inference, not the full lifecycle of an AI model.
+
+According to the study, a median ChatGPT or Codex request uses 0.33 watt-hours of electricity and 0.002 milliliters of water for onsite data centre operations. However, the average electricity consumption rises to 2.9 watt-hours per request, while average onsite water consumption reaches approximately 0.97 milliliters. This gap shows how complex AI activities, including coding, image generation and multistep workflows, can substantially increase the resources required to operate AI services.
+
+OpenAI published its first detailed per-request electricity and water estimates on December 9, 2026.
+
+The research analysed a random 0.1% sample of ChatGPT and Codex requests from July 2026.
+
+A median request consumed 0.33 Wh of electricity and 0.002 ml of onsite water.
+
+The 90th-percentile request consumed 2.7 Wh of electricity and 1 ml of onsite water.
+
+Average electricity consumption was 2.9 Wh per request, compared with 0.33 Wh at the median.
+
+Average indirect water consumption reached 11 ml per request.
+
+Average electricity use per request fell 27% between March and July 2026.
+
+The research excludes several lifecycle costs, including data centre construction, chip manufacturing and most model-training activity.
+
+OpenAI Reveals How Much Energy ChatGPT Requests Consume
+
+OpenAI’s research provides a more detailed look at the computing resources required to respond to user requests.
+
+The study, titled Inference Water and Energy Use, was prepared by OpenAI researchers and published on December 9, 2026.
+
+For the analysis, the company examined a random sample representing 0.1% of all ChatGPT and Codex queries made during July 2026.
+
+The sample covered text, image and audio requests, web searches and multistep workflows. OpenAI connected individual user interactions with the inference requests generated while producing responses.
+
+The company also used hourly GPU energy measurements and data centre information supplied by three cloud providers: Google Cloud, Microsoft Azure and CoreWeave.
+
+Together, these providers covered more than one-quarter of OpenAI’s inference capacity included in the analysis.
+
+Importantly, OpenAI’s definition of a query includes all inference activity needed to deliver one response. A simple text question may require one model request, while a complicated task could involve several models and multiple processing steps.
+
+This makes the estimates broader than calculations based only on the electricity used by a GPU to generate a short text response.
+
+Heavy AI Requests Consume Significantly More Electricity
+
+The most important finding is the difference between median and average electricity consumption.
+
+OpenAI reported that a typical request, represented by the median, used 0.33 watt-hours of electricity. At the 90th percentile, consumption increased to 2.7 watt-hours.
+
+The overall average was even higher at 2.9 watt-hours.
+
+The 90th percentile represents the threshold at which the most resource-intensive 10% of requests begin. It is therefore a useful indicator of demanding workloads, although it does not mean that every user in this group is necessarily a heavy user.
+
+OpenAI says particularly demanding activities, such as using Codex to analyse large technical datasets or select drug candidates from laboratory data, can consume substantial computing resources.
+
+The difference also explains why average electricity consumption is almost nine times higher than median consumption.
+
+In other words, a typical short conversation does not represent the resource requirements of every AI interaction. Complex tasks can significantly influence the overall average.
+
+Water Consumption Also Increases With Complex AI Tasks
+
+The report provides separate estimates for direct and indirect water consumption.
+
+Direct water consumption refers to water used at data centres, particularly through cooling systems. Indirect water consumption refers to water used elsewhere to generate the electricity powering those facilities.
+
+OpenAI reported the following direct water figures:
+
+The 90th-percentile request therefore consumes approximately 500 times as much onsite water as the median request.
+
+However, looking only at onsite cooling water does not provide a complete picture.
+
+Power plants also consume water while generating electricity. OpenAI estimates that indirect water consumption reaches 0.91 milliliters per median request and approximately 11 milliliters per average and 90th-percentile request.
+
+This distinction matters because different cooling systems create different environmental trade-offs.
+
+Closed-loop cooling systems can reduce onsite water consumption but may require more electricity. Evaporative cooling can use less electricity under certain conditions while consuming more water directly at the data centre.
+
+Consequently, reducing water consumption at a data centre does not always reduce the total water footprint associated with its electricity use.
+
+OpenAI Reports Carbon Emissions Per AI Request
+
+The study also estimates the carbon emissions associated with ChatGPT and Codex inference.
+
+OpenAI reported median emissions of 0.15 grams of carbon dioxide equivalent per request. Average emissions were approximately 1.5 grams, with the 90th percentile also reaching 1.5 grams.
+
+These estimates reflect the electricity generation mix associated with the US data centre locations included in the analysis.
+
+The report also distinguishes between location-based and market-based emissions accounting.
+
+Location-based accounting considers the electricity generated by the regional power grid when a request is processed. Market-based accounting can reflect renewable energy purchases and other contractual arrangements made by cloud providers.
+
+OpenAI said that at the Google Cloud sites included in its analysis, calculated emissions fell by 89% when renewable electricity purchases were incorporated into market-based accounting.
+
+However, purchasing renewable electricity does not necessarily mean that the local electricity grid is using renewable power at the precise moment a request is processed.
+
+AI Inference Is Becoming More Efficient
+
+Despite the growing resource requirements of complex AI tasks, OpenAI says its systems have become more efficient.
+
+Between March and July 2026, average electricity consumption per request fell by 27%. Direct water consumption declined by 49% over the same period.
+
+The improvements were largely attributed to software optimisations and operational efficiency.
+
+The company also reported that average request length increased in tokens during the period, suggesting that the efficiency gains occurred even as the amount of processing required by some requests grew.
+
+However, lower resource consumption per request does not automatically translate into lower total consumption.
+
+As more people use AI services, and as developers introduce agents that perform longer tasks in the background, the total number of inference operations could increase substantially.
+
+This creates a potential rebound effect. When a technology becomes cheaper or more efficient to use, demand may grow enough to offset some of the savings.
+
+The phenomenon is often associated with the Jevons paradox.
+
+Why AI Agents Could Increase Future Computing Demand
+
+The expansion of AI agents could make the distinction between simple and complex requests even more important.
+
+Traditional chatbot interactions generally involve a user submitting a question and receiving a response. AI agents can perform several actions, use external tools, examine files and continue working through multistep tasks.
+
+A coding agent, for example, may inspect an entire software project, identify problems, modify several files and run tests before completing a task.
+
+Each stage can require additional inference activity.
+
+Background agents create another source of demand because they may continue processing tasks even when users are not actively interacting with them.
+
+OpenAI’s growing agent-related products therefore illustrate why future AI resource requirements may depend increasingly on autonomous and complex workflows rather than just the number of prompts people submit.
+
+The challenge for AI companies will be improving efficiency while managing the growth in total computing demand.
+
+OpenAI’s Research Does Not Include the Full Environmental Cost of AI
+
+Although the report provides useful per-request estimates, it is not a complete lifecycle assessment of OpenAI’s AI infrastructure.
+
+The analysis excludes API traffic, semiconductor manufacturing, data centre construction and most model-training costs from its headline per-request figures.
+
+OpenAI separately estimates that the amortised pretraining energy cost for one current flagship model is 2.43 watt-hours per request to date. This is a model-specific calculation that changes as training energy is distributed across more past and future requests. It also excludes post-training and fine-tuning.
+
+The figure cannot simply be added to the average inference estimate because the two calculations have different scopes.
+
+The study also does not provide absolute company-wide totals for electricity consumption, water consumption or carbon emissions.
+
+OpenAI has said it does not plan to publish these per-request statistics regularly. Instead, it has pointed to its National Community Compact and plans to publish water plans and actual consumption figures for data centres it builds and operates itself.
+
+The company has also described water-positive targets for some future facilities, aiming to return more water than they consume through conservation and restoration projects.
+
+OpenAI’s research highlights a challenge that is becoming increasingly important as AI services expand: the environmental impact of artificial intelligence cannot be understood through a single average request.
+
+Simple questions and complex agent-driven workflows place very different demands on computing infrastructure. A median request may consume relatively little electricity, but intensive coding, data analysis and multimodal tasks can require considerably more resources.
+
+The findings also show why electricity, direct water consumption, indirect water consumption and carbon emissions need to be measured separately. Improvements in one area can create trade-offs in another, while efficiency gains may be offset by increasing usage.
+
+As AI companies develop more capable models and autonomous agents, demand for computing infrastructure is likely to become increasingly connected to the complexity and duration of tasks. OpenAI’s figures provide an initial baseline for understanding this demand, but broader reporting on total infrastructure consumption, training and hardware manufacturing will be needed to assess the complete environmental footprint of AI.
+
+The next challenge for the industry will be balancing more powerful AI capabilities with efficient infrastructure and responsible resource management. OpenAI’s research offers a starting point for that discussion, showing that the environmental cost of AI depends not only on how many people use it but also on what they ask AI systems to do.
+
+Frequently Asked Questions
+
+How much electricity does one ChatGPT request use?
+
+According to OpenAI’s July 2026 study, the median ChatGPT or Codex request uses approximately 0.33 watt-hours of electricity. The overall average is 2.9 watt-hours.
+
+How much water does ChatGPT consume per request?
+
+The median request consumes approximately 0.002 milliliters of water onsite for data centre operations. OpenAI separately estimates 0.91 milliliters of indirect water consumption associated with electricity generation.
+
+Why do heavy AI users consume more resources?
+
+Complex tasks such as coding, analysing large datasets, generating images and performing multistep workflows can require multiple inference requests and more computing resources than simple questions.
+
+What is the 90th percentile in OpenAI’s report?
+
+The 90th percentile represents the threshold for the most resource-intensive 10% of requests. It is used to show how demanding AI interactions differ from typical requests.
+
+Has OpenAI improved AI energy efficiency?
+
+Yes. OpenAI reported that average electricity consumption per request fell 27% between March and July 2026. Direct water consumption also declined by 49%.
+
+Does OpenAI’s study include AI model training?
+
+The headline per-request figures focus on inference and exclude model pretraining, post-training and fine-tuning. OpenAI separately provided an amortised pretraining estimate for one flagship model.
+
+Does one ChatGPT request have a large environmental impact?
+
+A median request has relatively low measured resource consumption, but the impact varies significantly depending on the task. Large-scale usage and complex automated workflows can create substantial cumulative infrastructure demand.

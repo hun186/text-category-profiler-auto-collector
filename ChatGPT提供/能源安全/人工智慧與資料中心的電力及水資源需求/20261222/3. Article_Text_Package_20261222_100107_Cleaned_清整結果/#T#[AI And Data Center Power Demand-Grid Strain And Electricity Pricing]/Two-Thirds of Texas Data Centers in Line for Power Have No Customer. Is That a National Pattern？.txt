@@ -1,0 +1,77 @@
+ERCOT’s survey finds 286 of 429 projects with no end-use customer and at least $167 billion of planned on-site power, most of its capacity backup. Other regions show a similar gap.
+
+The Electric Reliability Council of Texas (ERCOT) reported on December 10, 2026 that 286 of 429 facilities (67%), holding 61% of requested grid demand, report no end-use customer. Another 39 (9%) have customers for part. Only 104 (24%) have customers for all of it.
+
+The 429 request 177.4 gigawatts. The grid’s record peak is 91.1 gigawatts, set July 22, 2026. By ENB’s math, about 108 gigawatts of that has no customer.
+
+Most of the On-Site Power Is Insurance
+
+The survey found at least $167 billion of planned on-site generation. Most of that capacity, about 93 of 185 gigawatts, is backup power “isolated from the grid and generally not available to ERCOT,” the report says. Diesel and batteries are about $74 billion, gas about $60 billion. Only 14 of 429 sites expect no net draw from the grid in 2032.
+
+A different $167 billion sits in the same report: the state sales tax exemption, 78% of $214 billion in expected public assistance.
+
+Texas is the first grid operator ENB found that asked every project in line whether it has an end-use customer, so the percentages do not transfer. Elsewhere, a similar gap shows up between requested load and load backed by firm commitments:
+
+Virginia: Dominion reports 54.9 gigawatts of data center capacity in various stages of contracting, with more than 12 gigawatts under signed service agreements.
+
+Ohio: AEP Ohio cut its large-load forecast from 30 gigawatts to 13 after a tariff made data centers pay for at least 85% of requested power.
+
+PJM: its January 2026 forecast cut the 2028 summer peak by 4,414 megawatts (2.6%) from the prior year’s forecast, citing “improved vetting of requested adjustments for data centers and large loads” along with updated electric vehicle and economic forecasts.
+
+Nationwide: Grid Strategies found in November 2025 that the data center portion of utility load forecasts is likely overstated by roughly 25 gigawatts.
+
+Grid Strategies Vice President John Wilson still sees “somewhere in the neighborhood of 140 GW of growth over the next five years” in U.S. peak demand.
+
+October 8, 2026: Texas large-load rule takes effect: $100,000 study fee, $50,000 per megawatt in security.
+
+December 10, 2026: ERCOT files its reports.
+
+December 17, 2026: The Public Utility Commission of Texas (PUC) reviews the findings.
+
+Bills: someone pays for wires built for load that never shows.
+
+Protection: Texas now requires security and duplicate-request disclosure. Outside Texas, FERC’s June 18, 2026 show cause orders to the six regional grid operators it oversees push “Cost Recovery Agreements,” which Commissioner Rosner said are designed so large loads pay their fair share “regardless of whether the large load comes online as planned.” The orders are not final.
+
+This is information, not investment advice. Dominion shows more than 12 of 54.9 gigawatts under signed service agreements, and ERCOT says large loads approved to energize have drawn about 44% to 54% of their approved capacity since December 2025.
+
+Bloomberg is paywalled. ENB verified its figures in ERCOT’s report.
+
+ERCOT data is self-reported and unverified, and ERCOT’s cover letter says the totals are “likely overstated.”
+
+The survey covers 429 proposed data centers and crypto-mining sites of 25 megawatts or more seeking ERCOT connection, not the full large-load queue or operating sites.
+
+The $167 billion is a floor: only 219 of 332 sites gave costs.
+
+Most of the line for power in Texas is a line of promises. The grid and the ratepayer are no place to park a speculative bet. If wires get sized for 180 gigawatts and most of it never shows up, or builds its own diesel and walks off the grid, guess who gets the bill? That is why the 765-kV plan needs a hard look. Real customers, real contracts. AEP Ohio’s queue shrank by more than half once somebody had to pay up. That shows what the rest is worth. Demand is real, but it is not 180 gigawatts real. Build for signed load and make the speculators carry their own risk.
+
+Bloomberg, Most Data Centers Planned for Texas Don’t Yet Have Customers (paywalled): https://www.bloomberg.com/news/articles/2026-12-11/most-data-centers-planned-for-texas-don-t-yet-have-customers
+
+Bloomberg, Texas Survey Identifies $167 Billion of On-Site Power Projects (paywalled): https://www.bloomberg.com/news/articles/2026-12-11/texas-survey-identifies-167-billion-of-on-site-power-projects
+
+Bloomberg via Energy Connects, Texas Survey Identifies $167 Billion of On-Site Power Projects: https://www.energyconnects.com/news/gas-lng/2026/december/texas-survey-identifies-167-billion-of-on-site-power-projects/
+
+Electric Reliability Council of Texas (ERCOT), Data Center State and Community Impact Report, December 10, 2026: https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf
+
+Electric Reliability Council of Texas (ERCOT), cover letter to the Public Utility Commission of Texas: https://www.ercot.com/files/docs/2026/12/10/Cover-Letter-for-PUC-Filing-of-Data-Center-State-and-Community-Impact-Report.pdf
+
+Electric Reliability Council of Texas (ERCOT), news release, December 10, 2026: https://www.ercot.com/news/release/12102026-ercot-publishes-data
+
+Public Utility Commission of Texas, 16 TAC 25.194 Large Load Interconnection Standards: https://www.puc.texas.gov/agency/rulesnlaws/subrules/electric/25.194/25.194.pdf
+
+Public Utility Commission of Texas, Project 58000 filing: https://interchange.puc.texas.gov/Documents/58000_71_1704020.PDF
+
+Data Center Dynamics, Dominion Energy reports 54.9GW of data center demand in various stages of contracting: https://www.datacenterdynamics.com/en/news/dominion-energy-reports-549gw-of-data-center-demand-in-various-stages-of-contracting/
+
+Utility Dive, Manufacturers say AEP Ohio still inflating data center demand after halving forecast: https://www.utilitydive.com/news/aep-ohio-data-center-load-tariff-oma-manufacturers/811583/
+
+POWER Magazine, PJM Dials Back Near-Term Load Outlook but Maintains Steep Long-Term Growth Trajectory: https://www.powermag.com/pjm-dials-back-near-term-load-outlook-but-maintains-steep-long-term-growth-trajectory/
+
+PJM Interconnection, 2026 Long-Term Load Forecast Report, January 2026: https://www.pjm.com/-/media/DotCom/library/reports-notices/load-forecast/2026-load-report.pdf
+
+Utility Dive, Some load forecasts using unrealistically high load factors: Grid Strategies VP: https://www.utilitydive.com/news/some-load-forecasts-using-unrealistically-high-load-factors-grid-strateg/805927/
+
+Grid Strategies, Power Demand Forecasts Revised Up for Third Year Running, Led by Data Centers, November 2025: https://gridstrategiesllc.com/wp-content/uploads/Grid-Strategies-National-Load-Growth-Report-2025.pdf
+
+Federal Energy Regulatory Commission, Commissioner Rosner’s remarks on the large load show cause orders, June 18, 2026: https://www.ferc.gov/news-events/news/commissioner-rosners-remarks-large-load-show-cause-orders-e-7-e-12-june-18-2026
+
+Federal Energy Regulatory Commission, Office of Public Participation, Cost Transparency and Customer Protection Initiatives in FERC’s June 2026 Show Cause Orders: https://ferc.gov/cost-transparency-customer-protection

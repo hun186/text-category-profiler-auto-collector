@@ -1,0 +1,59 @@
+Shanghai Electric Advances Power Solutions for AI Data Centers and Overseas Grid Upgrades
+
+SHANGHAI, Dec. 14, 2026 /PRNewswire/ -- Shanghai Electric is advancing power transmission and distribution (T&D) technology, expanding its manufacturing network and developing its international business to meet changing electricity demand driven by artificial intelligence (AI) and the energy transition. Its equipment and system solutions are designed to deliver reliable, efficient power while enabling closer coordination between computing infrastructure and electricity supply.
+
+Aligning Computing Growth with Power Supply
+
+In July 2026, the International Energy Agency forecast that global electricity demand would increase by 3.6% in 2026 and 3.8% in 2027. In an October forecast, Goldman Sachs Research projected that global data center power demand would rise by approximately 170% between 2025 and 2030.
+
+Growing computing capacity is increasing both electricity consumption and the demands placed on power infrastructure. AI server racks can draw more than 50 kW, raising requirements for power density, efficiency and continuity of supply. Bulky conventional transformers and switchgear can take up space needed for server racks, making it harder to meet higher power demands within space-constrained facilities. Multistage power conversion can result in losses of 4% to 5%, translating into substantial energy waste at high loads. Where supply continuity is critical, mechanical switches may also struggle to respond quickly enough to rapid power disturbances.
+
+Developing Power Technologies for AI Data Centers
+
+To address these high-density, high-reliability power requirements, Shanghai Electric's Power Transmission and Distribution Group is drawing on capabilities across the T&D value chain to develop equipment and integrated systems for AI data centers (AIDCs), with solid-state transformers (SSTs) as the core of product development.
+
+Li Xiaoming, vice president of the group, said it is adapting renewable energy technologies for AIDCs and advancing product development and commercialization. The technology combines power electronics, high-frequency magnetics and digital control. Compared with conventional electromagnetic transformers, it offers a smaller footprint and more precise control and can achieve an overall efficiency of 98.5% or higher. Meanwhile, its real-time monitoring and control allow it to respond to millisecond-scale load changes and accommodate the variable loads of high-density computing facilities. An SST prototype designed specifically for AIDCs is expected to be unveiled in the near future.
+
+Expanding Manufacturing Capacity and Overseas Operations
+
+To support its broader T&D business and meet demand in southern China and Southeast Asia, the group is developing a CNY 1 billion T&D industrial park in Foshan, with plans to manufacture equipment including ±800 kV converter transformers.
+
+Through engineering, procurement and construction (EPC) projects, the group combines equipment manufacturing with engineering services to deliver integrated power solutions for overseas markets, drawing on equipment from Shanghai Electric and other Chinese manufacturers.
+
+In Sarawak, Malaysia, the company has participated in projects including the 500 kV backbone transmission grid and the Long San microgrid, which integrates solar power, battery energy storage system and diesel generators. In 2025, it signed a memorandum of understanding with China Three Gorges International for the 1,000 MW Bakun Reservoir floating solar project in Sarawak, extending its cooperation in local renewable energy development.
+
+In Uzbekistan, the company completed and handed over the country's first 220 kV digital substation in 2024, enhancing power supply capacity in the Jizzakh region. In the fourth quarter of 2025, it won an EPC contract to upgrade five substations in the country, setting company records for both the number of projects and the total contract value secured in a single award in that market.
+
+The group is accelerating its global expansion, delivering integrated AI-ready energy solutions that support grid upgrades and power infrastructure worldwide.
+
+** This press release is distributed by PR Newswire through automated distribution system, for which the client assumes full responsibility. **
+
+Third Moomoo Global Paper Trading Competition, Powered by Nasdaq TotalView®, Crowns Champion With 18,776% Simulated Return
+
+JERSEY CITY, N.J., Dec. 21, 2026 /PRNewswire/ -- Moomoo, a leading global investment and trading platform, announced the conclusion of its third Global Paper Trading Competition, which brought together more than 173,000 participants from countries and regions including the U.S., Canada, Australia, New Zealand, Singapore, Malaysia and Hong Kong SAR.
+
+Held under the theme "Real Market, Real Edge," this year's competition marked the third consecutive year of collaboration between Moomoo and Nasdaq. Participants had the opportunity to practice their trading skills and test strategies using paper trading without risking real money through simulated trades.
+
+The competition promoted financial literacy by giving participants a hands-on opportunity to explore market dynamics, test strategies and learn from simulated investment decisions. With a free one-month access to Nasdaq TotalView®, participants could examine professional-grade order book depth, gaining a clearer view of market supply and demand to help them spot opportunities earlier. The competition's AI Companions also proved popular, with Short-Term Sniper—the tool focused on technical indicators and short-term price movements—ranking as the most selected at 37.5%. Together, these resources encouraged participants to build their market knowledge and confidence through practice.
+
+By the end of the competition, each of the top three competitors had achieved a simulated return of more than 10,000%, with global champion Felipe Belmar reaching 18,776%. The first-, second-, and third-place winners received stock trading coupons worth US$10,000, US$3,000, and US$1,000, respectively. Belmar was also featured in a celebratory advertisement displayed on the Nasdaq Tower billboard in New York City's Times Square on December 16.
+
+Belmar said, "Trading did not teach me to read chance. It taught me how little of its order I can see. Its greatest value is not the freedom to fail, but the freedom to question what I believe is possible."
+
+Neil McDonald, Chief Executive Officer at Moomoo US, said, "Financial literacy starts with giving people the opportunity to learn and practice. Through our continued collaboration with Nasdaq, we're helping investors explore the markets and test their ideas in a simulated environment. Moomoo's free paper trading feature gives people a chance to practice strategies across stocks, options and futures, with access to real-time quotes and more than 100 tools. We're proud to see participants from around the world come together to learn and share their experiences."
+
+Over three years, the Moomoo paper trading competitions have generated more than 700,000 cumulative participations and offered a total of US$600,000 in trading coupons. Beyond the numbers, the initiative has brought investors together to practice trading, test strategies and share ideas—creating a global community where investors can learn, grow and build confidence together.
+
+Moomoo is a leading global investment and trading platform dedicated to empowering investors with user-friendly tools, data, and insights. Our platform is designed to provide essential information and technology, enabling users to make well-informed investment decisions. With advanced charting tools, pro-level analytical features, Moomoo evolves alongside our users, fostering a dynamic community where investors can share, learn, and grow together.
+
+Founded in the US, Moomoo has expanded its global presence to serve investors across multiple markets, including Singapore, Australia, Japan, Canada, Malaysia, and New Zealand. As a subsidiary of a Nasdaq-listed company, Moomoo is trusted by more than 32 million investors worldwide and has earned recognition from leading financial institutions and publications for its innovation and reliability.
+
+For more information, please visit Moomoo's official website at www.moomoo.com
+
+*The Paper Trading feature in the Moomoo app is for educational purposes, enabling simulated trading with virtual funds using live market data. Any orders, returns, costs, and other aspects within Paper Trading are simulated. Virtual performance does not ensure success in a live trading environment.
+
+Moomoo AI is an AI tool brought to you by Moomoo Technologies Inc. ("MTI"). The tool is powered by widely used, publicly available AI solutions. The tool's output should not be considered investment advice or a recommendation to buy or sell or hold a security and should not be used as the basis of any investment decision. MTI and its affiliates make no representations or warranties with respect to the accuracy, completeness, quality, or timeliness of Moomoo AI's output.
+
+Cash rewards represent potential credits for eligible equity purchases in your Moomoo brokerage account and hold no other value. Investing involves risk and the potential to lose principal. Securities offered through Moomoo Financial Inc., Member FINRA/SIPC.
+
+Bitmine Immersion Technologies (BMNR) Announces ETH Holdings Reach 6.116 Million Tokens, and Total Crypto and Total Cash & Marketable Securities Holdings of $9.8 Billion

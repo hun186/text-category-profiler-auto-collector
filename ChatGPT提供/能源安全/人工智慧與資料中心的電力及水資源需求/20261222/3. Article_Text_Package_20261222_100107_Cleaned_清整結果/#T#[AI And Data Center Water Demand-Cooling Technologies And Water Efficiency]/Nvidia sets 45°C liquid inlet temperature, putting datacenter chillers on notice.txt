@@ -1,0 +1,47 @@
+Nvidia's Rubin-generation racks are designed to run on warm coolant, which could let many facilities swap energy-hungry chillers for simple dry coolers
+
+Thu 26 Nov 2026 · 06:36 EST · 4 min read
+
+Nvidia has decided its next generation of AI hardware can handle a warm bath. Its Rubin-generation infrastructure and MGX-based rack designs are built to accept liquid coolant entering at up to 45°C (113°F), a figure that could change how data centers get rid of heat.
+
+The supercomputing crowd seems to have noticed. At SC25 in St. Louis, the show floor reportedly felt less like a computing conference and more like a trade fair for plumbers, crowded with pipes, pumps, manifolds and quick-disconnect fittings.
+
+Why 45 degrees changes the math
+
+Most data center liquid cooling has been designed around inlet temperatures of 30-35°C, which has been the prevailing industry standard. Keeping water that cool often requires mechanical chillers, which are essentially giant refrigerators that burn electricity to make cold water colder.
+
+Raise the acceptable inlet temperature to 45°C and the equation flips. Coolant that only needs to be lukewarm can be cooled by outside air in most climates, using outdoor dry coolers instead of chillers or evaporative cooling towers.
+
+The system uses direct-to-chip liquid cooling. Coolant flows straight to the processors through a closed loop filled with a mix of 75% water and 25% propylene glycol.
+
+It enters the chips at up to 45°C and exits at around 55°C. That roughly 10-degree rise is the heat being carried away from the silicon and dumped outside.
+
+In the most favorable climates, the design reportedly needs chillers only about 1% of the year. For the remaining 99%, dry coolers handle the load on their own.
+
+No fans, less water, smaller bills
+
+The Rubin generation is Nvidia’s first fully liquid-cooled AI infrastructure. Every component in the rack is cooled by liquid, and the internal fans are gone entirely.
+
+The bigger story may be water. Conventional cooling tower systems typically consume around 2.6 million gallons of water per MW per year, because they shed heat through evaporation.
+
+Nvidia’s closed-loop, dry-cooler approach could push that figure to nearly zero under favorable conditions. The same coolant circulates repeatedly instead of evaporating into the sky.
+
+Then there is the money. Projections put annual savings in cooling energy and water costs at more than $4 million for a 50 MW hyperscale facility.
+
+From keynote to plumbing aisle
+
+Nvidia CEO Jensen Huang highlighted the new cooling specification during CES in January 2026. Supercomputing events such as SC25 have been the venues for deeper technical discussion of what the spec means for high-density GPU racks.
+
+Several big companies are already exploring the systems. Early adopters reportedly include CoreWeave, Google, Microsoft, Nebius and Oracle, a list that covers both hyperscale cloud giants and specialized AI cloud providers.
+
+What this means for operators and suppliers
+
+For data center operators, the most immediate effect is on capital spending. A facility that needs chillers only a tiny fraction of the year may be able to buy fewer of them, size them smaller, or rely on dry coolers almost exclusively.
+
+That could shift construction budgets away from heavy mechanical plant and toward piping, pumps, coolant distribution and the dry coolers themselves. The vendors showing off manifolds and quick-disconnects at SC25 were not there by accident.
+
+Water matters on its own, too. Data centers have faced rising scrutiny over energy and water consumption, and a design that could cut water use to near zero in good conditions gives operators a stronger argument when seeking permits or facing local pushback.
+
+There are caveats. The headline benefits are tied to favorable climates, and hotter regions may still need chillers more often than the 1% figure suggests.
+
+Retrofitting existing facilities built around 30-35°C cooling loops is also a different problem than designing new ones from scratch. Older halls with cooling towers and chiller plants already installed will not convert overnight.

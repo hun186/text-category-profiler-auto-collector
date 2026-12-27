@@ -1,0 +1,145 @@
+<p>Just weeks after every RTO/ISO filed its response to FERC’s June 2026 large load show cause orders, the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA or Act) directed the Federal Energy Regulatory Commission (FERC) to adopt a new cost-responsibility standard for data centers and to issue a series of related rulemakings. Many of the newly filed RTO/ISO proposals were not built for that standard. The potential result is a delay in FERC action on the pending filings and continued uncertainty for large load customers as market rules shift again—first to satisfy the show cause orders, then to conform to BAAJA.</p>
+
+<h2>Key takeaways</h2>
+
+<ul>
+
+<li>BAAJA, enacted on December 3, 2026, establishes a series of regulatory deadlines for FERC to act on several issues related to large loads’ interconnection to the bulk power grid, including some issues FERC already asked each RTO/ISO to address in its June 18, 2026, large load show cause orders. </li>
+
+<li>One of the most significant and immediate areas of overlap is cost responsibility: BAAJA establishes that data centers and other “computational load” customers should pay both the costs of using the existing transmission system (embedded costs) and the additional costs of expanding it to accommodate their demand (incremental expansion costs)—a sharp departure from FERC’s long-standing policy against charging customers both. FERC must revise its 1994 transmission pricing policy statement and issue a notice of proposed rulemaking (NOPR) within 90 days. </li>
+
+<li>In mid-November, each RTO/ISO filed its show cause response along with multiple intertwined Federal Power Act (FPA) Section 205 filings overhauling large load transmission service, interconnection, co-location arrangements, and cost-allocation (Show Cause Responses). Several of the cost recovery structures filed by RTOs/ISOs and transmission owners do not clearly line up with BAAJA’s new standard. </li>
+
+<li>BAAJA also requires FERC rulemakings on consolidated generation and transmission planning, regional planning, local planning oversight, grid enhancing technologies, interconnection queue automation, and grid data access. Several of these initiatives overlap with issues raised in the show cause dockets, while others have broader implications for the timing, cost, and availability of transmission service to large loads. </li>
+
+<li><strong>Bottom line:</strong> Expect continued regulatory uncertainty as FERC decides how and when to act on the pending filings in light of BAAJA, and expect successive rounds of tariff and market rule changes as FERC resolves the pending large load proceedings and implements BAAJA’s requirements. Large load customers should build that uncertainty into project timelines, cost recovery agreements, and credit support requirements where possible.</li>
+
+<h2>Background: Relevant BAAJA provisions</h2>
+
+<p>Beyond its historic permitting reforms, BAAJA adds or amends FPA provisions that directly address large load integration. For a broader discussion of the full Act, including NEPA, Clean Water Act, Endangered Species Act, project certainty, and historic preservation reforms, see our earlier update, <a href="https://www.ashurstperkinscoie.com/en/insights/the-bipartisan-american-affordability-and-jobs-act-of-2026/">The Bipartisan American Affordability and Jobs Act of 2026: A comprehensive overhaul of federal permitting infrastructure</a>. The provisions most relevant to large load integration are summarized below.</p>
+
+<h3>Section 2107 (ratepayer protection)</h3>
+
+<p>Congress declared it national policy that computational load owners and operators bear the full cost of the electric service and infrastructure they require “regardless of whether they take the electric service that they request.” “Computational load” includes data centers, AI training and deployment, crypto mining, and similar uses. </p>
+
+<p>Within 90 days of enactment (by March 3, 2027), FERC must revise its 1994 pricing policy statement to require public utilities and transmitting utilities to charge “eligible computational load customers” embedded cost plus a reasonable assessment of incremental cost. Incremental payments must be credited against the utility’s annual transmission revenue requirement to prevent double recovery, and customers electing non-firm service must receive a lower cost of transmission service.</p>
+
+<p>Within the same 90-day period, FERC must also issue a notice of proposed rulemaking, and, within one year of the NOPR, a final rule. The rulemaking must, among other things, cover standardized incremental cost and cost-reduction analyses and establish or revise transmission rates for existing customers. FERC may treat eligible computational load customers as a class, and FERC will decide the definition of “eligible computational load customer.” </p>
+
+<p>Importantly, Section 2107(a)(3)(D) preserves a role for benefit-based transmission cost allocation. For transmission facilities subject to FPA Section 216(f) (amended provision governing cost allocation for certain transmission facilities subject to federal siting authority), selected under FPA Sections 225 (new provision governing regional and interregional transmission planning) or 228 (new provision governing consolidated generation interconnection and transmission planning), or covered by applicable FERC rules or orders, computational load customers’ incremental cost responsibility is determined under the applicable cost allocation framework. Thus, computational load customers are not necessarily responsible for the entire cost of a transmission project simply because their load growth drives the need for the project. </p>
+
+<h3>New FPA Section 229 (retail protection floor)</h3>
+
+<p>Retail incremental costs of serving a computational load site may not be recovered from customers other than computational load owners or operators, and cost recovery from the large load customer must continue if the customer terminates its service agreement or ceases purchasing electricity before those costs are fully recovered. Utilities must obtain sufficient financial assurances before building facilities to serve the computational load site, with credit for financial assurances already posted with a public utility or RTO. </p>
+
+<p>Section 229 also expressly recognizes states’ authority to impose above-cost rates, conduct competitive solicitations or run open seasons, require new generation, condition retail service on limited-withdrawal transmission service, and establish less favorable rates and service terms for computational loads than for other large customers. </p>
+
+<p>The minimum retail ratepayer protections apply to computational load sites interconnecting on or after December 3, 2026. Existing state-approved service arrangements remain in effect, subject to prospective revisions permissible under state law. Section 229 also preserves the existing division of federal and state jurisdiction. </p>
+
+<h3>Section 2106/new FPA Section 228 (consolidated planning)</h3>
+
+<p>Within 18 months of enactment, FERC must issue a rule requiring each transmission organization to file a consolidated interconnection and regional transmission planning process. The process must jointly evaluate generation and transmission needed over a 20-year horizon and publish planned interconnection locations for generation, storage, and transmission customers, with upfront fixed subregional per-MW fees for generation and storage interconnection locations. It must use a single-decision-point study with nonrefundable security and withdrawal penalties to deter speculative projects once interconnection costs and contingency-related limitations are known. Transmission organizations must submit compliance filings within two years of enactment and conduct planning at least every two years. FERC may find existing processes compliant. </p>
+
+<h3>Sections 2103 and 2104 (new FPA Sections 225 and 226)</h3>
+
+<p>Section 2103 requires FERC to issue a regional and interregional planning rule within 180 days of enactment, establishing a common set of transmission benefits for planning and beneficiary-based cost allocation and a bar on involuntary cost allocation to customers receiving no or only trivial benefits relative to the costs allocated. Existing effective planning orders, including Order No. 1920 et seq., are treated as compliance with the regional transmission planning and cost allocation requirements. </p>
+
+<p>Section 2104 requires FERC, within one year of enactment, to establish a state-referral process for FERC review of local transmission planning practices that may result in inefficient or uneconomic investments or interfere with regional transmission planning. Available remedies include required changes to local planning processes, return on equity reductions, loss of the presumption of prudence, and civil penalties. </p>
+
+<h3>Sections 2109, 2110, and 2111 (grid enhancing technologies, interconnection queue management, and grid data access)</h3>
+
+<p>These provisions establish a mandate, backed by a presumption of prudence and potential penalties for noncompliance, to deploy grid-enhancing technologies in covered transmission projects wherever benefits exceed costs (new FPA Section 232); require a rulemaking on AI-assisted interconnection queue management; and establish new grid-data duties that expressly cover load interconnection studies (new FPA Section 233). The grid data provisions require entities possessing or controlling grid data necessary to complete the covered studies, including load interconnection studies, to provide requested data to transmission providers within 15 days, unless FERC establishes an alternative compliance timeline, and establish an expedited complaint process to address noncompliance.</p>
+
+<h3>Section 2114</h3>
+
+<p>This Section requires the U.S. Energy Information Administration (EIA) to revise its Form EIA-861 (Annual Electric Power Industry Report), or any successor form, by January 1, 2027, to separately include information from computational load sites. Form EIA-861 currently collects information from electric utilities and power marketers, including electricity sales, revenues, customer counts, and operational data. </p>
+
+<h2>Where BAAJA and the show cause orders overlap </h2>
+
+<p>In its June 18, 2026, orders to PJM, SPP, MISO, NYISO, CAISO, and ISO-NE, FERC required each region to address five areas: (1) application, study, and operating rules for large loads; (2) cost transparency and a pro forma cost recovery agreement; (3) co-location and behind-the-meter generation; (4) new flexible transmission services; and (5) generator interconnection pathways for electrically proximate load. Each RTO/ISO also had to file an informational report on generation adequacy. BAAJA now also speaks directly to several of these areas, although the scope of its requirements does not align precisely with that of the show cause orders: </p>
+
+<li><strong>Cost recovery: </strong>The orders proposed cost recovery agreements under which an eligible customer makes a minimum contribution toward the transmission owner’s revenue requirement if a large load fails to materialize, with payments credited to that revenue requirement. Section 2107’s requirement that computational loads bear costs “regardless of whether they take the service,” together with its crediting requirement, track that approach closely.</li>
+
+<li><strong>Flexible service: </strong>The orders build on <a href="https://www.ashurstperkinscoie.com/en/insights/ferc-issues-large-load-interconnection-show-cause-orders-to-each-rto-and-iso/">PJM-style Interim NITS and firm and non-firm contract demand services, as well as SPP’s CHILLS model</a> to promote flexible transmission service across every region. Section 2107 now adds a statutory instruction requiring FERC to provide for lower-cost transmission service for eligible customers serving computational loads that elect non-firm service.</li>
+
+<li><strong>Generation and load together: </strong>The orders’ resource adequacy reporting requirements and their invitation to study generation alongside electrically proximate load are, in effect, a regional preview of the broader consolidated generation-and-transmission planning that new FPA Section 228 will require.</li>
+
+<li><strong>Advanced transmission technologies:</strong> The orders contemplate requiring RTOs/ISOs to evaluate alternative transmission technologies in large load studies but expressly do not mandate their deployment. New FPA Section 232 goes further and requires deployment of grid-enhancing technologies for new or modified transmission facilities subject to FERC’s jurisdiction where the benefit-cost ratio exceeds one.</li>
+
+<li><strong>Interconnection study processes, efficiency, and data access: </strong>The orders seek more efficient and transparent application and study processes for large loads. BAAJA builds on these objectives by requiring streamlined interconnection and transmission service study processes, a rulemaking addressing the use of advanced computing technologies to expedite generator interconnection studies, and the collection, maintenance, and timely sharing of grid data necessary to conduct generation and load interconnection studies. <span></span></li>
+
+<p>There are also important differences in scope. BAAJA applies to “computational load” of any size and to all public utilities and transmitting utilities, including utilities outside RTOs, which did not receive show cause orders. The orders use a 50 MW, above-69 kV threshold, or SPP’s 10 MW/50 MW HILL thresholds, and reach any commercial or industrial load. A manufacturing facility could therefore be a “large load” under an RTO tariff but outside Section 2107. A smaller data center could fall within Section 2107 but outside the RTO large load process. </p>
+
+<h2>Filed proposals that may not fit the new statutory requirements</h2>
+
+<p>RTOs/ISOs filed FPA Section 205 proposals in mid-November 2026. Those filings were built to satisfy the show cause orders, which preserved FERC’s policy of generally rolling network upgrade costs into embedded-cost rates while adding a minimum-contribution backstop. Several filed designs reflect that premise, and they do not obviously deliver “embedded cost plus incremental cost” as Section 2107 contemplates. </p>
+
+<li><strong>PJM</strong> filed its Fast Energization Process on November 16, 2026, studying generation and large load transmission service requests together in a single 12-month cycle, along with Interim NITS and firm and non-firm contract demand services. Eligible customers serving large loads must sign a Transmission Owner Cost Recovery Agreement to enter the process, and the PJM transmission owners separately filed the cost allocation, cost recovery framework, and rates for the new services. Notably, PJM’s design abandons any direct tie between an individual request and specific upgrades, assigning instead a “percentage cost responsibility” across each cycle’s portfolio and leaving states to sub-allocate costs to retail customers. That portfolio approach sits uneasily with Section 2107’s customer-specific embedded-plus-incremental model. Timing compounds that uncertainty: PJM seeks a March 16, 2027, effective date for its new services but an indefinite effective date for Fast Energization, which PJM expects to open no earlier than late November 2027 and says full acceptance within 10 months is likely needed to stay on schedule.</li>
+
+<li><strong>MISO</strong> and its transmission owners filed a pro forma Large Load Cost Recovery Agreement (Attachment LLL), with a requested effective date of February 14, 2027. The agreement would allow the transmission owner to elect to roll upgrade costs into its rates, subject to the customer’s “Total Required Revenue Commitment” equal to a 20-year incremental revenue requirement. Structurally, this is a guaranteed minimum against rolled-in rates, not an incremental charge stacked on top of embedded costs.</li>
+
+<li><strong>CAISO</strong> participating transmission owners filed cost recovery agreements under which the eligible customer pays only the shortfall between the annual incremental revenue requirement and the access charge revenue attributable to its load. Southern California Edison, for example, proposed a Minimum Annual Revenue Obligation tied to the Regional Access Charge. These “greater-of” designs protect against stranded cost. However, a customer whose access charge payments cover the incremental requirement would pay embedded cost only. CAISO’s lack of Order No. 888 services also complicates applying a pricing policy statement written for traditional network and point-to-point service.</li>
+
+<li><strong>NYISO</strong> transmission owners proposed recovering 100% of network upgrade and attachment facility costs over a compressed 15-year formula rate, in addition to transmission service charges, with a covenant against shifting recovered costs to other customers. This design is closer to the Section 2107 model, but the pro forma agreements are not proposed to take effect until May 1, 2028.</li>
+
+<li><strong>ISO-NE</strong> and its participating transmission owners proposed a three-party agreement that includes the large load entity itself. It provides for a credited cost recovery charge and an exit fee at net book value, and it sets a zero-MW netting threshold for behind-the-meter generation serving large loads. That addresses wholesale netting concerns BAAJA does not reach. Because the charge applies only when necessary, however, whether it meets Section 2107’s embedded-plus-incremental standard is open to argument.</li>
+
+<li><strong>SPP</strong> presents a distinct case. FERC flagged that large load-driven upgrades can be base plan funded through rolled-in rates. BAAJA’s coordination clause, which defers to cost assignment under regional planning and Commission rules, may preserve some of that roll-in even after Section 2107 takes effect.</li>
+
+<p><strong>What FERC may do: </strong>FERC’s choices bear directly on reliability and on the speed of large load interconnection—the reasons it moved quickly in June. It could accept the filed proposals as compliant with the show cause orders and revisit them in the Section 2107 rulemaking; condition acceptance on later conformance with the Section 2107 rule; seek more information from RTOs/ISOs regarding the extent to which their proposals are BAAJA-compliant; or hold some (but not all) dockets in abeyance pending the new policy statement. Under any of these paths, market participants should anticipate continued regulatory uncertainty and the potential for further rule changes.</p>
+
+<p><strong>What it means for deals: </strong>Eligible customers (often load-serving entities or electric distribution companies acting for a data center), developers, and transmission owners are negotiating cost recovery agreements, posting security, and committing capital under rules that may change within months. Section 2107 expressly contemplates revising rates for existing customers, raising the stakes for agreements signed in the interim. Credit support is another friction point: The show cause orders let eligible customers count retail credit support against wholesale requirements, while new FPA Section 229 credits wholesale assurance against retail requirements. Parties should ensure security is neither double-counted nor left uncounted as the regimes are reconciled and should consider change-in-law and reopener provisions now.</p>
+
+<h2>BAAJA deadlines (measured from the December 3, 2026, enactment date)</h2>
+
+<table border="1" cellspacing="0" cellpadding="0" width="624" style="border:medium none;width: 6.5in;">
+
+<thead>
+
+<tr>
+
+<td style="background: lightgrey; width: 127.6pt; padding: 4pt 6pt; border: 1pt solid black; text-align: left;">
+
+<p style="text-align: center;"><span style="color: black;"><strong>Deadline</strong></span></p>
+
+</td>
+
+<td style="background: lightgrey; width: 340.4pt; padding: 4pt 6pt; border-width: 1pt 1pt 1pt medium; border-style: solid solid solid none; border-top-color: black; border-right-color: black; border-bottom-color: black; text-align: left;">
+
+<p style="text-align: center;"><span style="color: black;"><strong>Action</strong></span></p>
+
+<tbody>
+
+<td style="width: 127.6pt; padding: 4pt 6pt; border-width: medium 1pt 1pt; border-style: none solid solid; border-right-color: black; border-bottom-color: black; border-left-color: black; text-align: left;">
+
+<p>March 3, 2027</p>
+
+<td style="width: 340.4pt; padding: 4pt 6pt; border-width: medium 1pt 1pt medium; border-style: none solid solid none; border-right-color: black; border-bottom-color: black; text-align: left;">
+
+<p>FERC revises transmission pricing policy for data centers and issues Section 2107 NOPR addressing transmission pricing for eligible computational load customers (final rule due within one year after the NOPR)</p>
+
+<p>June 1, 2027</p>
+
+<p>FERC regional and interregional planning rule under new FPA Section 225</p>
+
+<p>December 3, 2027</p>
+
+<p>Local planning referral rule (Section 226); grid-enhancing technologies order or rule (Section 232); interconnection queue automation rulemaking (Section 2110); first grid data access rule or order and automated study reference specification (Section 233)</p>
+
+<p>No later than March 3, 2028 </p>
+
+<p>FERC issues final computational load transmission pricing rule (one year after proposed rule)</p>
+
+<p>June 3, 2028 </p>
+
+<p>Consolidated planning rule (Section 228), with transmission organization filings due within two years of enactment and planning cycles every two years</p>
+
+<p>December 3, 2028</p>
+
+<p>Regional and interregional planning processes and consolidated interconnection and planning processes filed with FERC</p>
+
+</table>
+
+<p> </p>
+
+<p>Join us for a webinar. Our team will discuss these changes and what they mean for your projects on Monday, December 14, 2026, at 1 p.m. ET / 10 a.m. PT. Speakers include Ted Boling, Marc Campopiano, Jessica Lynch, and Laura Zagar. <a href="https://events.ashurstperkinscoie.com/httpswwwashurstperkinscoieco?gz=none">Register here</a>.</p>

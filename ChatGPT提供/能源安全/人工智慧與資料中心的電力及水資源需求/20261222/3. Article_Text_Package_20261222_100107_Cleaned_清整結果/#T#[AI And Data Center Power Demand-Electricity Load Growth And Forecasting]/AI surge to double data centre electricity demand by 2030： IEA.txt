@@ -1,0 +1,37 @@
+Data centre electricity consumption is expected to reach about 945 terawatt hours by 2030.
+
+Published Apr 10, 2025, 03:13 PM
+
+Updated Apr 10, 2025, 03:22 PM
+
+PARIS - Electricity consumption by data centres will more than double by 2030, driven by artificial intelligence (AI) applications that will create new challenges for energy security and CO2 emission goals, the IEA said on April 10.
+
+At the same time, AI can unlock opportunities to produce and consume electricity more efficiently, the International Energy Agency (IEA) said in its first report on the energy implications of AI.
+
+Data centres represented about 1.5 per cent of global electricity consumption in 2024, but that has increased by 12 per cent annually over the past five years.
+
+Generative AI requires colossal computing power to process information accumulated in gigantic databases.
+
+Together, the United States, Europe, and China currently account for about 85 per cent of data center consumption.
+
+Big tech companies increasingly recognise their growing need for power. Google in 2024 signed a deal to get electricity from small nuclear reactors to help power its part in the AI race.
+
+Microsoft is to use energy from new reactors at Three Mile Island, the site of America’s worst nuclear accident, when it went through a meltdown in 1979. Amazon also signed an accord in 2024 to use nuclear power for its data centres.
+
+At the current rate, data centres will consume about three per cent of global energy by 2030, the report said.
+
+According to the IEA, data centre electricity consumption will reach about 945 terawatt hours by 2030.
+
+“This is slightly more than Japan’s total electricity consumption today. AI is the most important driver of this growth, alongside growing demand for other digital services,” said the report.
+
+One 100 megawatt data centre can use as much power as 100,000 households, the report said. But it highlighted that new data centres, already under construction, could use as much as two million households.
+
+The Paris-based energy policy advisory group said that “artificial intelligence has the potential to transform the energy sector in the coming decade, driving a surge in electricity demand from data centres worldwide, while also unlocking significant opportunities to cut costs, enhance competitiveness, and reduce emissions”.
+
+Hoping to keep ahead of China in the field of AI, US President Donald Trump has launched the creation of a National Council for Energy Dominance tasked with boosting electricity production.
+
+Right now, coal provides about 30 per cent of the energy needed to power data centres, but renewables and natural gas will increase their shares because of their lower costs and wider availability in key markets.
+
+The growth of data centres will inevitably increase carbon emissions linked to electricity consumption, from 180 million tonnes of CO2 today to 300 million tonnes by 2035, the IEA said. That remains a minimal share of the 41.6 billion tonnes of global emissions estimated in 2024. AFP
+
+AI/artificial intelligence

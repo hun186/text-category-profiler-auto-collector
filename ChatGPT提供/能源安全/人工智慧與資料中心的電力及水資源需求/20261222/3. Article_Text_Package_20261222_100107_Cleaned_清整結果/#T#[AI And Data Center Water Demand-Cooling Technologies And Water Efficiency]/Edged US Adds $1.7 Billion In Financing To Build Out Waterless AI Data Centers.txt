@@ -1,0 +1,13 @@
+Edged US has secured approximately $1.7 billion in new financing commitments to support the expansion of its U.S. data center network. The agreements bring the company’s 2026 financing commitments to $3.6 billion. Edged US said the three facilities could be expanded by another $1 billion over time.
+
+MUFG Bank led an expanded $395 million corporate revolving credit facility and a $950 million letter of credit facility, with Natixis CIB serving as documentation agent on the latter. Deutsche Bank and TD Securities led a separate $330 million increase to Edged US’s multi-asset project finance facility.
+
+The lender group for the revolving credit and letter of credit facilities also includes Citibank, Mizuho Bank, Goldman Sachs Bank USA, CIBC, Standard Chartered, Société Générale and Crédit Agricole CIB. Standard Chartered and First Citizens Bank joined Deutsche Bank and TD Securities on the project financing.
+
+Edged US has campuses operating or under development in Atlanta, Chicago, Columbus, Council Bluffs, Dallas, Des Moines, Fort Worth, Kansas City and Phoenix. The company builds data centers for hyperscalers, technology providers and large enterprises. Its ThermalWorks waterless cooling system supports liquid-to-chip cooling, and the company targets a design power usage effectiveness of 1.15 across its portfolio.
+
+“This financing gives us the flexibility to move at the speed our customers need. We’re grateful to MUFG, Deutsche Bank, TD Securities and our full lender group for their continued confidence. Strong partners like these let us keep building AI-ready capacity that is efficient by design and built for the long term.”
+
+“AI is changing what customers need from their infrastructure partners. They need capacity that comes online fast, scales with them and doesn’t come at the expense of water or energy. With $3.6 billion in commitments so far this year, we’re well positioned to deliver that across our growing portfolio of U.S. campuses.”
+
+Bryant Farland, CEO of Edged US

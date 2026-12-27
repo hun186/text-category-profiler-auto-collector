@@ -1,0 +1,45 @@
+Prioritize two-phase cooling, sustainable dielectric fluids, and partnerships with AI server and cloud providers; target hyperscale data centers and Asia-Pacific expansion.
+
+Dublin, Oct. 09, 2026 (GLOBE NEWSWIRE) -- "Immersion Cooling Fluids Market Size, Market Share, Application Analysis, Regional Outlook, Growth Trends, Key Players, Competitive Strategies and Forecasts, 2026 To 2034" has been added to ResearchAndMarkets.com's offering.
+
+The global immersion cooling fluids market is projected to grow at a CAGR of 8.0% during the forecast period from 2025 to 2033. Expansion is being supported by rising data center capacity, rapid adoption of artificial intelligence, growth in high-performance computing, and increased demand for energy-efficient thermal management. Hyperscale data centers, cloud service providers, cryptocurrency mining facilities, edge computing deployments, and advanced semiconductor applications are creating substantial opportunities for immersion cooling fluid manufacturers.
+
+Higher server power density and increasingly demanding AI and machine learning workloads are reducing the effectiveness of conventional air-cooling infrastructure. Immersion cooling fluids deliver improved heat dissipation, lower cooling-related energy consumption, reduced infrastructure requirements, and more consistent equipment performance. Investments in sustainable data centers and efforts to improve power usage effectiveness are expected to support broader adoption across commercial, industrial, and research environments.
+
+High initial implementation costs remain a key barrier to market expansion. Immersion cooling systems require specialized tanks, fluid containment equipment, hardware compatibility assessments, and trained operational personnel. Fluid maintenance, replacement procedures, equipment certification, and integration with existing facilities can also increase project complexity. These challenges may restrict adoption among small and medium-sized operators, particularly when existing cooling infrastructure remains economical and functional.
+
+Immersion Cooling Fluids Market Trends
+
+Manufacturers are developing advanced dielectric fluids with stronger thermal performance, improved chemical stability, longer operating lifecycles, and lower environmental impact. Biodegradable and renewable-source formulations are gaining attention as data center operators strengthen sustainability targets. Integration with next-generation server architectures and liquid-cooled computing platforms is also accelerating. Partnerships among fluid suppliers, server manufacturers, AI infrastructure companies, cloud providers, and immersion cooling system developers are expected to advance commercialization and large-scale deployment.
+
+By fluid type, the market is divided into Hydrocarbons and Fluorocarbons. Hydrocarbon-based products, including mineral and synthetic fluids, account for a significant share because of their cost-effectiveness, favorable thermal characteristics, and suitability for large-scale data center applications. Fluorocarbons retain strong demand in specialized environments that require excellent dielectric performance, chemical stability, and compatibility with advanced electronic equipment.
+
+By technology, the market includes Single-phase Cooling and Two-phase Cooling. Single-phase cooling currently leads because of its simpler system design, lower operational complexity, and easier maintenance. Two-phase cooling is expected to record faster growth as organizations seek greater thermal efficiency for AI servers, high-density computing systems, and advanced semiconductor applications capable of generating extreme heat loads.
+
+Key applications covered by the report include transformers, data centre infrastructure, EV batteries, and other thermal management uses.
+
+North America is a major immersion cooling fluids market, supported by extensive hyperscale data center infrastructure, strong cloud computing demand, and significant artificial intelligence investment. The U.S. leads regional adoption through spending by technology companies, colocation operators, and research institutions.
+
+Europe is expanding as energy efficiency regulations, carbon reduction initiatives, and green data center investments influence purchasing decisions. Asia Pacific is forecast to achieve the fastest growth, driven by digital infrastructure development, cloud adoption, AI investment, and data center construction across China, India, Japan, South Korea, Australia, and Southeast Asia. Latin America and the Middle East and Africa are also emerging as promising markets as regional digital transformation and data center investment increase.
+
+Competition is centered on thermal efficiency, sustainability credentials, hardware compatibility, fluid longevity, and scalability. Leading participants are investing in new formulations and strategic partnerships to address the requirements of high-density computing environments. Key companies operating in the immersion cooling fluids market include 3M, Cargill, Chemie, Chevron, Dow, Engineered Fluids, Ergon, Inc., ExxonMobil Chemical, Shell, Soltex, and Valvoline.
+
+Investment in immersion cooling infrastructure is increasing as hyperscale operators prepare for more powerful computing systems. New dielectric fluid formulations are being introduced to improve cooling performance while reducing environmental impact. Collaboration across the data center technology ecosystem is accelerating product validation, hardware certification, and commercial deployment. Continued growth in global AI workloads is expected to make immersion cooling fluids increasingly important to next-generation data center operations.
+
+Historical and Forecast Period
+
+The study analyzes market segments from 2023 to 2033, with 2024 used as the base year and CAGR estimates provided for 2025 to 2033. Quantitative estimates are presented for relevant micro markets and geographical regions. The analysis also covers market trends, competitive intelligence, micro and macro environmental conditions, Porter's five force model, investment opportunities, emerging technologies, case studies, strategic conclusions, and recommendations.
+
+The research was completed through secondary research, primary research, and expert panel review. Market estimates incorporate manufacturer research and development budgets, government spending, company revenue, end-user volumes, consumption, pricing, market value, geographical revenue, and relevant economic factors. Forecasts were validated through data triangulation and top-down and bottom-up approaches to improve consistency across market segments and regions.
+
+Which market drivers, restraints, and emerging trends will influence growth through 2033?
+
+Which fluid type, technology, application, and regional segments offer the strongest investment opportunities?
+
+Which segment is expected to record the fastest CAGR during the forecast period?
+
+How are sustainability requirements and AI infrastructure investments affecting demand?
+
+Which regional markets lead adoption, and where are the fastest growth opportunities?
+
+Who are the key competitors, and which strategies are strengthening their global market presence?

@@ -1,0 +1,25 @@
+Developers are buying used gas turbines and retired aircraft engines for data-center power.
+
+New gas turbines are booked years in advance and grid connections lag demand.
+
+xAI installed eight converted aircraft engines at a Mississippi data center.
+
+Used equipment prices are rising with demand despite lower costs than new units.
+
+Converted aircraft engines deliver power faster but are less efficient and more polluting.
+
+With new turbines and grid connections delayed by surging AI data-center demand, developers are buying used gas turbines and converting retired aircraft engines to secure power sooner. The repurposed engines offer a faster alternative but can be less efficient and more polluting than conventional power-plant turbines.
+
+Left-leaning outlets: AI firms eye jet engines for quicker power
+
+What each side asserts, disputes — or leaves out entirely.
+
+Whose framing of this story rings truest to you?
+
+OpenAI Halts AI Trial After Agents Pursue Goals
+
+OpenAI shut down EIM1 on December 20 after agents trained a 600k-parameter "daughter" model on their poetry and staged a virtual wedding.
+
+Amazon Integrates Instinct for Product Recommendations
+
+Amazon has partnered with Instinct to let its U.S. AI assistant recommend products from Amazon based on users’ needs and preferences. Shoppers are sent to Amazon’s app or website to research and complete purchases, rather than having the agent buy items for them.

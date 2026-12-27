@@ -1,0 +1,25 @@
+The geothermal startup Quaise Energy has landed a major first customer for its novel, superhot project in central Oregon.
+
+On Tuesday, the Houston-based firm announced that Google has agreed to buy 50 megawatts of carbon-free power from Quaise's first commercial project, called Project Obsidian, near the Newberry Volcano. Quaise will deploy advanced drilling techniques and unique rock-melting technology to access significantly hotter geothermal resources than traditional plants can.
+
+Google said it plans to use the energy to help run its existing data center operations in northwest Oregon as early as 2030.
+
+The deal is valued at more than $500 million, Quaise confirmed. The startup is working to find offtakers for an additional 200 MW in future capacity at the Oregon site.
+
+"We started Quaise to make the Earth's most abundant energy source universally accessible — and this agreement marks a critical next step, not just for Quaise but for the entire clean energy sector," Carlos Araque, Quaise's CEO and president, said in a Tuesday statement.
+
+Quaise is one of at least four U.S. geothermal companies to land agreements with tech giants to pursue next-generation plants. Fervo Energy, the startup that's furthest along in project development, recently inked a landmark deal to supply Google with nearly 400 MW of clean electricity from the Cape Station facility in southwest Utah. Sage Geosystems and XGS Energy are both partnering with Meta to develop facilities in Nevada and New Mexico, respectively.
+
+Tech firms are seeking to secure sources of clean, around-the-clock power for their vast buildout of data centers. For geothermal startups, winning customer contracts like these is an essential step toward raising the financing they need to build first-of-a-kind facilities. Their technologies, while promising, have yet to be deployed widely at commercial scales — and questions remain about how effectively they'll be able to operate over long periods of time.
+
+Google is investing in other nascent technologies, too, including long-duration energy storage and advanced nuclear power. "The scale of power that we're looking for and also the scale of impact we're trying to have on the grid requires us to foster that ecosystem," Lucia Tian, who leads Google's advanced energy technologies team, told the Wall Street Journal.
+
+Quaise said its Oregon project will cost about $350 million to build. The company raised $180 million in equity financing in August, which included investment from the oil-and-gas drilling firm Nabors Industries. (Another startup, Mazama Energy, recently nabbed $135 million to accelerate its own superhot geothermal project near the Newberry Volcano.)
+
+At the Project Obsidian site, Quaise will initially use oil-and-gas drilling technologies to develop an enhanced geothermal system. The emerging approach involves fracturing rocks and pumping them full of water to create artificial reservoirs. Surrounding rocks heat the water, which is used to drive turbines on the surface to produce power.
+
+Fervo is deploying this method at Cape Station, which began selling power from an initial 33-MW unit in September — becoming the first utility-scale, next-gen geothermal facility to hit such a milestone worldwide.
+
+Quaise's goal is to go deeper and hotter. After using conventional tools to drill down some 2.5 miles, the company plans to switch to its millimeter-wave drilling techniques, which involve deploying high-frequency beams that melt and vaporize rocks. Quaise aims to tap into superhot rock, with temperatures above 572 degrees Fahrenheit, to derive more energy from a relatively smaller number of wells.
+
+The startup is still testing the unique technology it plans to deploy for the Google-backed power plant. Quaise said it drilled through more than 330 feet of granite at its field site in central Texas last year, and is now working to reach down over 3,200 feet, or about 0.6 mile, at the same site.

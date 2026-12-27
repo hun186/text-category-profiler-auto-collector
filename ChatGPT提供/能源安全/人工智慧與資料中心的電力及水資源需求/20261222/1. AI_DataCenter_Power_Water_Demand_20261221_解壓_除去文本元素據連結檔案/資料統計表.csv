@@ -1,0 +1,13 @@
+﻿語言,底層類別,A類底層直接樣本數,B1單篇直接來源候選數,A類上層補充樣本數,B2搜尋結果集合數,A類總數,A+B1單篇直接來源總數,A類占100份理想配額比例,A類占A+B1單篇來源比例,A+B1是否達100目標,A+B1單篇來源缺額,正式A類缺額,已完成內容核驗A類數,尚待正文核驗B1數,尚待展開B2數,成功取得正文數,正文總字數,分類不符剔除數,降至上層類別數,重複近似重複剔除數,抓取失敗或受限紀錄數
+ZH,AI And Data Center Power Demand-Electricity Load Growth And Forecasting,100,0,0,0,100,100,100.0%,100.0%,是,0,0,100,0,0,100,240457,88,0,31,67
+ZH,AI And Data Center Power Demand-Power Sourcing And Dedicated Generation,98,2,0,0,98,100,98.0%,98.0%,是,0,2,98,2,0,98,177653,138,0,21,61
+ZH,AI And Data Center Power Demand-Grid Strain And Electricity Pricing,100,0,0,0,100,100,100.0%,100.0%,是,0,0,100,0,0,100,260519,49,0,36,49
+ZH,AI And Data Center Water Demand-Water Consumption Footprint And Disclosure,86,14,0,0,86,100,86.0%,86.0%,是,0,14,86,14,0,86,188118,139,0,21,60
+ZH,AI And Data Center Water Demand-Cooling Technologies And Water Efficiency,100,0,0,0,100,100,100.0%,100.0%,是,0,0,100,0,0,100,269105,40,0,28,40
+ZH,AI And Data Center Water Demand-Local Water Stress And Resource Governance,96,4,0,0,96,100,96.0%,96.0%,是,0,4,96,4,0,96,247654,72,0,16,33
+EN,AI And Data Center Power Demand-Electricity Load Growth And Forecasting,100,0,0,0,100,100,100.0%,100.0%,是,0,0,100,0,0,99,662175,54,0,17,76
+EN,AI And Data Center Power Demand-Power Sourcing And Dedicated Generation,100,0,0,0,100,100,100.0%,100.0%,是,0,0,100,0,0,96,501510,166,0,13,146
+EN,AI And Data Center Power Demand-Grid Strain And Electricity Pricing,79,21,6,0,85,100,79.0%,79.0%,是,0,21,85,21,0,61,430547,73,6,12,122
+EN,AI And Data Center Water Demand-Water Consumption Footprint And Disclosure,73,27,0,0,73,100,73.0%,73.0%,是,0,27,73,27,0,58,277439,99,0,11,130
+EN,AI And Data Center Water Demand-Cooling Technologies And Water Efficiency,79,21,1,0,80,100,79.0%,79.0%,是,0,21,80,21,0,65,484237,66,1,16,90
+EN,AI And Data Center Water Demand-Local Water Stress And Resource Governance,100,0,0,0,100,100,100.0%,100.0%,是,0,0,100,0,0,100,641043,196,0,6,230

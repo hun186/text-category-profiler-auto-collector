@@ -1,0 +1,35 @@
+U.S. data centers used 66 billion liters of water directly in 2023, with an additional 800 billion liters used indirectly through electricity generation.
+
+Rapid data center expansion is straining local water supplies in areas like Arizona, New Mexico, Southern California, and Sydney, Australia.
+
+Companies like Amazon and Google have pledged water-positive goals by 2030, aiming to replenish more freshwater than their data centers consume through stewardship projects.
+
+A Phoenix water board receives a permit application for a new data center in an arid basin. That scenario captures the infrastructure reality behind a viral claim you've probably encountered: "Every ChatGPT query drinks 500 milliliters of water." Alarming. Also now considered outdated by researchers, as model efficiency has improved significantly.
+
+Google reported in 2025 that a median Gemini text prompt uses about 0.26 milliliters — roughly five drops, covering serving infrastructure and on-site cooling. So your chatbot habit isn't the issue. What happens when you multiply that efficiency across millions of queries, build the servers to handle them, and plant those servers in a drought zone — that's where it gets real.
+
+The aggregate numbers tell a very different story than the per-prompt panic.
+
+U.S. data centers used 66 billion liters of water directly in 2023. Electricity generation to power them consumed roughly 800 billion liters more, according to Lawrence Berkeley National Laboratory data. Those are not rounding errors.
+
+Direct U.S. data-center water use, 2023: ~66 billion liters (LBNL)
+
+Indirect use via electricity generation: ~800 billion liters (LBNL)
+
+Projected U.S. annual consumption by 2030: 731 billion to 1,125 billion liters (Reuters, 2025)
+
+Agriculture still dwarfs these totals nationally — but like one Costco opening rewriting a suburb's traffic patterns, a single data center can overwhelm a local watershed
+
+Strategic placement isn't a nice-to-have. It's the whole argument.
+
+Zoom out to national averages and you miss where the pressure actually lands.
+
+In Scottsdale last year, residents packed a city council meeting over a proposed data campus near an already-stressed municipal well. That kind of conflict is becoming familiar. Reuters 2025 reporting flagged the following as places where rapid data-center expansion is already straining local supply:
+
+The buildout is accelerating. Cooling design shapes the outcome as much as geography does. Newer liquid-cooling systems retain water in closed loops, reducing direct losses compared with older evaporative designs, though some hybrid systems still draw on supplemental cooling during heat spikes. That engineering choice, made in a boardroom, can determine whether a local reservoir feels the difference by summer.
+
+Amazon has pledged water-positive status by 2030. Google aims to replenish 120 percent of the freshwater its data centers consume through stewardship projects by the same deadline. Pledges and projections are not pipelines.
+
+The real story was never your query count. Watch the permitting fights. Watch whether new AI campuses pair with renewables and closed-loop cooling. Watch whether municipal water contracts become the next flashpoint in the buildout debate. The problem is manageable — until geography, drought, and unchecked expansion decide otherwise.
+
+From the coolest cars to the must-have gadgets,

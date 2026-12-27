@@ -1,0 +1,55 @@
+Developers nationwide are racing to build data centers and planning a growing number of natural gas power plants to provide the incredible amount of electricity those facilities demand. If every one of those generators comes online, they could produce as much greenhouse gas in a year as Canada produced in 2024.
+
+In a report released this month, researchers at the nonprofit Environmental Integrity Project identified 130 generation projects nationwide, a 76 percent increase since April. They compiled the list using public announcements, air quality permits, and data center trackers.
+
+Building power plants alongside data centers is faster than connecting to the grid, which typically draws from energy sources that are cleaner overall. A shortage of efficient gas turbines has led developers to turn to more polluting technologies, compounding concerns about climate change, air quality, and public health. Most states and utilities haven’t created rules pushing data centers to use clean energy instead.
+
+“There is far too much at stake to green-light such an enormous amount of pollution and damage to our climate and the health of communities across the U.S.,” Jen Duggan, executive director of the Environmental Integrity Project, or EIP, said in a press release.
+
+Grist thanks its sponsors. Become one.
+
+To support our nonprofit environmental journalism, please consider disabling your ad-blocker to allow ads on Grist. Here's How
+
+The projects EIP identified could produce 191 gigawatts of electricity, which it said is enough to power all of the homes in the United States. Not all of the gas plants identified in the report will necessarily get built, and those that do may not run at full capacity, as the researchers assumed. A similar study by the energy research firm BloombergNEF, released in November, projected roughly half the emissions, largely because it did not make the same assumption.
+
+On average, these proposed facilities are dirtier than most of the nation’s new gas plants. Competition for efficient “combined-cycle” turbines has made them scarce, forcing developers to use more polluting options and unconventional alternatives like repurposing jet engines and cruise ship engines. Such methods produce more greenhouse gases and pollutants, including carbon monoxide and nitrogen oxides. Some developers have opted for less polluting technologies like natural gas fuel cells, though they too produce planet-warming emissions.
+
+Building gas-fired power generation for data centers is a distinctly American trend, and the country hosts more than 90 percent of such projects worldwide, the BloombergNEF study found. Four in 10 of the projects identified by EIP are proposed for Texas, but Utah and the Pennsylvania-Ohio region of Appalachia also are hotspots.
+
+When the nonprofit Houston Advanced Research Center began investigating the environmental effects of the massive data center buildout in Texas at the beginning of 2026, it focused on the immense amount of water these facilities require. That made sense, because the state faces an impending water crisis. But as data centers committed to using more efficient cooling systems, easing their demand on aquifers, the center’s emphasis shifted toward greenhouse gas emissions and air pollution.
+
+“We think that the emission impact of data centers is potentially one of the biggest sustainability issues facing Texas, and it’s an issue that has not been on the state leadership’s priority list of things to be addressed,” said John Hall, who is president of the research center.
+
+The potential consequences go beyond climate change. Data center development in Texas is concentrated in the western part of the state, near the oilfields that produce natural gas, and the Interstate 35 corridor between Dallas-Fort Worth and San Antonio. Many of the counties in those areas are rural, but pollution from data centers could drift to cities and possibly push them out of compliance with federal air quality standards and reverse the air quality improvements Texas has achieved since 2000. Research has found that data center air pollution could contribute to hundreds of premature deaths.
+
+“While I think most Republicans and most Democrats are moving to a position of ‘all of the above’ on energy, I would guess that a majority of Texans don’t want to see their communities polluted,” Hall said.
+
+Policy experts, utilities, and even data center companies have offered ideas for getting these facilities to use clean energy. Google has been particularly active in such efforts and has, among other things, worked with a Nevada utility to offset its power demand by investing in grid-connected geothermal power.
+
+HARC’s research suggests that arrangements like these are by far the most climate-friendly way of developing data centers, although those planned in Texas would still increase emissions under this approach.
+
+While the effects of data centers on water and electricity costs have captured the most attention from politicians and activists thus far, Hall believes the pollution from their gas plants will start turning heads.
+
+“Right now, nobody is talking about air emissions,” he said. “I think that’s getting ready to change.”
+
+Reader support gives our journalists the resources to ask difficult questions, investigate complex issues, and uncover solutions. Every contribution, no matter the size, helps sustain this work.
+
+At Grist, we don’t believe in paywalls. It’s the generosity of thousands of readers, each giving what they can, that keeps our independent climate journalism free for everyone. Will you join them? Right now, even a $10 donation becomes $30. All donations TRIPLED.
+
+Global carbon emissions from fossil fuel companies hit record high last year, data shows
+
+Warren Buffett believed in climate change — and profited from its causes
+
+Even the ‘good guys’ of AI are locking in fossil fuels
+
+Plastic pollution is putting an old legal doctrine to a new test
+
+On Wall Street, the ‘energy transition’ includes natural gas and data centers
+
+At ‘Disasterville,’ the National Guard uses VR to take teenagers to the climate front lines
+
+Who will pay to fix Nebraska’s dam problem?
+
+You had BAAJA questions. Experts didn’t agree on the answers.
+
+The thrill of ‘Thriftmas’ is making secondhand gift-giving cool

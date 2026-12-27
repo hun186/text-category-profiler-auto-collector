@@ -1,0 +1,31 @@
+The rapid expansion of AI data centers is straining power and water supplies. A typical text question to an AI chatbot uses about 0.3 watt-hours of electricity, roughly enough to power an average household television for 11 seconds.
+
+Estimates published in 2025 put Google's Gemini at 0.24 watt-hours per median text prompt and OpenAI's ChatGPT at 0.34 watt-hours per average query, according to Engadget.
+
+Google's estimate came from a technical paper, while OpenAI CEO Sam Altman supplied the ChatGPT figure.
+
+According to Engadget, Devera's compilation of independent research put consumption for a short Anthropic Claude 3.7 Sonnet prompt at 0.95 watt-hours. At roughly 1 watt-hour, that amounts to about 36 seconds of television use.
+
+According to International Energy Agency data cited by Engadget, high-resolution image generation consumes about 10 times as much electricity as basic text queries. Video generation can demand hundreds or thousands of times more energy.
+
+Every AI response relies on computers that need electricity to process requests. While the technology could help optimize clean-energy systems, its expanding infrastructure also increases demand for power and for the water used to operate those facilities.
+
+Water consumption extends beyond the data centers themselves. As TechRadar reported in coverage cited by Engadget, estimates from professor Shaolei Ren, an electrical and computer engineer, approached 1.7 fluid ounces (50 milliliters) per prompt when accounting for off-site water use. Google's published estimate was 0.0088 fluid ounces (0.26 milliliters) per prompt.
+
+The growing use of AI raises questions about privacy, misuse, and other consequences of its widespread adoption. Engadget pointed to AI-driven Flock surveillance cameras and social media feeds filled with AI-generated spam.
+
+Google reported that each prompt's energy footprint decreased 33-fold within 12 months.
+
+According to the International Energy Agency, as cited by Engadget, the newer reasoning and agentic systems used in 2026 require more computation per task, making the type of service an important part of its energy footprint.
+
+Roughly two in three existing or planned U.S. data centers occupy arid, drought-affected land, where their water demand puts greater pressure on limited reserves. Flat terrain and sparse populations help make those locations attractive for rapid construction.
+
+AI's growth is also affecting utility bills, industrial supply chains, and financing. These stories examine electricity costs, chemical production, an AI op-ed pitch, and debt risks.
+
+• Data centers helped lower North Dakota power bills, but rising demand can backfire elsewhere.
+
+• AI's expansion is fueling demand for forever chemicals as major producers plan increased output.
+
+• In Wisconsin, an editor worried about offending an AI bot that pitched an op-ed.
+
+• The IMF chief warns a debt-backed AI financing loop could shake global markets.

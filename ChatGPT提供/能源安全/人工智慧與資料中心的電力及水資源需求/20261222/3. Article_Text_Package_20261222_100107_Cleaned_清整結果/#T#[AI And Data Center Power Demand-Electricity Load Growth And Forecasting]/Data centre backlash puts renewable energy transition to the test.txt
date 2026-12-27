@@ -1,0 +1,41 @@
+For countries such as Oman, where renewable energy development and economic diversification are strategic priorities, these international developments offer valuable lessons
+
+The rapid expansion of artificial intelligence (AI) is intensifying concerns over the environmental and economic costs of the infrastructure powering the digital revolution. From electricity affordability to pressure on water resources, the proliferation of data centres is bringing renewed urgency to the global transition towards renewable energy.
+
+As technology companies compete to expand their computing capabilities, questions surrounding the sustainability of large-scale data centre developments are becoming increasingly prominent. Communities are concerned about the potential consequences of rising electricity demand, particularly in regions where power networks and natural resources are already under pressure.
+
+According to the International Energy Agency (IEA), global electricity demand from data centres increased by 17 per cent in 2025, significantly outpacing overall global electricity demand growth of 3 per cent.
+
+In its April 2026 report, Key Questions on Energy and AI, the agency projects that electricity consumption from data centres could nearly double from 485 terawatt-hours in 2025 to around 950 terawatt-hours by 2030, representing approximately 3 per cent of global electricity demand. Consumption from facilities dedicated to AI is projected to triple over the same period.
+
+While data centres represent a relatively small proportion of worldwide electricity consumption, their geographical concentration can place considerable pressure on local power networks.
+
+One of the principal challenges is the difference between the pace of technological expansion and the development of energy infrastructure. Data centres can become operational much sooner than major electricity transmission and generation projects, creating potential bottlenecks in power supply.
+
+This imbalance could encourage greater reliance on existing fossil fuel infrastructure to meet immediate electricity requirements, potentially complicating national decarbonisation efforts.
+
+However, the expansion of digital infrastructure also presents a significant opportunity for the renewable energy industry.
+
+The IEA estimates that the technology sector accounted for approximately 40 per cent of corporate renewable energy power purchase agreements signed globally in 2025, highlighting its growing influence on clean energy investment.
+
+In its 2025 Energy and AI report, the agency projected that renewable sources would meet nearly half of the additional electricity demand from data centres through 2030. Nevertheless, natural gas and coal were projected to supply more than 40 per cent of the increase.
+
+These projections illustrate the importance of ensuring that investment in renewable generation keeps pace with the expansion of digital infrastructure.
+
+The continuous nature of data centre operations presents a further challenge. Solar and wind generation fluctuate according to environmental conditions, while computing facilities require dependable electricity supplies throughout the day and night.
+
+Investment in battery storage, diversified renewable energy sources and more efficient electricity management systems could help address this mismatch. Advanced cooling technologies could also reduce energy consumption and, depending on the systems employed, limit dependence on water resources.
+
+Electricity affordability remains another important consideration. Although rising demand does not inevitably result in higher household electricity bills, the financial burden of expanding power networks and generation capacity must be distributed fairly.
+
+Regulatory frameworks could encourage technology companies to finance the additional infrastructure required by their operations, helping to protect households and existing industries from disproportionate costs.
+
+Artificial intelligence itself could also contribute to the renewable energy transition. Its applications in electricity demand forecasting, grid management, predictive maintenance and industrial efficiency offer opportunities to improve the performance of energy systems.
+
+The Sultanate of Oman's solar resources and wind energy potential could support the development of digital infrastructure, provided that electricity availability, cooling requirements and water conservation are incorporated into project planning.
+
+Combining data centre developments with dedicated renewable energy projects and storage facilities could help attract technology investment while supporting national sustainability objectives.
+
+Ultimately, the growing scrutiny surrounding data centres reflects a broader debate about the environmental responsibilities of the technology industry. The sustainability of the digital economy will depend not simply on advances in computing efficiency, but on whether its expansion supports a cleaner, more resilient and affordable energy system.
+
+2026 © All right reserved for Oman Establishment for Press, Publication and Advertising (OEPPA) Provided by SyndiGate Media Inc. (Syndigate.info).

@@ -1,0 +1,85 @@
+The modelling shows household electricity bills could rise by hundreds of dollars a year as more power-hungry data centres are built. (ABC News: John Gunn)
+
+New modelling indicates household bills could skyrocket if AI data centres' energy demands continue to balloon.
+
+The report shows even a short-term gap between data centre energy demand and the construction of new energy sources would cost billions by 2030.
+
+The federal government is working on laws to force new data centres to bring enough energy to cover their use.
+
+Households could be slugged hundreds of dollars more in power bills by 2030 if an explosion of data centres across the country continues, according to new economic modelling.
+
+The pain would be felt most in Queensland, where the annual bill for a family of four would jump by $800, with total household energy expenditure tipped to grow by $2.7 billion.
+
+Businesses and data centre companies would also be hit with higher bills.
+
+The modelling, conducted by Oxford Economics Australia, examined the potential energy cost consequences of a gap between building times for new data centres and new energy sources such as solar or wind.
+
+It found a bigger-than-expected increase in data centre demand could lead to significantly higher energy prices in the short term, even if more supply were to eventually come online.
+
+Commissioned by clean energy advocacy group, Carbon Zero Initiative, the modelling found prices for households and businesses would jump in each state, but would be particularly acute in some regions.
+
+It estimated a Queenslander living alone would pay about $390 more for electricity per year in 2030, while a low-income household of four would pay about $810 more.
+
+In NSW, the examples ranged from $110 for one person per year to $210 for four.
+
+A small business using 10,000 kilowatt hours a year could pay about $1,260 more in Queensland, or $320 more in Victoria.
+
+Community opposition to data centres is growing across the country. (ABC News: Kelsey Reid)
+
+Data centres would also face higher wholesale prices, with the price of a megawatt hour rising to $168 — almost double the $98 estimated in a lower-demand scenario.
+
+Carbon Zero Initiative's Alexander Hoystead said the modelling showed how new energy could be filled by more expensive options such as coal in Queensland.
+
+"Where data centre demand is not matched with new renewable energy and storage, the electricity system leans into existing generators, with much of the capacity provided by higher-cost coal, pushing up wholesale electricity prices," he said.
+
+The modelling is based on a higher-end projection of the growth of data centre energy consumption — 5 gigawatts of additional power by 2030.
+
+State and federal governments are trying to balance welcoming data centre development with handling the strain on Australia's electricity grid and its climate impacts.
+
+Australia's energy market operator forecasts data centre electricity use across our largest energy market is set to triple over the next five years.
+
+Oxford Economics's projection is based on the assumption that most of the new use will come from existing data centre projects ramping up energy use or upgrading their existing facilities to use more power.
+
+That is in addition to the entirely new generation of bigger, more power-hungry data centres being built for the AI boom, which will take longer to build.
+
+Expanding existing projects and building new ones are both typically faster than constructing new energy suppliers.
+
+The modelling assumes data centre energy demand would be placed in the most efficient location, with the lion's share coming from Queensland based on its coal capacity. It does not include costs of upgrades to electricity infrastructure.
+
+Based on the assumption that the wholesale energy price alone accounted for 40 per cent of a household bill, the report said a 65 per cent increase in wholesale costs would increase retail prices by more than a quarter.
+
+The case for modelling higher-than-expected demand
+
+The report's author, Alex Hooper, said the projection considered what would happen if the grid had to absorb demand "above what is expected".
+
+It is a point also cited by Data Centres Australia CEO Belinda Dennett, whose group published a more conservative estimate of demand: a total capacity of 3.9 gigawatts by 2030.
+
+Ms Dennett said growing energy demand should not be solely blamed on data centres, many of which were already funding new renewable capacity.
+
+"The more useful question is how we ensure supply keeps pace, and that is what our industry is actively doing," she said.
+
+"Australia's data centre operators and their customers are already funding new energy infrastructure and generation."
+
+Grattan Institute energy and climate change deputy director Hamish McKenzie said the scenario depicted in the modelling was more than possible.
+
+"This analysis simply underscores the importance of the new rules the federal government is proposing: data centres must bring their own firmed renewables," he said.
+
+Mr McKenzie said data centre companies could help fund Australia's energy transition.
+
+"The government needs to pick up the pace and introduce these laws as soon as they can. With the right legal framework, data centres can be harnessed into the workhorses of the energy transition," he said.
+
+Federal rules still being worked out
+
+Earlier this year, the federal government announced it was working on new rules for large data centres, including requirements for them to bring enough energy to cover their usage.
+
+Prime Minister Anthony Albanese called for data centres to supply a commensurate amount of new renewable and backup supply in July, but new details in a consultation paper appeared to soften this slightly.
+
+Energy Minister Chris Bowen reaffirmed last week that new data centres would have to invest in renewable power to offset electricity use, but faced pushback from state governments such as Queensland, which indicated it would not support these rules.
+
+The federal government has also floated allowing a renewable exemption for states if they can prove using coal or gas from a state-owned provider will lower power bills and improve grid stability.
+
+Mr Hoystead warned that such a rule — dubbed the "Queensland carve-out" — could lead all Australians to foot the bill for higher energy prices.
+
+State and federal energy ministers are due to meet this month to discuss reforms to Australia's energy market.
+
+Mr Bowen's office has been contacted for comment.

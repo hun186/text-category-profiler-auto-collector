@@ -1,0 +1,37 @@
+A $14 trillion energy and AI platform on the table
+
+The origin and agenda of the new platform
+
+An observatory with new data and tools
+
+The electricity demand of data centers
+
+Upcoming publications on energy and AI
+
+At its headquarters in Paris, the International Energy Agency held the first meeting of its Government-Industry Platform on Energy and AI. The meeting aims to strengthen cooperation between government and industry to ensure that artificial intelligence infrastructure grows safely, affordably, and sustainably worldwide.
+
+In total, more than 80 people participated in the meeting, including government officials and senior executives from technology companies, equipment manufacturers, and utility companies. The companies present have a combined market capitalization of $14 trillion.
+
+During the event, IEA Executive Director Fatih Birol opened the discussions. The debates focused on best practices for powering data centers and connecting them to electricity grids. They also explored how to increase the visibility of planned projects and what new applications AI has within the energy sector itself.
+
+In his address, Birol argued that the rapid advancement of AI presents an opportunity for the public and private sectors to collaborate on shared goals. Among these, he highlighted energy security, affordability, and sustainability. He believes that transparent dialogue can ensure these facilities are efficient, flexible, and contribute to the global energy system. Furthermore, he advocated for removing the barriers hindering AI adoption in the sector.
+
+Furthermore, the initiative was launched at the request of energy ministers during the 2026 IEA Ministerial Meeting. Its objective is to provide a stable and reliable forum for dialogue between decision-makers in government and industry. The group will meet regularly to address emerging challenges, seek mutually beneficial solutions, and inform the agency’s work in this area.
+
+It is worth remembering that the IEA had already brought together nearly 500 participants at its Global Conference on Energy and AI in December 2024.
+
+In parallel, the agency presented a major update to its Energy and AI Observatory. The platform incorporates recent country-specific data on electricity demand for AI and installed data center capacity. It also adds new case studies on the use of AI in the energy sector.
+
+The observatory is also launching several new tools. These include an interactive calculator that estimates the electricity needed to process a user’s weekly AI activity, satellite tracking of data center construction, and a public policy registry.
+
+To put the challenge into perspective, the IEA’s special report published in April 2025 estimated that these facilities consumed approximately 415 TWh in 2024, about 1.5% of global electricity. According to that projection, consumption would exceed 945 TWh by 2030, slightly more than the current electricity consumption of all of Japan. In 2025, the electricity demand from these centers grew by 17%, in line with the agency’s forecast.
+
+Regarding supply, the IEA estimates that renewables will contribute more than 450 TWh of additional energy by 2035 to cover that consumption. Natural gas would add another 175 TWh, mainly in the United States. Nuclear power would contribute a similar amount.
+
+For its part, the agency will soon update its electricity consumption projections for the data centers the upcoming studies will address new topics, such as water usage in these facilities and the potential for greater flexibility in their electricity consumption. These developments complement their work on the energy transition and technology applied to the sector.
+
+Finally, the IEA presented the analysis “Driving Artificial Intelligence,” prepared for the French G7 Presidency in 2026. The document examines the challenges and policy responses linked to the development of AI infrastructure and will serve as input for the group’s decisions.
+
+Source: International Energy Agency
+
+I am a civil engineer and I work in the writing area. I have a deep passion for civil works. I constantly seek to update myself on new engineering technologies to integrate them into my work, since my main interest is exploring how innovations in the industrial sector can improve and transform the world.

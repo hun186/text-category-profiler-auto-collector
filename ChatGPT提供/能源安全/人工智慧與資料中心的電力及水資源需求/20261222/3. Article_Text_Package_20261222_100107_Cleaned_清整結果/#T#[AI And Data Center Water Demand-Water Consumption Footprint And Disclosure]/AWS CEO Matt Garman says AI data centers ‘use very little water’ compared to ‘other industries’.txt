@@ -1,0 +1,81 @@
+Matt Garman, chief executive of Amazon Web Services (AWS), has pushed back against claims that artificial intelligence data centers are consuming excessive amounts of water, arguing that such facilities use "very little water" compared with many other industries.
+
+Writing in a post on Amazon's website, Garman said the rapid expansion of AI infrastructure has led to a wave of misinformation about data centers, including concerns around water consumption, energy use and environmental impact. He argued that the US cannot afford to fall behind in the global AI race as countries compete for technological and economic leadership.
+
+‘Very little water’ compared with other sectors
+
+Addressing one of the most common criticisms of AI infrastructure, Garman said direct data-center water consumption accounts for roughly 0.5 percent of total US direct industrial water use, far less than sectors such as agriculture and golf-course maintenance.
+
+According to Garman, US golf courses alone use around 200 times more water than all of Amazon's data centers combined. He also cited a study of major US industries that found data centers had the lowest water withdrawals while generating the highest economic value per gallon.
+
+OpenAI agents get married, train AI 'daughter'. Netizens react with memes, call incident 'magical'
+
+UPI's quantum-safe transition may not slow payments, but will add to technology costs, say payment f...
+
+Monitoring AI agents next growth frontier for New Relic: Indian-origin CEO Nandini Ramani
+
+The AWS chief also challenged claims that a typical data center consumes five million gallons of water per day.
+
+"One of the most common soundbites repeated about water is that a typical data center uses five million gallons per day. This is also false," he said. "The reality is that a typical data center uses, on average, about 170,000 gallons per day. And at Amazon, our average data center uses less than 13,000 gallons per day (the equivalent of just 42 US households)."
+
+Defending the AI infrastructure boom
+
+Garman said data centers have become critical infrastructure supporting online banking, healthcare, research, government services, entertainment streaming and AI applications. He compared today's AI-driven construction boom to the buildout of America's interstate highway system, calling it one of the largest infrastructure expansions in decades.
+
+The executive warned that more than 100 proposed data-center moratoriums across the US could undermine the country's competitiveness in AI. He argued that nations leading the development of AI will reap the greatest economic and national-security benefits.
+
+New commitments on water and communities
+
+Alongside the defence of data centers, Amazon unveiled a new "Built Together" community investment initiative and pledged more than $1 billion in additional funding over the next five years for education, workforce training, energy affordability and water-related projects in communities where it operates data centers.
+
+Amazon also reiterated its goal of becoming "water positive" across its data-center operations by 2030, saying it had already reached 75 percent of that target as of 2025. The company said it has contracted more than 65 water-replenishment projects globally that are expected to return over 8 billion gallons of water annually to local communities.
+
+Discover the latest Business News, Sensex, and Nifty updates. Obtain Personal Finance insights, tax queries, and expert opinions on Moneycontrol or download the Moneycontrol App to stay updated!
+
+Live: Broad-based selloff in markets, defence stocks outperform | Closing Bell Watch more
+
+India’s 2027 Market Outlook: Where Are the Biggest Opportunities? | Divya Nagarajan, UBS Watch more
+
+Can You Double Your Money in Real Estate by 2027? Niranjan Hiranandani & Anuj Puri Watch more
+
+NETANYAHU CROSSING RED LINE? Israel PM Eisenkot Issues Stern Warning To Ousted PM Watch more
+
+PM MODI SLAMS RAHUL GANDHI Ahead of Winter Session | Parliament Winter Session 2026 | Full Speech Watch more
+
+Subscribe to Tech Newsletters
+
+Find the best of Al News in one place, specially curated for you every weekend.
+
+Stay on top of the latest tech trends and biggest startup news.
+
+L’Oreal HR head's career advice for Gen Z employees: Get coffees for your managers
+
+Woman pays abusive ex-husband Rs 34 lakh for divorce, rebuilds life as influencer
+
+From Rs 10 bottle to Rs 200-crore business: How a Tamil Nadu couple turned a roadside idea into a beverage brand
+
+Anirudh Ravichander to reportedly receive multi-crore recording studio from wife Kavya Maran's father Kalanithi Maran as wedding gift
+
+Nagarjuna calls Tabu ‘my world’, says ‘so happy to have you in my life’
+
+Indian-origin student wins $7,000 for AI app that detects food freshness from photos: Meet Saumit Pathak, winner of US national entrepreneurship challenge
+
+At 9, West Bengal girl plays 28 Hindi and Bengali songs on mouth organ non-stop for an hour, enters India Book of Records
+
+Travelling to Manali? New helicopter rides offer 360-degree views of Rohtang Pass; check price, timings
+
+Inside Bigg Boss first runner-up Qazi Touqeer's Kashmir house: A lush green garden, room where he practiced singing at age 10, and more
+
+"My son, Tim, fell in love with Dharamshala": Kareena Kapoor Khan; 6 hill stations in India where one must visit
+
+Inspired by her teacher's story about the 1953 Everest climb, 81-year-old Australian great-grandmother becomes the world's oldest woman to reach base camp
+
+Sunil Gavaskar backs BCCI's tough stance on players who ditched IPL for PSL
+
+'Nothing has changed since 1947': Mohammad Hafeez slams PSL over pay disparity
+
+You got 30 Day’s Trial of
+
+Top Articles from Financial Times
+
+You are already a Moneycontrol Pro user.

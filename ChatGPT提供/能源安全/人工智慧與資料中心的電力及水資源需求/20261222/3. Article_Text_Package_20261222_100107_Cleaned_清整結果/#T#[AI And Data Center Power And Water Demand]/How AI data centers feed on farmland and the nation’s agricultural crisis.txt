@@ -1,0 +1,53 @@
+Yet another threat of data centers is just emerging into the public discussion.
+
+Their water consumption, electricity use, greenhouse gas emissions and pollution have seized headlines. Yet data centers also pose stark risks to agriculture in the United States and beyond.
+
+We have worked to analyze satellite imagery to see where farms, pastureland and productive forests have given way to data centers. In our forthcoming research, we found that nearly 1 in 5 data centers operating in late 2026 sit on land that was farmed or ranched in 2008.
+
+The industry is expanding deeper into agricultural communities. More than one-third of data centers now planned or under construction displace farmland, adding up to tens of thousands of acres.
+
+Farmland is attractive for development
+
+Data centers’ enormous buildings need large swaths of land. Since 2022, the average size of a data center campus has doubled to 224 acres (91 hectares), about a third of a square mile. Newer campuses can be more than 1,000 acres (405 hectares) – 1.5 square miles.
+
+The potential for future expansion means the tech companies want even more space. Specifically, they seek massive flat parcels of land in rural areas that have already been leveled and cleared of trees and stones. For farmers, clearer, flatter land makes it easier to grow crops. For data centers, those same attributes make construction faster.
+
+Farms need ample fresh water close by for irrigation or watering livestock. Tech companies use enormous amounts of water to cool their processing chips.
+
+Easy access to transportation allows farmers to get their products to markets and distributors. AI technology firms need that access to bring in the equipment, materials and computers to run and maintain data centers.
+
+Taking farmland out of production forever
+
+By early 2026, over two-thirds of new data centers were being built in rural areas of the country, with half of those rural centers on current or former farms and pastures and the remainder in woodlands or small-town suburbs.
+
+Building a data-center campus on farmland effectively ends the agricultural use of the land on which it sits. It removes, compacts and destroys soil structure, soil organisms and the hydrological systems that support agriculture.
+
+Hyperscale data centers also inhibit agriculture in areas surrounding them. Their open-loop evaporative cooling systems consume millions of gallons of fresh water daily, competing with irrigation demands. The leftover warm or even hot water often contains heavy metals and perfluoroalkyl and polyfluoroalkyl substances, a group of chemicals known as “forever chemicals,” which get discharged into nearby aquifers, creeks or rivers.
+
+When data centers’ electricity demands raise power costs for their communities, that also burdens farmers who use electricity for their barns, irrigation pumps, processing sheds and other agricultural infrastructure.
+
+Data centers often run on-site generators to produce electricity to power the behemoth computers. Diesel generators and natural gas turbines emit toxic particulate matter and nitrogen oxides into the air, with little federal oversight or regulation.
+
+Those generators, and ventilation units on the buildings, also emit a high-decibel, low-frequency hum, which can disrupt people’s sleep and affect blood pressure and clear thinking. Researchers have only begun to measure the effects of such relentless noise on livestock, birds and pollinators.
+
+Putting financial pressure on farmers
+
+Small and medium-size farms have struggled financially over the past few decades, and the tariffs and rising fuel and fertilizer prices since President Donald Trump retook the White House have added to the pressure.
+
+At the same time, in agricultural areas, land prices have spiked to unprecedented levels with recent data center bids: in Ohio, up from US$8,000 per acre to $150,000 an acre, and, according to commercial real estate analysts, hundreds of thousands of dollars an acre for land with existing connections to the electricity grid.
+
+With rising land values, farmers who own their land must pay rising property taxes, atop skyrocketing water and electric bills. Those farmers who lease nearly 40% of the nation’s farmland pay near-record-high rental rates. New, diverse farmers cannot afford to farm. AI technology companies profit from the agricultural crisis, even as they make it worse.
+
+The growing public opposition to data center expansion crosses common divisions in society, encompassing people with both left- and right-wing political views, urban and rural residents, wealth differences and varying racial and geographic backgrounds.
+
+People’s preliminary misgivings regarding high energy bills and water pollution have expanded to a range of political, economic and ecological grievances. The destruction of agricultural land has become a pressing concern.
+
+In our forthcoming research, we also surveyed the data center moratoria that communities and states are proposing and enacting. Our analysis shows that agricultural and land concerns – as invoked in the moratoria themselves – have grown more numerous. Woodford County, Kentucky, the first county in the state to enact a permanent ban on data centers, did so explicitly to protect prime farmland. One Kentucky family rejected a multimillion-dollar offer for their family farm.
+
+Farmers unions have raised concerns regarding data centers’ harmful effects on agriculture, as has the National Family Farm Coalition and state farm bureaus in Pennsylvania, Texas, Illinois, Ohio and Indiana.
+
+The U.S. midterm elections hinged on public opposition to unpopular wars and skyrocketing food and fuel costs. Yet data center controversies also directly influenced rural election results across the country. Hyperscale data centers threaten to foreclose agricultural production, livelihoods, landscapes and even potential. Increasingly, rural and land-based communities are voicing their dissent.
+
+Artificial intelligence (AI)
+
+US Department of Agriculture

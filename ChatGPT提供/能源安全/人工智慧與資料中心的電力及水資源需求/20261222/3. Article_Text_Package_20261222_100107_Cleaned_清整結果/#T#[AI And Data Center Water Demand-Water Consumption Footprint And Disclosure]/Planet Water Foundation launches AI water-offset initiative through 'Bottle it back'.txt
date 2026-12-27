@@ -1,0 +1,31 @@
+As generative AI becomes increasingly embedded into daily life, Planet Water Foundation is introducing a new initiative aimed at addressing the hidden environmental cost behind every prompt, in collaboration with Philippine creative agency TBWA\SMP.
+
+The organisations have launched ‘Bottle it back’, a Chrome extension designed to help users offset the water footprint associated with generative AI usage across platforms such as OpenAI ChatGPT, Google Gemini, and Anthropic Claude.
+
+The tool is based on growing awareness around the resource demands of AI infrastructure. According to the campaign, data centres consume the equivalent of a 500ml bottle of water for every 10 to 15 prompts processed by major AI platforms, primarily for cooling systems that keep servers operational.
+
+Don't miss: Boysen blends colour and culture in co-creation campaign powered by Filipino humour
+
+Rather than encouraging users to reduce their AI usage, the extension is designed to quietly track prompts in the background and convert that activity into an opportunity for donation. Every “bottle” of water consumed by AI usage can be offset for US$0.05. Users can accumulate offsets over time and donate them in a single click.
+
+TBWA\SMP described the platform as “the world’s first automated offsetting engine designed specifically for the generative AI era”, positioning the initiative as a move beyond simply monitoring environmental impact.
+
+The agency said the extension’s technical capability lies in its ability to integrate across competing AI ecosystems into what it described as a unified philanthropic stream. Donations generated through the extension will support Planet Water Foundation’s deployment of AquaTowers in communities facing limited access to clean water.
+
+“At Planet Water Foundation, we believe that giving back should be as accessible as the technology we use every day,” said John Deotrakul, COO of Planet Water Foundation. “What is beautiful about this initiative is how it connects two completely different worlds. It takes the water used by data centers and turns that impact into tangible, life-saving water for families. It proves that small, mindful everyday actions can create a massive ripple effect for communities around the globe.”
+
+Deotrakul added that the partnership also helps scale the foundation’s long-term mission around water accessibility.
+
+“Our primary mission is delivering safe drinking water to communities that need it most,” he said. “To scale that impact, we need sustainable, innovative partnerships. Connecting the digital footprint of AI directly to the deployment of our AquaTowers is a brilliant shift. It turns an overlooked environmental challenge into a continuous, tangible lifeline for the communities we serve.”
+
+By linking everyday AI interactions to charitable infrastructure projects, the initiative attempts to reframe digital consumption as something that can generate direct social value.
+
+TBWA\SMP said the project demonstrates how the industry can move “from passive measurement to active restoration”, as conversations around AI accountability continue to expand beyond efficiency and productivity into environmental responsibility.
+
+Step into PR Asia Philippines 2026 on 9 September in Manila, where communications leaders will unpack the realities of trust, nationalism, misinformation, and polarisation shaping the country’s evolving narrative landscape.
+
+Related articles:Champion Detergent turns dinner napkins into cultural couture in Makati activationMcDonald's PH puts a folklore spin on its ride-thru in inclusive Halloween stuntReckitt Mead Johnson Nutrition appoints agency for Southeast Asia creative remit
+
+Get the daily lowdown on Asia's top marketing stories.
+
+We break down the big and messy topics of the day so you're updated on the most important developments in Asia's marketing development – for free.

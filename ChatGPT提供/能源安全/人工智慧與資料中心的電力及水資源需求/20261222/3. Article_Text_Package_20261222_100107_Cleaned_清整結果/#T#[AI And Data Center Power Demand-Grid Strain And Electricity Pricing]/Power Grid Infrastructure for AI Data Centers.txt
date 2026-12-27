@@ -1,0 +1,3 @@
+Power Grid Infrastructure for AI Data Centers
+
+This article addresses recent advances in artificial intelligence, which have set off an astounding race among technology frontiers to build large data centers. It provides insights into impacts of large data centers on the planning and operation of the power grid.

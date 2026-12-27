@@ -1,0 +1,57 @@
+As the global demand for AI data centers continues to grow, so too has the amount of scrutiny. The opposition to them is based on their huge energy consumption, their massive use of water, the noise they generate and the air and environmental pollution they produce. There are currently over 4,000 data centers in operation and another 3,000 are expected to be built, according to Axios.
+
+Fashion Executives Need to Set a Practical AI Mandate for 2027, According to Report
+
+AI Shopping Agents Will Hand the Power Back to Bargain Hunters in 2027
+
+The construction of AI data centers is critical to fashion apparel and retail and the supply chain. AI investments in the industry has outpaced other sectors as the technology is used in marketing, product development, customer engagement, inventory management, demand forecasting and agentic commerce, where AI agents are used by consumers to shop, compare and even purchase products. AI is also being deployed in fulfillment and logistics as well as automation.
+
+The advocates in the U.S. are of the view that the centers are required not just to provide employment and stimulate economic growth but also to give the U.S. a market advantage. On election day, votes weighed in on the issue, and the results were startling.
+
+The 2026 midterms results revealed a broad-based voter rejection of the AI data center expansion. The usual big national issues (cost of living, corruption, etc.) were still the main reasons people were voting as they were, but there was a very real and widespread bipartisan backlash in the local ballot measures and in the key congressional races at the very least against the pace of the build-out.
+
+Of the 47 data center-related local ballot questions across 13 states, 46 of the measures (to ban, suspend or severely restrict data center development) were approved by the voters. The municipalities in Florida, California, Ohio and Maine all overwhelmingly voted to impose strict restrictions or outright bans on the type of high-impact computing facilities.
+
+Wall Street didn’t take the news lightly.
+
+Investors were worried that last Tuesday’s results would be a drag on data center growth. That was part of the reason for the sharp global market sell-off that on Thursday, Nov. 5, and dragged on through when the market closed on Friday. Overall, tech stocks were in the line of fire as investors found a shortage of semiconductors and over-investment in AI too much to bear. The deepest declines were felt across the semiconductor sector with semiconductor manufacturers, hardware/storage suppliers and the big cap tech infrastructure providers.
+
+By the time the market closed on Thursday, the tech-heavy Nasdaq Composite had lost 1,421.52 points, or 5.52 percent, while the Dow Jones Industrial Average dropped 1,833.06 points, or 3.44 percent. The S&P 500 fell 334.89 points, or 4.36 percent. All 11 S&P 500 sectors were down for the day as risk aversion set in. Indices in Europe and Asia were also impacted. On Friday, the bleeding continued but was not as severe. Still, trillions in market capital evaporated by the end of the week.
+
+CBS News said the market’s response was primarily driven by the midterm election results and the public’s opposition to AI data centers. The democratic gains in the U.S. midterms have clearly led to a great deal of concern among investors about what the next phase of legislation might look like for big tech and about the potential for increased federal scrutiny of AI. There’s also been a significant amount of pushback at the local and state level in relation to the AI data centers themselves, with a lot of concern about the water and energy consumption of the massive data centers.
+
+Investors were concerned that local bans, local moratoriums and delayed permit approvals under the new leadership would in fact slow down CapEx and bottleneck the buildout of actual physical AI capacity. There were other factors at play though. Analysts pointed out that while the midterm election result was the immediate trigger for the crash on Thursday, it came on a market that was already nervous about the hyper-inflated valuations of AI, the sheer scale of capital spending and the very real questions about near-term AI profitability.
+
+As for the local communities, opposition to data centers was decidedly bipartisan. The polling going into the election showed that whilst there was a very strong push at the federal level for data center expansion, some 65 percent of U.S. voters said they were opposed to having data centers built in their own local communities. That was a position that cut across the political divide.
+
+Digging through the results of the local ballot votes to restrict data centers showed that 17 of the 46 passed won with at least 75 percent of the vote, according to Data Centers on the Ballot. And all that passed won with at least 52 percent of the vote.
+
+The only measure that failed was in the City of Harwood, North Dakota. The Applied Digital Polaris Forge 2 AI campus is located right next to Harwood and cost approximately $3 billion. It was approved in Sept. 2025. Those who were in favor of defeating the measure (local leaders among them) argued that restricting industrial development would have a very serious impact on tax revenue and on the economic development that would be associated with the planned infrastructure in the area—in particular, the massive Applied Digital Corp facility).
+
+At the state level, data centers were a key issue as well as AI regulation. As per the Data Center Watch tracking site, the majority of the candidates who won in the federal and gubernatorial races had campaigned on a platform of some form of tighter regulation or restriction on AI infrastructure and the way the industry operates.
+
+Of the 34 newly elected governors across the country, 32 have explicitly backed tighter regulation of AI and tech data centers, 12 of them calling for temporary bans or moratoriums on new builds.
+
+Dr. Amy Acton (governor-elect of Ohio) won the governorship having pledged to block any AI data center projects from going ahead unless they meet very stringent local standards on transparency, water and power usage. David Crowley (governor-elect of Wisconsin) also won his seat having promised a moratorium on new data centers, the revocation of any tax exemptions for operators and the requirement of full disclosure on water and energy use.
+
+Dr. Annie Andrews (U.S. Senate Elect, S.C.) won her U.S. Senate seat on a platform of stringent guardrails around AI and controls on data center footprints. Abdul El-Sayed (U.S. Senate Elect, Mich.) won his U.S. Senate seat on a platform of strong federal AI regulation and local accountability for the growth of tech infrastructure.
+
+The Democratic candidates, who outspent their opponents on the campaigns around AI data centers and tech oversight by a 3 to 1 margin, have taken control of both Houses. The new leadership have already indicated their intention to introduce legislation on corporate liability for AI, environmental resource caps and consumer privacy.
+
+Liz Peek (former partner at Wertheim & Co.) published an op-ed in The Hill late Friday where she said the “Blue Wave” of the mid-term is going to be a complete and utter disaster for the U.S. economy. On the issue of AI data center restrictions, she was very direct.
+
+Peek said banning the construction of data centers wouldn’t make electricity any cheaper, it would simply mean that there would be fewer electricians and welders to employ. The better solution is through local regulation to protect the residents of the area from the additional power and water costs which are incurred because of data center operations.
+
+Following the 2026 midterms, opposition to these restrictions is likely to continue despite local laws. That pressure will come from tech companies, industry groups, federal officials and financial analysts. Lawsuits are expected. The tech companies (OpenAI etc.) and the likes of Elon Musk will also continue to argue that heavy hand of local regulation and outright bans will damage the nation’s technological progress and will see infrastructure development pushed into space and into the hands of foreign partners.
+
+Receive Our Daily Newsletter & Special Offers
+
+Op-Ed: A Bipartisan Opportunity to Strengthen American Textile Manufacturing
+
+The November midterm elections reshaped Washington's political landscape, opening the door to a pivotal moment for American textile manufacturing.
+
+When Garment Workers Speak Up, What Happens Next?
+
+Nearly one in five garment workers surveyed in a Primark-commissioned study reported retaliation after using an independent helpline.
+
+A new playbook from Future Fashion Assembly and PDS Ventures reveals why skills—not budgets—are the biggest barrier to adoption.

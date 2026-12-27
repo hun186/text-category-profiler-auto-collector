@@ -1,0 +1,61 @@
+The global waterless direct-to-chip cooling market is projected to reach US$1.70 billion by 2035 as rising AI processor heat loads and water constraints accelerate adoption. Two-phase cooling innovations, hyperscale deployments and strategic investments are reshaping data center thermal infrastructure.
+
+Leander, Texas, United States, December 15, 2026 /MarketersMEDIA/ -- Rising AI Processor Heat Loads and Water Constraints Accelerate Waterless Cooling Adoption
+
+According to DataM Intelligence, the global waterless direct-to-chip cooling market was valued at US$206.1 million in 2025 and is projected to reach US$1,701.1 million by 2035, growing at a CAGR of 23.5% during 2026-2035. The market is gaining momentum as AI infrastructure developers seek to increase computing density while reducing cooling energy requirements, water dependence, and risks to high-value server hardware.
+
+The scale of the challenge is increasing rapidly. The International Energy Agency projects global data center electricity consumption to rise from 485 TWh in 2025 to 950 TWh in 2030. Its World Energy Outlook 2026 estimates that data center-related water consumption reached 885 billion litres in 2025, including 240 billion litres consumed directly within facilities. Around 30% of existing and planned global data center capacity is located in areas experiencing high water stress.
+
+Waterless direct-to-chip cooling replaces water-based coolant at the processor with dielectric fluids or refrigerants. In two-phase systems, the working fluid absorbs heat by boiling within a cold plate and subsequently condenses for reuse. This can support higher processor heat loads without introducing water into the server, although total facility water consumption depends on how the extracted heat is ultimately rejected.
+
+Request Executive Sample: https://www.datamintelligence.com/download-sample/waterless-direct-to-chip-cooling-market
+
+North America Leads Commercial Adoption as Cooling Becomes a Constraint on AI Expansion
+
+North America accounted for 43% of global market revenue in 2025, according to DataM Intelligence. The concentration of hyperscale cloud providers, GPU infrastructure developers, and cooling technology specialists is supporting demand for systems capable of handling high-density AI servers. Operators increasingly evaluate cooling against available electrical capacity, the cost of upgrading existing facilities and the risk of hardware damage from coolant leaks.
+
+In August 2026, ZutaCore reported that Oregon State University retrofitted its HyperCool two-phase technology into an operational research data center without replacing existing servers. According to the vendor case study, the university avoided approximately 300 kVA of additional air-conditioning capacity and achieved a reported 20% improvement in computing performance. The installation connects to the campus chilled-water system, illustrating that chip-level waterless cooling can be adopted even where facility water infrastructure remains in use.
+
+In July 2026, Accelsius announced third-party testing on an eight-GPU NVIDIA B200 server in which its NeuCool system matched the thermal performance of single-phase cooling using facility water at 54°C rather than 45°C. Higher permissible water temperatures can expand opportunities for outdoor-air heat rejection and reduce mechanical refrigeration, depending on local climate and plant configuration. In September 2026, Accelsius announced an IR150 installation at EdgeConneX’s Houston training center, reflecting the growing importance of operator training and system qualification.
+
+Europe’s Sustainability Requirements Strengthen Demand for Water-Efficient Cooling
+
+The European Union is increasing scrutiny of data center resource consumption. The European Commission introduced mandatory energy performance reporting and proposed a common rating scheme addressing energy and water use on September 21, 2026. These measures encourage transparent comparison of facility efficiency, although they do not mandate waterless cooling.
+
+Demand is extending beyond hyperscalers. On September 23, 2026, Options Technology announced an agreement with ZutaCore to offer high-density waterless liquid-cooled computing infrastructure across its international financial services platform. The partnership highlights opportunities in latency-sensitive financial computing, enterprise AI, and other workloads requiring greater compute capacity within existing facilities.
+
+Purchase This Exclusive Report: https://www.datamintelligence.com/buy-now-page?report=waterless-direct-to-chip-cooling-market
+
+✅ Get Interactive Dashboard Access (With No Additional Cost)
+
+✅ Three months of analyst support to answer queries related to the report.
+
+Japan and Asia-Pacific Expand Two-Phase Cooling Through Commercial Deployments and Strategic Investments
+
+Japan is emerging as a significant center for thermal management innovation. In December 2025, Mitsubishi Heavy Industries and EXEO Group announced the start of commercial operations for GPU servers using two-phase direct liquid cooling in Japan. The system circulates refrigerant at the processor, supporting high-performance AI computing while avoiding water within the server cooling circuit.
+
+On December 2, 2026, Mitsubishi Chemical announced an investment in ZutaCore through its venture capital subsidiary, Diamond Edge Ventures. The company highlighted cooling technology designed for AI and HPC processors exceeding 4,000 watts and more than 75 deployments reported across the Americas, Europe and Asia.
+
+Waterless Chip-to-Rooftop Architecture Challenges Conventional Data Center Cooling Infrastructure
+
+A major development occurred on November 16, 2026, when ZutaCore and Munters unveiled the Z₂O architecture at Supercomputing 2026. Unlike conventional systems with separate server coolant and facility water circuits, the design connects two-phase cold plates to outdoor dry heat rejection in a single cooling loop. The architecture eliminates conventional cooling distribution units, liquid-to-liquid heat exchangers, facility cooling water loops, and evaporative cooling towers from the specified design.
+
+The companies’ reference-design analysis estimates annual cooling electricity consumption at approximately 26% of that of a specified single-phase chilled-water configuration, equivalent to a 74% reduction. The launch design reported a modeled annualized partial Power Usage Effectiveness of 1.03 with zero cooling water use. These are design-specific modeled results rather than measured savings across operating data centers; pPUE covers IT and cooling, not total facility overhead.
+
+The potential disruption extends to equipment procurement. Unified two-phase architectures could reduce demand for certain conventional CDUs, cooling towers, chillers and water treatment systems in suitable projects, while increasing opportunities for refrigerant-compatible cold plates, dry heat rejection equipment, connectors, monitoring systems and specialized working fluids. Existing water-based systems remain viable, particularly where installed infrastructure and established service networks favor their continued use.
+
+HVAC and Specialty Materials Companies Invest in Next-Generation Cooling Technologies
+
+Investment activity indicates growing interest from established industrial companies. In June 2026, ZutaCore announced a US$100 million Series C financing round led by Mitsubishi Electric, Carrier Ventures and Samsung Ventures. Earlier in 2026, Accelsius closed a US$65 million Series B round led by Johnson Controls with participation from Legrand. These investments bring cooling specialists together with established HVAC, electrical infrastructure and equipment suppliers, creating opportunities for integrated systems, manufacturing scale and distribution.
+
+Competition is also moving toward processor-level engineering. In October 2026, ZutaCore introduced its Matrix Flow Boiling technology for OmniTherm cold plates, with deployments reported to be underway for NVIDIA RTX PRO 6000 Blackwell Server Edition systems. Greater demand for advanced thermal interfaces is expected to support specialized metal processing, surface engineering, and fluid formulation.
+
+Request a Customized Report According to Your Business Strategy: https://www.datamintelligence.com/customize/waterless-direct-to-chip-cooling-market
+
+Fluid Regulation, Qualification and Project Execution Shape the Pace of Adoption
+
+Waterless cooling is not automatically free of environmental concerns. Certain fluorinated dielectric fluids may fall within the scope of the proposed EU PFAS restriction. The European Chemicals Agency has been evaluating restrictions with targeted derogations. Its scientific assessment does not itself constitute an enacted universal ban. Fluid availability, compatibility, recovery and disposal will influence technology selection, while alternative fluid development may create additional opportunities for chemical suppliers.
+
+Commercial scale-up also depends on server certification, reliability testing, serviceability, refrigerant management and total lifecycle cost. For example, Accelsius announced a planned 300 MW project with DarkNX in November 2025, but a subsequent SEC filing stated that the original site was no longer available and the project was removed from its 2026 forecast pending an alternative location and other conditions. Announced capacity should therefore not be treated as commissioned installations.
+
+Contact Info: Name: Fabian MathewsEmail: Send EmailOrganization: DataM Intelligence 4Market Research LLPAddress: 2243 Rocoso TRL, Leander TX 78641Phone: +1 877 441 4866Website: https://www.datamintelligence.com/

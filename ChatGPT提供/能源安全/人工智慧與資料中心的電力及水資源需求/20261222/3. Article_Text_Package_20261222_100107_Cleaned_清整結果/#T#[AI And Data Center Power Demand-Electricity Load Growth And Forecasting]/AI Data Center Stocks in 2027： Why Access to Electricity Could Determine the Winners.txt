@@ -1,0 +1,53 @@
+Global data center electricity consumption is projected to reach 950 TWh by 2030, nearly doubling from 2025.
+
+Bitzero is targeting 190 MW of combined data center capacity across Norway and Finland.
+
+Access to electricity, grid connections and cooling infrastructure could become major competitive advantages for AI infrastructure companies.
+
+The race to build artificial intelligence infrastructure is increasingly becoming a competition for electricity. As technology companies expand their computing capacity, power availability could become one of the most important factors determining the performance of AI data center stocks in 2027.
+
+Companies with existing grid connections, reliable energy supplies and advanced cooling infrastructure may be better positioned to convert rising AI demand into recurring revenue.
+
+AI Data Center Electricity Demand Is Surging
+
+According to the International Energy Agency's updated projections, global data center electricity consumption could increase from 485 terawatt-hours in 2025 to 950 TWh by 2030.
+
+Electricity consumption from AI-focused data centers alone is projected to triple over the same period.
+
+Meanwhile, the power density of AI servers increased elevenfold between 2020 and 2025 and could increase another fourfold by 2027.
+
+These developments could create additional opportunities for infrastructure providers as companies such as Anthropic pursue increasingly capital-intensive expansion strategies.
+
+Bitzero Targets Nordic Data Center Expansion
+
+On December 17, Bitzero (NASDAQ: AIBZ) announced further progress across its Norwegian and Finnish infrastructure portfolio.
+
+The company is targeting 110 MW of total capacity at its Namsskogan facility in Norway, including 40 MW of previously energized capacity. Installation of two 60 MVA transformers is progressing, supporting the site's planned expansion.
+
+Bitzero is also developing an initial 80 MW project in Kokemäki, Finland, bringing its combined Nordic development target to 190 MW.
+
+The company's strategy illustrates how existing power infrastructure could become increasingly valuable as grid connection timelines lengthen. However, converting development capacity into contracted revenue remains a significant challenge.
+
+AI Data Center Stocks to Watch in 2027
+
+IREN (NASDAQ: IREN) offers exposure to the transition from Bitcoin mining toward AI cloud infrastructure. Its experience operating electricity-intensive facilities could support its expansion into high-performance computing.
+
+Applied Digital (NASDAQ: APLD) provides exposure to large-scale data center development and long-term infrastructure leasing, while CoreWeave (NASDAQ: CRWV) focuses on GPU-powered cloud computing services.
+
+Vertiv (NYSE: VRT) occupies a different position in the AI infrastructure supply chain, providing power management and cooling equipment. The company is also supporting Bitzero's Norwegian development alongside construction partner Skanska.
+
+Unlike GPU manufacturers such as Nvidia, these businesses offer more direct exposure to the physical infrastructure supporting AI adoption.
+
+What Could Determine the Winners?
+
+According to the IEA, constructing new transmission lines in advanced economies can take four to eight years, while delivery times for critical electrical equipment have increased substantially.
+
+For AI data center companies, securing electricity ahead of competitors could shorten deployment timelines and accelerate revenue generation.
+
+However, access to power alone does not guarantee profitability. Financing costs, customer concentration, construction delays and higher interest rates remain significant risks.
+
+ENRICH your inbox with our best stories
+
+Don’t miss out and join our newsletter to get the latest, well-curated news from the crypto world!
+
+Maya Bennett is a financial journalist with experience covering cryptocurrency, stocks, and broader market trends. Her work focuses on Bitcoin, major digital assets, equity markets, monetary policy, and the economic developments driving investor sentiment. She specializes in turning fast-moving market stories into clear, concise reporting.

@@ -1,0 +1,31 @@
+The agency says AI-driven demand is outrunning grid capacity in several key markets, with costs, delays and emissions at stake
+
+Tue 8 Dec 2026 · 08:40 EST · 2 min read
+
+The International Energy Agency has a message for the AI industry: the grid is not infinite.
+
+In its World Energy Outlook 2026, the IEA warns that the rapid buildout of data centers, driven largely by artificial intelligence, could put serious strain on electricity systems worldwide.
+
+Demand is running far ahead of the pack
+
+Data center electricity use jumped 17% in 2025, according to the IEA. Overall global electricity demand rose around 3% over the same period.
+
+The agency projects that global data center consumption could approximately double to 1,000 terawatt hours by 2030. AI is expected to account for about 75% of that increase.
+
+Much of that demand sits in a small number of sites. Fewer than 100 major AI-focused projects could require up to 50 gigawatts of power, which the IEA compares to the peak demand of Great Britain.
+
+Using satellite tracking, the agency identified 93 large AI data centers. Their combined capacity grew from 1.7 GW to 17 GW in two years, as of September 2026.
+
+The money and the bottleneck
+
+Investment in data centers reached $565 billion in 2025, per the IEA. Projections suggest cumulative investment could hit $4 trillion by 2030.
+
+The money is arriving faster than the grid can be built. In Texas, Virginia, Finland and the UK, queues of planned projects now exceed local peak electricity demand.
+
+Under its Stated Policies Scenario, the IEA says 26 million km of new grid lines would be needed by 2035.
+
+The agency warns the mismatch could lead to higher costs, project delays and greater reliance on fossil fuels to fill gaps.
+
+The emissions numbers are also uncomfortable. The IEA expects data center emissions to rise by approximately 70% by 2030, even though nearly half of the added power needs are expected to come from renewables.
+
+Policymakers are reportedly weighing tools like flexible grid connections and stronger demand management. The open question is whether those measures can keep up with a sector whose large AI sites grew tenfold in capacity in two years.

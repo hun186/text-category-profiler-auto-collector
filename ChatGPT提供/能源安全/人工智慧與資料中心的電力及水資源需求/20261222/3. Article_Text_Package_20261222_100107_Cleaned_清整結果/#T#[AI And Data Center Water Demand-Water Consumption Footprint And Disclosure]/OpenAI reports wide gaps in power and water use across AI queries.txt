@@ -1,0 +1,25 @@
+The energy used to run a microwave for 1 minute can process an average of 6 ChatGPT questions, while the amount of water in a bottle of water (500mL) can process 500 questions, a study found.
+
+OpenAI on the 9th, local time, released measurements of the requests its conversational artificial intelligence (AI) service ChatGPT and coding tool Codex actually processed and the electricity and water needed to handle them, as of July this year.
+
+According to OpenAI, the median electricity consumption per query was 0.33Wh (watt-hours). That is the amount of electricity a typical household TV uses when left on for about 15 seconds.
+
+Based on the median, the electricity used to run a microwave for 1 minute (17Wh) could process 51 ChatGPT questions; the electricity needed to brew a pot of coffee (120Wh) could process 364; and the electricity used to run an electric dryer once (3200Wh) could process 9700.
+
+But electricity consumption was much higher when measured by the average rather than the median. The median is the value for the question in the middle when all questions are arranged in order, while the average is the total electricity consumed divided by the total number of questions.
+
+Average electricity consumption per query was 2.9Wh, about 9 times the median. That was equivalent to leaving a TV on for more than 2 minutes.
+
+Based on the average, the number of questions that could be processed with the electricity needed to run a microwave for 1 minute fell to 6. The electricity needed to brew a pot of coffee and run an electric dryer once could process just 40 and 1100 questions, respectively.
+
+OpenAI said, "The median and average electricity consumption differ so much because some tasks that take a long time and require extensive computation use far more electricity than typical requests."
+
+For example, asking Codex to select the most promising drug candidate based on experimental data drove up the average. That means a tiny number of "high-load tasks" account for a substantial share of electricity consumption.
+
+Water consumption from AI use varied even more. An OpenAI representative said, "One reason is that the data centers among those surveyed use different cooling methods. Some data centers use closed-loop cooling systems that circulate and reuse the same water, reducing water consumption during operation."
+
+The median amount of water data centers used per ChatGPT question was 0.002㎖, a drop about the size of a sesame seed, but the average was 0.97㎖, about 500 times the median.
+
+Based on the median, a bottle of water (500㎖) could process 250,000 ChatGPT questions, and the water used for one shower (60ℓ) could process 30 million. Based on the average, those figures fall to about 500 and about 60,000, respectively.
+
+OpenAI emphasized, however, that software improvements, including model optimization, reduced average electricity use per query by 27% and water use by 49% between March and July.

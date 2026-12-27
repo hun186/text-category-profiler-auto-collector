@@ -1,0 +1,75 @@
+The rise of data centers in Aragón opens the debate about their energy and neighborhood impact. Billion-dollar investments clash with fears of noise, water consumption, and network saturation. The case of Ireland, where they already consume 23% of electricity, anticipates the challenges of these infrastructures.
+
+"The cloud is not in the sky, it's going to be here." Cristina Máñez points to the land that goes up to the door of her house in Botorrita, a small Zaragoza town of 500 inhabitants. A data center of the real estate company Merlin Properties is expected to be built there. It will occupy about 28 hectares, a larger area than the urban center of the town.
+
+"We are the border line," laments her husband, Enrique López. In front of their semi-detached house, there is an abandoned and vandalized industrial estate. It is there that a huge infrastructure mainly intended for artificial intelligence will rise.
+
+The developer, Merlin Properties, has announced an investment of 1.2 billion euros in this project. It expects to achieve a return of 10%. "This data center is big, but it's not huge; however, being in a single building, it is very spectacular," explains Ismael Clemente, CEO of the real estate company.
+
+Clemente speaks to us after a meeting lasting more than two hours with neighbors and the mayor, held in the cultural hall of Botorrita, and to which TVE has not been allowed entry. From outside, the voices of the neighbors can be heard, sometimes louder than others. The arrival of an infrastructure that will take years to build and will transform the town generates uncertainty and division of opinions. The mayor, José María Castillo, tells us that they have discussed the main concerns: "about the noise, light, heat emissions, and water."
+
+"It is not a noisy activity," assures Ismael Clemente, although he acknowledges that the "chillers," the cooling machines installed on the roof of the building, can produce some buzzing. "It sounds buuuuu if you are close, but when you move away, the audible sound is reduced to the margins established by law."
+
+For the mayor of Botorrita, the economic benefits outweigh the possible drawbacks. "The building tax brings us a lot of money; every year it amounts to one million euros," says José María Castillo. This is the income that the Town Hall expects to receive.
+
+However, according to the mayor, the municipality will stop collecting the Construction, Installations and Works Tax (ICIO). It is difficult to know how many millions this would represent, because there is no public data, as with other issues related to these projects. "The data center was approved by the regional government of Aragón. I practically do not participate in any negotiations," explains Castillo.
+
+Aragón, like other autonomous communities, has declared several data center projects strategic. Through the General Interest Plans of Aragón (PIGA), the regional government can assume certain municipal urban planning competencies to accelerate their implementation, including changes in land classification and expropriation actions.
+
+But neither the economic expectations nor the technical explanations manage to clear the doubts of all the neighbors. Cristina and Enrique leave the meeting worried about how a facility of this size will affect them. "They told us that at ten meters there would be 45 decibels, but we really don't know how far the data center will reach."
+
+Their concern is not limited to noise. The building that will house the computers is just one part of the complex. An administrative block, an electrical substation, and facilities related to water and green areas are also planned. The project even includes the dirt road along which Cristina and Enrique walk next to their house. There will be construction for years.
+
+Living in the shadow of a data center in Ireland
+
+1,400 kilometers from Botorrita, in Clondalkin, in the South Dublin district, Aaron Jeffrey lives near one of these enormous infrastructures. His apartment is just over one hundred meters from the Echelon data center.
+
+Since June, he tells us he hears a "continuous and penetrating noise that goes through the doors" and doesn't let him sleep. "I bought earplugs to isolate myself, but it doesn't stop, and I can't rest well. That noise terrifies me."
+
+Aaron and other neighbors have filed complaints with the Environmental Protection Agency of Ireland (EPA). As a result of these complaints, Echelon claims that it has reviewed its facilities and taken measures including "the removal of equipment, modification of equipment, and continuous acoustic monitoring." They are confident that they have "solved the problem." The noise, albeit with less intensity, still bothers Aaron.
+
+To take a closer look at these facilities, we drive through Clondalkin with Madeleine Johansson, councillor for South Dublin. "About 40,000 people live here; it's an area mostly of working-class families," she tells us as she drives through this neighborhood of low-rise houses.
+
+Entering an industrial area, she points to a gray building. "That's the data center the neighbors are complaining about," she says. "It's operational, but it's not completely finished yet, and you can already see the dimensions."
+
+Inside the premises, large metal towers stand out, towering over the building itself. It's not the first time we've seen them. Dylan Murphy, a researcher at University College Dublin, explains that some data centers have their own power generation plants using gas turbines to meet the enormous amount of energy they need. "In 2025, data centers consumed 23% of all our electricity. That's a lot. The European average is around 2% or 3%," Dylan points out.
+
+This large consumption pushed the Irish electricity grid to its limit in 2021, to the point that the Irish energy regulator, the CRU, tightened the conditions for connecting to the grid. In practice, this resulted in a halt on constructions. This moratorium lasted four years.
+
+At the end of 2025, a new regulation was approved, which is now in effect, requiring large data centers to have their own capacity to generate or store electricity. They must also source 80% from renewables. "That's good," explains Murphy, "but they are given a six-year period. So they first build gas facilities and once those expensive infrastructures are built, they remain installed." This explains the large metal chimneys that create a very different image from what we've seen in Spain.
+
+The dilemma of an energy industry.
+
+Dylan takes us to Grange Castle in Clondalkin, one of the business parks with the highest concentration of data centers in Ireland. "This is the internet, this is the cloud." Here, technology companies like Microsoft, Amazon, Google, etc., coexist with pharmaceutical companies, two key sectors for the Irish economy.
+
+"If they don't have windows, it's probably a data center," Dylan Murphy tells us. "They are a true black box; I like to call them data prisons. Everything is locked tight inside; it's high security, there are fences, access cards, and it's very difficult to get in." It's also complicated to know what that data is used for.
+
+Madeleine Johansson, councillor for South Dublin, has been trying for some time to halt permits for new facilities. In 2022, she pushed for a ban backed by the majority of councillors that was later overturned by the central government.
+
+In Clondalkin, the criticism comes not only from the opposition but also from the party leading the Irish government, Fianna Fail. Trevor Gilligan, a councillor for Clondalkin from this party, believes that before authorizing new data centers, it should be known what they are used for. "Are they for essential infrastructures? Hospitals, schools, transport, healthcare, etc.? Or are they used for less important things like cat videos or other stuff that keeps children in front of screens for five or six hours?"
+
+Half an hour from the Grange Castle data centers, where few workers are seen, is the bustling area known as Silicon Docks in Dublin, which hosts the offices of the largest tech companies. "The Irish economy is built on technology," says David McAuley, CEO of Bitpower and energy advisor. "Data centers are strategic for Ireland and Europe due to issues like digital sovereignty." Europe wants to have more control over its data; however, a good part of the infrastructure that supports our digital life and artificial intelligence belongs to large corporations, mainly from the U.S., which implies a technological dependency on them.
+
+"The AI sector is going to invest about 800 billion in the construction of data centers worldwide. And only 10% of that investment is being made in Europe." For McAuley, the answer to that dilemma involves expanding capacity. "If we want to be part of the future of AI, we need very, very large data centers."
+
+For Clondalkin councillor Trevor Gilligan, the size should be proportional to the essential services they provide, such as cybersecurity, payment systems, or communications. He opposes their construction near homes, stating that "the problems and difficulties the neighbors are experiencing far outweigh the benefits that data centers bring to Clondalkin and this entire area."
+
+While these facilities drive the country's electrical demand, Aaron Jeffrey tries to save as much as possible, even avoiding keeping appliance lights on. Electricity represents a significant part of his budget, and his company has communicated a 9% increase. He estimates that when the harsh winter months arrive, "the bill will be around or exceed 200 euros a month."
+
+Aragón, the new El Dorado
+
+In Spain, the expansion of data centers has also opened a debate over electricity consumption. The National Commission of Markets and Competition (CNMC), in its latest report, warns that it could eventually raise electricity prices. In this context, since late November, new regulations require data centers to obtain at least 80% of the electricity they consume, hour by hour, from renewable sources generated at new facilities. Both the sector and the Government of Aragón oppose this regulation, claiming it is unfeasible.
+
+In Villamayor de Gállego, ten kilometers from Zaragoza, the mayor, José Luis Montero, shows us on a map the Peñaflor electrical substation that has attracted three projects. The ones from Microsoft and Azora will be located in his municipality, while ACS will be in the neighboring Puebla de Alfindén. Montero is concerned that the saturation of the electrical grid will affect "potential urban growth" or prevent another company that generates more jobs from settling there because "there is no energy."
+
+These macro-projects, such as the one in Botorrita, are part of the arrival of large tech companies in Aragón. Amazon Web Services (AWS) was the first six years ago and is the only one that already has three operational campuses in Villanueva de Gállego, El Burgo de Ebro, and Huesca. The company has also announced an expansion. In total, the investment over ten years will be "33.7 billion euros," says David Blázquez, its head of institutional relations in Spain and Portugal: "What we have is a bet on Spain like no other country has."
+
+Blázquez lists the reasons why Amazon has chosen this region. "There is a favorable regulatory framework for a sector that is moving very fast, there is available land, and a lot of renewable energy is generated that is necessary to operate data centers." Additionally, its strategic location between Madrid and Barcelona, where a significant portion of data centers are concentrated, adds to these advantages.
+
+Unlike these, the ones to be built in Aragón are of another dimension, much larger. They are known as hyperscale data centers. "The power they require is enormous," explains Manuel García, a mathematician and researcher at UC3M and CSIC. "It can range from 50 to 1,500 megawatts; to give you an idea, a nuclear power plant produces a thousand megawatts."
+
+The expansion of these mega-structures poses the same challenge in Aragón as around the world: how to reconcile gigantic electricity needs without compromising supply to other consumers?
+
+In Botorrita, where the Merlin Properties data center of 144 megawatts is going to be built, Cristina and Enrique's concerns go beyond electricity. From their house, they gaze at the enormous windmills and photovoltaic plants that surround the village. They know that more are planned. "Are we going to leave this territory like a desert? What are we going to leave to our children and grandchildren? Panels?" questions this couple resting beside the wall of the house built by Enrique's father half a century ago. "We are not against data centers; we understand they are necessary; what we are against is their size, the resources they use, and their location."
+
+An article written by CAROLINA TERUEL (RTVE), initially published on 9 December 2026, 07:25 (CET)

@@ -1,0 +1,33 @@
+What to Know About Data Center Water Usage
+
+Water is another part of the environmental equation, although its importance can vary dramatically from one facility to another.
+
+Yu-Feng F. Lin, a principal research hydrogeologist at the Illinois State Geological Survey, director of the Illinois Water Resources Center and a professor at the University of Illinois Urbana-Champaign, said data centers primarily use water as part of their cooling systems.
+
+The computing chips inside AI servers generate significant heat, Lin said, and cooling systems have to remove that heat to prevent damage to the equipment.
+
+“The water usage is mainly for cooling because their computing chips (GPU and CPU) emit a lot of heat,” Lin said. “Those expensive chips will be permanently damaged if they are overheated.”
+
+But focusing only on water used directly at the data center can miss part of the picture.
+
+Lin said operators may reduce direct water use by relying more heavily on electricity for cooling, but generating that additional electricity can itself require water.
+
+“The electricity usage for cooling could be between 10 percent-40%, while more electricity usage might require less ‘direct’ water usage for cooling,” Lin said. “However, there might be more ‘indirect’ water usage for generating more electricity for cooling.”
+
+“That’s why ‘Water-Energy Nexus’ is a complicated balance for data center design and operation,” he said.
+
+Cohan similarly cautioned against treating data-center water consumption as a single national figure.
+
+“If the power generation is coming from fossil fuels or nuclear plants, then those plants use enormous amounts of water to generate electricity,” Cohan said. “If it's coming from wind, solar and batteries, then you may have almost no water use by wind or solar.”
+
+“So whether it affects water is really a matter of how the cooling operates and how the data center gets its power,” he said.
+
+Lin said the significance of water use ultimately depends heavily on local conditions.
+
+“It won't be easy to provide a general formula or a universal answer for this question because water stress usually is a very localized issue,” Lin said.
+
+That means a data center's water footprint can look very different depending on the local watershed, climate, cooling system and electricity source.
+
+Lin also pointed to another challenge: facilities may eventually consume substantially more water and electricity than initially projected as their computing capacity is upgraded.
+
+“One unique challenge from data centers is that their water and electricity usage might change significantly when they do a major upgrade of their computing capacity from the original design,” Lin said.

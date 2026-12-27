@@ -1,0 +1,37 @@
+MIAMI, FL-Nuclear power will be essential to meeting the growing electricity demands of artificial intelligence and data centers, scientist Vivek Lall, CEO of General Atomics Global Corporation, has said.
+
+“Without the nuclear component, the energy mix just won’t keep up with demand,” Lall said at an international gathering of investors here on December 12.
+
+He was addressing a session on defense and energy at the inaugural I20 Investment Summit, organized by the Sovereign Wealth Fund Institute ahead of the G20 Leaders’ Summit in Miami on December 14 and 15.
+
+Lall referred to India’s decision to open its nuclear power sector to private investment through the Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India (SHANTI) Act, 2025.
+
+He called for developing nuclear technologies ranging from small modular reactors to nuclear fusion to meet the energy requirements of AI and data centers, according to an account of the proceedings released by the organizers.
+
+General Atomics is involved in developing advanced nuclear reactors and conducting research in nuclear fusion.
+
+Lall also discussed the changing defense relationship between India and the US, saying it was moving beyond trade towards joint development and production.
+
+“Everyone has realized we have to have security of supply and more resilient supply chains,” he said.
+
+“It’s transforming to working with trusted allies and partners, and making sure that the tail of the supply chain doesn’t lead into countries which are not allies or partners.”
+
+The availability of electricity is also influencing decisions by American technology companies on where to establish their next generation of data centers.
+
+Keith Strier, senior vice president for global AI markets at US semiconductor company AMD, said during a separate session that restrictions on building data centers in the US could push investments overseas.
+
+“If you’re a hyperscaler or a frontier lab, you’re not changing your plans at all. You’re just shifting your money overseas,” he said.
+
+Strier added that companies could move their investments to countries with sufficient electricity supplies if they faced restrictions on building data centers in US states such as Virginia, Texas and California.
+
+Major US technology companies have already entered into long-term agreements with nuclear power producers to secure electricity for their expanding operations.
+
+In October, Google and Constellation Energy announced a 20-year power purchase agreement aimed at adding 890 megawatts of nuclear generating capacity through upgrades at 11 existing nuclear units in Illinois, Pennsylvania and New Jersey.
+
+Amazon reached an agreement with Talen Energy in June 2024 for the supply of up to 1,920 megawatts of electricity from the Susquehanna nuclear power plant in Pennsylvania through 2042. The two companies also agreed to explore the development of small modular reactors in the state.
+
+The International Energy Agency estimates that global electricity consumption by data centers will nearly double from 485 terawatt-hours in 2025 to 950 terawatt-hours in 2030. Electricity consumption by AI-focused data centers is projected to triple over the same period. The agency expects renewable energy and natural gas to account for much of the additional demand.
+
+India has set a target of achieving 100 gigawatts of nuclear power capacity by 2047. The SHANTI Act allows private companies to build, own and operate nuclear power plants, subject to government licensing and regulatory approval.
+
+The government has also allocated Rs 20,000 crore for developing small modular reactors, with a target of operationalizing at least five indigenously designed reactors by 2033. (IANS)

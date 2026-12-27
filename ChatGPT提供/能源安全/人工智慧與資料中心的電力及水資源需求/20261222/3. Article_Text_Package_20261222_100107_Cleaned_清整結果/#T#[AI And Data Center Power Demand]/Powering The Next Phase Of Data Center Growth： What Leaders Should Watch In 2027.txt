@@ -1,0 +1,37 @@
+George Sakellaris is the founder, chairman of the board, president and chief executive officer of Ameresco.
+
+For much of their history, data centers worked in the background of the digital economy. AI has changed that. Facilities built to train and run AI models pull far more power than the buildings that came before them, and the campuses developers announce today are bigger than anything the industry built earlier in the decade. Data centers now rank among the largest sources of new electricity demand.
+
+Each of these projects starts with the same questions about power. How much does the site need, and where will it come from? Just as important, how soon can it arrive? As projects have spread across the country, those questions have carried data centers out of the background and into public view.
+
+Public attention has followed. Regulators and investors track these projects closely, and so do the residents who live near them. The discussion has widened well beyond engineering, and our industry now answers to a far broader audience than it did even a few years ago.
+
+The recent election has also added another chapter, bringing affordability, grid reliability and community impact to the front of the conversation. With the election results in, and the Federal Energy Regulatory Commission still reviewing how large loads like data centers connect to the grid, developers, policymakers and communities are turning to what comes next: how fast projects can advance and how the facilities can be powered responsibly, along with the commitments each region will expect in return.
+
+Where The Buildout Stands Today
+
+To put the scale into perspective, Pew Research Center counts over 3,000 data centers in operation today, with another 1,500 or so in the pipeline as of April. Nearly four in 10 of those planned sites sit in counties that have no data center at present, which puts the question in front of communities that haven’t hosted a facility before. The demand behind those projects shows up in industry forecasts as well. The Electric Power Research Institute estimates that data centers could draw between 9% and 17% of U.S. electricity generation by 2030, up from roughly 4% to 5% today.
+
+Policymakers are also taking up the question of how large data centers connect to the grid and cover its costs. In September, the U.S. House passed the Ratepayer Protection Act, which would ask state regulators to weigh standards for data centers of 100 megawatts or more, including how those facilities share in paying for the grid improvements their service requires. The bill now awaits Senate action.
+
+The conversation is also unfolding at the local level. Recent CBS News reporting describes growing activity around ballot measures and new requirements for developers, with analysts expecting a slower pace of new construction as those discussions continue.
+
+Why Power Infrastructure Strategy Matters Early
+
+A slower pace of approvals doesn’t change the demand behind these projects or the pressure that grid constraints and potentially rising electricity costs already place on them. It stretches the time between when capacity is needed and when it arrives, which puts more weight on speed to power and on the infrastructure decisions developers make early.
+
+A growing number of developers are taking a bring-your-own-capacity approach, which puts power infrastructure into the design from the outset and leaves little to settle once a site is chosen. A clear power infrastructure plan also changes the conversation with the community. Regulators and residents get something specific to weigh when a developer explains how the facility will operate, from the generation mix and backup arrangements to the effect on neighboring ratepayers.
+
+Where Behind-The-Meter Solutions Fit
+
+Behind-the-meter solutions give early planning something concrete to build around. The approach places generation and storage on a facility’s own site to serve the load there directly, and it is becoming a critical enabler of the next phase of data center growth.
+
+Onsite generation and storage provide dedicated, reliable power that can reduce dependence on constrained grids, accelerate speed to power and help limit impacts on utilities and ratepayers. Combined with natural gas generation, renewable energy and other emerging technologies, hybrid configurations managed through sophisticated microgrids can also interact with the broader grid, easing a facility’s own draw or adding support for overall system resilience when conditions tighten.
+
+Federal land has also emerged as an ideal location for data centers, with several upcoming projects planned across government-owned sites. Because this land provides a secure location for projects of this kind, the priorities that already guide those mission-critical facilities, including energy security and resilience, line up closely with the need for reliable power. Behind-the-meter solutions give these facilities the dedicated, resilient capacity they require from the outset.
+
+Power planning will move up to the point of site selection. Developers who settle their power infrastructure approach while they’re still evaluating land reach permitting with a clear case on cost and reliability.
+
+Reliability expectations will rise as well. As more businesses and public services run on AI, communities will expect the facilities behind it to stay online, which puts redundancy and backup capacity into the first design instead of a later upgrade. Facilities that can also reduce their draw during periods of grid stress will offer regional planners a useful tool and hand residents a direct answer to what the project does for them.
+
+The federal bill, the local activity and the pipeline of planned data centers all point the same way. Demand for AI and digital infrastructure, and the power it requires, remains strong, so the question facing the industry is how data centers will be powered. The projects that move forward will bring behind-the-meter solutions into the plan, integrating reliable onsite generation, storage and other technologies within microgrids that let critical infrastructure grow responsibly while strengthening energy resilience. I expect that approach to shape data center announcements throughout 2027.

@@ -1,0 +1,91 @@
+Ohio examines rising electricity costs
+
+The Office of the Ohio Consumers' Counsel (OCC) raised concerns about rising electricity costs associated with data center expansion in December 2026. Consumer advocates questioned how regional power markets distribute expenses among businesses and households.
+
+Representatives from utilities, business organizations, and consumer groups discussed these concerns at the Columbus Metropolitan Club. The discussion coincided with a regional electricity capacity auction intended to secure sufficient power resources to meet future demand.
+
+T.Schneider/Depositphotos
+
+PJM monitor estimates $29.4 billion in costs
+
+Monitoring Analytics, PJM Interconnection's independent market monitor, estimated that data centers increased regional capacity costs by $29.4 billion across 4 auctions. The analysis considered existing facilities alongside projected electricity requirements from future developments and expansions.
+
+Maryland's Office of People's Counsel placed the combined capacity charges for those auctions at $63.6 billion. The estimated data center contribution represents approximately 46% of that total, covering delivery years from 2025 through 2029.
+
+PJM concludes capacity auction bidding
+
+PJM Interconnection opened its latest electricity capacity auction on December 9, 2026, and the bidding period closed on December 15. The auction covers a delivery period beginning June 1, 2029, and ending May 31, 2030. The auction covers a delivery period beginning June 1, 2029, and ending May 31, 2030.
+
+The regional grid operator uses its Reliability Pricing Model to secure resources needed to meet future electricity demand. Participating resources include power plants and eligible programs that reduce consumption when the electrical grid requires assistance.
+
+PJM monitor warns of additional costs
+
+PJM's independent market monitor warned that December's capacity auction could add between $5 billion and $10 billion in capacity costs associated with data center demand. Consumer advocates questioned forecasts that included canceled projects or uncertain future requirements.
+
+The projected expenses cover PJM's market across 13 states and Washington, D.C., including Ohio. The regional grid operator scheduled the publication of auction results for December 22, 2026, after 4 PM Eastern time.
+
+Ohio advocates seek federal intervention
+
+The Office of the Ohio Consumers' Counsel joined consumer representatives from Maryland, Pennsylvania, Delaware, and Illinois in filing a federal complaint on November 27, 2026. The organizations requested a postponement of December's regional capacity auction.
+
+The complaint asked the Federal Energy Regulatory Commission (FERC) to intervene over concerns that PJM's capacity market rules could shift unnecessary costs associated with projected data center demand onto existing electricity customers.
+
+Although PJM declined to postpone bidding, federal regulators established December 17, 2026, as the deadline for responses and comments.
+
+Ohio residential electricity prices climb
+
+Ohio's average residential electricity price reached 18.84 cents per kilowatt-hour during the first 9 months of 2026. Federal energy statistics reported a comparable figure of 16.72 cents for the same reporting period in 2025.
+
+Calculations using U.S. Energy Information Administration statistics show an annual increase of approximately 12.7% between these comparable periods. The statewide averages reflect overall pricing changes and do not isolate expenses specifically associated with data centers.
+
+VeugerStock/Depositphotos
+
+Ohio Power applies separate data center rates
+
+The Public Utilities Commission of Ohio approved Ohio Power's separate electricity tariff for large data centers on July 9, 2025. The pricing structure took effect on July 23, establishing contractual requirements for qualifying commercial facilities.
+
+Initial contracts include an 8-year commitment following a load ramp period that can last up to 4 years. This brings the initial contract term to a maximum of 12 years. The utility calculates minimum billing obligations using a formula that considers contracted capacity and historical monthly demand.
+
+Ohio Power requires project cost protections
+
+Ohio Power requires prospective data center customers requesting more than 25 megawatts of capacity to undergo technical studies. Published assessment fees range from $10,000 to $100,000, depending on the proposed development's electricity requirements.
+
+Under signed agreements, developers must reimburse 100% of infrastructure construction costs if they cancel projects or delay them by more than 12 months before energization. This financial obligation expires upon project completion.
+
+Ohio Power reports lower proposed demand
+
+Ohio Power previously received data center connection requests representing approximately 30,000 megawatts of potential electricity demand. During the December 2026 discussion, utility executive Marc Reitter explained that roughly half of the initial projected data center electricity demand disappeared after developers received formal contracts.
+
+By February 12, 2026, developers had signed agreements covering 5,642 megawatts under the utility's new data center tariff. These commitments represent contracted capacity under revised pricing arrangements rather than measured electricity consumption across the service territory.
+
+Ohio debates power generation ownership
+
+Ohio lawmakers approved electricity market restructuring through Senate Bill 3 in 1999, with retail competition beginning in 2001. Consumers' Counsel Maureen Willis said electricity generation costs account for approximately 60% of Ohio ratepayers' bills.
+
+Utility executive Marc Reitter expressed support for allowing electric utilities to develop and own new power generation facilities. Willis instead favored competitive markets with additional reforms, citing historical financial risks consumers faced when utility-owned power projects experienced financial losses.
+
+Fun fact: A single hyperscale data center can consume as much electricity as 100,000 homes, according to the Ohio Consumers' Counsel
+
+Ohio reviews data center tax exemptions
+
+Ohio's data center sales and use tax exemptions accounted for approximately $1.57 billion in forgone state revenue reported for 2025, compared with approximately $555 million in 2024. The figure increased by approximately 183% from the $555 million recorded during the previous calendar year.
+
+Governor Mike DeWine directed the Ohio Tax Credit Authority to pause consideration of new exemption requests on May 27, 2026. Previously approved beneficiaries reported $27.2 billion in capital investments across the state during 2025 alone.
+
+Ohio lawmakers revise data center legislation
+
+Ohio senators revived House Bill 646 in December 2026, proposing additional financial and regulatory requirements for data centers. The legislation addresses separate electricity pricing arrangements for customers served by utilities without approved industry-specific tariffs.
+
+The revised proposal includes a statewide $150 property tax credit for homeowners living in their primary residences beginning in 2028, provided sufficient revenue is available. The Senate Energy Committee held additional hearings on December 15 and 16 to examine the proposed changes.
+
+For another Ohio development story tied to electricity demand, proposed regulations, and community concerns, see how Ohio lawmakers are considering new data center restrictions as residents question the impact on local power supplies.
+
+Ohio households can compare electricity rates
+
+Ohio residents eligible for competitive electricity services can select their generation supplier under state law. Customers who do not choose an alternative provider generally receive their supply through the local utility's regulated standard service offer.
+
+The Public Utilities Commission of Ohio offers its Apples-to-Apples comparison tool to review supplier contracts. Households can examine fixed or variable rates, termination fees, agreement durations, and their utility's official Price to Compare.
+
+Beyond rising electricity costs, another Ohio story has captured public attention. Explore how an unexpected visitor incident left an Ohio zoo mourning its world-famous hippo.
+
+Should data center operators cover the full cost of electricity grid upgrades, or should those expenses be shared among Ohio utility customers? Tell us what you consider a fair approach and share your thoughts in the comments.

@@ -1,0 +1,27 @@
+The company's new report also puts median on-site data center water use at 0.002 milliliters per query.
+
+Wed 9 Dec 2026 · 16:13 EST · 2 min read
+
+OpenAI has put a number on how much power a typical ChatGPT question uses: 0.33 watt-hours for the median query. That is roughly 15 seconds of watching television.
+
+The figure comes from a technical report published by OpenAI. The report also says the median query uses 0.002 milliliters of on-site data center water, a drop no bigger than a small sesame seed.
+
+The median leaves a lot out. OpenAI’s data puts average electricity use per ChatGPT and Codex query at 2.9 watt-hours, close to nine times the median.
+
+The 90th-percentile figure is 2.7 watt-hours, which is below the average. Most queries are cheap, and a small slice of very heavy ones pulls the mean up.
+
+Water follows the same pattern. Median on-site consumption is 0.002 milliliters, while the average is 0.97 milliliters.
+
+The study used actual ChatGPT and Codex request logs from July 2026, along with data center records. It covers inference only, meaning the work of answering questions. Energy and emissions from training the models are excluded.
+
+OpenAI also reported efficiency gains over a short window. Between March and July 2026, electricity per query fell by 27% and water per query fell by 49%.
+
+OpenAI describes the report as the first to combine on-site water use with the water used to generate the electricity that AI queries consume.
+
+Earlier disclosures gave less to work with. In June 2025, CEO Sam Altman and others shared estimates without explaining how they were calculated.
+
+Because these numbers come from real request logs, researchers, regulators and critics can test them. The gap between median and average is the detail to watch, though.
+
+A headline figure of 0.33 watt-hours sounds trivial per query. The 2.9 watt-hour average is a better guide to total resource use, because heavy queries account for a large share of consumption.
+
+Leaving out training also narrows the picture. Training large models is a separate and substantial energy cost, so this report describes the cost of answering questions, not of building the system that answers them.

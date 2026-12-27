@@ -1,0 +1,81 @@
+AI data-center operators would have to report their electricity and water use to the federal government under a bipartisan proposal that could give New York communities better information about a rapidly growing industry.
+
+Rep. Nick Langworthy, a New York Republican, and Sen. Ruben Gallego, an Arizona Democrat, announced the Artificial Intelligence Data Center Energy and Water Transparency Act on Dec. 18.
+
+The measure would establish annual reporting to the Energy Information Administration. It is a disclosure proposal, not a ban on data centers or a cap on their consumption.
+
+For Finger Lakes communities debating these projects, the proposal addresses a familiar problem: Residents and local officials want to understand demands on electricity and water before judging developers’ promises about jobs and investment.
+
+The public reporting described by the sponsors, however, would use aggregated or anonymized information. That could improve national understanding without guaranteeing residents a public consumption report for the facility proposed near them.
+
+What operators would have to disclose
+
+The sponsors identified the House legislation as H.R. 11554. Owners and operators would report electricity consumption attributable to training AI models, running those models to produce results, and overall facility operations. They also would report total water consumption.
+
+Separating training from inference — the operation of a trained model — could help officials understand how different uses contribute to demand.
+
+The Energy Information Administration would have 180 days after enactment to issue implementation guidance. Initial reports would be due within a year, followed by annual reporting.
+
+Qualifying academic, nonprofit, research and demonstration facilities could use simplified reporting requirements.
+
+The agency would report annually to Congress and release combined or anonymized consumption figures publicly while protecting confidential business information.
+
+The proposal has not become law. Those deadlines would begin only after enactment, not from the announcement date.
+
+Why the Finger Lakes has a direct interest
+
+Local governments are already making decisions about whether, where and under what conditions data centers should be allowed.
+
+South Bristol voted to prohibit data centers, AI computing facilities and large cryptocurrency-mining operations as residents raised concerns about the Canandaigua Lake watershed and community character.
+
+In Lansing, the debate over the former Cayuga Power Plant property has included competing arguments over development, tax revenue and local control.
+
+Those are land-use decisions with local consequences. A national reporting system could help communities compare industry demand and understand trends, but it would not replace the information needed to evaluate an individual project.
+
+Local officials would still need to examine its proposed electrical demand, water source, cooling approach, infrastructure needs and operating conditions.
+
+“Communities deserve a clear picture of the resources these facilities consume and what that means for their electric bills, grid reliability, and water supplies,” Langworthy said.
+
+Gallego said residents should have a complete picture as they decide what is best for their communities.
+
+National figures do not answer every local question
+
+Federal research underscores why lawmakers want better information. Lawrence Berkeley National Laboratory’s data-center research program describes a 2025 update estimating that the industry could account for 11.8% of U.S. electricity consumption by 2030, with a range of possible outcomes depending on growth.
+
+That is a national projection for data centers generally. It is not a measurement of current New York demand or a forecast for a particular Finger Lakes facility.
+
+Annual electricity totals also cannot, by themselves, show when a facility places the most pressure on a grid. A community evaluating water demand needs to know the source and timing of withdrawals, along with how much water is consumed rather than returned.
+
+More reporting on this topic.
+
+Richford town clerk turned over $10,700 after state auditors announced reviewDec 19, 2026
+
+Two injured after pickup crashes into Silver Creek culvert in WaterlooDec 9, 2026
+
+Zero Waste Ithaca urges New York to set pollution targets for Finger LakesDec 9, 2026
+
+Pure Waters files FERC complaint over low Seneca Lake levelsEarlier coverage · Aug 17, 2026
+
+The bill’s collection categories could support better analysis. Whether the public gets enough detail to answer those local questions would depend on implementation and other available disclosures.
+
+Transparency is different from a utility-bill guarantee
+
+The sponsors say better information could help policymakers and utilities assess reliability, electricity costs and water availability.
+
+But the reporting requirements described in their announcement would not establish a new retail electricity rate, require a developer to reimburse every infrastructure expense or guarantee that household bills decline.
+
+They also would not settle a zoning dispute or automatically determine whether a project should receive public incentives.
+
+For developers, consistent reporting could provide a common framework for explaining resource use. For communities, it could make it harder to rely solely on broad assurances about efficiency without comparable consumption figures.
+
+The trade-off is confidentiality. Protecting proprietary information may encourage a standardized reporting system, but combining or anonymizing data can reduce its usefulness to people who want answers about one proposed facility.
+
+The next step is congressional consideration of the legislation. If it becomes law, the Energy Information Administration’s guidance will determine how operators report and how much of the resulting information communities can use.
+
+Support independent local reporting and enjoy FL1 without display ads.
+
+Start your morning with the headlines that matter across the Finger Lakes.
+
+See more local news from FL1 on Google. Add us to your favorites.
+
+FingerLakes1.com is the region’s leading all-digital news publication. The company was founded in 1998 and has been keeping residents informed for more than two decades. Have a lead? Send it to news@fingerlakes1.com.

@@ -1,0 +1,93 @@
+The complaint challenges PJM’s governance, as the grid operator warns of tightening power supplies and reliability risks.
+
+All 13 states in the PJM Interconnection region and Washington, D.C., are asking federal regulators to overhaul the grid operator's governance, arguing that companies with financial interests in PJM decisions have too much influence over them.
+
+The states are Delaware, Illinois, Indiana, Kentucky, Maryland, Michigan, New Jersey, North Carolina, Ohio, Pennsylvania, Tennessee, Virginia and West Virginia.
+
+For data center operators and other large electricity users, the fight goes beyond who runs PJM. The outcome could affect how quickly the grid operator approves changes needed to bring new power online, how it handles large-load connections and whether operators face tighter limits on electricity use when supply runs short. It also comes as PJM warns that parts of its footprint could face controlled outages as early as 2027.
+
+The Federal Energy Regulatory Commission (FERC) has already rejected one PJM proposal to impose curtailment requirements on certain new large loads, leaving the grid operator to find another way to manage demand and reliability.
+
+The complaint, filed Dec. 16 with FERC, asks the commission to find PJM's governance arrangements unjust and unreasonable. It seeks changes to how the organization's board is selected and removed, how stakeholders participate in decisions and how states exercise oversight.
+
+The states argue that financially interested market participants have too much influence over PJM's board and stakeholder process, without a meaningful counterbalance for state governments. They contend that the structure violates the independence principles established in FERC's Order 2000 and has delayed needed reforms, prolonging unjust and unreasonable rate impacts.
+
+The complaint identifies five voting sectors in PJM's membership: generation owners, transmission owners, electric distributors, other suppliers and end-use customers.
+
+It also says delayed reforms can cost customers tens to hundreds of millions of dollars.
+
+The filing comes weeks after Congress gave FERC clearer authority to address regional transmission organization (RTO) governance. The Bipartisan American Affordability and Jobs Act of 2026 (BAAJA), signed Dec. 3, includes Section 2116, which amends Sections 205 and 206 of the Federal Power Act to expressly recognize FERC's jurisdiction over the corporate governance of a Transmission Organization.
+
+Former FERC Chairman Mark Christie called the states' action historic.
+
+“This action is truly historic. In my 17 years as a Virginia regulator in PJM, and in my 5 years as a FERC commissioner, I have never seen such unanimity and resolve on the part of all States in PJM,” Christie wrote in a Dec. 16 LinkedIn post.
+
+“The relief requested by the States is the minimum necessary to bring about urgently needed reforms in PJM. I urge FERC to act favorably and quickly on the States' proposals.”
+
+In a separate LinkedIn message to TechTarget, Christie said FERC should use its new authority under BAAJA to act on the states' demands.
+
+“What happens next is we will see whether FERC acts expeditiously, as they should. FERC has new authority under BAAJA to implement exactly what the States are asking for, and FERC should.”
+
+Data center demand strains the grid
+
+PJM's January 2026 forecast projected an additional 65,733 megawatts of summer peak demand over the next decade, bringing peak demand to 222,106 MW in 2036. That represents average annual summer peak growth of 3.6%, compared with 0.3% projected in 2021.
+
+Recent capacity auctions have fallen short of PJM's reliability requirements. The 2027/2028 auction came up approximately 6,500 MW short. The 2028/2029 auction fell short by 6,831 MW. PJM said the two auctions were the first in its history in which the entire RTO failed to meet its reliability requirement.
+
+PJM has also warned that the supply-demand imbalance could threaten reliability in parts of its footprint.
+
+In a Dec. 16 blog post, PJM Senior Vice President of Operations Mike Bryson said about 400 generation projects representing nearly 47 GW of potential capacity have signed interconnection agreements but have not come online. Most are solar projects, which cannot provide power after dark without storage or another generation source.
+
+Bryson warned that temporary, controlled customer outages could become necessary in constrained parts of Maryland, Washington, D.C., and Northern Virginia, with the risk emerging as early as summer 2027. PJM describes controlled outages as a last resort and wants greater authority to curtail large new loads or direct them to backup generation before residential customers lose service.
+
+Governance reform won't build new power plants
+
+Neil Osnato, founder of Persistence Analytics Group, said the dispute raises a fundamental question about the independence of an organization whose decisions affect the financial interests of its members.
+
+“Can an organization be operationally independent if the parties economically affected by its decisions exercise substantial influence over the selection, retention and decision-making authority of its leadership?” Osnato wrote in an email.
+
+He said market participants should have a meaningful role but should not control decisions that affect them.
+
+“Market participants possess valuable commercial and technical expertise. Their participation should remain meaningful. But participation in a decision-making process and control over the ultimate decision are different institutional responsibilities.”
+
+Osnato cautioned that governance changes cannot solve the region's physical infrastructure problems.
+
+“Governance reform cannot manufacture turbines, construct transmission lines or eliminate permitting delays. But it can influence how quickly those constraints are recognized, how alternatives are evaluated and how institutional decisions respond when assumptions change.”
+
+Elizabeth K. Whitney, managing principal at Meguire Whitney, called the complaint and BAAJA's Section 2116 a “one-two punch” for PJM.
+
+“Congress affirmed FERC’s authority over RTOs, and now the states are asking FERC to take action pursuant to that authority,” Whitney said.
+
+She said the complaint reflects broad agreement that PJM's decision-making and capacity-market structures need major changes.
+
+“It also signals broad agreement that PJM’s decision-making process and capacity market construct are entirely dysfunctional,” she said.
+
+Whitney said FERC Chair Laura Swett's summer comments indicated that she wanted a sweeping governance overhaul. The states' complaint gives the commission support to pursue one, she said.
+
+“It was clear from FERC Chair Laura Swett’s comments this summer that she would like to see PJM’s governance structure overhauled down to the studs, and she now has ample cover to take a sledgehammer to that framework.”
+
+Whitney does not expect FERC to adopt the states' proposal wholesale.
+
+“My personal view is that the proposal tinkers at the edges to give states more control but assumes the existing framework stays otherwise intact. A truly independent Board is table stakes, and FERC will want to balance the various interests,” she said.
+
+She also warned that governance reform alone will not bring enough new electricity supply online.
+
+“Further, a governance overhaul is certainly necessary to get more resources online in the region, but alone it is not sufficient.”
+
+Whitney said PJM's market structures also need an overhaul to encourage new generation and allow more demand-side management. New projects will still face rising labor and materials costs, supply-chain challenges and environmental regulations.
+
+PJM says complaint followed failed governance vote
+
+PJM said it expected the states' complaint after its own governance-reform package, which had state support, failed to win the member vote needed to submit it to FERC.
+
+“PJM was aware that this complaint was forthcoming due to the result of the FERC-led dispute resolution process where the PJM package of governance reforms that was supported by the states failed to receive the requisite Member vote to be filed at the FERC,” a PJM spokesperson said.
+
+PJM also welcomed FERC's involvement.
+
+“We appreciate both the states and stakeholders for partaking in the mediation process and welcome the opportunity for FERC to bring this matter to resolution so that the organization can continue its focus to the supply/demand imbalance driven by data center growth,” the spokesperson said.
+
+The states backed a negotiated package of reforms, but PJM members did not approve it. The states then took their demands directly to FERC.
+
+The commission must now decide how far to go in reshaping the governance of one of the country's largest grid operators as electricity demand rises and the region struggles to bring new resources online.
+
+Shane Snider is a senior news writer at TechTarget, covering AI infrastructure, hyperscale data centers, cloud platforms, and the power and energy systems driving modern compute expansion. You can reach Shane at [email protected] or on LinkedIn.

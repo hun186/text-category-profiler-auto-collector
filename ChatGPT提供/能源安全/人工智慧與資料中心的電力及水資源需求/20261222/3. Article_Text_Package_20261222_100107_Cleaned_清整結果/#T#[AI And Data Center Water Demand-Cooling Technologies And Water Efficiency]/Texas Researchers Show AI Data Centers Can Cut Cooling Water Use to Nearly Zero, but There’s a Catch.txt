@@ -1,0 +1,43 @@
+Electricity generation consumes roughly 615 million gallons a year for a 400 MW Texas campus, dwarfing on-site savings
+
+Nvidia VP Kimberly Powell, Who Is Said to Have Had an Affair With Huang, Now on Leave
+
+Liquid cooling cuts on-site water use but shifts consumption to power plants upstream.
+
+Generating power for a 400 MW campus consumes roughly 615 million gallons annually at Texas plants.
+
+HARC’s calculator shows cooling configuration choices can triple a data center’s total water footprint.
+
+Closed-loop liquid cooling can bring a data center water consumption close to near-zero levels in the modeled system, but the electricity powering that same facility consumes hundreds of millions of gallons annually at Texas power plants. That gap between what happens inside the fence and what happens at the power plant is what a new model from the Texas Tribune and the Houston Advanced Research Center (HARC) was built to illustrate.
+
+The two organizations constructed a digital 3D model of a hyperscale campus sized at roughly 400 megawatts of computing capacity, comparable to large facilities currently being planned across Texas. The model lets readers examine both sides of the water ledger at once.
+
+To understand how and why a data center needs water, The Texas Tribune built a 3D model of a typical hyperscale campus, utilizing a closed-loop cooling system, using estimates from the Houston Advanced Research Center, a nonadvocacy organization researching data centers in Texas.…
+
+How Liquid Cooling Actually Works
+
+Cold plates and a closed loop carry heat away from chips without releasing water vapor into the atmosphere.
+
+In a closed-loop system, water circulates through cold plates mounted directly on chips, carries heat to a coolant distribution unit, and then passes through a heat exchanger into the building’s chilled-water loop. According to the Tribune’s reporting, this process removes roughly 80% of server heat at the chip level.
+
+The on-site advantage over traditional evaporative cooling is real for the modeled configuration. Evaporative systems shed heat by releasing water vapor into the atmosphere; closed-loop systems recirculate cooling water rather than continuously losing it.
+
+One caveat applies at startup: closed-loop systems still require water to fill the loop before operation begins. Estimates for comparable facilities range from 1 million to 95 million gallons, according to the Tribune, and many operators do not publicly disclose their figures.
+
+Where the Water Actually Goes
+
+Generating electricity for the modeled 400 MW campus would consume roughly 615 million gallons of water per year at Texas power plants.
+
+The modeled campus would draw approximately 3 terawatt-hours of electricity annually. The Tribune estimates that producing that power on the Texas grid would consume about 615 million gallons of water each year at power plants, a figure that substantially offsets the on-site savings from closed-loop cooling.
+
+The U.S.-scale picture adds further context. Bluefield Research, cited by the Tribune, estimates that American power plants consume 54 billion gallons of water annually to supply data centers, compared with 22 billion gallons used on site by those same facilities.
+
+What the HARC Calculator Shows
+
+For a 200 MW campus at 80% utilization on the Texas grid, annual water consumption could range from 307 million to 1.14 billion gallons depending on cooling configuration.
+
+HARC’s calculator draws on two data sources. It pairs on-site cooling performance figures from Lawrence Berkeley National Laboratory’s 2024 U.S. Data Center Energy Usage Report with power-plant water-intensity data from the U.S. Energy Information Administration.
+
+For a 200 MW campus running at 80% utilization on the Texas grid, HARC estimates annual water consumption between 307 million and 1.14 billion gallons. The range reflects differences in cooling system choice and illustrates why no single figure applies across facilities.
+
+These figures represent a modeled scenario built to compare cooling approaches and illustrate mechanisms, not a measurement of any specific operating facility. Actual outcomes depend on the cooling configuration operators choose, the local electricity mix, and site-specific inputs that facilities rarely disclose publicly, leaving the full picture incomplete for most Texas projects currently under development.

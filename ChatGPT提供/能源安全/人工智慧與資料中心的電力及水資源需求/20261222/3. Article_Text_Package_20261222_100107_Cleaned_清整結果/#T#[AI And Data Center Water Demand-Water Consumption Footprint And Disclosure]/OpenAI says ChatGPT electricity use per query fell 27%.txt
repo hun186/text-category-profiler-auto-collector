@@ -1,0 +1,23 @@
+The company also reports a 49% drop in onsite water use per query between March and July 2026, credited mainly to software optimization.
+
+Wed 9 Dec 2026 · 17:53 EST · 2 min read
+
+ChatGPT got cheaper to run, at least per question. OpenAI reported that average electricity use per ChatGPT query fell 27% between March and July 2026.
+
+Onsite water use per query fell further, by 49% over the same period.
+
+The figures come from a technical report OpenAI released on December 9, 2026. It covers typical queries for ChatGPT and Codex and draws on user request data and data-center analytics from providers including Google Cloud, Azure and CoreWeave.
+
+According to OpenAI, the median query in July 2026 used 0.33 watt-hours of electricity. The company compares that to roughly 15 seconds of watching television.
+
+The average query used 2.9 watt-hours. The difference comes from a small number of complex queries from power users, which account for much of the consumption and pull the average well above what most people actually trigger.
+
+On water, median onsite data-center use was 0.002 milliliters per query, about the size of a sesame seed. Indirect water, meaning the water consumed to generate the electricity in the first place, was much higher: a median of 0.91 milliliters and an average of 11 milliliters at US sites.
+
+OpenAI also estimated median emissions of 0.15 g CO2e per query at US sites.
+
+Why the efficiency gains matter
+
+OpenAI said the improvements came mainly from software optimization, not new hardware.
+
+The report is also the first of its kind to count both onsite water and the indirect water tied to electricity generation. Most earlier public estimates of AI’s resource use did not include a detailed methodology. This one is based on actual user activity.

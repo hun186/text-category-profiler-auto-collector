@@ -1,0 +1,53 @@
+Published : Dec. 10, 2026 - 13:18:08
+
+The electricity needed to run a microwave for one minute can power 51 ChatGPT queries, while a single shower's worth of water can handle about 30 million queries, according to a new study by OpenAI.
+
+OpenAI released its first environmental impact report Wednesday (local time), measuring the electricity and water consumption required to run its AI models.
+
+Analyzing data from ChatGPT and its coding tool Codex in July, OpenAI found the median electricity use per query was 0.33 watt-hours — roughly equivalent to running a standard household television for about 15 seconds.
+
+Using that figure as a benchmark, the energy needed to run a microwave for one minute (17 Wh) could handle 51 ChatGPT queries; a kettle of coffee (120 Wh) could power 364 queries; and a single electric dryer cycle (3,200 Wh) could process 9,700 queries.
+
+However, energy consumption is far higher when measured by the mean rather than the median.
+
+The average electricity use per query was 2.9 Wh — about nine times the median — comparable to leaving a television on for more than two minutes.
+
+Recalculated using the average, a microwave minute's worth of electricity handles only six queries, while a kettle of coffee and a dryer cycle cover just 40 and 1,100 queries, respectively.
+
+The median represents the middle value when all queries are ranked by energy use.
+
+The mean is calculated by dividing total electricity consumption by the total number of queries.
+
+The gap between the two figures suggests that a portion of "high-load tasks" account for a disproportionately large share of total energy consumption.
+
+Water consumption showed a similar pattern.
+
+The median water use per ChatGPT query at data centers was 0.002 milliliters, while the average was 0.97 milliliters — nearly 500 times the median.
+
+At the median rate, a 500-milliliter bottle of water could support 250,000 queries, and the water used in a single shower (60 liters) could handle about 30 million. At the average rate, those figures drop sharply to roughly 500 and about 60,000 queries, respectively.
+
+The median carbon dioxide emissions per query stood at 0.15 grams, while the average was 1.5 grams — ten times higher.
+
+"The amount of water and power needed to respond varies depending on the type of query," OpenAI said. "Doing a full rewrite of code uses significantly more resources than asking for recipe advice."
+
+OpenAI added that through software improvements including model optimization, it reduced average electricity use per query by 27 percent and water use by 49 percent between March and July.
+
+Experts welcomed the disclosure. Sasha Luccioni, co-founder of the Sustainable AI Group, told AFP it was "the most comprehensive disclosure made by an AI model developer to date," praising OpenAI for publishing not only the median but also the mean and 90th-percentile figures.
+
+OpenAI introduces safety measures to block harmful conversations
+
+OpenAI has also recently introduced new safety measures that allow ChatGPT to intervene early and cut off harmful conversations with users.
+
+The company said it has implemented features including in-conversation warnings, forced conversation termination and account suspension to enable early interruption of harmful exchanges involving violent content or mass-casualty scenarios.
+
+Under the new measures, if a user displays an obsession with violence, ChatGPT will issue a warning. If content suggesting intent to harm others is detected, the conversation will be forcibly ended and the user will be locked out of that chat.
+
+If a user attempts to resume the same conversation, account access will be blocked for 24 hours. Serious policy violations will result in permanent account closure.
+
+When ChatGPT terminates a conversation, it explains the reason and directs the user to seek help from crisis support services, professionals or trusted individuals.
+
+The safety measures were developed in partnership with Moonshot, a company that develops technology to prevent violence and block abuse.
+
+Moonshot co-CEOs Vidhya Ramalingam and Ross Frenett said earlier intervention in violence prevention increases the likelihood of changing outcomes, adding that the approach is grounded in more than a decade of research on people at risk of violence.
+
+This content was produced with the assistance of AI translation services.

@@ -1,0 +1,37 @@
+A string of technology failures over the past week grounded flights, delayed bank transactions and knocked out email for millions of Americans, putting the country's infrastructure vulnerabilities squarely in the spotlight.
+
+The power grid has its own weak spot, and it's made of copper and steel.
+
+The U.S. could begin running short of the equipment that connects new power plants and data centers to the grid as early as next year, according to a new Johns Hopkins University study published in Cell Reports Sustainability. The researchers found that shortages of transformers and converters would become acute by 2030.
+
+For businesses and households, that likely means higher electricity bills and more frequent power outages.
+
+"This type of equipment was taken for granted but without it, you can build a data center or a power plant but it won't be powered because you cannot connect it to the grid," Yury Dvorkin, a Johns Hopkins associate professor who conducted the study with PhD candidate Boyu Yao, said in a university release. "When the demand for electricity started to grow faster than expected, it started to amplify all the cracks in the industry."
+
+Those cracks are widening fast. U.S. power use, which historically grew about 1% to 2% a year, is projected to climb 21% by 2030 as AI data centers, electric vehicles and broader electrification pile on, according to the study. Data centers alone could account for as much as two-thirds of the expected equipment shortfall. Over the longer run, the National Electrical Manufacturers Association projects U.S. electricity demand will grow more than 50% by 2050.
+
+The grid isn't built for that surge. More than 70% of U.S. transmission lines are over 20 years old, according to Columbia Business School, and utilities need years to build and connect the capacity AI developers want now.
+
+Copper runs short first, then steel and nickel
+
+The materials that go into transformers and other grid hardware include copper, steel, nickel, aluminum and manganese. The U.S. is at risk of running short of all five over the next four years, the researchers found.
+
+Copper comes first, as early as next year. That would ripple well beyond the grid, hitting equipment for data centers, converters for wind power and electric vehicle charging infrastructure. Steel and nickel are next, and will be nearly impossible to source by 2030, according to the study.
+
+If demand stays high, the U.S. will be almost 15% short on transformers and 30% short on other critical grid equipment over the next four years. Add a trade disruption, modeled as up to a 70% drop in materials from unstable trading partners, and the transformer gap widens to about 25%, with a 36% shortage of everything else.
+
+Even if demand growth is modest, the country would still come up about 16% short on other grid-supporting equipment, though transformer supply would hold.
+
+A $1 trillion problem meets a two-year wait
+
+In September, the Department of Energy committed $1.9 billion to 31 projects meant to squeeze more power out of existing lines and lower costs. That's a fraction of what's needed: JPMorganChase estimates the grid will require about $1 trillion in investment through 2035.
+
+Part of that bill is replacement. Much of the grid is aging out, and old transformers need to be refurbished or replaced, competing for the same scarce supply as new projects. Rising upkeep costs are already showing up in Americans' utility bills.
+
+Manufacturing can't keep pace. Transformers are typically custom-built, and lead times have quadrupled in four years, from about six months to more than two years. Large power transformers also depend on grain-oriented electrical steel, which only one U.S. mill produces.
+
+The researchers point to fixes that could stretch existing supply: low-cost sensors that monitor transformer loads in real time, recycling materials from retired units, and more standardized designs so one transformer can stand in for another.
+
+Until supply catches up, access will come down to money.
+
+"Utilities will compete for transformers with the data center industry," Dvorkin said. "Transformers will first be delivered to whoever can pay the highest premium. Will it be a mom-and-pop utility or a big data center corporation?"

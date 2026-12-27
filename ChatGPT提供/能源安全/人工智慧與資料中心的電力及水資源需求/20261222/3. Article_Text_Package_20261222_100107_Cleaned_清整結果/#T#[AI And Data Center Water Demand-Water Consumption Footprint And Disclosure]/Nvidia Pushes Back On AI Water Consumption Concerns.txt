@@ -1,0 +1,77 @@
+As concerns grow over artificial intelligence's environmental impact, Tesla Inc. and Space Exploration Technologies Corp. CEO Elon Musk backed Nvidia Corp's argument that data centers consume a surprisingly small share of America's water supply.
+
+Nvidia Pushes Back On AI Water Consumption Concerns
+
+On Monday, in a post on X, Nvidia highlighted findings from the Manhattan Institute showing that data centers account for just 0.2% of daily water usage in the U.S., while arguing that advances in cooling technology are dramatically reducing the industry's water footprint.
+
+A single bad hire can set a startup back years. Here are the 5 hires founders most often misjudge — and why
+
+Still Learning the Market? These 50 Must-Know Terms Can Help You Catch Up Fast
+
+The chipmaker said newer AI facilities are increasingly adopting liquid-cooling systems that can significantly reduce or even eliminate the need for water-intensive cooling towers.
+
+Water usage has been a hot topic in the AI data center world, but the numbers may surprise you.According to the Manhattan Institute, data centers use 0.2 percent of daily water usage in the U.S. and that number has dramatically decreased in the past few years due to a new… pic.twitter.com/QnlGrLR5ks
+
+— NVIDIA (@nvidia) June 22, 2026
+
+Musk shared Nvidia's post on X and responded with a one-word endorsement: "True."
+
+True https://t.co/C6HyDKNJKF
+
+— Elon Musk (@elonmusk) June 22, 2026
+
+Trending: Avoid the #1 Investing Mistake: How Your 'Safe' Holdings Could Be Costing You Big Time
+
+According to Nvidia, AI facilities using 45-degree Celsius liquid cooling can rely on dry coolers rather than traditional cooling-tower systems.
+
+This reduces cooling-related water consumption from roughly 2.6 million gallons per megawatt annually to near zero in favorable climates.
+
+Rubin AI Systems Aim To Eliminate Cooling Water Use
+
+In a blog post published Sunday, Nvidia said its upcoming Rubin-generation AI infrastructure will be the company's first platform to use fully liquid-cooled architecture.
+
+"The NVIDIA DSX reference design for AI factories has zero water consumption," said Ali Heydari, Nvidia's director of data center cooling and infrastructure.
+
+Heydari added that dry-cooler-based systems operate as closed loops with "pretty much all water usage" eliminated except in limited circumstances.
+
+See Also: Skip the Regrets: The Essential Retirement Tips Experts Wish Everyone Knew Earlier.
+
+Nvidia said the design also reduces energy demand by capturing heat directly at the chip level, avoiding the need to cool large volumes of air. Historically, cooling has represented as much as 40% of a data center's electricity consumption.
+
+Water Emerges As AI's Next Infrastructure Challenge
+
+The discussion comes as investors and policymakers increasingly scrutinize the resources required to support AI expansion.
+
+Amazon.com, Inc. this week disclosed that its data centers consumed approximately 2.5 billion gallons of water in 2025. However, the company said its water usage efficiency was substantially better than industry averages.
+
+Meanwhile, local opposition to new data centers has intensified across the U.S., with critics citing concerns ranging from water availability and energy demand to noise and infrastructure strain.
+
+Read Next: Think you're saving enough for your kids? You might be dangerously off — see why
+
+Building Wealth Across More Than Just the Market
+
+Building a resilient portfolio means thinking beyond a single asset or market trend. Economic cycles shift, sectors rise and fall, and no one investment performs well in every environment. That's why many investors look to diversify with platforms that provide access to real estate, fixed-income opportunities, precious metals, and even self-directed retirement accounts. By spreading exposure across multiple asset classes, it becomes easier to manage risk, capture steady returns, and create long-term wealth that isn't tied to the fortunes of just one company or industry.
+
+Backed by Jeff Bezos, Arrived Homes makes real estate investing accessible with a low barrier to entry. Investors can buy fractional shares of single-family rentals and vacation homes starting with as little as $100. This allows everyday investors to diversify into real estate, collect rental income, and build long-term wealth without needing to manage properties directly.
+
+The rapid adoption of artificial intelligence is creating significant demand for data centers, power, and compute infrastructure. BluSky AI is building modular AI data centers designed to support next-generation AI workloads while aiming to reduce deployment timelines compared to traditional facilities. For investors looking beyond AI software and applications, the company offers exposure to the infrastructure layer that makes artificial intelligence possible.
+
+Residential real estate has historically provided investors with income potential and long-term appreciation, but direct ownership can be expensive and time-consuming. ARK7 enables investors to buy fractional shares of rental properties, offering access to potential rental income and real estate exposure without property management responsibilities. By lowering the barrier to entry, the platform gives investors another way to diversify beyond traditional stocks and bonds.
+
+Immersed is building technology for the future of work through spatial computing. Known for its AR/VR productivity platform that enables users to work across multiple virtual screens, the company has grown to more than 1.5 million users worldwide. Immersed is also developing Visor, a lightweight headset designed specifically for professional productivity, positioning the company at the intersection of remote work, extended reality (XR), and next-generation computing.
+
+Robotics and automation are becoming increasingly important tools for businesses facing labor shortages and rising operating costs. Miso Robotics develops AI-powered kitchen technology that is already being deployed in restaurant environments, with products designed to help operators improve efficiency and streamline operations. As artificial intelligence expands beyond software and into real-world applications, the company is positioning itself at the intersection of robotics, automation and the future of food service.
+
+Fine wine and rare whiskey have historically moved independently of the stock market, making them a compelling alternative asset. Vinovest manages authenticated, insured portfolios of investment-grade wine and whiskey starting at $5,000 — sourcing, storage, and insurance all handled for you.
+
+Farmland has historically held its value through market volatility and delivered returns uncorrelated to stocks and bonds. For accredited investors, FarmTogether offers direct access to high-quality U.S. farmland starting at $15,000 — fully managed, with no landlord headaches.
+
+For accredited investors looking beyond stocks and bonds, EquityMultiple provides access to vetted commercial real estate deals starting at $5,000, with only ~5% of opportunities passing their due diligence process.
+
+Private real estate and private credit can add income and stability to a stock-heavy portfolio. Fundrise offers access to diversified private real estate and credit strategies through an easy-to-use platform, with professionally managed portfolios designed to generate passive income and long-term growth.
+
+American Hartford Gold is a precious metals dealer that helps clients buy physical gold and silver coins and bars, either for direct delivery or within self-directed precious metals IRAs. The company's services include gold and silver IRAs, IRA rollovers, and home delivery of bullion, giving investors a way to use tangible metals to diversify portfolios and seek protection against inflation and market volatility.
+
+Mode Mobile is changing the way people interact with their phones by letting users earn money from the same apps and activities they already use every day. Instead of platforms keeping all the advertising revenue, Mode Mobile shares a portion back with users who engage with content, play games, and scroll on their devices. Named one of Deloitte's fastest-growing software companies in North America, the company has built a large beta user base and is scaling a model that turns everyday smartphone usage into a potential income stream.
+
+Up Next: Transform your trading with Benzinga Edge's one-of-a-kind market trade ideas and tools. Click now to access unique insights that can set you ahead in today's competitive market.

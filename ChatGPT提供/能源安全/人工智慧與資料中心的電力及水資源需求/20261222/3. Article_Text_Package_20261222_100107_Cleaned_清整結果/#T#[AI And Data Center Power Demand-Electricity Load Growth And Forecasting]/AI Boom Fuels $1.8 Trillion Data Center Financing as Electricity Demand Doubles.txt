@@ -1,0 +1,65 @@
+Artificial intelligence (AI) is driving a massive expansion of data centers around the world. Technology companies are investing billions of dollars in computing infrastructure to train AI models, run applications, and handle growing volumes of data. This expansion is creating a major financing opportunity, but it is also increasing pressure on electricity supplies.
+
+According to BloombergNEF (BNEF), data center developers have raised around $1.8 trillion through debt, equity, and other financing arrangements since 2020. Its report, Financing Compute: The $1.8 Trillion Bet on AI Data Centers, examines how companies are funding this rapid expansion and the financial risks they face.
+
+The energy challenge is just as important. The International Energy Agency (IEA) estimates that global data center electricity consumption could nearly double by 2030. This growing demand is creating new opportunities for power producers, renewable energy companies, nuclear developers, and grid infrastructure businesses.
+
+Data Center Companies Raise $1.8 Trillion in Financing
+
+BNEF’s analysis shows that data center developers raised $1.8 trillion between 2020 and the first half of 2026. Financing activity increased sharply as technology companies accelerated their AI investments.
+
+Developers raised $794 billion between the third quarter of 2025 and the first half of 2026 alone. This shows how quickly investors are putting money into AI infrastructure.
+
+Several trends stand out in BNEF’s report:
+
+Private markets provided 56% of financing for colocation companies in the first half of 2026.
+
+At least $1 trillion in data center-related debt could mature over the next five years.
+
+Neocloud companies face a sharp increase in debt repayments during 2029 and 2030.
+
+Data center developers are relying more on loans backed by graphics processing units (GPUs), guarantees, and advance payments.
+
+Colocation companies operate data centers and rent computing space to other businesses. They have attracted significant investment as companies seek access to computing capacity without building their own facilities.
+
+However, this financing boom also brings risks. Rising interest rates and large debt repayments could make it harder for smaller developers to secure funding. Companies may also struggle if demand for AI services grows more slowly than expected.
+
+US Leads Global Data Center Electricity Demand
+
+The United States consumes more electricity through data centers than any other country. China ranks second, while Europe also represents a major market.
+
+According to the IEA, data centers worldwide consumed around 485 terawatt-hours (TWh) of electricity in 2025. The United States accounted for approximately 224 TWh, while China’s consumption reached around 117 TWh.
+
+The IEA expects global consumption to approach 950 TWh by 2030. The United States could reach approximately 426 TWh, while China’s demand could climb to 277 TWh.
+
+This growth reflects the rising need for powerful computers, advanced chips, cooling systems, and continuous electricity supplies.
+
+The United States faces particular pressure because many data centers operate in concentrated locations. Northern Virginia, Texas, and other technology hubs need additional electricity infrastructure to support new facilities.
+
+China also faces growing demand as it expands its AI capabilities and digital infrastructure. Both countries will need to invest in power generation and grid capacity to keep new data centers running.
+
+Renewable Energy and Nuclear Power Could Benefit
+
+Data center operators need reliable electricity throughout the day. This creates opportunities for several energy sources, including solar, wind, natural gas, and nuclear power.
+
+The IEA expects renewable energy to meet a significant share of the additional electricity demand from data centers. Technology companies are also signing long-term power purchase agreements to secure clean electricity and support their emissions targets.
+
+However, solar and wind generation can change with weather conditions. Data centers cannot simply switch off when renewable generation falls. They therefore need reliable backup power and stronger electricity networks.
+
+Natural gas can help fill this gap because gas-fired power plants can provide electricity when renewable generation drops. Nuclear power offers another option because it can generate electricity continuously without direct carbon emissions during operation.
+
+The IEA expects nuclear power to play a growing role in supplying data centers. Small modular reactors (SMRs) could also become an option for technology companies looking for dedicated power supplies later in the decade.
+
+Grid infrastructure will remain another major investment area. Utilities need to expand transmission networks, upgrade transformers, and improve connections to accommodate new facilities. Without these improvements, developers could face delays even when they have secured funding and equipment.
+
+Can the AI Boom Support Long-Term Energy Investment?
+
+The AI infrastructure boom is creating opportunities beyond technology companies. Renewable energy producers, nuclear developers, natural gas suppliers, battery storage businesses, and electricity equipment manufacturers could all benefit from rising power demand.
+
+However, the expansion also raises environmental concerns. If fossil fuels supply most of the additional electricity, data center growth could increase carbon emissions. Companies will need to secure cleaner power while maintaining reliable operations.
+
+Financing presents another challenge. BNEF’s findings show that developers are relying heavily on debt and private investment to build new facilities. Large repayment obligations could put pressure on companies if borrowing costs rise or expected returns fall.
+
+The next phase of AI growth will therefore depend on more than advanced chips and computing capacity. Developers will also need affordable financing, reliable electricity, and access to cleaner energy.
+
+As data center electricity consumption approaches 1,000 TWh by 2030, the companies that can secure both capital and dependable power could gain a significant advantage in the global AI market.

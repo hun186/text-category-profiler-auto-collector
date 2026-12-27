@@ -1,0 +1,39 @@
+The Texas grid operator is investigating whether data centers are scaling down proposed projects to dodge state oversight.
+
+The Electric Reliability Council of Texas is in the thick of a massive audit of large industrial users looking to connect to the grid as part of "batch zero," the first group of large load projects slated to undergo the state's new interconnection study process.
+
+ERCOT's authority extends to projects 75 megawatts or higher, which require roughly the amount of energy it takes to power 18,750 Texas homes on a summer day. Projects below that threshold can work directly with utilities on getting connected to the grid, which means they can skip ERCOT's large-load approval process.
+
+Chad Seely, ERCOT's senior vice president of regulatory policy, general counsel and chief compliance officer, told the Public Utility Commission on Thursday that there is nearly 10 gigawatts worth of projects classified as medium-size loads working with utilities to connect to the grid. Medium-size loads can range from 25 to just under 75 megawatts, but ERCOT is seeing a substantial concentration of such projects land between 60 and 74.9 megawatts.
+
+San Antonio adopts stricter approval process for new data centers
+
+"If we start to see a lot more data centers sub 75 megawatts, that can present a risk to all those types of areas as well - from a transmission planning perspective and from an operational perspective," Seely said to commissioners.
+
+The grid operator has issued 132 requests for information to transmission and distribution service providers regarding medium-size projects to better understand the scope of the projects. The requests seek information about each project's size, location and energization date.
+
+ERCOT is working to determine whether developers have downsized their projects in order to work with utilities directly rather than go through the grid operator's process. The findings could prompt the commission to consider regulatory requirements for loads below the 75-megawatt threshold, Seely said.
+
+ERCOT already is reviewing thousands of questions and responses submitted by data centers as part of an audit ordered by Gov. Greg Abbott in August. The directive requires the PUC and ERCOT to verify data center projects advancing through the grid interconnection process before they can move forward.
+
+The first round of requests was sent to more than 257 developers in September, all of whom responded. ERCOT is sifting through the approximately 5,100 questions and responses. The grid operator is issuing a second round of requests for more information from about 80% of those developers.
+
+New ERCOT process aims to end 'doom loop' for large power users seeking to connect to Texas' grid
+
+"Even though we developed a robust set of questions … there are still gaps in the information on what we're looking for as we do that assessment," Seely said.
+
+The additional information that ERCOT is seeking includes whether the developer has site control, the ability to procure long lead-time equipment in time for planned energization and financial security. Developers face a tighter time frame - five business days - for providing the information.
+
+The audit is multifaceted, with ERCOT's engineers evaluating technical information and its legal team looking at contractual information. The finance team is reviewing letters of credit and bank ratings, while weatherization inspectors are analyzing site plans and the financial capability to handle upgrades. ERCOT's internal audit is ensuring there is consistency across the report.
+
+"If we do find that large loads are not eligible to be in batch zero, either as a base load or study load, there will likely be disputes that come out of those decisions," Seely said.
+
+In addition to the audit, ERCOT also developed a questionnaire focused on the effects of projects on the state and the community. The questionnaires were sent out for about 465 projects, with 93% responding - although developers of all the large projects responded, 32 working on medium-size projects did not.
+
+The total of requested interconnection capacity from the 433 projects that responded was 177 gigawatts. For comparison, that's nearly twice ERCOT's record peak demand of 91.31 gigawatts, set in July during a heat wave. The 177 gigawatts reflect proposed capacity, not confirmed projects.
+
+How Texas Research Park became San Antonio's data center hub
+
+The proposed projects in ERCOT's reviews are "almost exclusively" data centers, Seely said. Some projects involved virtual currency mining or a combination of data centers and mining operations.
+
+The grid operator is operating under a "very aggressive timeline," he said, to get the full audit report submitted by Dec. 10. The report, which is expected to be approximately 150 pages long, will be discussed at the Dec. 17 PUC meeting.

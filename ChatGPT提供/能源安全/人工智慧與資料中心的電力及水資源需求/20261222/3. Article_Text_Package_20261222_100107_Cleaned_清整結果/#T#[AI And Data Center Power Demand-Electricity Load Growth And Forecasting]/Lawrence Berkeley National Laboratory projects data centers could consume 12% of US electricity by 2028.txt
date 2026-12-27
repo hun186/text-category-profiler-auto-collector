@@ -1,0 +1,39 @@
+A DOE-backed report says AI-driven demand could triple data center power use within five years, and the grid may not keep up
+
+Wed 25 Nov 2026 · 10:19 EST · 3 min read
+
+Data centers could account for as much as 12% of all US electricity consumption by 2028, according to projections from the Lawrence Berkeley National Laboratory (LBNL).
+
+The figures come from the 2024 United States Data Center Energy Usage Report. LBNL produced it with support from the Department of Energy (DOE). Its core finding is simple: AI is pushing power demand faster than utilities can add capacity.
+
+The numbers behind the surge
+
+LBNL estimates that US data centers consumed 176 terawatt-hours (TWh) of electricity in 2023. That works out to about 4.4% of total US electricity use.
+
+For comparison, the same facilities drew 58 TWh in 2014. So consumption roughly tripled in under a decade.
+
+The growth was not steady, though. LBNL found that overall data center energy use looked fairly flat from 2014 to 2016, as efficiency gains offset rising demand.
+
+Then the curve bent upward. Consumption more than doubled between 2017 and 2023, driven largely by AI workloads and GPU-based servers.
+
+Looking ahead, the lab projects data center usage could reach between 325 and 580 TWh by 2028. That range translates to between 6.7% and 12% of national electricity consumption.
+
+In terms of raw capacity, the report suggests data center demand could represent between 74 and 132 gigawatts (GW) of average power by 2028 during peak utilization.
+
+The update stretches the outlook to 2030
+
+A supplementary analysis later extended the forecast window to 2030 and refined the earlier work.
+
+It nudged historical consumption estimates slightly lower. The reason: GPU shipments came in slower than expected, so fewer of the most power-hungry chips were plugged in than earlier models assumed.
+
+Even with the downward revision to the past, the forward look is steep. In the update’s reference case, data center usage climbs to 649 TWh by 2030, an estimated 11.8% of US electricity consumption.
+
+Sensitivity analyses widen that band to between 521 and 843 TWh. That means anywhere from 9.5% to 15.3% of national demand.
+
+A grid that cannot keep pace
+
+The reports estimate a gap of more than 100 GW between what data centers will need and what utilities plan to add through 2030. Planned capacity additions simply are not scaling as fast as server farms.
+
+Separately, estimates tied to the findings suggest data centers could require 110 GW of off-grid power by 2030 if current growth continues.
+
+The research points to a growing focus on these alternatives, including on-site generation, as developers look for ways around grid bottlenecks.

@@ -1,0 +1,63 @@
+Developers in Europe's five largest markets face an average six-year wait for grid power, as AI pushes expected power requirements up by 40%
+
+LONDON, Dec. 3, 2026 /PRNewswire/ -- AVK, one of the largest and fastest-growing suppliers of innovative power solutions for data centres and AI infrastructure in the UK and Europe, today published the first European Power Index, providing a measure of the health of the data centre power market in Europe. It is based on independent research across all data centre segments and utility providers in the five leading European data centre markets.
+
+Data centre developers in Europe's five largest markets face an average wait of more than six years for a large-scale grid connection, and industry leaders estimate that four in ten current or recently planned projects have already been delayed, scaled back, relocated or cancelled because of power constraints, according to the review.
+
+The review reveals the extent to which the market is suffering from grid constraints, and low confidence in the ability and reliability of the grid to meet the needs of AI infrastructure, and includes proposals for urgent actions to address the situation. It also highlights the growing importance of permanent onsite power generation and grid support, with fuel cells the most popular technology and Energy as a Service (EaaS) seen by the majority as a faster route to prime power than a self-funded approach.
+
+Selected key findings from the European Data Centre Power Review
+
+The average waiting time for large-scale grid connections (100MW or more) is now estimated at 6.1 years in Europe's top five markets, and is expected to fall by only six months over the next five years.
+
+Respondents estimate that four in ten current or recently planned data centre projects have already been delayed, scaled back, relocated or cancelled because of power constraints, with Dublin and Frankfurt named as the most constrained locations.
+
+Even where a grid connection has been agreed, 87% of data centre developers are not confident that utilities will deliver the power they need on time.
+
+In the UK, just 17% of respondents are confident that committed grid capacity will be delivered on the agreed date, the lowest of the five markets.
+
+AI-intensive workloads are increasing the expected power requirements of new data centre projects by 40% on average, a figure that is consistent across all five markets.
+
+Grid investment is regarded as the most important single change that Europe needs to achieve its AI targets, followed by the integration of regional demand forecasting with planning and a thorough overhaul of connection queue management.
+
+In five years, an estimated 40% of new data centre capacity is expected to use some form of onsite Behind the Meter (BtM) power generation as part of its power architecture.
+
+One in four organisations have already deployed permanent onsite generation because grid power was not available in time, and 45% would seriously consider it for future projects, rising to 57% in the UK.
+
+Fuel Cells are expected to play the largest role in BtM over the next five years.
+
+38% of cloud and AI infrastructure companies, colocation companies and data centre developers would consider purchasing third-party Energy as a Service (EaaS).
+
+57% believe Energy as a Service would accelerate speed to power compared to a self-funded BtM approach, and, of this group, 8 out of 10 estimate project acceleration could be between 7 and 18 months.
+
+European Speed-to-Power Index
+
+In terms of confidence in achieving speed-to-power, France scores highest (54.5 out of 100) and Ireland lowest (46.3), against a European score of 50. However, confidence is low across the board and Ireland also shows the greatest openness to innovation.
+
+Hyperscalers have the highest confidence in solving power challenges (56.5) and data centre developers the lowest (41.0).
+
+The AVK European Data Centre Power Review and Speed-to-Power Index is available to download now.
+
+The research, conducted by Lucent Insights, covers 152 senior data centre industry and utility executives across Germany, the UK, the Netherlands, France and Ireland, home to Europe's FLAP-D data centre hubs of Frankfurt, London, Amsterdam, Paris and Dublin. Respondents span hyperscalers, cloud and AI infrastructure companies, colocation providers, data centre developers and utilities. It uses a mix of quantitative and qualitative research including 24 questions on current and possible future data centre power themes. The Speed-to-Power Index combines five measures, including grid connection lead times, confidence in delivery and the share of projects affected by power constraints, into a single score out of 100 for each market, where a higher score indicates a healthier power environment.
+
+The review quantifies the delays and uncertainties that power constraints are creating for hyperscalers, neoclouds (specialist AI cloud providers), colocation and build-to-suit data centre operators, and it explores the alternative strategies, technologies, and services that the industry is considering. Critically, the survey also includes the views of the utility operators themselves as they tackle the challenge from their side.
+
+Ben Pritchard, Chief Executive Officer of AVK, said:
+
+"This is the first piece of major independent research to paint a detailed picture of a very challenging marketplace for data centre development. A few trends are extremely clear. Electricity grids alone will not be able to deliver the power that AI data centres need over the coming years. Projects are already coming unstuck, with four in ten affected by power constraints. Failure to meet agreed project deadlines can have very damaging consequences, so it is particularly worrying to observe that the majority of data centre operators are either not very confident or not at all confident that a pre-agreed grid connection will be ready on time.
+
+"Having said that, the industry is extremely resourceful and quick to pivot, and there are clear signs that it is responding to these pressures by turning its attention to onsite power generation and grid support. It is clear that permanent microgrids will soon become a standard element in new capacity design rather than simply a bridge to the grid, with a new delivery model, EaaS, offering the fastest route to power."
+
+The AVK European Data Centre Power Review and Speed-to-Power Index is an ungated piece of research designed to support the data centre industry and broader power sector in its development of environmentally responsible, scalable AI infrastructure during the energy transition. While content is open access, please attribute any citations to "AVK/Lucent Insights."
+
+The AVK European Data Centre Power Review and Speed-to-Power Index was conducted by Lucent Insights on behalf of AVK.
+
+AVK is one of the largest and fastest-growing suppliers of innovative power solutions for data centres and AI infrastructure in Europe and the UK. We specialise in all aspects of design, planning, implementation, and continuing maintenance.
+
+At AVK, we power tomorrow's data. We are transforming the way the data industry connects to and consumes energy by developing innovative and sustainable solutions. We deploy leading-edge solutions for our clients, helping them to meet their power demands alongside their sustainability goals.
+
+With offices and hubs across the UK and Europe, AVK is in a strong position, in terms of operational scale and delivery capabilities to tackle complex, large-scale, and groundbreaking engineering and energy projects. In 2026, AVK was named one of the UK's Best Managed Companies by Deloitte Private, recognising the strategy, culture, capability and financial performance behind the company's growth.
+
+AVK – Powering Tomorrow's Data
+
+View original content:https://www.prnewswire.com/news-releases/avk-launches-first-annual-european-data-centre-power-review-as-grid-delays-drive-shift-to-onsite-power-302956795.html

@@ -1,0 +1,91 @@
+The rapid expansion of artificial intelligence (AI), cloud computing and digital services is creating a new wave of investment in data centres. As businesses, governments and consumers generate increasing volumes of digital information, demand for reliable data storage and computing capacity is rising. This is turning data centres into an important growth opportunity for the energy and infrastructure industries.
+
+Beyond technology companies, the expansion is creating business opportunities for power producers, renewable energy developers, equipment manufacturers, construction companies and engineering service providers. The growing need for uninterrupted electricity, advanced cooling systems and high-capacity transmission networks is also changing how infrastructure projects are planned and developed.
+
+According to the International Energy Agency (IEA), global electricity consumption by data centres reached approximately 485 terawatt-hours (TWh) in 2025. The agency projects that this figure could rise to around 950 TWh by 2030, reflecting the increasing electricity requirements of digital infrastructure.
+
+AI Expansion Drives Demand for Data Centre Infrastructure
+
+Artificial intelligence is becoming one of the strongest drivers of data centre investment. Training and operating advanced AI models require powerful computing systems, specialised chips and large server installations.
+
+Cloud service providers and technology companies are therefore expanding their infrastructure to support AI applications, enterprise software, online platforms and digital services.
+
+The investment scale is significant. The IEA estimates that capital expenditure by the largest data centre operators, known as hyperscalers, is expected to exceed $700 billion in 2026, with much of this spending directed towards developing new data centres.
+
+This expansion is creating demand for industrial land, high-capacity power connections, specialised buildings, networking equipment and advanced cooling technology.
+
+Power Generation Emerges as a Major Opportunity
+
+Electricity availability has become one of the most important considerations for data centre developers. Unlike many conventional commercial buildings, data centres require continuous and dependable power to maintain server operations and protect critical digital information.
+
+This requirement is creating opportunities for electricity producers and energy infrastructure companies.
+
+Power generation projects, grid expansion, substations, transformers and high-voltage transmission systems are becoming essential components of data centre development. In locations where the existing electricity network cannot accommodate additional demand, developers may also consider dedicated power arrangements or on-site generation.
+
+The IEA has highlighted that electricity consumption from data centres could account for around 3% of global electricity demand by 2030. This growing requirement is increasing the importance of long-term energy planning and investment in reliable electricity infrastructure.
+
+Renewable Energy Gains Importance in Data Centre Development
+
+The growing electricity needs of data centres are also creating opportunities for renewable energy companies.
+
+Solar and wind power projects are increasingly becoming part of the energy strategies adopted by major technology companies. Through long-term power purchase agreements (PPAs), data centre operators can secure electricity from renewable energy projects while supporting the development of additional generation capacity.
+
+According to the IEA, data centre operators signed approximately 45 TWh of renewable electricity purchase agreements during the first half of 2026, nearly 20% higher than the corresponding period in 2025.
+
+Battery energy storage is another area attracting attention. Storage systems can help manage fluctuations in electricity supply, support backup requirements and improve the flexibility of power systems.
+
+However, renewable energy alone may not always provide continuous electricity. Combining renewable generation with storage, grid connections and other dependable power sources will remain important for maintaining uninterrupted operations.
+
+Transmission and Grid Infrastructure Become Critical
+
+The expansion of data centres is creating pressure on existing electricity networks, particularly in regions where several large facilities are being developed within a limited geographical area.
+
+This is increasing demand for new transmission lines, substations, transformers, switchgear and power distribution equipment.
+
+For infrastructure companies, this presents opportunities in engineering, procurement and construction, electrical equipment manufacturing and grid modernisation.
+
+The challenge is that data centre projects can be developed faster than electricity networks can be expanded. Delays in obtaining grid connections, securing permits and installing critical equipment can affect project timelines.
+
+As a result, early coordination between data centre developers, power utilities and infrastructure providers is becoming increasingly important.
+
+Cooling Technology and Water Management Create New Markets
+
+Electricity is not the only major requirement for data centres. Large server installations generate substantial heat, making cooling systems essential for maintaining performance and preventing equipment damage.
+
+Traditional air-cooling systems are increasingly being supplemented by advanced technologies, including liquid cooling, particularly in facilities designed for high-density AI computing.
+
+This is creating opportunities for companies specialising in thermal management, industrial cooling, water treatment and energy-efficient building systems.
+
+Water management is also receiving greater attention. Depending on the cooling technology and local climate, data centres can require significant amounts of water. Developers are therefore exploring water-efficient cooling methods, recycling systems and alternative approaches to reduce pressure on local water resources.
+
+India Emerging as an Important Data Centre Investment Destination
+
+India is attracting growing attention as a potential destination for data centre investment. Rising internet usage, digital payments, cloud adoption, enterprise technology spending and AI development are supporting demand for domestic digital infrastructure.
+
+Major cities such as Mumbai, Chennai, Hyderabad, Bengaluru and Delhi-NCR are attracting data centre development because of their business ecosystems, connectivity and access to technology infrastructure.
+
+According to a CBRE industry survey reported in December 2026, India’s data centre capacity across major metropolitan markets could increase approximately 2.7 to 3 times by 2030. The report also highlights the importance of securing land, electricity and network connectivity early in the development process.
+
+This expansion could create opportunities for Indian power companies, real estate developers, engineering firms, electrical equipment manufacturers and renewable energy providers.
+
+Government initiatives supporting digital infrastructure and investment in domestic computing capacity may further strengthen the sector’s long-term prospects.
+
+Challenges Could Influence the Pace of Expansion
+
+Despite the strong growth outlook, data centre development faces several challenges.
+
+Power availability remains a major concern, particularly in regions with limited grid capacity. High construction costs, lengthy approval processes, equipment supply constraints and access to suitable land can also affect project execution.
+
+Environmental considerations are becoming increasingly important. Rising electricity consumption can increase emissions if power requirements are met through carbon-intensive sources. Water consumption, land use and the impact of large facilities on surrounding communities also require careful planning.
+
+For investors and infrastructure developers, the long-term success of data centre projects will depend on balancing commercial requirements with energy security, environmental responsibility and reliable infrastructure.
+
+Data Centres Could Reshape the Future of Infrastructure Investment
+
+The growth of data centres is extending beyond the technology industry and creating a wider investment opportunity across the infrastructure value chain.
+
+Power generation, renewable energy, battery storage, transmission networks, cooling technology and construction services are all becoming important parts of the digital infrastructure ecosystem.
+
+As AI adoption and cloud computing continue to expand, demand for reliable computing capacity is likely to remain an important driver of infrastructure development.
+
+The next phase of growth will depend on how effectively businesses and governments address electricity availability, grid capacity, sustainability and investment requirements. Companies capable of providing reliable power and efficient infrastructure solutions could play a significant role in supporting the expansion of the global digital economy.

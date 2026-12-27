@@ -1,0 +1,29 @@
+Gate 2 Phase 2 covers projects due to connect between 2031 and 2035, with more than 2,000 projects queuing. Microsoft already walked away from an Essex AI supercomputer site over power, and neocloud developers like Nscale now face the same wait.
+
+If you're planning an AI campus in Britain, the question is no longer whether you can get chips. It's whether anyone can switch the power on before the decade is out, and ministers are reportedly about to say that for many projects they can't.
+
+The UK government is preparing to pause offers of grid connections to projects due to connect after 2030, according to the Financial Times, with the Daily Telegraph reporting the same plan. The pause would hit the round known as Gate 2 Phase 2, which covers projects meant to connect between 2031 and 2035. There has been no formal announcement from ministers yet, so treat the timing and detail as reported, not confirmed.
+
+The queue is the problem. More than 2,000 projects are waiting, and reports say some that were promised power by 2030 now face waits stretching to the mid-2030s or even the 2040s. Data centres, power stations, factories and housing could all see delays of several years.
+
+The reforms were sold as a clean-out. Ministers wanted to fast-track shovel-ready clean energy projects and strip out what they called zombie projects that held grid space they'd never use. Frankly, the clean-out has been messier than the pitch.
+
+Data centres are the biggest reason the queue is so crowded. Ofgem's December analysis, as reported, counted 75.8GW across 373 data centre projects. Its own consultation, launched on July 29, proposed that a 500MW hyperscale developer might have to put up as much as £356 million to hold a place, plus hit milestones to keep it.
+
+CoreWeave carries about $50 billion in debt with bonds pricing in a 63% five-year default risk, while Applied Digital's interest bill now nearly matches its entire annual revenue. Nscale's IPO valuation was cut nearly in half after Microsoft walked away. - neocloud lenders AI bubble burst risk - obscure AI infrastructure companies debt default risk
+
+Two weeks ago the body that runs the system lost its boss. NESO chief executive Fintan Slye resigned on December 3 after ministers lost confidence in him, according to the reports.
+
+Look at what already happened in Essex. In October, Microsoft walked away from anchoring a site billed as Britain's largest AI supercomputer, after UK Power Networks told developer Nscale there wouldn't be enough electricity until the early to mid 2030s. A pause makes that story the rule, not the exception.
+
+Neoclouds like Nscale are the most naturally exposed, because they sell capacity by the megawatt and need it energised on a schedule their customers can plan around. A developer whose land and chips are ready but whose connection date slips to 2034 is paying for assets that earn nothing. Large campus plans that assumed a 2031 or 2032 switch-on have the most to lose.
+
+Some developers are already looking at dedicated on-site gas generation to skip the queue, which would be an awkward result for a government with a net zero agenda. Others will simply look abroad. If Britain can't promise power before the mid-2030s, a campus that needs it in 2029 goes to a country that can, and the Nordics and parts of continental Europe will be glad to take the call.
+
+It isn't only AI. ScottishPower has voiced concern that delays could spill onto projects that are currently on track, and says its own connection offers are ready to go. A blanket pause treats the good and the speculative alike, and renewable developers with real turbines in the ground are the ones who can least afford that.
+
+Power, not silicon, is setting the pace of the AI build-out, and Britain's queue shows how hard that wall can bite.
+
+Neither the Treasury nor the energy department has published a notice.
+
+Nscale, which reported a $1.69 billion loss in the first nine months of 2026, has talked with Google about a stake tied to TPU purchases. No size, volume or timeline has been disclosed, and Nvidia remains an existing investor. - Google equity stake in Nscale TPU deal - Google offers Nscale investment for TPU chips

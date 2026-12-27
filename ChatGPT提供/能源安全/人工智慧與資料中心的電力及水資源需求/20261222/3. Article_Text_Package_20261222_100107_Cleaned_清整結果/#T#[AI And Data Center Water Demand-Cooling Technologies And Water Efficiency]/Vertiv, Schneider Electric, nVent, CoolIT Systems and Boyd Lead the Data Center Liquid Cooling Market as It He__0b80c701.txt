@@ -1,0 +1,219 @@
+Top Five Companies Hold ~48% Share as AI Chips Push Rack Densities Beyond Air Cooling; Market Grows at 18.61% CAGR From USD 5.58 Billion in 2026: Precedence Research Company Share, Investment and Competitive Intelligence
+
+Ottawa, Dec. 02, 2026 (GLOBE NEWSWIRE) -- According to Precedence Research, Vertiv, Schneider Electric with Motivair, nVent, CoolIT Systems, and Boyd are among the leading players in the global data center liquid cooling market, which was valued at USD 4.68 billion in 2025. North America maintains a strong position in the industry, while the U.S. market is projected to grow from USD 1.30 billion in 2025 to approximately USD 7.33 billion by 2035.
+
+Sources: Expert Interview, Secondary Sources, Precedence Research Database, Precedence Research Analysts and Researcher
+
+Precedence Research today released company share and competitive intelligence on the global data center liquid cooling market, covering direct-to-chip cold plates, coolant distribution units (CDUs), rear-door heat exchangers and single- and two-phase immersion cooling, along with design, installation and maintenance services. The market is valued at USD 5.58 billion in 2026 and is forecast to reach USD 25.80 billion by 2035 at an 18.61% CAGR, adding USD 20.22 billion in annual revenue.
+
+AI is the reason. The latest GPU racks run too hot for air cooling, and hyperscalers, AI clouds and colocation providers are standardizing on liquid. Vertiv reported third-quarter 2026 net sales up 61% with organic orders more than doubling, raised its 2026 sales guidance to about USD 14.65 billion, and bought King Environmental Services, a European fluid management specialist for liquid-cooled data centers. nVent said it has deployed more than two gigawatts of liquid cooling capacity, doubled capacity at its Blaine, Minnesota facility and plans a second Blaine site in the first half of 2027.
+
+For thermal equipment makers, component suppliers, data center operators, chip and server makers and investors, the key questions are which companies can scale CDUs and cold plates fastest, how immersion cooling competes, and who controls the service relationship as liquid cooling becomes standard.
+
+Full report: https://www.precedenceresearch.com/data-center-liquid-cooling-market
+
+Request a sample: https://www.precedenceresearch.com/sample/5862
+
+Figure 1: Data Center Liquid Cooling Market Snapshot
+
+Server cooling is the largest application and storage cooling the fastest-growing. Large data centers hold the largest share, while small and medium facilities are adopting liquid cooling quickly as modular and retrofit products lower the barrier to entry.
+
+Company Market Share, 2025 (Precedence Research Estimate)
+
+Figure 2: Data Center Liquid Cooling Company Share, 2025 – Precedence Research Estimate
+
+Data Center Liquid Cooling Market: Company Share, 2025
+
+Core Liquid Cooling Offering
+
+CDUs, cold plate systems, MegaMod HDX modules, fluid services
+
+Orders more than doubled in Q3 2026
+
+Schneider Electric (Motivair)
+
+CDUs, rear-door heat exchangers, cold plates
+
+Motivair controlling stake (USD ~850M)
+
+CDUs, manifolds, rack-level liquid cooling
+
+2+ GW deployed; Blaine 2 in 2027
+
+Direct liquid cooling, CDUs, cold plates
+
+Long-standing DLC specialist
+
+Cold plates and liquid cooling loops
+
+Component supplier to server makers
+
+Two-phase and single-phase immersion
+
+Precision cooling and CDUs
+
+European thermal specialists
+
+GRC, Iceotope, ZutaCore, Asperitas, Alfa Laval, 3M and others
+
+How the estimate was built. Precedence Research allocated the USD 4.68 billion 2025 market using company-reported data center and thermal results, product launches, capacity announcements, acquisitions and partnerships. Liquid cooling revenue is not reported separately by most companies, so shares are modeled, rounded and labelled as Precedence Research estimates.
+
+What the shares show. The market is consolidating around large power and thermal infrastructure groups that can deliver CDUs, piping, controls and service at gigawatt scale. Specialists still hold a large share, especially in immersion cooling and components, making them likely acquisition targets.
+
+Company Profiles and Strategy
+
+Vertiv – Market Leader (~16%)
+
+Vertiv reported Q3 2026 net sales of USD 4.31 billion, up 61%, with Americas revenue up 75%, Asia Pacific up 50% and EMEA up 23%. Organic orders more than doubled, and the company raised its full-year guidance to USD 14.45–14.85 billion. In liquid cooling, Vertiv launched MegaMod HDX modular power and liquid cooling systems in January 2026, completed the purchase of King Environmental Services in October 2026, and is named by NVIDIA among the cooling providers for its AI factory designs. Precedence Research expects Vertiv to widen its lead through 2027 as orders convert to revenue.
+
+Schneider Electric (Motivair) – Integrated Challenger (~11%)
+
+Schneider Electric agreed in October 2024 to acquire a controlling stake in Motivair for about USD 850 million, completing the deal in February 2025. Motivair's CDUs, rear-door heat exchangers and cold plates complete Schneider's end-to-end power, cooling and software offer for AI data centers.
+
+nVent – Fast-Scaling Supplier (~9%)
+
+nVent reported Q3 2026 sales of USD 1.515 billion, up 44%, with Systems Protection up 53% and infrastructure sales up about 90%, led by data centers. It expects 2026 data center sales above USD 2 billion, has more than two gigawatts of liquid cooling deployed, completed the Maverick Power acquisition in October 2026 and showcased liquid cooling for AMD's Helios platform at SC26.
+
+CoolIT Systems – Direct Liquid Cooling Specialist (~7%)
+
+CoolIT, profiled by Precedence Research, is one of the longest-established direct liquid cooling suppliers, providing cold plates and CDUs to server makers and data center operators, and is positioned to benefit as direct-to-chip becomes the default for AI racks.
+
+Boyd and Delta Electronics – Component and Ecosystem Partners (~5% and ~4%)
+
+Boyd supplies cold plates and liquid loops to server and GPU makers, while Delta Electronics provides CDUs and in-row cooling within the AI server ecosystem. Both benefit from the shift to rack-scale liquid-cooled systems.
+
+Immersion Specialists – LiquidStack, Submer and Others
+
+Immersion cooling is a smaller but growing segment. Submer works with Dell Technologies and UNICOM Engineering on immersion deployments, Cisco partnered with Asperitas in February 2025, and Carrier invested in ZutaCore in January 2025. New entrants such as Kryonix, launched at CES 2026, are adding competition.
+
+Precedence Research profiles 3M, Alfa Laval and CoolIT Systems, and names IBM, Mitsubishi Electric, Rittal, Schneider Electric, STULZ, Submer Technologies and Vertiv among other major players.
+
+Investment and Development Signals
+
+Completes controlling stake in Motivair (~USD 850M)
+
+Adds full liquid cooling portfolio
+
+HVAC major enters liquid cooling
+
+Immersion cooling partnership
+
+Networking leader backs immersion
+
+Launches MegaMod HDX modular power and liquid cooling
+
+Faster AI capacity deployment
+
+2+ GW of liquid cooling deployed; Blaine capacity doubled
+
+Scale for hyperscale orders
+
+Acquires King Environmental Services; Q3 orders more than doubled
+
+Adds fluid management services
+
+Completes Maverick Power acquisition; Q3 sales +44%
+
+Combined power and cooling offer
+
+Liquid cooling for AMD Helios shown at SC26
+
+Multi-GPU platform support
+
+North America held 37% of revenue in 2025, led by U.S. hyperscale and AI cloud build-outs; the U.S. market grows from USD 1.30 billion in 2025 to about USD 7.33 billion by 2035. Asia Pacific is the fastest-growing region as China, Japan, India and Southeast Asia add AI capacity, and Vertiv's Asia Pacific sales rose 50% in Q3 2026. Europe is growing on energy-efficiency rules and the European Green Deal, which favor heat reuse and lower cooling energy.
+
+Scale wins hyperscale orders. Vertiv, Schneider and nVent are adding factories to meet gigawatt-level demand.
+
+Power and cooling are merging. Acquisitions such as Motivair, Maverick Power and King Environmental Services create combined offers.
+
+Services are the fastest-growing component. Fluid management, commissioning and maintenance add recurring revenue.
+
+Immersion remains a niche with upside. Specialists may become acquisition targets as densities rise.
+
+Telecom providers and storage cooling grow fastest. Vendors with edge-ready products gain new customers.
+
+Market Drivers and Challenges
+
+Drivers: AI and machine learning workloads, rising rack power densities, growth of hyperscale data center and edge computing capacity, energy-efficiency targets and water reduction goals. Challenges: retrofit complexity in air-cooled facilities, leak and reliability concerns, supply chain limits for CDUs and components, a shortage of skilled technicians and high upfront cost.
+
+How Precedence Research Supports Decision-Making
+
+Master Dataset provides company, segment and regional data for data center liquid cooling and adjacent markets such as data center cooling, AI data centers and containerized data center.
+
+Precedence Quadrant ranks liquid cooling vendors on share, technology, capacity, partnerships and service reach.
+
+Interactive Intelligence Dashboard tracks orders, acquisitions, capacity additions and launches, updating share estimates over time.
+
+Quality & Manufacturing Intelligence maps CDU, cold plate, pump and coolant supply chains.
+
+Customized Research answers questions such as vendor selection, retrofit economics or acquisition screening.
+
+Company, segment and region data
+
+Tracks share by vendor and technology
+
+Vendor ranking on share and capability
+
+Supports vendor and investment choices
+
+Order, deal and capacity tracking
+
+Keeps share estimates current
+
+Quality & Manufacturing Intelligence
+
+Component and capacity mapping
+
+Supports procurement planning
+
+Retrofit, selection and M&A studies
+
+Answers decision-specific questions
+
+Why Continuously Updated Intelligence Matters
+
+Orders, acquisitions and capacity plans in liquid cooling change every quarter. Monthly updates suit teams tracking deals and launches, quarterly updates follow vendor results, six-monthly updates align with GPU platform cycles, and annual updates support investors reviewing share and market size. Precedence Research offers all four update cycles.
+
+Figure 3: Data Center Liquid Cooling Company Ecosystem, 2026
+
+To see full company share estimates and competitive scenarios for data center liquid cooling through 2035, explore the report or speak with a Precedence Research analyst.
+
+Report: https://www.precedenceresearch.com/data-center-liquid-cooling-market
+
+Schedule a meeting: https://www.precedenceresearch.com/schedule-meeting
+
+Fill out the form for relevant samples, case studies, and examples. sales@precedenceresearch.com
+
+Data Center Cooling Market: https://www.precedenceresearch.com/data-center-cooling-market
+
+AI Data Centers Market: https://www.precedenceresearch.com/ai-data-centers-market
+
+Containerized Data Center Market: https://www.precedenceresearch.com/containerized-data-center-market
+
+Hyperscale Data Center Market: https://www.precedenceresearch.com/hyperscale-data-center-market
+
+Data Center Market: https://www.precedenceresearch.com/data-center-market
+
+Edge Computing Market: https://www.precedenceresearch.com/edge-computing-market
+
+Cloud Services Market: https://www.precedenceresearch.com/cloud-services-market
+
+Cloud Computing Market: https://www.precedenceresearch.com/cloud-computing-market
+
+Data Analytics Market: https://www.precedenceresearch.com/data-analytics-market
+
+Internet of Things Market: https://www.precedenceresearch.com/internet-of-things-market
+
+Telecom Services Market: https://www.precedenceresearch.com/telecom-services-market
+
+Artificial Intelligence Market: https://www.precedenceresearch.com/artificial-intelligence-market
+
+Machine Learning Market: https://www.precedenceresearch.com/machine-learning-market
+
+GPU as a Service Market: https://www.precedenceresearch.com/gpu-as-a-service-market
+
+Battery Energy Storage System Market: https://www.precedenceresearch.com/battery-energy-storage-system-market
+
+About Precedence Research
+
+Precedence Research is a global market intelligence and consulting company. It provides market sizing and forecasts, competitive and company analysis, customer and buyer intelligence, and customized research across healthcare, ICT, automotive, chemicals and materials, energy, consumer goods and other industries, helping executives, strategy teams and investors make evidence-based decisions.

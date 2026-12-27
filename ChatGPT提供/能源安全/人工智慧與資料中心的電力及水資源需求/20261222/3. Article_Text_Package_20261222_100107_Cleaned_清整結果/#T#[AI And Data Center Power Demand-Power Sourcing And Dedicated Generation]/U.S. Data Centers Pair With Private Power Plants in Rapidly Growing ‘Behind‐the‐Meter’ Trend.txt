@@ -1,0 +1,23 @@
+Contractors across the United States are increasingly building hyperscale data centers alongside dedicated power plants on the same site, a model known as behind‑the‑meter generation.
+
+Market‑intelligence firm Cleanview recorded more than 100 announced behind‑the‑meter gas plants by October 2026, representing a combined planned capacity of over 115 gigawatts – more than twice California’s peak power demand.
+
+At that point only 4.9 GW was operating and 15.8 GW was under construction, underscoring a sizable gap between announced projects and actual delivery.
+
+Site selection now favours locations with ready access to fuel, water and air‑permit approvals, prompting developers to repurpose former industrial lands rather than prioritising traditional data‑center criteria such as fibre connectivity.
+
+Homer City Generation reported delivery of the first two of seven GE Vernova 7HA.02 natural‑gas turbines in September 2026, with initial power expected in early 2028, while the adjacent Amazon Web Services data‑center remains in planning‑commission review.
+
+Construction crews must grade two distinct zones simultaneously: a standard IT load area for server halls and a heavily reinforced generation block designed to support massive rotating machinery without settlement.
+
+Aeroderivative turbines, derived from jet‑engine technology, are the quickest to install; they arrive on trailers and are set onto prepared pads by crane, a method highlighted by GE Vernova for projects such as Crusoe’s Abilene campus.
+
+Heavy‑duty combined‑cycle units, like those at Homer City, require rail delivery, gantry systems and multi‑hundred‑ton crawler cranes, extending construction timelines despite higher efficiency.
+
+Reciprocating‑engine farms, offered by firms such as Enerflex, enable phased capacity additions of 20‑50 MW per hall and are often the most forgiving option for developers seeking flexibility.
+
+To achieve the industry‑standard “five‑nines” uptime, campuses install battery storage and medium‑voltage UPS systems between turbines and server halls, adding N+1 or N+2 redundancy that raises both cost and schedule.
+
+Permitting has emerged as the critical path; recent Ohio Power Siting Board hearings and a Texas Public Utility Commission approval illustrate how air‑quality, water and grid decisions now dominate project timelines.
+
+Hybrid switchyards that combine gas turbines, on‑site solar and battery storage are gaining traction, exemplified by a December 2026 joint venture that will supply 486 MW to a new AI campus in West Texas.

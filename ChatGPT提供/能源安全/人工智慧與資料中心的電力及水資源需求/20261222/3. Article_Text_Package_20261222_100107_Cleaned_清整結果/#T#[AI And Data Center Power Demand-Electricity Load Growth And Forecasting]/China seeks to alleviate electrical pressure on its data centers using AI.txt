@@ -1,0 +1,43 @@
+Redistributing workloads reduces energy costs
+
+Renewable energy will support the expansion of AI infrastructure
+
+The availability of electricity will determine the development of data centers
+
+China it could reduce energy costs and emissions from its data centers through a strategy that allows artificial intelligence (AI) workloads to be moved between different regions, taking advantage of the flexibility of those tasks that do not need to be executed immediately.
+
+A study by New Energy Nexus (NEX) China and Tsinghua University indicates that this practice would optimize the electricity consumption of the eight national AI computing clusters, reduce pressure on power grids, and improve the energy efficiency of the digital infrastructure.
+
+The research evaluated different scenarios through simulations based on market conditions projected for 2025. The results indicate that scheduling AI tasks considering both electricity costs and emissions would allow for a reduction of the former by 17.9 % and the latter by 8.7 %.
+
+The study identified that making communication times between data centers more flexible expands the possibilities of moving computing tasks between different regions of China.
+
+To assess this potential, the researchers analyzed a scenario in which the allowed latency for data transmission increased from 20 to 40 milliseconds. This change more than doubled the available routes for redistributing workloads among the eight national clusters.
+
+The strategy involves relocating certain operations to facilities in regions with more competitive electricity and grid access costs. This makes it possible to reduce the concentration of tasks in data centers where energy availability may represent a limitation.
+
+The simulations also showed that regional redistribution of demand can generate additional savings when electricity grids have demand response mechanisms, especially to manage periods of higher consumption.
+
+One of the most notable results was the increase in workload transferred from Beijing and Guangzhou, which quadrupled. This redistribution allowed for an estimated annual savings of $268 million, equivalent to 1.8 billion Chinese yuan.
+
+The research also highlights the need to incorporate renewable energy sources into the growth of computing infrastructure.
+
+Among the proposed alternatives are long-term power purchase agreements (PPA), projects that integrate power generation facilities with data centers, and certificates of renewable energy.
+
+These solutions can be complemented by energy storage systems and smart grids, capable of facilitating the integration of renewable sources and responding to the consumption needs of digital facilities.
+
+This strategy is gaining importance given the projected growth in electricity demand associated with artificial intelligence. According to Wood Mackenzie, the Asia-Pacific region will account for almost three-quarters of the increase in global electricity demand through 2035.
+
+In China, the consultancy estimates that electricity consumption in data centers will quadruple to reach 774 terawatt-hours (TWh) in 2030.
+
+The growth of artificial intelligence applications is increasing processing needs and making access to electricity a decisive factor for the location and expansion of data centers.
+
+In this context, Wanting Zhao, research analyst for energy and renewables in Asia-Pacific at Wood Mackenzie, pointed out that having a reliable, competitive electricity supply with a lower carbon footprint will be crucial for planning new computing facilities.
+
+The results of the study by NEX China and Tsinghua University show that flexible workload management can complement investments in power generation, storage, and transmission networks.
+
+In this way, transferring certain artificial intelligence operations between regions would allow for better use of the available energy infrastructure and the management of demand growth without depending exclusively on new generation facilities.
+
+The proposal opens up an alternative to improve the economic and environmental efficiency of data centers, at a time when electricity consumption is becoming one of the main challenges for the expansion of artificial intelligence.
+
+Analyst and writer of news specialized in industrial technology, with a solid background in engineering. My work focuses on curating and synthesizing complex information, transforming technical advances and regulatory changes into journalistic reports.

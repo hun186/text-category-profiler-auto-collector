@@ -1,0 +1,43 @@
+NPS Committee call for evidence
+
+On 4 December 2026, a new cross-party parliamentary committee launched a call for evidence on the Government’s draft National Policy Statement for Data Centres (DC NPS). The National Policy Statement for Data Centres Committee (Committee) will examine whether the draft supports investment and growth while addressing the effects on the energy system, the environment, and local communities.
+
+The Nationally Significant Infrastructure Project (NSIP) regime is a centralised consenting route under the Planning Act 2008 for infrastructure of national significance in England. Subject to statutory exceptions, projects within certain categories and thresholds must obtain approval from the Secretary of State via a development consent order (DCO), rather than ordinary planning permission from the local planning authority. National Policy Statements (NPS) set out the national need and the policies that the Secretary of State needs to use to decide on relevant DCO applications. Various assessments are often required for DCO applications, including environmental impact and habitats assessments, and information on environmental and social impacts (including biodiversity net gain (BNG) reviews) and proposed mitigation.
+
+Legislation which came into force in January 2026 allows developers to request a direction from the Secretary of State for certain data centre projects in England to enter the NSIP regime. The Government published the DC NPS in October 2026, which proposes an indicative minimum of 100 megawatts of rated information technology load capacity for assessing national significance, with exceptions possible below that level. Meeting that level does not automatically bring a project into the NSIP regime. The proposed DC NPS assessment framework covers topics such as stakeholder and community engagement, financial viability, environmental impact assessment and habitats regulations assessment, BNG, design, climate mitigation and resilience, grid connections, and health, safety and security. The Government is running a separate public consultation on the DC NPS, which closes on 8 January 2027.
+
+Scope of the Committee’s call for evidence
+
+The Committee is an ad hoc House of Commons select committee which has been established specifically to scrutinise the DC NPS. It brings together MPs from the Business, Innovation, Science and Trade Committee; Energy Security and Net Zero; Environment, Food and Rural Affairs; Environmental Audit; Housing, Communities and Local Government; Science and Technology; and Welsh Affairs committees.
+
+Its task is to examine whether the draft NPS provides an appropriate, effective and proportionate framework for the delivery of nationally significant data centre infrastructure. The Committee is asking for written evidence on a range of topics, including whether the framework:
+
+establishes a clear and evidence-based case for the need for nationally significant data centre development, and whether the proposed NSIP framework is appropriate for such developments;
+
+provides an effective framework for data centres to support a secure, resilient, and affordable energy system, including consideration of the impact of rising electricity demand on grid capacity, reliability and costs and how the framework should account for competition for energy, water, and other critical resources;
+
+provides sufficient safeguards for data centre development to meet environmental standards, including those relating to biodiversity, water use and water stress, emissions, environmentally sensitive sites, land use and climate impacts;
+
+provides an effective framework for host communities to benefit from data centre development, including through community engagement, local benefits, jobs and skills, and whether appropriate weight is given to these factors; and
+
+supports the Government's objectives for economic growth, national resilience and security, and the development of artificial intelligence and digital infrastructure.
+
+The Committee’s call for evidence closes on 21 December 2026, after which it will produce a report setting out its recommendations and any proposed changes to the draft NPS.
+
+Other parliamentary inquiries into data centres
+
+The NPS Committee call for evidence forms part of wider parliamentary interest in the sector, with other inquiries examining sustainability risks and opportunities and data centre investment in the UK. The outcomes of these inquiries could inform future policy and regulatory changes.
+
+The Environmental Audit Committee is conducting an inquiry into the risks and opportunities to the sustainability of data centres in the UK. It is considering how new technologies can minimise environmental impacts, how much energy and water data centres are likely to use, and what this could mean for the Government’s net zero goals. The deadline for submitting evidence was 6 April 2026; at present it is unclear when the inquiry will report on its findings.
+
+The All-Party Parliamentary Group (APPG) on Data Centres, an informal cross-party group of parliamentarians, is conducting an inquiry into the conditions needed to attract, enable and sustain UK data centre investment. Its terms of reference note that the APPG will consider how planning can support development while ensuring meaningful community engagement, and how growth can align with net zero ambitions and responsible resource use. Its call for written evidence closed on 23 October 2026 and its website says a report on its findings will be published at the start of 2027.
+
+What this means for businesses
+
+These reviews and inquiries reflect the increased scrutiny that governments and planning authorities in many jurisdictions are giving to permitting decisions for these developments, often driven by community concerns and competing demands for land and power. Where challenges to permits are successful, this could lead to further assessments, changes to mitigation measures and/or revocation or substantial amendments to the permit in question. All of these factors can have a significant impact on operational plans and construction schedules, as well as the nature and timelines for any external funding sought to support the project.
+
+This means it is increasingly important for developers and financiers to establish at an early stage which permits are required, the process for obtaining them, associated timelines and the routes which could be used to challenge or trigger review of those permits in the relevant jurisdiction.
+
+Litigation activity in this space should also be tracked and monitored. In the UK, Foxglove, a non-governmental organisation, announced on 7 December 2026 that it was challenging planning permission for a data centre in Bedfordshire. The campaigners alleged shortcomings in the environmental assessment, the council’s treatment of carbon emissions and the information provided on cooling and water use. A council spokesperson told LocalGov that the council disputed the allegations, stood by its decision and would defend it if proceedings were brought.
+
+Foxglove has already challenged planning permission for a different data centre in Buckinghamshire in 2025. In January 2026, the Government conceded that its decision to approve that development contained a “serious logical error”, having relied on environmental mitigation commitments that had not been secured, and accepted that its decision should be quashed.

@@ -1,0 +1,79 @@
+Study shows AI uses water not only to cool data centers but also to generate electricity, with use rising for more complex queries
+
+A typical query made through ChatGPT or Codex consumes less than one milliliter of water when both data center cooling and electricity generation are considered, according to a new study released by OpenAI.
+
+The company estimated that answering a median query directly consumed 0.002 milliliters of water at the data center, roughly the volume of a sesame seed.
+
+Generating the electricity required to process the same query consumed an additional median amount of 0.91 milliliters at US sites, or about one-fifth of a teaspoon.
+
+OpenAI said its research was the first industry study to report both forms of consumption using actual ChatGPT and Codex requests together with records from the data centers that processed them.
+
+The findings were based on a sample of queries submitted in July 2026 and data from three cloud providers covering slightly more than one-quarter of OpenAI’s inference capacity.
+
+Average queries consume considerably more water
+
+The results differed significantly depending on the complexity of the request.
+
+While the median query consumed 0.002 milliliters directly at the data center, the average was 0.97 milliliters, about one-fifth of a teaspoon. At the 90th percentile, direct consumption was approximately one milliliter.
+
+Indirect consumption associated with electricity generation was much higher at US sites.
+
+The median was 0.91 milliliters, but the average and 90th-percentile figures were both about 11 milliliters, or slightly more than two teaspoons.
+
+OpenAI cautioned that the median figures for direct and indirect water consumption represent separate query distributions and should not simply be combined as if they measured the same individual request.
+
+One bottle could support 250,000 typical queries
+
+By volume, half a liter of water consumed directly at a data center would correspond to approximately 250,000 median queries, according to OpenAI.
+
+The same quantity would cover only around 500 queries at the 90th percentile.
+
+A 60-liter shower would equal the direct consumption of about 30 million median queries or 60,000 queries at the 90th percentile.
+
+Those comparisons exclude the water used by the electricity system, which can occur in a different location and watershed from the data center.
+
+The company said water requirements varied substantially among facilities because they use different cooling technologies.
+
+Some rely on closed-loop systems that circulate the same water and consume very little after being filled. Others use evaporation, which consumes more water but may require less electricity.
+
+This creates a potential trade-off: reducing water consumption inside a data center can increase electricity demand, which may consume additional water elsewhere.
+
+Typical query uses 0.33 watt-hours
+
+The study estimated that a median ChatGPT or Codex query consumed 0.33 watt-hours of electricity, comparable to running a television for about 15 seconds.
+
+The average query consumed 2.9 watt-hours, while the 90th-percentile figure was 2.7 watt-hours, equivalent to approximately two minutes of television use.
+
+The average can exceed the 90th percentile because a small number of extremely demanding jobs pull the mean upward.
+
+OpenAI also estimated that median carbon emissions amounted to 0.15 grams of carbon dioxide equivalent at US sites, comparable to the emissions from a gasoline-powered car traveling about two feet, or 61 centimeters.
+
+Both the average and 90th-percentile emissions were estimated at 1.5 grams, equivalent to approximately 20 feet of driving.
+
+Why previous estimates varied so widely
+
+Earlier public estimates suggested that generating a 100-word AI-assisted email could consume the equivalent of a bottle of water. Other technology companies have reported figures closer to several drops for a typical prompt.
+
+OpenAI said such estimates could not always be compared because researchers used different boundaries, locations, energy systems and definitions of an AI request.
+
+A study examining only the electricity used by computing chips, for example, will produce a lower estimate than one that includes processors, memory, networking, cooling and spare servers.
+
+Location also matters because electricity grids use different combinations of fossil fuels, nuclear power, hydropower and renewable energy.
+
+OpenAI’s indirect water calculations included reservoir evaporation allocated to hydropower. When hydropower was assigned no water consumption, the median indirect figure fell from 0.91 to 0.55 milliliters, while the average dropped from 11 to 5.7 milliliters. The company said the true figure was likely to fall between the two estimates.
+
+Study does not reveal OpenAI’s total water footprint
+
+OpenAI acknowledged that the research does not show the company’s total water or electricity consumption, or how individual data centers affect local communities.
+
+The analysis sampled 0.1% of ChatGPT and Codex queries from one month and covered just over one-quarter of the company’s inference capacity.
+
+Indirect water and emissions estimates were also limited to US facilities because comparable data were unavailable elsewhere.
+
+The headline findings exclude API traffic, model training, constructing data centers and manufacturing semiconductors.
+
+For one recent flagship model, OpenAI estimated that pretraining had so far added the equivalent of about 2.43 watt-hours per query. That figure should decline as the model answers more requests because the original training cost is spread across greater usage.
+
+The company said average electricity consumption per query fell 27% between March and July, while average direct water consumption declined 49%, largely because of software improvements.
+
+OpenAI said future data centers that it owns and operates would receive customized water plans, with their actual consumption published publicly.

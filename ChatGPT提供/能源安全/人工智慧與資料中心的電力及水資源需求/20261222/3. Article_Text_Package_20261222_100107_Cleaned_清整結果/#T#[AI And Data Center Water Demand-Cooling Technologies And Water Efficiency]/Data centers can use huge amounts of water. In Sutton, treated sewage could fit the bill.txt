@@ -1,0 +1,45 @@
+How many toilet flushes does it take to cool off a data center?
+
+That could be a crucial question for the developers of a massive data center facility planned for the central Massachusetts town of Sutton — a community that relies on wells for its water supply, with little left over for industrial use.
+
+The original proposal submitted to Sutton’s planning board said that the developers may use “reclaimed water” to cool the center’s thousands of high-powered computers — if they ever build it.
+
+And “reclaimed water” is another term for the treated effluent pumped out by a sewage treatment plant. This is water that’s been cleansed of nearly all waste products, but is still not up to safe drinking water standards.
+
+Reclaimed water has become an attractive option for data center builders, as citizens worry that the huge buildings will drain local drinking water supplies. Major data centers are already using such systems, enabling them to rely on water that’s already been used and discarded.
+
+“It’s a pretty sustainable and clever way to do it,” said Nish Vora, managing director of Gradiant, a Boston company that makes cooling water systems for data centers.
+
+But the Sutton developers will need to identify a source of treated water and build a pipeline to deliver it to the data center. And they’ll have to confirm that diverting millions of gallons won’t harm nearby waterways that currently receive the effluent.
+
+The Kraft Group, which seeks to develop the data center, would not provide details about its water reclamation plans.
+
+But the most likely source of treated effluent is Upper Blackstone Clean Water, a water treatment plant in Millbury that serves 250,000 people including the residents of Worcester, the state’s second-largest city.
+
+Michael Andrus, deputy director of Upper Blackstone Clean Water, said data center developers haven’t reached out to him, but he won’t be surprised if they do. “When I got a hold of the slide deck on their public website . . . I made the same connection,” Andrus said.
+
+Using Millbury’s effluent would require a pipeline to the data center about 7 miles away, as well as a pumping station and additional equipment to clean the water still further before it enters the cooling system.
+
+The treated water still contains salts, metals, and organic compounds that encourage the formation of bacteria. All these materials can cling to the insides of cooling units, reducing their efficiency and even potentially spreading illnesses like Legionnaire’s disease through contaminated water droplets.
+
+“You don’t want the biological growth or other stuff that treated sewage water would still be prone to,” said Vora.
+
+Another issue: How much water can the treatment plant spare? Upper Blackstone Clean Water discharges an average of 49 million gallons a day into the Blackstone River. During times of drought, the plant’s output amounts to half the water moving down the river.
+
+The proposed $16 billion Sutton project would feature 10 buildings stuffed with computers and consuming up to 900 megawatts of electricity, equal to the entire capacity of a nuclear power plant.
+
+A report from the research firm Global Water Intelligence estimates that an evaporative cooling plant consumes 1.85 liters of water for every kilowatt-hour of electricity it uses. The proposed Sutton plant would consume 21.6 million kilowatt-hours per day if run at maximum power. So it would need about 10.5 million gallons of cooling water per day, about one-fifth of the Millbury plant’s average output.
+
+Andrus said that before the Sutton plant could tap in, hydrologists would need to study the environmental impact of extracting so much water from the river.
+
+Communities such as Singapore and Orange County in California turn millions of gallons of sewage into drinking water every day. And a number of major data centers also rely on reclaimed sewage. Amazon uses it to cool dozens of its data centers, and last year said it plans to adopt reclaimed water at over 120 US sites. Google uses reclaimed water at a major data center in Georgia. Microsoft and Apple have also embraced water reclamation at many of their sites.
+
+As an alternative, the Sutton facility could opt for a “closed-loop” cooling system, which works much like the radiator in a car. Liquid cooling devices bolted right onto the processor chips could absorb waste heat. The coolant would be pumped through radiators mounted next to large fans that blow air across the radiators to dissipate the heat.
+
+Such a system uses the same coolant over and over. So it puts no strain on local water supplies. On the downside, a large data center would need a great many cooling fans, each of them using a lot of costly electricity. These fans won’t need to work as hard in winter, because the cold air absorbs heat more readily, but they’ll have to run flat-out as the weather gets warmer.
+
+Still, some of the biggest data centers have gone closed-loop, including Oracle’s huge Stargate Abilene facility in Texas, which at 1.2 gigawatts of power demand, is even larger than the proposed Sutton site.
+
+But because water absorbs heat far better than air, it’s a cheaper and more energy-efficient way to cool — if you’ve got enough water.
+
+Hiawatha Bray can be reached at hiawatha.bray@globe.com. Follow him @GlobeTechLab.

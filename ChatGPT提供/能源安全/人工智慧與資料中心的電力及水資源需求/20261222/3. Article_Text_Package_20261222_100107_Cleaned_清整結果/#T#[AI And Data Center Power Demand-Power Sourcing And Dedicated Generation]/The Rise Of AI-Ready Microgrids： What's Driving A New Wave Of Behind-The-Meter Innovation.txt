@@ -1,0 +1,47 @@
+George Sakellaris is the founder, chairman of the board, president and chief executive officer of Ameresco.
+
+Over my career building energy infrastructure solutions, I’ve seen demand shift and grow in ways that reshape power delivery. AI is now driving that change, and meeting the demand will require more than what the grid alone can deliver.
+
+Data center power infrastructure is being pushed harder than ever. Facilities designed to train and run AI workloads are drawing more power, at higher density, than earlier data centers. Goldman Sachs Research forecasts that U.S. data center power demand will “more than double,” rising from 31 gigawatts in 2025 to 66 gigawatts by 2027, driven by AI infrastructure build-out.
+
+Grid operators and developers are working to keep pace, but in many regions, connecting new capacity to the grid now takes years instead of months, and supply constraints on transformers, switchgear and other core equipment are adding further delay.
+
+All of this is changing how the industry approaches infrastructure planning. Rather than relying solely on the grid, they are increasingly turning to on-site power and behind-the-meter solutions. Reliable power infrastructure has become as critical to an AI facility’s success as the compute itself. Speed-to-power has emerged as a key differentiator for developers balancing fast deployment with long-term resilience. Dedicated on-site energy infrastructure and microgrids are increasingly helping organizations secure both.
+
+Understanding The Load Profile Behind AI Demand
+
+The energy requirements behind AI data centers are different not only in scale, but in the way demand shows up on the system. Traditional enterprise data centers were generally built around lower-density workloads. AI facilities, by contrast, can draw many times more power than conventional server racks. The result is a load profile that is large, highly variable and unforgiving. Compute, networking and storage need stable electricity around the clock, even as AI workloads can shift rapidly and create short-duration demand spikes that place added stress on power infrastructure.
+
+That load profile brings several challenges to the grid at once. First, the amount of capacity required by a single campus can be measured in tens or hundreds of megawatts, and the largest developments are beginning to approach utility-scale demand.
+
+Second, the timeline for new grid infrastructure rarely matches the timeline on which AI capacity is being planned, especially where interconnection queues, transmission constraints and transformer or switchgear availability are already limiting growth.
+
+Third, when large new loads arrive faster than local infrastructure can be upgraded, the impact can extend beyond the facility itself, adding pressure to regional planning, reliability margins and community concerns about who bears the cost of new capacity.
+
+Behind-the-meter generation is emerging as a practical response because it gives developers more control over both capacity and timing. Natural gas generation, reciprocating engines, fuel cells, solar, battery energy storage and other on-site resources can be configured as part of a dedicated microgrid, then managed through controls that balance resources against the facility’s real-time load.
+
+In some cases, these systems can serve as a bridge while a utility interconnection is developed. In others, they become a permanent part of the operating model, providing redundancy, power quality, load flexibility and a pathway to incorporate cleaner resources over time.
+
+Coordination And Reliability As The Defining Advantage
+
+A microgrid pairs on-site generation with storage, distribution and controls in a single, localized energy system. It can run connected to the main grid, or transition into island mode during an outage, helping maintain reliable power to critical operations.
+
+Hospitals, military installations and other critical facilities have relied on microgrids for years, and Joint Forces Training Base Los Alamitos in California, a partner of Ameresco, shows why. When power went out there in January 2025, the installation’s on-site microgrid took over automatically, and once grid power stabilized, it handed operations back without intervention.
+
+AI data centers are increasingly joining that list of facilities that cannot tolerate downtime. They run at high density and need reliable power with very little margin for error, while their underlying demand can fluctuate rapidly in ways the grid was not originally engineered to support. For most commercial buildings, a brief power interruption is an inconvenience. For an AI data center, it can mean a missed service commitment or hours of lost compute time, which is why these facilities are increasingly being designed around a higher standard of energy reliability.
+
+The value of a microgrid isn’t just generating power from on-site resources. A controls system ties generation and storage together, shifting between them as demand changes, so a facility can draw on whichever resource fits the moment. That mix of resources can help a facility come online faster, since it isn’t waiting on any single source or timeline to fall into place.
+
+Building For The Full Life Cycle, Not Just Day One
+
+As early behind-the-meter projects have shown, on-site power at this scale is mission-critical infrastructure, requiring careful attention to equipment integration, controls, redundancy and long-term performance.
+
+Speed alone isn’t the only factor. As more AI facilities come online, developers must design for reliability today and the ability to scale, without shifting cost or instability onto the surrounding grid and community. That standard must hold up for decades, which means building a microgrid around what a specific site needs, rather than a standard configuration that has to be adjusted as demands evolve.
+
+One project reflecting that thinking is a 100-megawatt AI-ready data center, another Ameresco partner, under development with the U.S. Navy at Naval Air Station Lemoore in California, where dedicated on-site generation and a custom-engineered microgrid are being designed around that facility’s power and security requirements, rather than around a fixed grid connection timeline.
+
+The New Default For AI Infrastructure
+
+AI-ready microgrids are moving from pilots to standard infrastructure, and that trend will continue as more developers reach the same conclusion: Waiting on the grid is no longer a viable default, but we have the strategies to meet demand.
+
+Facilities designed around their own power from day one, with integration, reliable energy and long-term performance treated as one plan rather than separate decisions, will be the ones able to bring new capacity online without straining surrounding systems and communities.

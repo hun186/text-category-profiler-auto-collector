@@ -1,0 +1,73 @@
+Hong Kong parlour raided, 200 vials seized after SCMP probe into illicit injections
+
+SMG, SCMP ink MOU aimed at strengthening business ties between M'sia, Hong Kong
+
+Trump says China is driving anger at US data centres. These residents disagree, reports SCMP
+
+Powered by AI-driven weather forecasting, China’s data centres are benefiting from cheaper energy.
+
+A growing consensus holds that as artificial intelligence becomes more capable, future competition will hinge not only on model performance but also on data and computing power. Elon Musk wants to send computing centres into space to save electricity, while Nvidia is focused on how many tokens each dollar can buy. In China, however, computing centres have already begun using a cheaper “fuel”.
+
+Envision, a Chinese company, has launched a large AI model called Tianji that can forecast weather up to 45 days ahead at 5-kilometre spatial resolution and 10-minute temporal resolution.
+
+With the model helping to manage operations, wind power has been transformed from an unstable new-energy source into cheap fuel that data centres can rely on. Real-world operational data has proved tangible efficiency gains.
+
+Dr Zhang Yuchen, the company’s chief scientist behind its weather model, told the South China Morning Post on Nov 27 that “the system has sharply reduced data centres’ electricity costs and helped them operate stably over the long term”.
+
+AI’s appetite for electricity has become too large to ignore. According to IEA data, US data centres accounted for four per cent of the country’s total electricity consumption in 2024. The China Electricity Council forecasts that by 2030, China’s computing facilities will account for six per cent of total electricity consumption, with growth far outpacing ordinary industries.
+
+Driven by market demand, data centres are looking for cheap, stable and green electricity. Wind power has traditionally been seen as the cheap but unstable option; now, with AI’s help, it is becoming a qualified “fuel”.
+
+“For the windpower industry, which is highly dependent on weather conditions, accurate forecasts of weather changes are not only a matter of equipment safety but also directly affect generation efficiency,” Zhang said. “Tianji can ensure safety while reducing unnecessary losses.”
+
+Tianji has already been deployed at power plants operated by Envision’s partners. According to the company, the Tianji weather model has helped increase overall revenue by 20% at a number of sites in Shandong, Inner Mongolia and Jiangsu.
+
+In typhoon conditions, turbines usually need to shut down to avoid overload; with the algorithm, they can continue generating before wind speeds reach the critical threshold, thus increasing operational efficiency.
+
+From July to August 2026, three typhoons – Hongxia, Baihaitun and Sadel – successively affected China’s southeast coast.
+
+During Typhoon Sadel, 225 Envision turbines at nine onshore and offshore wind farms in Zhejiang and Fujian passed the test smoothly, withstanding extreme wind speeds of up to 44.65 metres per second and fully resuming operation within one hour after the typhoon passed.
+
+Higher generation is only the first layer of value. The system’s more practical contribution is to tell grid dispatchers in advance how much power will be generated in the coming days.
+
+“Sometimes, if the grid cannot absorb excess power, measures are needed to deal with it, creating extra costs,” Zhang said. “Only with overall optimisation can new energy become a truly mainstream energy source.”
+
+In addition to generation forecasts, Tianji also supports the official electricity-load forecasting of State Grid Corporation of China.
+
+“Tianji can forecast a province’s power load for the next day with more than 95% accuracy, and can be extended to the next 15 days,” Zhang said.
+
+Zhang’s team says the model is currently “stronger than leading global models from Google, ECMWF, Nvidia and Microsoft” and will next take part in Operational WeatherBench to prove this publicly.
+
+Published results so far offer some corroboration. Since August this year, in the weekly AI Weather Quest organised by ECMWF, the model has remained ahead of more than 20 teams worldwide for several consecutive cycles, ranking first overall on indicators including temperature, precipitation and pressure.
+
+In the China Meteorological Administration’s AIMFDP, its composite score has also ranked first over the past three months.
+
+Zhang said the efficiency gain comes from two sources.
+
+First, the mainstream approach among existing AI weather models is to “apply” the Transformer architecture of large language models to weather scenarios without adapting it to the real physical conditions of weather evolution. Tianji adjusted this architecture and added constraints based on physical laws, so it performs better.
+
+Second, Tianji learned from first-hand measured wind-farm data that Envision has accumulated in daily operations, as well as from satellite remote-sensing information.
+
+The AI model also consumes relatively limited computing resources for both training and inference.
+
+“A daily forecast takes only a few dozen GPUs and a few minutes,” Zhang said.
+
+Weather models and data centres form a small loop, he added: “Weather models assist power generation and electricity dispatch, making electricity prices predictable and allowing data centres to operate more efficiently. Data centres, in turn, help train the weather model.”
+
+Envision started in Jiangsu in 2007 as a wind-turbine manufacturer and now has deep technology capabilities in the new-energy sector.
+
+Last week it signed a 400MW green hydrogen production plan with Greensteel Australia, intended to supply energy for green steelmaking. – South China Morning Post
+
+Disaster defence: How countries deploy AI to better predict extreme weather events and save lives
+
+China uses 100,000 home-grown AI chips to build leading weather forecast system
+
+Thank you for your report!
+
+KPJ LAUNCHES SPECIALISED CANCER CARE IN JOHOR
+
+Note: API is calculated based on 24hr running average of the most dominant parameter.
+
+Select State and Location to view the latest API reading
+
+Source: Department of Environment, Malaysia

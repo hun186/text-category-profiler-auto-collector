@@ -1,0 +1,53 @@
+Hybrid and adiabatic coolers are forecast to be the fastest-growing segment, rising from 25% of market value in 2025 to 37% in 2035.
+
+The global data center cooling tower market is projected to grow from USD 1.12 billion in 2025 to USD 2.44 billion by 2035, at a compound annual growth rate (CAGR) of 8.06%, according to a new report by DC Market Insights. Water-use disclosure regulations, increasing AI computing capacity and the adoption of higher-temperature liquid cooling are influencing demand for heat rejection technologies.
+
+Hybrid and adiabatic coolers represent the fastest-growing product segment, with a projected CAGR of 12.39%. Their share of market value is expected to increase from 25% in 2025 to 37% in 2035. According to the report, these technologies reduce water consumption by 75–90% compared with open-circuit cooling towers.
+
+The share of new data center capacity using evaporative or hybrid heat rejection is forecast to decline from 45.4% to 31.4% between 2025 and 2035. However, annual new capacity served by these technologies is expected to increase from 5,448 MW to 8,467 MW. Liquid cooling systems operating at coolant temperatures of 45 °C (113 °F) allow AI data centers to use dry coolers without water consumption for heat rejection.
+
+Replacement, rebuild, service and maintenance activities are projected to account for 43.4% of market spending by 2035, compared with 36.2% in 2025. Demand includes Legionella risk management under ASHRAE Standard 188 and water-use metering to meet disclosure requirements.
+
+North America accounted for 44% of global market value in 2025, followed by Asia Pacific at 28% and Europe at 18%. Latin America is projected to be the fastest-growing region, with a CAGR of 11.99%. SPX Technologies, Baltimore Aircoil Company and EVAPCO collectively accounted for approximately 50% of the market in 2025.
+
+“The data center cooling tower decision is now a water decision as much as a thermal one. AI campuses that are capped by their grid connection still value the low fan and compressor power of evaporative heat rejection, but disclosure laws and 45 °C liquid cooling are pushing many new halls toward hybrid, adiabatic or fully dry designs,” said Amit Jain, Senior Consultant, ICT & Emerging Technologies at DC Market Insights and report author.
+
+One email a day. Trusted by 3,700+ RACHP professionals in 100+ countries.
+
+More on Data Center Cooling
+
+LG Brazil Addresses Data Center Cooling Challenges as AI Expands
+
+LG’s portfolio includes chillers, air handlers and controls designed to improve energy efficiency, depending on system design and operating conditions.
+
+Sanhua releases component manual for data center liquid cooling
+
+The guide identifies heat exchanger models for in-row and in-rack coolant distribution units and outlines applications in single-phase and two-phase
+
+Tongfei Refrigeration to Invest CNY 650 Million in Liquid Cooling in China
+
+The Hebei facility is expected to begin operations within 24 months of construction starting and reach full capacity within a further 12 months.
+
+AI data center liquid cooling market to reach $20.39 billion by 2032
+
+Direct-to-chip cooling is forecast to lead by market value, while the 150 kW and above segment is projected to grow fastest at 78% annually.
+
+Carrier Japan expands data center chiller business in Japan and overseas
+
+The AquaForce 30XFZ offers up to 2,100 kW of cooling, while the modular USX line has secured its first overseas data center order from a South Korean firm.
+
+STULZ USA launches CyberAir 3 Pro DX cooling platform with R-454B
+
+The 10-model range spans 17 to 115 kW and takes up 26% to 58% less floor space than previous-generation STULZ units of similar capacity.
+
+BITZER’s Martin Büchsel: “Whenever possible, go natural”
+
+At Chillventa 2026 in Nuremberg, Sergei Mukminov, Editor-in-Chief of Refindustry.com, spoke with Martin Büchsel, Chief Sales and Marketing Officer of the BITZER Group, about some of the key developments shaping the HVAC+R industry. Büchsel discusses how BITZER is responding to different regulatory speeds across global markets, the growing role of natural and low-GWP refrigerants, and
+
+Data Center Cooling: The Site Decides the System, the Operator Decides the Refrigerant
+
+The first part of this series traced a chain of decisions from public data and disclosed projects: what a site can supply in power, water, and demand for waste heat sets the cooling architecture, and the architecture narrows the refrigerant. This part puts that chain to six people who build and supply the equipment. The
+
+Chillventa 2026 Preview: Key Technologies Ahead of the October Show
+
+Update, 30 October 2026: Chillventa 2026 is over. Read what exhibitors told us at the stands in our post-show report, Chillventa 2026: What Exhibitors Said About Proving Efficiency in the Field. For the policy debate from the day before the show, see our CONGRESS report. Exhibitors arriving in Nuremberg on 13 to 15 October are

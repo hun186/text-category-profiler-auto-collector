@@ -1,0 +1,89 @@
+Texas faces a growing water challenge
+
+Imagine living in a place where water restrictions are part of everyday life, only to discover that four massive data centers could soon need millions of gallons of water. That is the situation facing residents of Caldwell County, Texas, southeast of Austin.
+
+The county regularly experiences drought, and local water supplies already face pressure. Yet thousands of acres of farmland are being cleared for new data center projects. As construction moves forward, residents and water experts are asking an important question.
+
+Four massive projects are underway
+
+Caldwell County is preparing for four major data center developments. These projects include Tract's planned campus near Uhland, Edged Energy's Project Ranger near Martindale, and PowerHouse and Prime Data Centers in the Lockhart area.
+
+Together, the developments cover thousands of acres and are expected to require enormous amounts of electricity. Tract alone is planning a campus with more than four gigawatts of capacity. That is greater than the electricity needed to power Austin.
+
+Residents worry about water supplies
+
+For people living in Caldwell County, water concerns are not new. Resident Claudia Hollern remembers seeing pastures turn brown, ponds shrink and soil crack during severe dry weather. Some nearby creeks have even dried up during the worst conditions.
+
+Residents have also faced watering restrictions, including limits on washing cars and watering lawns. Now, with four data centers planned nearby, many fear that local supplies could face even greater pressure.
+
+bilanol.i.ua/Depositphotos
+
+Data centers need water for more than everyday activities. Their servers produce large amounts of heat, so cooling systems help prevent equipment from overheating. Electricity generation also requires water, depending on the power plants supplying the energy.
+
+This second demand is easy to overlook because the water may be used far away from the data center itself. Researchers estimate that the four Caldwell County projects could create water demand of about 25 million gallons per day through electricity generation.
+
+Closed-loop cooling sounds promising
+
+Data center companies are increasingly promoting closed-loop cooling systems as a way to reduce water consumption. These systems circulate treated water through sealed equipment, allowing much of it to be reused instead of constantly replacing water lost through evaporation.
+
+The approach can use considerably less water than traditional evaporative cooling systems. Three of the four Caldwell County projects have indicated plans to use this technology. However, closed-loop systems still need an initial water supply and occasional maintenance.
+
+Electricity creates another concern
+
+Using less water inside a data center does not necessarily mean the entire operation has a smaller water footprint. Closed-loop cooling can increase electricity demand, particularly during hot weather when cooling equipment works harder.
+
+Power plants need water to generate electricity, especially facilities that use certain cooling methods. That means some of the water demand linked to a data center may happen at a power plant rather than at the facility itself.
+
+VeugerStock/Depositphotos
+
+The numbers are raising eyebrows
+
+The estimated water demand connected to electricity generation for the four Caldwell County projects is striking. According to research by the Houston Advanced Research Center, the facilities could require around 25 million gallons per day for power generation if they connect to the Texas grid.
+
+That amount is roughly 15 times the daily water use of Lockhart, the county's largest city. It is also three times the county's projected daily water demand by 2030. These are estimates, not confirmed local withdrawals, but they highlight the possible scale of the projects.
+
+Local water sources face pressure
+
+Caldwell County relies on several important water sources, including the Carrizo-Wilcox and Edwards aquifers, the Guadalupe River, and Canyon Lake Reservoir. These supplies already face challenges during dry periods, making future demand an important concern.
+
+Canyon Lake reached an all-time low during a drought in 2025, falling to 45% full. Water managers responded with restrictions and reduced water use for some customers. With new industrial developments planned in the region, officials must consider how much water will remain available for households, farms, and other local needs.
+
+Fun fact: The Ogallala Aquifer spans eight states and is one of America's largest groundwater sources.
+
+Water reporting remains limited
+
+One major challenge is the lack of reliable information about how much water data centers will use. The Texas Water Development Board received responses from only 30% of data centers contacted in a previous survey.
+
+The 97 participating facilities reported using around 1.43 billion gallons annually. However, the survey covered existing facilities, not the much larger projects now being planned. Without complete figures, water planners struggle to predict future demand.
+
+Power choices can change water use
+
+The source of electricity can make a major difference in how much water a data center indirectly requires. Facilities relying on certain natural gas power plants may create greater water demand because some plants use water to cool steam turbines.
+
+A Houston Advanced Research Center analysis found that solar, wind, or gas turbine power could reduce total water use by 32% to 50% in certain scenarios. However, relatively few Texas data centers currently plan to rely on solar and wind power.
+
+Little-known fact: Water in parts of the Edwards Aquifer can travel underground at speeds of more than one mile per day.
+
+Residents want stronger protections
+
+People in Caldwell County are asking local and state officials to provide clearer information before water supplies face additional pressure. At a county meeting, residents raised concerns about the amount of water and electricity the new facilities might require.
+
+County commissioners also passed a nonbinding resolution opposing water-intensive cooling systems and calling for public reporting of projected water use, electricity demand and drought planning.
+
+Texas lawmakers face growing pressure
+
+The issue is expected to receive attention during the 2027 Texas legislative session. Lawmakers have already introduced proposals that would require data centers to report their water consumption and projected future needs.
+
+One proposal from state Sen. Charles Perry would require facilities to estimate their annual water requirements and identify expected water sources before connecting to the electricity grid. Companies would also have to report actual water use after connecting.
+
+Why is Texas moving ahead with data center expansion after lifting restrictions affecting more than 1,800 projects? Discover what changed and how the decision could shape the state's growing data center industry.
+
+Can Texas balance growth and water?
+
+Texas has become a major destination for large data centers, especially facilities supporting artificial intelligence. These developments can bring investment and expand digital infrastructure.
+
+The challenge facing Caldwell County is finding a way to manage that growth without putting already stressed water supplies at greater risk. Better reporting, careful energy choices and stronger planning could help officials make informed decisions.
+
+Why are communities pushing back against the Trump administration's push for more data center development? Find out what concerns residents are raising and why the expansion is sparking debate across the country.
+
+What do you think Texas should do to protect its water supplies while welcoming new data centers? Share your thoughts in the comments.

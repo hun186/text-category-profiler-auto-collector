@@ -1,0 +1,3 @@
+XWind: A Cross-site Router for Large Language Model Inference Serving at Renewable Energy Farms
+
+AI power demand is growing at an unprecedented rate while power grids are often ailing and struggle to keep up. Grid expansion comes with high capital expenditure and long-distance transmission losses, yet there is abundant renewable energy at the source, just not matched to demand.

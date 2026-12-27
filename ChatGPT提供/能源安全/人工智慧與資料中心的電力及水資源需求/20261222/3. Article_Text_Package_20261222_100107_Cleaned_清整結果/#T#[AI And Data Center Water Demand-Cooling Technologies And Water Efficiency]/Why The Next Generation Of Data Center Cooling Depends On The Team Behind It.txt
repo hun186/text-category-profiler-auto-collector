@@ -1,0 +1,49 @@
+Nortek Data Center Cooling
+
+Artificial intelligence is driving the largest data center build-out in history. Bain & Co. estimates that $5T to $6.5T will go toward building nearly 150 gigawatts of new compute capacity by 2030. As rack densities climb from around 30 kilowatts to 100 kilowatts and beyond, cooling has moved from a capital expense to a strategic decision that shapes a project's schedule, power budget and water use.
+
+Nortek Data Center Cooling, a Madison Air company, offers custom and semicustom air, liquid and hybrid cooling systems. But the company believes its biggest advantage is its people. Nortek DCC has now formalized its end-to-end model, C-Force: one integrated team of engineers that stays with each customer from design and delivery through commissioning and service.
+
+“C-Force lets us innovate, iterate and solve problems quickly, so we can meet the cooling needs of data centers today and well into the future,” Nortek DCC President Karin Overstreet said. “From new build to retrofit design, seamless commissioning and premium service, we work alongside our customers to make sure this critical infrastructure meets their specific needs and delivers on performance, sustainability and reliability.”
+
+Bisnow spoke with Overstreet about what AI has changed for operators and developers and why the relationship after the sale now matters as much as the equipment.
+
+Bisnow: How has AI changed what operators need from a cooling partner?
+
+Overstreet: For a long time, most facilities were air-cooled, and cooling was a fairly standard decision. At today's densities, air alone can't do the job in many server rooms, so operators are choosing a combination of air, liquid and hybrid systems, even within the same data center.
+
+That choice gets made early on. It affects everything around it, and it's expensive to unwind. So, operators today need more than high-performing equipment. They need specialized engineers who will work through those decisions with them and stay accountable for how the system performs over time.
+
+Bisnow: Everyone talks about future-proofing. Is that realistic?
+
+Overstreet: Honestly, it's almost impossible. Nobody knows exactly what heat loads will look like in five years. What you can do is design for a range instead of a single number and build in room to adapt. Location matters a lot, too. In some markets, water is the constraint, and in others, it's power, and the two are tied together. Using less water can mean using more energy, and the reverse. Operators have to weigh those trade-offs site by site, and that's where an experienced partner can support those decisions.
+
+Bisnow: What is C-Force, and why did Nortek DCC formalize it?
+
+Overstreet: C-Force is how we work with customers from start to finish. We have more than 150 data center-specialized engineers who partner with customers throughout the life cycle of our products, so the people who design a system are connected to the people who build it, commission it and service it. There are no handoffs where critical time or information is lost. It ensures the highest level of support for every customer, and it lets us move faster.
+
+Speed is a big part of it. Every day of delay on a data center costs money. Because we're so embedded with our customers, we can finish a design, test it in our thermal lab and move it into production at our Oklahoma City facility in a matter of months. One customer, a major hyperscaler, urgently needed more data center capacity. They challenged us to design, test, build and install a new cooling system in less than six months. We made it happen. We put a specialized team on it, and in that window, we delivered more than 600 megawatts of cooling. That's C-Force in action.
+
+Bisnow: Most equipment vendors hand off commissioning to third parties. Why does Nortek DCC keep it in-house?
+
+Overstreet: Commissioning is where a lot of schedule risk shows up, and it's the moment the customer finds out whether the system does what it's supposed to do. Many of our competitors bring in third parties for that. We do it ourselves, with engineers who know the system because they helped design it. Our job isn't finished when the equipment ships. It's finished when the system is installed and running the way it should.
+
+Bisnow: What does the relationship look like once a system is up and running?
+
+Overstreet: That's where a lot of the long-term value is. We make sure customers have critical spare parts on hand and that new parts arrive quickly. We also do retrofits, and that includes other manufacturers' equipment. If an operator wants components swapped out to be more energy-efficient or more reliable, we'll do that work whether the original parts are ours or a competitor's. More and more customers are coming to us for multiyear agreements that cover their entire data center operations, which tells us they value having one partner across the whole life of the asset.
+
+Bisnow: What should developers and investors take from this?
+
+Overstreet: Cooling now has a direct effect on how fast a facility can be delivered and how well it holds its value. A system that's late, hard to service or can't adapt to higher densities presents significant risk to the investment. Every minute of downtime can cost an operator around $9K. When you choose a cooling partner, you're choosing who will be accountable for that risk for the next decade or more.
+
+Bisnow: What comes next for data center cooling?
+
+Overstreet: Heat loads will keep rising, and liquid cooling will keep evolving with them. I believe direct-to-chip cooling is here to stay. We also handle heat rejection, not just cooling the servers, and that's where much of the water and energy question gets answered. We will continue to examine how we can create more sustainable products to help data centers reach their goals, while also maintaining our focus on performance, service and speed to market.
+
+This article was produced in collaboration between Nortek and Studio B. Bisnow news staff was not involved in the production of this content.
+
+Studio B is Bisnow’s in-house content and design studio. To learn more about how Studio B can help your team, reach out to studio@bisnow.com.
+
+Continue reading this story with a free account
+
+Nortek Data Center Cooling delivers custom and configurable cooling architectures designed for the speed, scale, and complexity of modern AI data centers. We partner with operators to develop solutions that meet exact performance requirements while keeping projects on schedule. From initial design through long-term operation, we help customers build infrastructure that scales reliably and performs consistently.

@@ -1,0 +1,191 @@
+Australia is courting some of the world’s wealthiest technology companies at precisely the moment its electricity network is undergoing one of the most complicated transitions in its history.
+
+The 574 per cent electricity consumption increase
+
+Data Centre Electricity Consumption
+
+Australia’s data centre electricity consumption could double before 2029
+
+The international scramble for electricity
+
+The hidden problem with gigawatt-sized development announcements
+
+Will Australian households end up subsidising artificial intelligence?
+
+Predictive analysis: Three possible electricity demand outcomes for 2036
+
+2036 Data Centre Electricity Demand Scenarios
+
+Could more efficient artificial intelligence make the problem worse?
+
+The next competitive advantage in cloud computing
+
+Billions of dollars are being committed to artificial intelligence infrastructure, hyperscale computing facilities and cloud services, yet beneath the enthusiasm surrounding Australia’s emergence as an international computing destination lies a considerably less glamorous engineering problem.
+
+The country must find somewhere to get all the electricity.
+
+On 15 December 2026, Macquarie Technology Group announced a long-term agreement with artificial intelligence developer Anthropic for its IC3 SuperWest data centre in Sydney.
+
+The 55-megawatt facility has been secured under an initial 15-year arrangement, with Macquarie expecting an annual EBITDA contribution of approximately $230 million once the facility is fully operational.
+
+The announcement arrived five days after the Australian Energy Market Commission (AEMC) published a consultation paper examining whether qualifying data centre operators should be required to secure firmed electricity supplies to support their consumption.
+
+The proximity of those announcements captures the peculiar position Australia now finds itself in. While technology companies are rushing to secure computing capacity, energy regulators are contemplating who should bear the responsibility for powering it.
+
+Forecasting jointly undertaken by Oxford Economics Australia and the Australian Energy Market Operator (AEMO) provides a striking indication of what lies ahead.
+
+Under the central Step Change scenario, electricity consumption by data centres operating within the National Electricity Market (NEM) is forecast to increase from 5 terawatt-hours (TWh) in the 2025-26 financial year to 15.5 TWh in 2029-30, before reaching 33.7 TWh in 2035-36.
+
+Calculations based on those figures reveal a projected 57% increase in annual electricity consumption over ten years, representing a 6.74-fold expansion.
+
+National Electricity Market, annual consumption in TWh
+
+Source: AEMO and Oxford Economics Australia, 2026 Data Centre Energy Demand Forecast Update, Step Change scenario.
+
+Expressed in more familiar units, the difference amounts to 28.7 billion additional kilowatt-hours of electricity every year.
+
+Spread evenly across the hours of a year, that additional consumption would represent approximately 3.28 gigawatts of continuous electrical demand. Peak demand and the generation capacity required to accommodate it would depend on when and where that electricity is consumed.
+
+What makes the forecast particularly significant is the proportion of electricity that computing facilities could eventually command.
+
+AEMO estimates that data centres’ share of electricity supplied through the NEM could rise from approximately 3% to 13% over the same decade.
+
+By the middle of the next decade, approximately one in every eight units of electricity supplied through the market could be consumed by data centres, including facilities supporting cloud hosting, enterprise computing, artificial intelligence and other digital services.
+
+A closer examination of the underlying forecasts reveals that growth is expected to be particularly concentrated towards the beginning of the decade.
+
+Between the 2026 and 2030 financial years, the published figures imply a compound annual growth rate of approximately 32.69 per cent. Between 2030 and 2036, that rate moderates to approximately 13.82 per cent.
+
+Using those two growth rates, an independent mathematical interpolation produces the following estimated trajectory for annual consumption.
+
+Source: AEMO and Oxford Economics Australia. Intermediate annual values are independently calculated using compound growth interpolation between published forecast milestones. They are illustrative estimates, not official annual forecasts.
+
+Under this mathematical projection, data centre electricity consumption would exceed twice its 2026 level during the 2028-29 financial year and four times that level by 2031-32.
+
+The early acceleration is consistent with an industry in which facilities already connected to the electricity network are progressively increasing their operational capacity, while projects under development prepare to bring additional computing equipment online.
+
+Beyond 2030, Oxford Economics and AEMO expect newly developed facilities to become a more significant contributor to demand growth.
+
+There is, however, a fundamental difference between constructing a data centre and constructing the electricity infrastructure needed to support it.
+
+A computing facility can be developed in stages, with additional server equipment installed as customer demand materialises. Building transmission networks, securing planning approvals and commissioning new generation capacity can take considerably longer.
+
+That disparity in development timelines is becoming one of the technology industry’s most consequential infrastructure problems.
+
+The investment occurring in Australia forms part of an extraordinary international spending cycle.
+
+The International Energy Agency (IEA) estimates that the world’s largest hyperscale operators are on course to exceed US$700 billion in capital expenditure during 2026, with much of that expenditure directed towards data centre development.
+
+On an annualised basis, US$700 billion equates to approximately:
+
+US$58.3 billion every month.
+
+US$1.92 billion every day.
+
+US$79.9 million every hour.
+
+US$1.33 million every minute.
+
+These calculations illustrate the financial magnitude of the current infrastructure expansion rather than the actual timing of corporate expenditure.
+
+Yet the ability to finance a computing facility cannot guarantee the availability of a sufficiently large electricity connection. Transmission infrastructure has physical limits, regardless of the financial resources of the companies requesting access.
+
+The resulting competition for electricity is beginning to alter the commercial geography of computing, where proximity to adequately supplied electricity networks may become as important to prospective data centre developers as access to telecommunications infrastructure.
+
+One of the more easily misunderstood aspects of the data centre expansion is the distinction between proposed connection capacity and eventual electricity consumption.
+
+AEMO’s December 2026 Transition Plan for System Security reports that it is supporting the connection of 22 transmission-connected data centre projects representing a combined 10.1 gigawatts of connection capacity, predominantly in NSW and Victoria.
+
+The same report indicates that operating data centres were using approximately 27 per cent of their maximum connection capacity in early 2026, with mature utilisation expected to average between 45 and 51 per cent.
+
+That distinction matters enormously when assessing the credibility of development announcements.
+
+If the entire 10.1 GW project portfolio were eventually delivered and operated at the indicated utilisation levels, its theoretical annual consumption would look as follows.
+
+Illustrative calculations based on 10.1 GW of project connection capacity reported by AEMO in December 2026. Assumes all projects are delivered and utilisation remains consistent across 8,760 hours. These are theoretical scenarios, not official demand forecasts.
+
+The difference between the 27 per cent and 51 per cent utilisation scenarios alone amounts to more than 21 TWh of annual consumption.
+
+Although there is no guarantee that every proposed project will proceed, the calculation illustrates why electricity market planners cannot simply treat every connection application as a reliable indication of future demand.
+
+Overestimating demand could leave electricity consumers supporting infrastructure that is insufficiently utilised, while underestimating it could constrain the growth of an increasingly important industry.
+
+Perhaps the most politically contentious aspect of the data centre expansion is the allocation of its infrastructure costs.
+
+Large technology companies can negotiate sophisticated electricity procurement arrangements, secure long-term power purchase agreements and commit billions of dollars to computing facilities.
+
+Ordinary electricity consumers have considerably less influence over how the cost of developing and expanding the electricity network is distributed.
+
+Where new computing facilities require additional transmission capacity, generation investment or firming infrastructure, the commercial arrangements governing those investments will influence whether their costs remain with the developers or are distributed more broadly.
+
+The AEMC’s December consultation paper addresses this concern through a proposed mandatory contracting obligation for qualifying data centres.
+
+The proposal would require eligible operators to demonstrate that their electricity consumption is supported by appropriate firming arrangements, potentially incorporating generation, storage and dependable demand flexibility. It remains a proposed regulatory change rather than an enacted obligation.
+
+Without appropriately structured arrangements and sufficient additional supply, an increase in electricity demand could exert upward pressure on wholesale prices, particularly during periods when available generation becomes constrained.
+
+The effect on household electricity bills would nevertheless depend on numerous variables, including generation investment, network tariffs, market competition, regulatory decisions and retail pricing arrangements.
+
+It would therefore be premature to assign a specific household electricity bill increase solely to the projected growth in data centre consumption.
+
+The considerable uncertainty surrounding the future of artificial intelligence creates an equally complicated forecasting problem for energy planners.
+
+More efficient processors, improved AI models, accelerated commercial adoption, changes in data sovereignty requirements and delays in construction could all influence the eventual outcome.
+
+To illustrate the sensitivity of electricity demand to those uncertainties, three scenarios have been calculated using AEMO and Oxford Economics Australia’s published 33.7 TWh central forecast as the reference point.
+
+The lower and upper scenarios apply a 20 per cent variation to that forecast.
+
+Independent sensitivity analysis using AEMO’s central forecast
+
+The central forecast is sourced from AEMO and Oxford Economics Australia. Lower and higher scenarios apply a 20% variation to illustrate forecast sensitivity. They do not represent official alternative forecasts or statistically derived confidence intervals.
+
+Even under the lower-demand scenario, annual electricity consumption would reach approximately 5.39 times its estimated 2026 level.
+
+Under the higher-demand scenario, computing infrastructure would consume more than 40 billion kilowatt-hours annually, equivalent to an average continuous electrical load of approximately 4.62 GW.
+
+The difference between the lower and higher scenarios amounts to 13.48 TWh annually, an uncertainty equivalent to approximately 2.7 times the entire data centre sector’s estimated NEM electricity consumption in 2026.
+
+That is a considerable margin for an electricity network required to make infrastructure decisions years before the corresponding demand is likely to materialise.
+
+There is an intriguing economic paradox embedded in the development of artificial intelligence.
+
+As processors become more efficient and software developers discover ways to perform computations using less electricity, the cost of delivering AI services could fall.
+
+Lower computing costs may subsequently encourage businesses to incorporate artificial intelligence into a greater number of commercial processes, extending its use into applications that were previously too expensive to operate.
+
+The resulting increase in computing activity could partially or entirely offset improvements in the energy efficiency of individual operations.
+
+Economists recognise this phenomenon through the Jevons paradox, under which improvements in resource efficiency can, under certain economic conditions, stimulate an increase in aggregate resource consumption.
+
+The principle has particular relevance to artificial intelligence because the commercial demand for computation remains difficult to quantify.
+
+An enterprise that once used an AI application to summarise documents might eventually employ considerably more computing resources operating autonomous software, analysing live data and managing continuous business processes.
+
+Whether those efficiency gains ultimately reduce aggregate electricity consumption will depend substantially on how quickly new demand emerges in response to falling computing costs.
+
+Throughout much of the internet’s commercial history, technological progress has been measured through improvements in processor performance, memory capacity, network throughput and the declining cost of storing information.
+
+Electricity availability is increasingly becoming another defining consideration.
+
+For cloud computing companies, the commercial advantage associated with acquiring cheaper or more efficient servers can be eroded by expensive electricity, constrained connection capacity or prolonged delays in infrastructure development.
+
+For Australia, the opportunity extends well beyond attracting internationally recognised technology companies. A sufficiently developed electricity and telecommunications network could support domestic cloud providers, research institutions, enterprise computing and locally operated artificial intelligence services.
+
+Conversely, persistent infrastructure constraints could limit the country’s capacity to capitalise on the very investments it is attempting to attract.
+
+The billions being committed to Australian data centres represent confidence in the commercial future of computing. Whether that confidence translates into a sustainable domestic technology industry will depend on decisions being made today in places far removed from the server room.
+
+Australia’s next major technology bottleneck may turn out to be something considerably older than artificial intelligence itself: the availability of affordable, reliable electricity.
+
+This article draws on the following primary sources:
+
+AEMO: 2026 Electricity Statement of Opportunities
+
+AEMO and Oxford Economics Australia: 2026 Data Centre Energy Demand Forecast Update
+
+International Energy Agency: Powering Artificial Intelligence
+
+AEMC: Data Centre Contracting Obligation Consultation Paper
+
+Macquarie Technology Group: IC3 SuperWest Contract Announcement

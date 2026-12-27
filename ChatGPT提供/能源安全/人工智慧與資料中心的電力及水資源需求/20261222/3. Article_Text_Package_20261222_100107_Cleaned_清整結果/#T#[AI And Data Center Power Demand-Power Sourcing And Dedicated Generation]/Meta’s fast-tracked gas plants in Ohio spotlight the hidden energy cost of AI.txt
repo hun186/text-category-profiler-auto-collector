@@ -1,0 +1,31 @@
+New Ohio laws let massive natural gas facilities skip public hearings, and Meta is taking full advantage to power its data center ambitions.
+
+Sat 18 Jul 2026 · 16:34 EDT · 3 min read
+
+Meta is building its own power plants. Not solar farms. Not wind turbines. Natural gas facilities, constructed behind the meter at its Ohio data center campuses, approved under laws that allow the whole thing to happen in as little as 45 days without a single public hearing.
+
+Two projects are already moving forward. The Socrates South facility, a 200 MW plant in New Albany, received approval from the Ohio Power Siting Board on June 9, 2025. The larger Apollo facility, a 350 MW plant in Middleton Township, gained its own OPSB approval on February 3, 2026. Combined, that’s 550 MW of new gas-fired generation capacity dedicated entirely to feeding Meta’s AI infrastructure.
+
+How Ohio cleared the runway
+
+Ohio passed legislation around 2025 that created an expedited approval pathway for certain power plants. Under the new rules, projects can receive sign-off within 45 days, and public hearings aren’t required.
+
+In the case of the Apollo facility, residents reportedly didn’t have access to draft air permits until after construction had already begun.
+
+The plants are being constructed by subsidiaries of The Williams Companies. Meta is financing both projects and will consume all of the electricity generated. The behind-the-meter setup means these facilities operate essentially off-grid, supplying power directly to Meta’s data centers without routing through the public utility system.
+
+Estimates suggest facilities of this type could emit around 2.5 million tonnes of CO2 annually per project. If both plants operate at scale, that’s potentially 5 million tonnes of carbon dioxide per year.
+
+Residents near the Middleton Township site have expressed frustration that they had little opportunity to weigh in before the project was approved and construction commenced. The projects reportedly involve the use of shell entities for operations, making it harder for local stakeholders and journalists to trace accountability back to the companies actually responsible for the facilities.
+
+Why Big Tech is going off-grid
+
+Meta’s Ohio strategy — building dedicated gas plants that sit behind the meter — is one approach to meeting hyperscale AI computing demand. Natural gas offers speed that alternatives often can’t match: a gas plant can be permitted, built, and operational in a fraction of the time it takes to bring a nuclear reactor or major solar installation online. That speed advantage is exactly what Ohio’s new legislation is designed to enable.
+
+What this means for investors
+
+Companies like Williams Companies, which are constructing these facilities, stand to benefit from a new class of deep-pocketed corporate customers. The behind-the-meter model could become a template that other hyperscalers replicate, creating a sustained pipeline of infrastructure projects.
+
+Ohio’s expedited permitting process is already drawing criticism from environmental groups and local communities. If public opposition builds, states could tighten the rules just as quickly as they loosened them.
+
+Construction on both Ohio facilities is targeting completion by late 2026.

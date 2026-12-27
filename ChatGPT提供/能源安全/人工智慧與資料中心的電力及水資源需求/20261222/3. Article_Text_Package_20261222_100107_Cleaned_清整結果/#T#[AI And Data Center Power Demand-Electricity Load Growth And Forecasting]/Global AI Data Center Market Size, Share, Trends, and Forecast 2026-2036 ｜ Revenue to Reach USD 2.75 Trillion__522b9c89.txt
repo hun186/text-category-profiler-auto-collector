@@ -1,0 +1,37 @@
+Includes Detailed Profiles of NVIDIA Corp., Cisco Systems, Intel Corp., Dell Technologies, Equinix, Digital Realty Trust, Schneider Electric, Vertiv Holdings Co., Huawei Technologies Co., Arista Networks and More
+
+Dublin, Oct. 29, 2026 (GLOBE NEWSWIRE) -- "AI Data Center Market Size, Share & Trends Analysis - Global Opportunity Analysis & Industry Forecast (2026-2036)" has been added to ResearchAndMarkets.com's offering.
+
+According to the report, the global AI data center market is projected to grow from USD 354.2 billion in 2026 to USD 2.75 trillion by 2036, registering a CAGR of 22.5% during the forecast period of 2026-2036. Market expansion is being driven by the rapid deployment of generative AI and large language models, rising demand for GPU-accelerated computing infrastructure, substantial investment by hyperscale cloud providers, and the continued expansion of AI-as-a-Service offerings.
+
+AI data centers have evolved into a major commercial infrastructure category as organizations increase spending on high-density computing, advanced networking, storage, power, and cooling systems. Global technology companies are investing in purpose-built AI data center campuses, while governments are advancing sovereign AI cloud programs to strengthen domestic computing capabilities and data security.
+
+Power grid limitations, high capital requirements, infrastructure complexity, and energy availability remain key market challenges. However, the growing shift from AI model training to inference, combined with the expansion of edge AI applications, is expected to create significant opportunities for data center operators, technology vendors, infrastructure providers, and managed service companies.
+
+AI Data Center Market Segmentation
+
+The report segments the AI data center market by component, data center type, AI workload, deployment mode, end use, and geography. Components include hardware, software, and services. Hardware covers compute, storage, networking, and power & cooling infrastructure, while software includes AI infrastructure management, orchestration & workload management, and energy & thermal management. Services include design & engineering, implementation & commissioning, managed services, and optimization & consulting.
+
+By data center type, the market includes hyperscale, colocation, enterprise, and edge AI data centers. AI workloads are divided into training and inference, while deployment modes include cloud-based, on-premises, and hybrid environments. Key end-use sectors include technology & cloud service providers, BFSI, healthcare, retail & e-commerce, automotive & manufacturing, government & defense, and media & entertainment.
+
+Hardware Leads as Services Gain Momentum
+
+The hardware segment is expected to account for the largest share of the global AI data center market in 2026. This leadership is supported by large-scale procurement of GPUs, AI accelerators, high-performance storage, networking equipment, and advanced power and cooling systems.
+
+The services segment is projected to record the highest CAGR through 2036. Increasing infrastructure density and operational complexity are prompting enterprises to engage specialized providers for data center design, implementation, managed operations, consulting, and performance optimization.
+
+Hyperscale Infrastructure Dominates, While Edge AI Expands
+
+Hyperscale AI data centers are expected to hold the largest market share in 2026, reflecting continued investment by major cloud providers in large-scale AI training and inference capacity. Edge AI data centers are forecast to experience the fastest growth during the forecast period, supported by demand for low-latency inference across autonomous vehicles, industrial robotics, telecommunications, and real-time 5G-enabled services.
+
+Regional AI Data Center Market Outlook
+
+North America is expected to lead the global market in 2026 due to its concentration of hyperscale cloud providers, AI technology developers, semiconductor companies, and established data center operators. The U.S. remains the region's principal investment hub, with significant capital directed toward purpose-built AI campuses and supporting energy infrastructure.
+
+Asia-Pacific is projected to register the fastest growth through 2036. Government-led AI infrastructure initiatives in China, India, and Japan, together with regional cloud expansion and increasing adoption across manufacturing and financial services, are accelerating demand for localized computing capacity.
+
+Europe continues to represent an important market, supported by the EU's AI Gigafactory initiative, data sovereignty requirements, and investment in sovereign AI cloud programs. Latin America and the Middle East & Africa are also included in the geographic assessment, with coverage of Brazil, Mexico, the UAE, Saudi Arabia, and South Africa.
+
+Prominent companies operating in the global AI data center market include NVIDIA Corporation, Cisco Systems, Inc., Intel Corporation, Dell Technologies Inc., Equinix, Inc., Digital Realty Trust, Inc., Schneider Electric SE, Vertiv Holdings Co., Huawei Technologies Co., Ltd., Arista Networks, Inc., Super Micro Computer, Inc., Hewlett Packard Enterprise Company, Pure Storage, Inc., Iron Mountain Incorporated, Wiwynn Corporation, Amazon Web Services, Microsoft Corporation, Alphabet Inc., Advanced Micro Devices, Inc., Eaton Corporation plc, Quanta Computer Inc., Inventec Corporation, and Inspur Group.
+
+The report evaluates market revenue, historical and forecast growth, competitive positioning, product offerings, regional trends, strategic developments, and opportunities across major AI data center segments. It also provides country-level analysis covering North America, Europe, Asia-Pacific, Latin America, and the Middle East & Africa.

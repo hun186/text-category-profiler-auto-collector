@@ -1,0 +1,37 @@
+The Public Utility Commission of Texas will vote on rule changes Thursday aimed at shielding consumers from the costs of new data centers that connect to the state's power grid.
+
+When developers build data centers, those facilities need new power lines to connect to the Texas power grid. Anytime the state builds new transmission infrastructure, those costs show up in Texans' electricity bills.
+
+In response to Texas Senate Bill 6, which lawmakers passed last year, the commission is in the process of implementing policies to ensure that data centers bear the costs of the new infrastructure they need to connect to the power grid.
+
+"Essentially, what everyone's trying to grapple with is, if we're going to build new infrastructure for a particular customer class, how do we make sure that customer class is paying for those upgrades?" said Joshua Rhodes, an energy researcher at the University of Texas.
+
+Currently, the state divides the cost of maintaining and building new transmission infrastructure by looking at which customers use the most electricity during four separate 15-minute intervals of peak energy demand in June, July, August and September.
+
+"It's designed to allocate the cost of the transmission system to those that are using the transmission system more during times when the grid's under the highest amount of stress," Rhodes said.
+
+However, some large energy consumers, like data centers, are able to get around this process by scaling back their electricity usage during periods of high demand over the summer. In response, the Public Utility Commission is looking to pass a new rule that would divide transmission costs based on the 30-minute intervals with the highest energy usage each month.
+
+"The idea is that if there are more intervals upon which we're allocating the cost of the transmission network, that you'd be able to potentially more fairly share that burden across more rate payers," Rhodes said.
+
+The Public Utility Commission is also looking to implement minimum billing, which would charge data centers for the full cost of transmission associated with the maximum amount of electricity they say they plan to use.
+
+"It is unusual and unexpected that they would actually be consuming as much power as they say they want from day one,” said energy consultant Beth Garza, who previously served as the independent watchdog for Texas power grid regulators. “What this rule change would do is charge them their full requested amount of electricity from day one — charge them for the transmission costs associated with their full requested demand.”
+
+Under the proposed rule, data centers would pay for 100% of the costs associated with their requested peak electricity demand for 20 years, even if they don't use that much energy during that entire time period.
+
+But data centers may not need to pay that much to cover the costs of their transmission. Even if data centers just paid the transmission costs associated with 85% of their peak electricity usage, residential consumers could see a benefit, according to an analysis by Oncor.
+
+It's a balancing act, said Juliana Gianni, a policy analyst with the energy consulting firm, Goff Policy. Regulators need to shield consumers from the costs of new data centers, while ensuring that they're not driving away business from the state by setting rates that go beyond what's needed to pay for the costs of new infrastructure, she added.
+
+"It's creating a little bit of tension of whether doing business in the state of Texas will continue to be economic or whether there's interest in moving into other markets," Gianni said.
+
+In a statement, Cameron Poursoltan, the Texas Director for Energy Policy at the Data Center Coalition, said the industry group supports the changes in how transmission costs are divided among customers. The coalition also supports minimum billing, though regulators should also take into consideration the other fees that data centers pay to connect to the grid, he said.
+
+"That requirement should be sized to work alongside the financial security, interconnection fees, and contributions supporting construction that large loads already provide, so that large loads pay the full cost of serving them and ratepayers are fully protected," Poursoltan said.
+
+While the rule changes could shield consumers from new costs, it's not likely the changes will decrease residents' current electric bills, said Garza, the former independent watchdog for Texas power grid regulators.
+
+"I would not get anybody's hopes up that this is going to reduce costs, but it absolutely should shield existing small consumers from what is expected to be an upcoming expensive buildout of transmission in a variety of areas of the state," she said.
+
+Editor’s note: This story was updated at 5 p.m. on Dec. 16 to include a statement from the Data Center Coalition.

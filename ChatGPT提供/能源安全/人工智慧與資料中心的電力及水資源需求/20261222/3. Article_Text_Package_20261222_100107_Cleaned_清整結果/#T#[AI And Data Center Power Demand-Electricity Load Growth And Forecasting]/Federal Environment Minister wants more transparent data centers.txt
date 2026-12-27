@@ -1,0 +1,29 @@
+Due to the AI boom, data centers are currently being planned or built in Germany. These can cause resource conflicts over power connections and water rights. In this heated debate, Federal Environment Minister Carsten Schneider (SPD) wants to hold operators accountable, as he told heise online. For data centers for artificial intelligence to gain acceptance in this country, clear sustainability and participation rules are needed.
+
+“The servers in the data centers run permanently,” says Schneider to heise online. The Environment Minister points out the voracious appetite for electricity: “In 2025, data centers alone will consume about four percent of the total electricity.” However, he sees fundamental problems not only because of the electricity consumption, which drives up prices for the general public, but also because of water and land consumption.
+
+The SPD politician refers to what is now happening at some locations in the USA. “These protests show how much explosive potential the issue holds,” he says. “I want us to think about this from the beginning and take concerns seriously,” because only then can the opportunities of AI be truly utilized.
+
+Resource consumption calculations sometimes unclear
+
+Schneider calls for the rules on how transparency about actual consumption is established to be examined. Data centers with an installed IT power of over 300 kilowatts currently have to report their consumption figures to the Federal Office for Economic Affairs and Export Control (BAFA) under the EU Energy Efficiency Directive. However, a look at the dashboard there already reveals problems in reporting.
+
+For example, German data centers will account for 1.5 gigawatts of connection capacity in 2025, compared to 2.6 gigawatts in 2024. While there were 370 data centers in Germany with more than 300 kilowatt connection capacity in 2024, a total of 454 are accounted for in 2025, of which 131 are considered large or very large. Water consumption is almost stable at 2 million cubic meters compared to 1.85 million in 2025, and energy consumption at 6.9 terawatt-hours, of which 5.4 terawatt-hours are for the 131 largest, is significantly higher than the 5.3 terawatt-hours in 2025 (+ 1.5 TWh).
+
+Currently, there is a discussion in the federal government about what requirements data centers will have to meet in the future. The Power Usage Effectiveness (PUE) and Water Usage Effectiveness (WUE) are part of the discussion around the Energy Efficiency Act. With the amendment, it is planned, among other things, that the PUE limit value (total energy consumption divided by IT energy consumption) will be raised from 1.5 to 1.6 for the time being. The lower the value, the more efficient the infrastructure around the computing capacities.
+
+Cooling is the main factor here: According to the EU reporting, the largest operators in Germany currently aim to achieve a PUE of 1.36 and a WUE of 0.4 in 2025, while the smaller ones are worse off in calculations. A quick, purely mathematical success would be certain here: In the future, data will only be reported to BAFA from 500 kilowatts of IT power. Furthermore, according to the Energy Efficiency Act, operators will have to rely entirely on electricity from renewable energies by 2030 at the latest, instead of 2027, at least in accounting terms. AI based on coal and gas would thus remain permitted on paper for the time being.
+
+Conversion to more expensive cooling technology too expensive?
+
+However, higher efficiency requirements increase costs for operators – at an already comparatively high electricity price level, they argue that Germany will cease to be a data center location if the requirements are too high. Older sites with evaporative cooling, in particular, would hardly meet new requirements. The conversion to modern air circulation cooling systems or direct-to-chip cooling was estimated in the draft law at 5500 euros per kilowatt-hour of IT power. Here, the lead ministries of Economics and Energy and the Digital Ministry have different priorities than Schneider’s department regarding the specifications.
+
+The law, initiated by the cabinet, is currently being discussed by the Bundestag. According to the Federal Ministry for the Environment, much of the data is not considered reliable enough; the experts there are instead advocating for an analysis of the data center’s total life cycle, calculated in advance.
+
+How long the new German regulation will remain in force is uncertain: The EU Commission launched a consultation on minimum standards a few days ago, and further legislation is to follow in the second quarter of 2027. In parallel, an energy efficiency label for data centers was also negotiated at the EU level. From 500 kW IT nominal power, this will be mandatory from summer 2027 and will then also indicate the energy mix – how far this will be visible to consumers is unclear.
+
+Schneider wants waste heat and trade tax for everyone
+
+Schneider’s demand that data centers must offer concrete added value for their locations is likely to fall on more receptive ears. “It would be fair if data centers gave their waste heat to the heating network free of charge”, as the minister cited by way of example. Currently, many municipalities have to complete their heating network planning, and data centers could then make their waste heat available to households, for example.
+
+However, data centers, which are associated with noise due to cooling, are not always located in densely populated areas, but primarily near substations to serve their enormous electricity demand, which requires additional effort. Schneider wants to make the settlement palatable to the municipalities and their citizens. He supports the plan for the allocation of trade tax, according to which trade tax is levied not only at the company’s registered office but also at the data center’s location.

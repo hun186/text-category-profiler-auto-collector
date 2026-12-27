@@ -1,0 +1,17 @@
+Tract, a data center land acquisition and development company, has signed a strategic partnership with X-energy, a nuclear reactor and fuel engineering company, to explore developing two small modular reactor (SMR) plants at Tract’s data center campuses in the western United States with a combined generating capacity of 1.92 GW.
+
+According to a press release , the companies will pursue joint permitting and development of two potential 960 MW facilities, each comprising 12 of X-energy’s Xe-100 reactors. The plants would provide co-located power for Tract’s data center developments, which require large and continuous electricity supply. Both projects remain in the development exploration stage and will require local, state and federal approvals for the planning and permitting process.
+
+The Xe-100 is a helium cooled, high temperature gas reactor designed to operate at higher temperatures than conventional light water reactors. Its design allows the use of air cooled condensers, which can significantly reduce water consumption compared with conventional water cooled nuclear plants.
+
+Graham Williams, President, Tract, said, “Tract is excited to be working with X-energy to explore multiple projects in the western United States. In addition to X-energy’s leadership in vertically integrated technology, track record, scale and sophistication, the partnership is exciting because teams at X-energy and Tract share a common ethos of community engagement and dedication to responsible development.”
+
+Ben Reinke, Chief Commercial Officer, X-energy, said, “Our technology is well-suited to help meet growing electricity demand across the western United States while minimizing demands on local water resources, giving communities line-of-sight to clean, safe, reliable power in markets that nuclear has historically been unable to serve.”
+
+The partnership combines Tract’s data center campus development capabilities with X-energy’s nuclear technology. The proposed projects come as data center operators face longer waits for grid connections and growing demand for dedicated power generation.
+
+The companies aim to supply electricity directly to their campuses while avoiding additional generation costs for utility ratepayers although potential project sites, costs or construction timelines have not been disclosed.
+
+The U.S. market for SMRs is gaining momentum as data center power demand surges driven by artificial intelligence, cloud computing, and digital infrastructure expansion. SMRs offer a potential long-term solution by providing reliable, low-carbon, 24/7 power, reducing dependence on the conventional electricity grid and fossil fuels.
+
+According to research by MarketsandMarkets.com , the global market for Nuclear Power for data centers is projected to grow from US$ 3.4 billion in 2026, to US$ 13.6 billion by 2032, at a CAGR of approximately 26 percent during 2026–2032. It finds that this growth is driven by Meta’s 6.6 GW nuclear commitment. It further finds that data centers are projected to consume 9 percent of US electricity generation by 2030.

@@ -1,0 +1,15 @@
+PJM Interconnection, the largest power grid operator in the United States, has suspended its plans for a new data center power auction, according to recent reports. The Federal Energy Regulatory Commission (FERC) had initially accepted PJM’s proposal for a one-time capacity auction to address a power supply shortfall driven by increasing electricity demand from data centers. However, FERC has now placed the proposal on hold and has scheduled a paper hearing to reassess the plan, delaying any implementation until at least late February. This move suggests potential regulatory challenges as PJM seeks to rapidly secure new power generation to meet the growing demand from data centers and other large loads.
+
+The suspension of the auction is significant as it highlights the regulatory hurdles PJM faces in attempting to address a 6.8-gigawatt shortfall revealed in its latest capacity auction. This development could have broader implications for data centers, particularly in Texas, where discussions around potential moratoriums on new data center construction and interconnection have been ongoing. Market pricing reflects an increased likelihood of such a moratorium, with recent movements indicating a heightened perception of regulatory risk in this sector.
+
+PJM Interconnection’s suspended power auction suggests potential regulatory challenges for data center expansion.
+
+The development appears consistent with increased likelihood of regulatory actions in Texas, including potential moratoriums.
+
+Market pricing indicates a growing perception of risk for data center projects amid regulatory scrutiny.
+
+Observers should monitor the forthcoming paper hearing by FERC and any revised plans submitted by PJM, as these could provide further clarity on the regulatory landscape for power auctions. Additionally, developments in Texas, including actions by Governor Greg Abbott and relevant regulatory bodies such as ERCOT and the Public Utility Commission of Texas, will be critical indicators of future policy shifts. The potential for legislative or executive actions in Texas could significantly impact market perceptions and the likelihood of a data center moratorium.
+
+The news about what you hold
+
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.

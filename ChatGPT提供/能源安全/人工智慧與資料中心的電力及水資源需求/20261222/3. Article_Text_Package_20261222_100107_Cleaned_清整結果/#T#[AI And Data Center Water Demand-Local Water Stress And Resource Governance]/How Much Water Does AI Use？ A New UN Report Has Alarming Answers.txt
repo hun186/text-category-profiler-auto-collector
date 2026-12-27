@@ -1,0 +1,27 @@
+A new report from the UN University Institute for Water, Environment, and Health raises concerns over the massive amount of energy, water, and other resources used by AI data centers annually.
+
+The report predicts that, by 2030, global data centers could use 9.3 trillion liters of water each year, enough to meet the basic needs of every person in Sub-Saharan Africa for a full year.
+
+Data centers are often built in already drought-stressed regions, putting further pressure on local communities.
+
+Research and reporting from organizations including the Environmental and Energy Study Institute has already raised concerns about the high quantities of water used by artificial intelligence (AI) data centers, and according to the United Nations (UN), it's going to get far, far worse.
+
+In June, the UN University Institute for Water, Environment, and Health published a 56-page report outlining how the data centers powering every chatbot query, AI-generated image, and machine learning tool are pulling billions of liters of water from some of the world's most drought-stressed regions — often without any pressure to take accountability for the resources they're using.
+
+According to the report, global data centers consumed an estimated 448 terawatt-hours of electricity in 2025. To put that number into perspective, the researchers explain that the water footprint — the total amount of water used for production, either directly or indirectly — tied to generating that amount of energy is approximately 4.5 trillion liters. That's enough to fill 1.8 million Olympic-sized swimming pools or cover the minimum annual domestic water needs of more than 600 million people in Sub-Saharan Africa, a region plagued by water scarcity. By 2030, researchers project that figure will climb to around 9.3 trillion liters, enough water to meet the basic needs of every person, 1.3 billion people, in Sub-Saharan Africa for a full year.
+
+Related: Scientists Drilled 1,300 Feet Below the Atlantic Seafloor — and Found a Massive Freshwater Reservoir
+
+The scale of AI's water use isn't the only issue. The report raises concerns about where that water is coming from, now and in the future. Many high-density server facilities rely on water-based cooling systems to regulate the temperature of their technology, which heats up with frequent use. Unfortunately, these facilities are often built in places that can't absorb the large loss of water they cause.
+
+The report points to Google's data center in Mesa, Arizona, a prime example of poor placement. This center has a permit to use 5.5 million cubic meters of water each year, enough to meet the basic water needs of roughly 753,000 people. However, Mesa sits in Maricopa County, an area that the National Integrated Drought Information System says is facing widespread, severe drought. Arizona as a whole is currently under a Tier 1 shortage declaration for the Colorado River — which reduces its water allocation from the river by 512,000 acre-feet (a unit of measurement for large-scale water resources) — and has faced multiple shortage declarations since 2022 due to drought. These issues have not halted Google's plans for a second data center in Mesa.
+
+Speaking with Source Material in 2025, Kathryn Sorensen, an Arizona State University professor and a former director of Mesa's water department, said, "Is the increase in tax revenue and the relatively paltry number of jobs worth the water? It is incumbent on city councils to think very carefully and examine the trade-offs."
+
+Mesa isn't the only data center operating in a water-scarce area. The UN report points to places like Querétaro, Mexico — where more than two dozen AI data centers have been built even though the local water reservoir has been dramatically diminished — and Montevideo, Uruguay, where protests erupted after severe drought made tap water unsafe to drink in 2023, and plans for another Google facility are underway.
+
+Related: This Nobel Prize–Winning Breakthrough Turns Air Into Drinking Water
+
+As the report notes, not all AI use requires the same amount of energy and, consequently, water. For example, an AI-generated image demands around 60 times more energy than a short, text-based query. Creating a high-resolution video clip can use as much electricity as 200,000 automated spam filters running simultaneously. Scale those numbers up from individual to global use, and the world is facing a looming problem.
+
+Moving forward, the UN team calls for the development of efficient designs that use energy resources wisely, consideration of any resource constraints in a particular area, and the "standardized, comparable disclosure of energy use and the resulting water, land, and carbon footprints," in addition to other solutions. Most importantly, the report emphasizes that it doesn't want to slow technological progress — it simply wants to ensure that innovation and stewardship are aligned.

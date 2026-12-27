@@ -1,0 +1,87 @@
+In late September, news broke of a nuclear-powered data center to be built in Carbon County, Utah. Valar Atomics had already secured a land lease — situated in the Coal Creek community, near the local airport. On Nov. 12, the developer asked the county’s planning commission for a conditional use permit.
+
+Nearly 200 people attended the meeting. After shouts on both sides and a resident being escorted out by security, the Carbon County planners approved Valar’s request.
+
+Carl Ingwell is a former Democratic candidate for Utah House District 67, which covers Carbon County. Now, he works with the Coal Creek Coalition, which opposes the data center.
+
+“If you look at all the proposals statewide, this is an onslaught right now, and people are running around from one data center to another fighting all of them,” he said.
+
+Carbon County isn’t the only place where local officials say they’re struggling to mitigate local backlash while encouraging development amid the fast-moving demand for additional data centers. Some state lawmakers say that’s one of the largest parts of the problem.
+
+Sen. Chris Wilson, R-Logan, told the Deseret News that counties across the state — and nation — feel outmatched by the legal knowledge of developers. “They have come to us and said, ‘Hey, we would like some guardrails to help us in dealing with these large-load data centers,’” he said.
+
+In an attempt to mitigate that concern — and many others — the Utah Legislature unveiled new legislation on Nov. 18 that would change how data centers across the state are regulated.
+
+The proposed legislation targets three main areas: transparency and accountability, environmental concerns, and public benefit.
+
+How do Utahns feel?
+
+“A key intent is to make sure we’re very clear about what is the process to get approval for a large industrial project like a data center,” Rep. Paul Cutler, R-Centerville, who presented the proposed legislation, told the Deseret News.
+
+The legislation proposes pulling “that information forward in the process so people can learn the real facts about what’s involved in the data center and the power generation that’s required to run a data center,” he said.
+
+The legislation would require local officials to be briefed on steps and impacts before decisions are made. Developers would also be required to disclose data on their anticipated impacts.
+
+On the state level, the framework would ban elected officials from signing nondisclosure agreements. It also would ban state development entities — like the Military Installation Development Authority (MIDA) — from proposing data centers or overriding local authorities.
+
+Mona resident Taylor Flake doesn’t believe the changes would be enough to address his concern that deals are made in secret.
+
+A deal made earlier this year and approved by the Juab County Commission is making Mona the new home of SetSquare Capital Group’s Nebo North data center.
+
+Flake said he didn’t learn about the project until four months after the county had signed off on it — when a representative from Williams Gas asked to put a gas pipeline in his backyard to power a new gas plant.
+
+The town’s planning and zoning commission granted a conditional use permit for the data center developer, eliminating the requirement to send letters of notice to landowners within 1,000 feet of the site.
+
+When asked about the proposed framework addressing transparency, Flake said he doesn’t think it goes far enough.
+
+“I think it is hypocritical for the politicians to say, ‘Oh, it’s on the developers. They really need to be more transparent,’” he said. “It’s a cabal of the developers and the politicians. ... And so now trying to turn around and say, ‘We’re going to give some tools to the county commissioners,’ I just think it’s woefully insufficient.”
+
+Cutler, on the other hand, argued the legislation’s aim is to elevate the data center projects proposed by true community partners. “We’re only interested in those who have a long-term commitment to Utah and to our rural communities to improve,” he said.
+
+To reach that goal, the framework includes provisions to address environmental concerns, including banning evaporative cooling, dedicating surpluses of water to the Great Salt Lake, and requiring independent environmental audits.
+
+Cutler said most of the “responsible” data center operators understand the public’s environmental concerns and want to build high-quality projects. “They recognize that we can use technology and use the latest techniques to alleviate some of the environmental concerns to build projects that have less impact on the community and do so in ways that benefit the communities,” he continued.
+
+It’s harder for legislators to address the concerns of those who don’t want to see the construction of any data centers in their towns.
+
+“I think that no matter how you try and spruce that proposal up, the residents of Coal Creek are not looking for ... nuclear reactors and data centers sharing a fence line with them,” Ingwell said. “It changes their way of life.”
+
+Flake also argued the environmental provisions don’t address the largest environmental impact: the secondary power plants used to power data centers.
+
+He pointed to Utah’s 10 gigawatts of nameplate capacity power. By comparison, if four power plants associated with data centers in Millard, Box Elder and Carbon counties were built, they would collectively generate over 20 gigawatts.
+
+“Imagine the environmental impact that that would cause on our state,” Flake added.
+
+The nation’s legislative overhaul — and the larger debate
+
+Across the country, other states are following the same legislative trend line: In 2020, the National Conference of State Legislatures found 70 data center bills. Six years later, there were 200.
+
+The bills typically focus on mandatory reporting requirements for energy and water consumption, incentivizing energy-efficient technologies, or safeguarding residents against rising utility rates.
+
+Many states — like Utah — are restricting nondisclosure agreements and requiring community benefit packages. And of the 38 states offering tax subsidies to data center developers, at least 13 have considered repealing them.
+
+Utah’s proposed legislation is in line with the trend: It bars tax incentives or abatements for real property taxes and ensures every dollar of real property tax paid on a data center building is used to fund local public schools, public safety and municipal services.
+
+“We can’t control what happens in Wyoming or in Canada or in Mexico or other parts of the world, but we can control what happens in Utah,” Cutler said.
+
+He argued data centers are coming — whether Americans like it or not. Creating legislation that encourages the “best projects” to come to the state is where the real fight lies — not in pushing to reject all data centers while other states continue with their projects regardless.
+
+Ingwell, on the other hand, said rural Utahns are still questioning their purpose.
+
+“Do we need data centers at the scale that they are being proposed now if we use this technology for beneficial things to society?” he asked. “If we’re using them to, you know, create memes and sell products to the public and do different things like that, then do we need all this computational capacity?”
+
+Rep. Kim James, D-Ogden, spoke with the Deseret News following the unveiling of the new legislation and asked the same question.
+
+“I think there’s still a question of whether we want data centers at all,” she said. “This bill sounds like it was ‘Here’s a way we could have data centers,’ and the assumption is that we must have data centers.”
+
+She called for a “legislative pause” until major players could get up to speed on the issue. “There’s a concern about keeping up in the world, but how fast do we have to rush to oblivion?” she asked.
+
+Quorum, a Washington, D.C.-based company that makes legislative-tracking software, found that sweeping statewide moratoriums and construction bans across the country have failed or stalled.
+
+Though moratorium proposals have appeared in 11 states, no state legislature has enacted one into law, it found.
+
+Counties, cities and towns, on the other hand, have the power to impose bans, such as Salt Lake City’s six-month moratorium on data centers, which started Nov. 17.
+
+As for now, Utah’s proposed legislation has yet to be fully drafted.
+
+“One of our most important revisions will be to make sure that the evaluation process that is put in place to approve a data center ensures that the decision-making capability stays in the hands of local communities,” Cutler said. “They get to decide whether a data center is important or is appropriate for their community.”

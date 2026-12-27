@@ -1,0 +1,55 @@
+Benzinga and Yahoo Finance LLC may earn commission or revenue on some items through the links below.
+
+Nvidia Corp's next AI breakthrough may not be inside its chips—it could be in how they're cooled. Cisco Systems, Inc's latest expansion of its AI infrastructure partnership with Nvidia highlights a growing industry shift toward liquid cooling. It reinforces forecasts that the technology is rapidly becoming the new standard for powering increasingly dense AI data centers.
+
+Cisco's Latest Nvidia Bet Highlights a Bigger AI Infrastructure Shift
+
+Cisco on Tuesday expanded its Secure AI Factory with Nvidia through a partnership with Super Micro Computer, Inc., adding high-density liquid- and air-cooled GPU systems to its AI infrastructure portfolio.
+
+The offering includes rack-to-fabric liquid cooling, pairing Cisco's liquid-cooled networking systems with Supermicro's liquid-cooled servers to support Nvidia's next-generation Vera Rubin NVL72 and HGX Rubin NVL8 platforms.
+
+A single bad hire can set a startup back years. Here are the 5 hires founders most often misjudge — and why
+
+Still Learning the Market? These 50 Must-Know Terms Can Help You Catch Up Fast
+
+Cisco framed the move as a response to the changing economics of AI infrastructure.
+
+"Power and cooling dictate where infrastructure can be built," the company said, adding that the next generation of AI infrastructure must deliver not only compute but also architectures capable of running efficiently at scale.
+
+The announcement reflects a broader trend across the AI ecosystem. As GPU clusters become more powerful, managing heat is emerging as one of the industry's biggest engineering challenges.
+
+Liquid Cooling Is Moving From Optional to Essential
+
+That shift is already showing up in industry forecasts.
+
+Market research firm TrendForce expects liquid cooling penetration among AI chips to rise from 33% in 2025 to 53% in 2026, before reaching 60% in 2027. The firm attributes the rapid adoption to increasingly power-hungry processors from Nvidia, Advanced Micro Devices, Inc. and Alphabet Inc's Google, whose higher thermal requirements are pushing traditional air-cooling systems to their practical limits.
+
+Trending: Avoid the #1 Investing Mistake: How Your 'Safe' Holdings Could Be Costing You Big Time
+
+Rather than simply installing more GPUs, AI infrastructure providers are increasingly redesigning entire racks around cooling, networking and power delivery. Cisco's latest announcement illustrates that evolution, with liquid cooling integrated into a full-stack AI infrastructure offering rather than treated as a standalone feature.
+
+For investors, the AI infrastructure story is expanding beyond semiconductors.
+
+Nvidia's increasingly powerful AI platforms are driving demand not only for GPUs but also for the networking, power management and cooling technologies needed to operate them efficiently.
+
+Cisco's latest move suggests liquid cooling is no longer a niche capability reserved for specialized deployments—it is becoming a foundational part of next-generation AI data centers, creating new opportunities across the broader AI infrastructure supply chain.
+
+Skip the Regrets: The Essential Retirement Tips Experts Wish Everyone Knew Earlier.
+
+Think you're saving enough for your kids? You might be dangerously off — see why
+
+Building Wealth Across More Than Just the Market
+
+Building a resilient portfolio means thinking beyond a single asset or market trend. Economic cycles shift, sectors rise and fall, and no one investment performs well in every environment. That's why many investors look to diversify with platforms that provide access to real estate, fixed-income opportunities, precious metals, and even self-directed retirement accounts. By spreading exposure across multiple asset classes, it becomes easier to manage risk, capture steady returns, and create long-term wealth that isn't tied to the fortunes of just one company or industry.
+
+Backed by Jeff Bezos, Arrived Homes makes real estate investing accessible with a low barrier to entry. Investors can buy fractional shares of single-family rentals and vacation homes starting with as little as $100. This allows everyday investors to diversify into real estate, collect rental income, and build long-term wealth without needing to manage properties directly.
+
+As electricity demand accelerates alongside AI and domestic energy production becomes a growing priority, Frontieras is developing patented technology that converts coal into fuels, chemicals, and low-emission energy products without combustion. Through its Regulation A offering, investors can gain exposure to an emerging energy infrastructure company focused on modernizing American industrial and power resources.
+
+Farmland has historically held its value through market volatility and delivered returns uncorrelated to stocks and bonds. For accredited investors, FarmTogether offers direct access to high-quality U.S. farmland starting at $15,000 — fully managed, with no landlord headaches.
+
+Private real estate and private credit can add income and stability to a stock-heavy portfolio. Fundrise offers access to diversified private real estate and credit strategies through an easy-to-use platform, with professionally managed portfolios designed to generate passive income and long-term growth.
+
+As electricity demand rises alongside AI, data centers, and renewable energy, long-duration energy storage is becoming increasingly important. Qnetic is developing a kinetic energy storage system designed to provide long-lasting, chemical-free electricity storage, offering investors exposure to the infrastructure supporting a more resilient and reliable power grid.
+
+For accredited investors looking beyond stocks and bonds, EquityMultiple provides access to vetted commercial real estate deals starting at $5,000, with only ~5% of opportunities passing their due diligence process.

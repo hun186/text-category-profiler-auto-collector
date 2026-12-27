@@ -1,0 +1,53 @@
+This story was supported by the Pulitzer Center.
+
+Data centers are multiplying across Texas, setting off alarms about how much water they could use.
+
+One of the key reasons why data centers use so much water is because they get really hot — and water has been essential to cooling systems to prevent the facilities from overheating.
+
+But data center developers and industry leaders say their technology has evolved, and a new wave of “closed-loop” chip-cooling systems will dramatically reduce water consumption by the industry.
+
+That’s partially true: closed-loop data centers cycle water through their cooling systems in a way that is much more efficient than traditional cooling models — which typically lose lots of water to evaporation in the process.
+
+But data centers that use these closed-loop systems — a term that has different definitions across the industry — still require a significant volume of water in the beginning to fill the cooling systems. They also require a lot of electricity to power the data centers — and that power generation also requires a lot of water.
+
+To understand how and why a data center needs water, The Texas Tribune built a 3D model of a typical hyperscale campus, utilizing a closed-loop cooling system, using estimates from the Houston Advanced Research Center, a nonadvocacy organization researching data centers in Texas.
+
+Scroll below to explore the model and see how it uses water.
+
+Our model campus has about 400 megawatts of computing capacity, in line with large hyperscale campuses being planned. That’s enough electricity to power 80,000 houses.
+
+The bulk of the building is occupied by two data halls, which is where the servers housing computer chips are stored.
+
+The campus first needs to fill its cooling system, which is used to keep computer chips from overheating. How much water is needed varies significantly and is often not publicly available; Tribune reporters have found estimates for other data centers ranging from 1 million to 95 million gallons.
+
+Artificial intelligence is dramatically increasing the amount of heat produced in the data halls. Server racks built for AI can draw about 120 kilowatts each, roughly 15 times more than a typical rack not built for AI. That means the building’s cooling system must remove far more heat.
+
+All that heat starts here, in the chips. Each of these chips can draw up to 1,200 watts, nearly as much as a space heater, packed into a piece of silicon smaller than a credit card.
+
+The newest chips require cooling with liquid, which pulls heat away far faster than air. Cold plates sit on the chips, and treated water, sometimes mixed with glycol, flows through them carrying away roughly 80% of a server's heat.
+
+The treated water flows to a coolant distribution unit at the end of the row of servers. Inside, heat is released into the building's chilled-water loop through a heat exchanger. The water is cooled down and then heads back to the chips to start again.
+
+Every row works the same way, with its own coolant distribution units. Large pipes collect the newly warmed water and carry it out of the building.
+
+The water, carrying the servers’ heat, goes to the air-cooled chillers in the yard.
+
+Inside, the chiller absorbs the heat, and fans push it outside, just like how A/C units work outside homes. Hardly any water is lost. But air carries heat far less easily than evaporating water does, so these units need to be large: roughly the size of shipping containers.
+
+All of this runs on electricity. Our example campus draws about 3 terawatt-hours a year from the Texas grid, as much as about 210,000 Texas homes. Generating that electricity takes about 615 million gallons of water per year, which is enough to fill approximately 932 Olympic-sized swimming pools.
+
+Some data centers don’t use the grid and build their own natural gas power plants. If our campus did, the water used to make its electricity would rise to about 732 million gallons a year.
+
+Nationally, the same pattern can be seen: data centers use more water at power plants than on site. In 2025, data centers in the U.S. used an estimated 22 billion gallons of water on site, and more than twice that – roughly 54 billion – at the power plants that supply their electricity.
+
+As demand grows, the total could nearly double by 2030, projects Bluefield Research, a market research and advisory firm.
+
+In Texas, data centers used about 25 billion gallons of water in 2025, counting both on-site cooling and power plants, according to estimates made earlier this year by the Houston Advanced Research Center.
+
+By 2030, that number could grow to anywhere from 29 billion to 161 billion gallons, depending on how many planned projects are built.
+
+The Texas Tribune thanks its sponsors. Become one.
+
+Information about the authors
+
+Learn about The Texas Tribune’s policies, including our partnership with The Trust Project to increase transparency in news.

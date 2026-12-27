@@ -1,0 +1,43 @@
+Boost ROI by integrating liquid cooling, heat pumps and AI optimization early, locating near district or industrial heat users, and monetizing recovered heat
+
+Dublin, Oct. 20, 2026 (GLOBE NEWSWIRE) -- "Data Center Heat Reuse Market - Global Forecast to 2036" has been added to ResearchAndMarkets.com's offering.
+
+The global data center heat reuse market was valued at USD 1.6 billion in 2025 and is estimated to reach USD 1.9 billion in 2026. Revenue is projected to increase to USD 8.4 billion by 2036, representing a CAGR of 16.0% during the forecast period. Growth is being driven by the expansion of AI data centers, high-density computing, liquid cooling, district heating infrastructure, carbon-neutrality programs, and investment in sustainable data centers.
+
+The report evaluates market trends, technologies, components, heat sources, heat-utilization applications, data-center types, end users, regional opportunities, and competitive strategies. It also examines heat pumps, heat exchangers, thermal energy storage systems, pumps and circulation systems, pipes and distribution infrastructure, monitoring and control systems, and heat recovery software. Key recovery technologies include air-based systems, liquid cooling, direct-to-chip cooling, immersion cooling, rear-door heat exchangers, and hybrid configurations.
+
+The accelerating deployment of AI infrastructure is a major catalyst for data center heat reuse market growth. GPU-based servers consume significantly more electricity and generate higher thermal loads than conventional computing systems. AI data centers also tend to maintain consistently high utilization rates, increasing the availability and predictability of recoverable heat for district heating, industrial processes, commercial facilities, residential networks, greenhouse agriculture, aquaculture, and domestic hot water.
+
+Liquid cooling is improving heat recovery efficiency and heat quality. Direct-to-chip cooling, immersion cooling, and rear-door heat exchangers can capture heat at higher temperatures than conventional air-based systems, reducing the energy required for temperature upgrading. As rack densities rise across AI and high-performance computing facilities, integration between liquid cooling and heat recovery infrastructure is expected to create significant commercial opportunities.
+
+Carbon-neutrality commitments and net-zero strategies are also encouraging data-center operators, cloud providers, utilities, municipalities, and industrial users to invest in waste-heat recovery. These systems can support lower-carbon thermal energy supply while improving resource efficiency. High-efficiency heat pumps, advanced heat exchangers, thermal storage, predictive analytics, intelligent controls, and energy-management platforms are strengthening project performance and enabling more consistent year-round heat utilization.
+
+The emergence of AI gigawatt-scale data centers is expected to generate substantial long-term demand. New facilities are increasingly being designed with cooling, heat recovery, water management, energy efficiency, and sustainability requirements incorporated from the outset. Early integration of heat pumps, thermal storage, distribution networks, and automated controls can reduce retrofit costs and improve the commercial potential of recovered heat.
+
+Market Challenges and Opportunities
+
+High infrastructure costs remain a significant barrier to adoption. Projects may require heat pumps, heat exchangers, pipelines, thermal storage, monitoring platforms, civil works, utility connections, and regulatory approvals. Limited district heating infrastructure, heat-transportation losses, seasonal demand, temperature-management requirements, project-location constraints, and the need for long-term heat consumers can also affect commercial viability.
+
+Despite these challenges, urban heat networks, industrial decarbonization, smart energy grids, and circular-energy systems present considerable opportunities. Smart networks can coordinate electricity use, cooling, thermal storage, recovered heat supply, and customer demand. Data centers located near residential communities, hospitals, universities, commercial buildings, public infrastructure, or industrial facilities are particularly well positioned to participate in local energy systems.
+
+Technology: Heat pump-based heat recovery currently represents the largest revenue share because of its role in upgrading low-temperature waste heat. Liquid cooling heat recovery systems are expected to record the fastest growth as AI data centers adopt higher-density computing infrastructure.
+
+Component: Heat pumps lead the component segment, while heat recovery software platforms are projected to grow rapidly as operators deploy AI-based optimization, predictive analytics, automated controls, and digital monitoring.
+
+Heat source: Air-cooled data centers account for the largest current share due to their extensive installed base. Liquid-cooled facilities are expected to expand more quickly because they offer higher heat quality and improved recovery efficiency.
+
+Heat utilization: District heating is the leading application, supported by established European district-energy networks. Industrial process heating is forecast to experience the strongest growth as companies pursue fossil-fuel substitution, energy efficiency, and industrial decarbonization.
+
+Data-center type: Hyperscale data centers hold the largest market share because of their computing capacity, server utilization, and waste-heat generation. Modular data centers are expected to grow rapidly as standardized infrastructure increasingly incorporates scalable heat recovery systems.
+
+End user: Cloud service providers lead the market through investment in hyperscale AI infrastructure and sustainability programs. Colocation operators are projected to register the fastest growth as they adopt heat reuse, sustainable cooling, and energy-efficient services.
+
+Europe currently holds the largest share of the global data center heat reuse market. Its leadership is supported by extensive district heating infrastructure, stringent energy-efficiency policies, carbon-neutrality targets, and collaboration among utilities, municipalities, and data-center operators. Denmark, Sweden, Finland, Norway, Germany, and the Netherlands are among the prominent markets integrating recovered data-center heat into district-energy networks.
+
+Asia-Pacific is expected to record the fastest growth through 2036. Expansion is being supported by hyperscale cloud development, AI investment, digital transformation, smart-city projects, liquid cooling adoption, and government energy-efficiency initiatives. China, Japan, South Korea, Singapore, India, and Australia offer notable opportunities as urban and industrial demand for lower-carbon thermal energy increases.
+
+North America continues to expand through investment in AI infrastructure, cloud services, liquid cooling, net-zero programs, and industrial heat-reuse projects. The United States and Canada benefit from advanced technology ecosystems, established energy infrastructure, and the presence of major cloud providers. Latin America and the Middle East & Africa represent emerging opportunities, with future adoption depending on suitable data-center locations, utility participation, supportive policies, thermal distribution infrastructure, and access to nearby heat consumers.
+
+Market participants are competing through heat recovery efficiency, heat-pump performance, liquid-cooling integration, temperature upgrading, thermal storage, district-heating compatibility, lifecycle cost, intelligent monitoring, scalability, and utility partnerships. Strategic priorities include research and development, geographic expansion, acquisitions, manufacturing investment, AI-based heat optimization, and collaboration with data-center operators, municipalities, utilities, and industrial customers.
+
+Companies profiled in the report include Danfoss A/S, Alfa Laval AB, Schneider Electric SE, Vertiv Holdings Co., Siemens AG, Johnson Controls International plc, Trane Technologies plc, Carrier Global Corporation, Kelvion Holding GmbH, SPX Technologies, Inc., Munters AB, ABB Ltd., ENGIE SA, Veolia Environnement S.A., and Fortum Corporation.

@@ -1,0 +1,19 @@
+OpenAI has released a new study examining the environmental footprint of artificial intelligence, revealing how much water and electricity ChatGPT and Codex consume when responding to user requests, Qazinform News Agency reports.
+
+The study, published on Dec. 9⁠, is based on actual user requests and data center records from July 2026. It examines both direct water consumption at data centers and indirect water use associated with electricity generation.
+
+According to OpenAI, a typical AI query consumes 0.33 watt-hours of electricity, equivalent to watching television for approximately 15 seconds. However, average consumption reaches 2.9 watt-hours, reflecting the greater computational demands of complex tasks.
+
+The findings reveal significant differences between typical and average resource consumption.
+
+OpenAI estimates that one billion AI queries, assuming a similar usage pattern, would consume less than 3% of the electricity used daily by televisions in U.S. households.
+
+Between March and July 2026, average electricity consumption per query declined by 27%, while direct water consumption fell by 49%, largely due to software improvements.
+
+However, the company acknowledged that increasing AI adoption could still drive up overall resource consumption.
+
+The study covers slightly more than a quarter of OpenAI’s computing capacity for processing requests. Its headline figures exclude AI model training, chip manufacturing, data center construction and API traffic, meaning they do not represent the company’s full environmental footprint.
+
+OpenAI also pledged to publicly disclose water consumption at its future company-owned and operated data centers.
+
+Earlier, Qazinform reported that Kazakhstan is implementing a comprehensive plan to integrate artificial intelligence into its secondary education system from 2026 to 2029, following instructions from President Kassym-Jomart Tokayev.

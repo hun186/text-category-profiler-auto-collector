@@ -1,0 +1,43 @@
+By Jack Delaney – Updated Dec 6, 2026 at 7:53AM EST
+
+Bloom Energy is expanding its presence in the data center market through high-efficiency fuel cell technology for on-site power generation.
+
+Constellation Energy provides massive carbon-free nuclear power to meet the intense electricity demands of hyperscale technology companies.
+
+Which energy-focused investment is the better fit for your portfolio?
+
+10 stocks we like better than Bloom Energy ›
+
+As artificial intelligence (AI) drives a massive surge in electricity demand, investors are weighing different ways to power the future. Choosing between Bloom Energy (BE -1.66%) and Constellation Energy (CEG +3.03%) depends on your preferred strategy.
+
+Bloom Energy focuses on distributed generation, providing fuel cells that create power right where it is needed. Constellation Energy operates at a massive scale, running the largest fleet of carbon-free nuclear plants in the United States. While both serve the tech industry, they operate in different corners of the energy market with distinct financial profiles.
+
+The case for Bloom Energy stock
+
+Bloom Energy designs and manufactures solid oxide fuel cell systems that generate electricity through a chemical reaction rather than combustion. This technology serves customers like data centers and semiconductor manufacturers that require constant, reliable power. The company works with major partners such as American Electric Power (AEP -0.39%)and Oracle (ORCL +1.23%) to deploy these systems. It also maintains a long-standing relationship with Equinix (EQIX -0.36%) and collaborates with California Resources (CRC +2.59%) on carbon capture. Because these strategic partnerships represent a significant portion of the business, customer concentration adds a layer of risk.
+
+In the 12 months ended Sept. 30, 2026, revenue reached approximately $3.8 billion, representing growth of 110.6% compared to the prior year. Bloom Energy reported a GAAP net income of $518.3 million during this same period. Bloom has total cash of $2.4 billion and total debt of $2.7 billion.
+
+The case for Constellation Energy
+
+Constellation Energy is a dominant force among electric utility stocks, managing a massive portfolio of nuclear, wind, and solar assets. The company provides carbon-free energy to millions of customers, including a vast majority of Fortune 100 companies. Tech giants like Microsoft (MSFT +2.76%) and Meta Platforms (META +2.81%) rely on Constellation to provide the enormous amount of capacity required for their global data center operations.
+
+In the 12 months ended Sept. 30, 2026, revenue reached $34.2 billion, which was an increase of approximately 37.9% over the previous year. GAAP net income for this period was around $4.4 billion. Constellation has total cash of $603 million and total debt of $23.3 billion.
+
+BE & CEG: Performance Comparison
+
+Bloom Energy faces risks associated with the emerging nature of the hydrogen and distributed energy markets, which may not develop as quickly as expected. The company often deals with lengthy sales and installation cycles, particularly for large projects tied to data centers. It also relies heavily on third-party financing for its projects and remains sensitive to changes in utility tariffs or regulations. Geopolitical instability could impact its supply chain, and the company is currently navigating a pending class action lawsuit.
+
+Constellation Energy must manage risks including commodity price volatility, particularly for the nuclear fuel needed for its power plants. The company also faces regulatory hurdles regarding the renewal of nuclear operating licenses and potential changes to market design reforms. Following its acquisition of Calpine, Constellation faces integration risks that could lead to unexpected liabilities.
+
+Constellation Energy is more conservatively valued based on its forward price-to-earnings (P/E) ratio and price-to-sales (P/S) ratio.
+
+Which is the right stock to buy?
+
+The Bloom stock price has had an incredible run in 2026. As of this writing, it's climbed 148%. The last five years have been even better, with the stock price up approximately 810%. It's seizing opportunities amid data center power constraints, with revenue in the third quarter of 2026 hitting a record $1.2 billion.
+
+Deciding between Bloom and Constellation specifically, however, really comes down to the risk you're willing to accept. There's a bit more certainty about Constellation's future, as its nuclear fleet is already up and running. In terms of name recognition, it also has a large client list from the tech world, including Microsoft, Amazon (AMZN +1.36%), and Meta. Constellation is dealing with some perception hurdles around its debt load, the Calpine deal, and general AI uncertainty, which seem to be weighing on the stock price. Still, this is a profitable company that can work past those issues and regain investor enthusiasm.
+
+In comparison, while Bloom's revenue is growing by leaps and bounds, its on-site power generation is less proven. In the long run, Bloom will face increasing competition from nuclear energy, upgrades made to traditional grids, and natural gas turbines. It carries greater risk, but it may offer greater stock price appreciation potential if on-site power generation continues to be pursued.
+
+For a short-term outlook on each stock, we can turn to what analysts expect over the next year. According to CNN-tracked data, the median one-year price target from the 36 analysts covering Bloom stock is $295. From the price as of this writing, $215.51, that would represent a gain of 36.8%. For Constellation, the 26 analysts who cover the stock have a median one-year price target of $347, representing a gain of 39.8% from the price as of this writing, $248.05.

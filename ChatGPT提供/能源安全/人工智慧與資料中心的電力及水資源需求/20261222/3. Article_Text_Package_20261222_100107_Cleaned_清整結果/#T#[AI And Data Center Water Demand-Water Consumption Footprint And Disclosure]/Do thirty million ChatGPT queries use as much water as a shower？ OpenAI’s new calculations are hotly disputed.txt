@@ -1,0 +1,7 @@
+Subscribe to access the 20-second summary.
+
+"How much water and electricity does AI use?" The title of OpenAI’s latest report, published overnight from Wednesday to Thursday, is enticing. But we may as well start with the conclusion: the maker of ChatGPT does not answer this fundamental question. With the backlash against data centres gathering momentum around the world, the American company has sought to play the transparency card. OpenAI had already published a partly similar report in June 2025. But a year and a half later, many questions remain unanswered.
+
+The company led by Sam Altman claims that this is now "the first industry study to account both for water consumption in data centres and for the water needed to produce the electricity used to respond to AI queries". In particular, OpenAI has calculated the consumption of an average and a median ChatGPT query. The verdict: for electricity, median consumption is 0.33 watt-hours, roughly what a television uses in fifteen seconds, and the average is 2.9 watt-hours.
+
+🎄 New: read Le Temps in your language

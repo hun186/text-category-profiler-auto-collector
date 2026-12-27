@@ -1,0 +1,61 @@
+New data center sites must cover the electricity infrastructure costs they create. Financial guarantees could reshape project economics.
+
+President Donald Trump signed legislation requiring new data center projects to cover the additional power infrastructure costs they create – even if developers later walk away.
+
+The Bipartisan American Affordability and Jobs Act of 2026 (BAAJA), signed Dec. 3, requires covered computing sites that interconnect with the grid on or after enactment to pay the full incremental cost of serving them. Utilities must secure financial assurances or contributions before building or upgrading generation, transmission or distribution facilities needed to serve those sites.
+
+The law also requires utilities to continue recovering those costs if a developer terminates its electricity agreement or stops buying power before the investment is fully recovered.
+
+The provision targets a growing problem for utilities: They can spend years and billions of dollars preparing the grid for a large new customer, while a developer can delay, scale back or abandon a project. The utility's infrastructure investment does not disappear when the customer does.
+
+“A data center developer can terminate a commercial agreement much more easily than a utility can unwind a billion-dollar infrastructure investment,” said Neil Osnato, of Persistence Analytics Group. “The legislation addresses that fundamental asymmetry.”
+
+Developers must back their power plans
+
+Section 2107 of the new law establishes a federal ratepayer-protection floor. Utilities cannot allocate the additional retail costs of serving a covered computational load site to other customers. The law defines those incremental costs to include generation and storage resources, as well as transmission and distribution infrastructure associated with the site.
+
+Before constructing or upgrading facilities necessary to serve a covered site, an electric utility must require the owner or operator to provide reasonable financial assurances or contributions sufficient to cover the expected cost. Qualifying financial assurances or contributions already provided for the same site or upgrade must be credited against that requirement.
+
+The obligation continues even if the developer exits. A service agreement must be designed to recover the utility's full incremental costs from the computational load owner or operator, including after termination of an electricity contract or cessation of power purchases.
+
+The requirements do not automatically apply to every data center or rewrite every existing power agreement. The law defines a computational load site as facilities primarily containing IT infrastructure used for software applications and services, AI training and deployment, cryptocurrency mining or other data center computing. It excludes computing or storage equipment ancillary to a facility whose primary purpose is another commercial or industrial activity.
+
+The new retail protections apply to covered sites that interconnect on or after the enactment date. State-approved arrangements for existing sites remain in effect, although states may revise them where applicable state law permits.
+
+BAAJA also recognizes states' existing authority to impose additional charges, create separate customer classes and use competitive processes to allocate electricity service. States may condition service on developers securing new generation or accepting limits on electricity withdrawals. The law confirms that authority; it does not create it.
+
+Power availability could reshape site selection
+
+The financial requirements could change how developers evaluate locations and structure projects. A site with an attractive electricity rate may prove more expensive if it requires major new infrastructure and substantial financial backing.
+
+“The cheapest electricity rate may no longer identify the cheapest data center location,” Osnato said. “Developers increasingly need to evaluate the full cost of making that electricity physically deliverable.”
+
+Financial assurances could take the form of letters of credit, parent guarantees or other credit support, depending on utility requirements and regulatory implementation. Those commitments could tie up liquidity, raise financing costs and affect how developers phase construction and energization.
+
+Osnato said the law could give hyperscalers with stronger balance sheets an advantage. But he said a more durable competitive edge may come from demonstrating executable demand, credible financing and deliverable electricity.
+
+“The legislation could create a balance-sheet advantage for hyperscalers, but the more important long-term competitive advantage may be the ability to demonstrate executable demand, credible financing and deliverable electricity,” he said.
+
+Developers could respond by favoring sites with available power, phasing projects to match electricity supply or considering non-firm service and on-site generation. Those approaches do not eliminate dependence on the grid, and behind-the-meter generation does not automatically remove the need for transmission and distribution capacity.
+
+FERC faces new grid deadlines
+
+The law also directs the Federal Energy Regulatory Commission (FERC) to revise its 1994 transmission pricing policy within 90 days and issue a proposed rule. The changes must require eligible computational load customers seeking transmission service to pay embedded costs and a reasonable assessment of incremental transmission costs. FERC must issue a final rule within one year after the proposal.
+
+The revised policy must also provide lower transmission charges for eligible customers that choose non-firm service, which can limit when or how much electricity they withdraw from the grid.
+
+A separate provision gives FERC 18 months to establish a consolidated generation-interconnection and regional transmission-planning process. Transmission organizations must file plans within two years and conduct the process at least every two years.
+
+FERC must also initiate rulemaking within one year on using AI, machine learning and automation to improve generator-interconnection application processing. The requirement starts a regulatory process; it does not mandate immediate deployment of those tools.
+
+Implementation will determine the impact
+
+The Energy Information Administration must revise its reporting forms to collect separate electricity-use information for computational load entities. The Department of Energy also has 180 days to establish a community assistance program and public toolkit to help state, local and tribal governments evaluate proposed data center developments, including their electricity, water and infrastructure needs.
+
+For utilities and developers, the central questions will be how regulators calculate incremental costs, what financial assurances qualify and how those requirements change as projects are delayed, expanded or redesigned.
+
+Osnato said regulators will need to clarify how shared infrastructure costs are allocated, how often financial backing is reassessed and when guarantees can be released. They also must prevent utilities from recovering the same costs twice.
+
+The law sets a new financial expectation for covered data center projects. Its effect will depend on how utilities, state regulators and FERC translate that requirement into service agreements, rates and grid-planning rules.
+
+Shane Snider is a senior news writer at TechTarget, covering AI infrastructure, hyperscale data centers, cloud platforms, and the power and energy systems driving modern compute expansion. You can reach Shane at [email protected] or on LinkedIn.

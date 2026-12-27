@@ -1,0 +1,37 @@
+On Dec. 16, 2026, the Texas Commission on Environmental Quality issued air quality and emissions permits for Project Kilby. The natural gas-fired plant is what Chevron (NYSE:CVX) plans to build to power a Microsoft (NASDAQ:MSFT) data center campus in Pecos, Texas. The commission denied two hearing requests and one request for reconsideration because the requesters listed addresses more than 20 miles from the West Texas site and did not explain how they would be personally affected.
+
+Chevron closed at $192.81, up 0.73%, and traded at $192.75 after hours. That is normal daily movement, and nothing ties it to the permit.
+
+For shareholders, the key question is whether selling electricity to a tech giant changes the value of a $376.22 billion oil company.
+
+What the Permit Settles and What Remains Open
+
+The signed piece is a 20-year agreement Chevron struck with Microsoft in June to supply dedicated power. The plan calls for 2.67 GW of capacity in Reeves County, which matches the electricity needs of roughly 2 million U.S. homes. Joulent, a private company, is Chevron’s partner.
+
+The plant will run behind the meter. That means it generates its own power on site instead of drawing from the public grid, so it skips grid connection queues and leaves consumer electricity rates alone.
+
+Construction still depends on a final investment decision, the formal commitment to spend the money, which Chevron expects by the end of 2026. It has not disclosed the cost. Management has said it is on track for first power in 2028.
+
+How Much Kilby Matters at Chevron’s Size
+
+Chevron can turn Permian gas it already produces into revenue from a single creditworthy customer under contract for two decades, and that cash depends less on oil prices.
+
+In the third quarter, Chevron produced more than 9 billion cu ft of natural gas per day, a quarterly record, and generated $12.003 billion in free cash flow. With no cost or return disclosed, Kilby is option value, meaning possible upside not yet priced in, and it is the same kind of behind-the-meter supply story we covered in a free report on seven companies powering the AI data-center buildout.
+
+The figures Chevron has disclosed describe the local benefit: more than $10 billion in state and local tax revenue and nearly 2,000 jobs. Both numbers measure community benefit, not Chevron’s profit.
+
+Risks the Announcement Leaves Out
+
+Utilities and other gas producers are going after the same data center demand. Kilby had already been delayed by a pause on data center developments, which has since been lifted.
+
+Texas voters elected Gov.-elect Gina Hinojosa and Sen.-elect James Talarico partly on promises of stronger guardrails for data centers. Turbine supply and the undisclosed cost could also push the timeline back.
+
+Oil still drives the stock. Chevron trades well below its 52-week high of $236.48. Also on Dec. 16, Chevron signed a term sheet, a summary of the main terms ahead of final contracts, with Iraq to lift West Qurna-2 output to about 800,000 barrels a day from 460,000 to 480,000.
+
+What Chevron’s Valuation Already Prices In
+
+Chevron trades at 14 times trailing earnings and 10 times forward earnings, so the price likely reflects little value for AI power.
+
+You collect a $7.12 annual dividend, a 3.69% yield, while Kilby moves toward a decision. If the project works, it adds contracted cash flow. If it stalls, Chevron remains a low-multiple oil major with a long record of dividend increases.
+
+Chevron is likely to report fourth-quarter results on Jan. 29, 2027. If that report confirms a final investment decision with a disclosed cost, the AI-power case moves from intent to commitment. If the decision has not come by then and management gives no explanation, Kilby likely remains a long-dated option, and Chevron’s value likely rests on oil alone.

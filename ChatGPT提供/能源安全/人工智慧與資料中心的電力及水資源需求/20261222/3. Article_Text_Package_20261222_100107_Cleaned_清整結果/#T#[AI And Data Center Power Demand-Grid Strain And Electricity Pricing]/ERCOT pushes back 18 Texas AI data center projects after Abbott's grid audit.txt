@@ -1,0 +1,27 @@
+ERCOT's audit found that 18 of 362 large projects lacked proof of land, equipment orders, contracts or financial guarantees, removing about 11.2 gigawatts from its Batch Zero study. Developers may wait about a year to reapply, and Texas regulators review the decision on December 17.
+
+Texas spent two years telling AI companies to come and plug in. Now its grid operator has sent 18 of them back to the start of the line, and if you hold anything tied to the AI build-out, power has become a bigger worry than chips.
+
+Eighteen large projects, most of them AI data centers, won't get studied for a grid connection in ERCOT's first batch after all. The Electric Reliability Council of Texas said on Thursday, December 10, that the projects failed the verification audit Governor Greg Abbott ordered in August, and together they asked for about 11.2 gigawatts of power. Bloomberg reported the decision as a delay of 18 AI projects, while Reuters called it a disqualification. Both are right. The projects aren't banned, but they're out of the queue, and they may not be able to reapply for roughly a year.
+
+That's why ERCOT is delaying data center projects: the developers couldn't prove they were real enough. According to ERCOT's Data Center State and Community Impact Report, the failed projects didn't show adequate evidence of land control, equipment orders, customer contracts or the financial guarantees the process requires. Of the 362 projects screened for the study process known as Batch Zero, 344 passed, representing 180.1 GW of requested demand. Twelve of the 18 that failed were projects still under development, worth about 7.6 GW, and six had already finished their studies, worth about 3.6 GW. ERCOT didn't name any of them.
+
+Losing 11 GW out of 191 GW sounds small. It isn't the point.
+
+The Texas grid peaks at around 90 GW. ERCOT's wider large-load queue holds more than 1,800 projects asking for over 474 GW, more than five times what the state actually uses on its hottest afternoon. Everyone in the industry knows a big share of that queue is speculative, with developers filing for capacity on land they don't control yet, hoping to flip the site to a hyperscaler later. The audit is the first time the state has put a number on how many of those claims fall apart under a basic paperwork check.
+
+Gov. Greg Abbott directed Texas regulators on June 10 to make data centers pay for the electrical infrastructure they require, ending years of costs being socialized across residential ratepayers. Combined with a proposed repeal of the state's $3.2 billion data center sales tax exemption, the move fundamentally changes the ROI math for hyperscale... - Texas governor AI data center grid costs - hyperscalers paying for infrastructure upgrades in Texas
+
+Frankly, 18 is a low count. Most of the queue sits outside Batch Zero and hasn't been tested at all, and the projects that cleared the audit still have to be studied, built and energized on a grid that can't take all of them. Since August, ERCOT has also stopped switching on new data center and crypto mining loads of 75 MW or more. On December 3 it told the Public Utility Commission of Texas that it wants to resume energization approvals for nine data centers that hope to draw power by year-end, which tells you how narrow the gate is right now.
+
+The calendar is tight too. ERCOT is due to notify the qualifying and disqualified projects by December 14, the new Standard Large Load Interconnection Agreement is open for comment, and the PUCT is set to review ERCOT's decision on December 17. Needham has warned that Texas sites aiming to switch on in 2027 could slip to 2028 or later.
+
+Power is the new bottleneck
+
+For most of the AI boom, the scarce thing was Nvidia's GPUs. You could tell who was winning by who had the chips. That's changing, and this week made it obvious, with the ERCOT news landing on a market already selling off over who pays for the build-out.
+
+If you own the listed names exposed to Texas power, think about which side of the audit they sit on. Bitcoin miners that pivoted into AI hosting sold investors on one thing above all: they already had energized megawatts in Texas. That pitch just got more valuable for the ones with live connections and much less valuable for anyone whose growth plan depends on a new hookup in 2027. Vistra, which sells power into ERCOT, gains from tighter supply but needs those big loads to actually show up to sign long contracts. Data center REITs with Texas development pipelines face the same question every analyst will now ask on the next earnings call: is your capacity energized, or is it in the queue?
+
+None of the 18 projects has been identified, so you can't yet tie the losses to a ticker. That's the dry fact to watch on December 17, when developers and regulators sit across from each other and the names may start to come out.
+
+Texas still wants the data centers. It just wants proof first, and that proof is going to take longer than the 2027 timelines most investors have been pricing in.

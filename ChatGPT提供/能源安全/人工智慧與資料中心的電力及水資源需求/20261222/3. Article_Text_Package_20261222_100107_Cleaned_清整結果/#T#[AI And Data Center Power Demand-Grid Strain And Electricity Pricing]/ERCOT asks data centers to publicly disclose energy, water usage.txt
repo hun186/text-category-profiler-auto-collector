@@ -1,0 +1,39 @@
+As Texas' power grid regulators complete a sweeping audit of data centers' water and energy usage, they could create a public database of these companies' responses — but only if developers opt in.
+
+Previously, the Electric Reliability Council of Texas (ERCOT) said it would publicly release an aggregated report of data centers' responses, but individual survey answers would remain confidential.
+
+Now, ERCOT is asking developers for more than 400 data center projects for permission to publicly disclose their individual energy and water usage, noise levels and GPS coordinates.
+
+However, as of Thursday morning, only six projects had indicated that they would be open to publicly disclosing their information.
+
+ERCOT Senior Vice President Chad Seely told the Public Utility Commission of Texas (PUCT) that the low response rate may be due in part to data centers' concerns about sharing their exact locations. In response, he said, ERCOT will ask data centers to disclose their location by county, rather than via GPS coordinates.
+
+Still, releasing these individual answers will remain optional.
+
+"We would still like the data center community to strongly consider releasing this information that will be very helpful for public policy discussion," Seely told commissioners during a Thursday meeting.
+
+While some developers have expressed "secondary concerns" about disclosing their survey responses, Seely said ERCOT does not plan to make any additional changes to its request, beyond removing the GPS coordinates.
+
+"I wanted to make it clear that we’re not going to get into kind of an à la carte menu, where a particular data center wants to release this information, but not this," he said.
+
+ERCOT began an audit of data centers' water and energy usage earlier this year, following a directive from Gov. Greg Abbott. The survey, which included more than 250 questions, aimed to collect information about data centers' impact on surrounding communities, tax breaks they receive and the resources they'll need to operate.
+
+While the state has previously struggled to collect information about these projects’ water usage, ERCOT says 95% of projects included in the governor’s audit have responded to the state’s request for information.
+
+The state's power grid managers plan to complete the audit by Dec. 10 and present their findings to the PUCT during its Dec. 17 meeting.
+
+Data centers have become a political flashpoint, as Texas prepares for an influx of these projects which critics say could strain the state's power grid and water resources. Gov.-elect Gina Hinojosa pledged to implement a data center moratorium upon taking office, and state lawmakers have already filed several bills to crack down on these facilities.
+
+Cameron Poursoltan is the Texas Director of Energy Policy for the Data Center Coalition (DCC). In a statement, he thanked ERCOT for extending the deadline to respond. ERCOT initially asked data centers to respond by Friday but pushed back the deadline to Dec. 15.
+
+Poursoltan said the coalition is working closely with its members to evaluate ERCOT's request.
+
+“Because this information was submitted with the expectation of confidentiality, companies are doing their due diligence, and they appreciate the additional time given the tight turnaround," he said. "It is also important to recognize that many of these projects will not be operational for years, so much of this information is a snapshot in time and is likely to change as projects and technologies advance."
+
+ERCOT plans to release individual responses from the data centers that choose to share them in January. State regulators will not release a list of the data center projects that did not publicly disclose their survey results.
+
+On Thursday, Public Utility Commissioner Courtney Hjaltman encouraged data centers to publicly disclose their responses to the state's audit.
+
+"Obviously you’re trying to show you’re a good neighbor going into the legislature," she said. "This would be where you do that."
+
+Editor’s note: This article was updated on Dec. 4 to include a statement from the Data Center Coalition received after publication.

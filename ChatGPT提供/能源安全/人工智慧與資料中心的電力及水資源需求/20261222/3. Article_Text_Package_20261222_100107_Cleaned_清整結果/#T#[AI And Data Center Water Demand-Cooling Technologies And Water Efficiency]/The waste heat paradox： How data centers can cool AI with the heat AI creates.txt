@@ -1,0 +1,35 @@
+AI infrastructure has a resource problem that gets worse the more you try to solve it. Every generation of GPU accelerator draws more power and rejects more heat than the last — next-generation AI racks are projected to reach densities north of 300 kW, up from roughly 6 kW just a few years ago. The industry’s answer has been liquid cooling: direct-to-chip cold plates, rear-door heat exchangers, immersion tanks. It works. But it also creates a second, quieter problem that gets far less boardroom attention than the first: liquid cooling is extremely good at capturing heat and comparatively wasteful about what happens to that heat afterward. Most of it is still rejected to a cooling tower or dry cooler and paid for twice — once to remove it from the chip, and again to run the electric chiller plant that keeps the facility cold.
+
+That’s the paradox worth CIOs’ attention: the same infrastructure upgrade that solves AI’s thermal crisis is, at the same time, generating a larger and higher-quality waste-heat stream than data centers have ever had to work with — and most facilities are still throwing it away.
+
+A 40-year-old technology built for this exact moment
+
+Absorption chillers produce chilled water the way a conventional chiller does, but they use heat instead of electricity to drive the refrigeration cycle. A generator uses hot water, steam, or exhaust gas to separate refrigerant vapor from a lithium bromide solution; the vapor condenses, evaporates under low pressure to produce the cooling effect, and is reabsorbed to close the loop. Because there’s no large electrically driven compressor, the electrical footprint is small: industry analysis puts absorption chillers at roughly 2 MW of cooling output for just 20–25 kW of electrical input, compared to 500 kW or more of electrical draw for a conventional chiller doing the same job.
+
+The technology has existed commercially for decades and never displaced electric chillers at scale, for one simple reason: it needs a steady, moderate-to-high-temperature heat source to run, and building a boiler specifically to feed one erased most of the savings. That missing piece is exactly what two current infrastructure trends are now supplying as a byproduct.
+
+Two trends CIOs are already funding that solve the “missing heat” problem
+
+1. On-site power generation is becoming standard, not exceptional
+
+Grid interconnection delays in major data center markets now stretch into years, pushing hyperscale operators toward gas turbines, engines, and fuel cells built directly on campus — all of which reject substantial heat as a byproduct of making electricity. Bloom Energy already pairs its fuel-cell systems directly with absorption chillers at data center sites, using exhaust heat to generate chilled water and reduce reliance on the electric chiller plant. Some industry forecasts expect roughly a third of data centers to run fully on-site-powered campuses by 2030 — meaning this heat stream is a permanent feature of the infrastructure roadmap, not a one-off opportunity.
+
+2. Liquid cooling loops themselves are a better heat source than anything data centers had before
+
+A direct-to-chip loop rejects heat at higher, more stable temperatures than legacy air-cooling ever did — precisely the concentrated heat an absorption generator needs. Recent published research on multi-stage lithium bromide/water systems has demonstrated designs driven by liquid-cooling waste heat as low as 50°C, a temperature that would have made this technology impractical a decade ago. In a modeled deployment, that approach cut mechanical (electric) cooling load by more than 80%.
+
+What this means in dollars, not just degrees
+
+The economic case is no longer theoretical. Techno-economic studies of absorption chiller deployments at data-center scale have found:
+
+None of this makes absorption chillers a wholesale replacement for electric chiller plants — single-effect systems typically run at a coefficient of performance around 0.7–0.8, well below a well-optimized electric chiller on a pure cooling-output-per-input basis. The value isn’t “better than electric cooling” in isolation. It’s “nearly free cooling” for a heat stream that was otherwise a total loss.
+
+Where it fits in an existing cooling strategy
+
+For CIOs and infrastructure leaders already navigating a hybrid cooling stack — liquid cooling for GPU racks, air cooling for lower-density zones, cooling towers or closed-loop dry coolers for final rejection — absorption cooling isn’t a rip-and-replace decision. It’s an additional lever layered onto capital already being spent:
+
+Closing the loop
+
+The AI buildout keeps forcing the same pattern: a technology adopted to solve one crisis quietly creates the raw material to solve another. Liquid cooling was adopted to keep AI racks from overheating; it has, almost incidentally, produced a higher-quality heat stream than data centers have ever had access to. On-site power generation was adopted to route around grid constraints; it has, almost incidentally, produced exhaust heat that used to just be vented to the atmosphere. Absorption chillers are one of the few commercially mature technologies that can turn both of those byproducts directly into cooling capacity, at a fraction of the electrical cost of the plant most facilities already run.
+
+For CIOs weighing where the next dollar of infrastructure sustainability spend should go, the answer may not be a new technology at all — it may be recovering value from the heat the last technology investment already produced.

@@ -1,0 +1,55 @@
+The company’s analysis finds low median onsite water consumption, but average query estimates are substantially higher.
+
+OpenAI has published an analysis of the water and electricity required to run ChatGPT and Codex, reporting low median onsite water consumption while highlighting the additional water footprint associated with generating electricity.
+
+The OpenAI study, Inference Water and Energy Use, estimates that a median query in July 2026 consumed 0.33 watt-hours of electricity and 0.002 milliliters of water onsite. Median indirect water consumption associated with electricity generation was 0.91 milliliters per query.
+
+Average consumption was considerably higher. OpenAI estimated that an average query used 2.9 watt-hours of electricity, 0.97 milliliters of onsite water and 11 milliliters of indirect water. The mean indirect figure was more than 11 times the onsite figure.
+
+Peter Annin, executive director of the Burke Center for Ecosystem Research, said that difference is important for the public to understand.
+
+“If the water consumption from data center energy use is 12 times higher than the water consumption from the data center itself, the energy consumption is where the real water story is,” Annin said.
+
+Shaolei Ren, a researcher at the University of California, Riverside, also pointed to the gap between average and median consumption. In OpenAI's sample, an average query used about 10 times as much electricity as a median query and nearly 500 times as much onsite water, he said. The difference likely reflects variations in query types and the data centers included in the sample.
+
+Based on the average figures, Ren estimated total water consumption at roughly 7 to 12 milliliters per query, depending on whether water associated with hydropower is included. That translates to approximately 40 to 75 queries per half-liter bottle.
+
+Cooling and local water availability
+
+The report examines how cooling system design affects water consumption. Closed-loop cooling systems circulate an initial fill of water through the system and reuse it rather than continually drawing fresh water for cooling. Open-loop evaporative systems, by contrast, consume water as it evaporates during the cooling process.
+
+But minimizing onsite water use does not necessarily minimize the overall water footprint. Closed-loop systems can require more electricity, potentially increasing indirect water consumption at power plants.
+
+Annin said the local context is critical when assessing a facility's water use. He contrasted Microsoft's data center campus in Mount Pleasant, Wis., with Meta's planned facility in Richland Parish, La.
+
+Microsoft's Mount Pleasant campus was projected to use 2.8 million gallons of water annually in its first phase, rising to 8.4 million gallons annually at full buildout, according to reporting based on local records. The facility draws from Lake Michigan. Microsoft has described a cooling system that recirculates liquid coolant, limiting the need for ongoing water replenishment.
+
+Meta's Richland Parish facility, by comparison, is projected to use about 500 million to 600 million gallons annually, or roughly 1.4 million to 1.6 million gallons per day, according to local reporting. Its registered well-pumping capacity is more than 23 million gallons per day. That capacity is not the same as expected consumption and does not establish that the facility will use that volume.
+
+The projects also draw on different water resources. Microsoft's facility uses Lake Michigan, while Meta's wells draw from the Mississippi River Alluvial Aquifer.
+
+Annin said Microsoft's relatively low onsite water use reflects its investment in water recycling.
+
+“If you want to save water, recycle it,” he said. “It's a no-brainer.”
+
+He added that recycling can be expensive, but can reduce concerns about a facility's onsite water demand.
+
+Ren cautioned that national averages cannot show where water is consumed or which local water systems and communities may be affected. Water availability and consumption are local and seasonal, he said.
+
+Efficiency gains, with limits
+
+OpenAI reported that mean energy consumption per query declined 27% between March and July 2026, while mean onsite water consumption fell 49%. The company attributed most of the water reduction to lower energy use, while also citing possible effects from workload routing and seasonal cooling efficiency.
+
+Ren said the efficiency improvements make sense, but they are unlikely to reduce overall resource consumption as AI workloads and data center capacity continue to expand.
+
+“Overall resource use is unlikely to fall since no one is letting the system sit idle,” he said.
+
+Annin said water availability deserves greater attention when developers and communities evaluate large, long-term infrastructure investments.
+
+“Water is a finite resource, and it is under siege through much of the country and the world,” he said. He added that he is often surprised by how little attention water quantity and availability receive when developers make major capital investments.
+
+OpenAI's analysis covers a sample of approximately 0.1% of ChatGPT and Codex queries during July 2026, including text, image and audio interactions. The company said the underlying data represents more than 27% of its inference fleet capacity. It relied on data from Google Cloud, Microsoft Azure and CoreWeave, which operate the data centers as cloud providers.
+
+The report focuses on inference and excludes other parts of AI's lifecycle, including server manufacturing, data center construction and end-user devices. Its indirect water estimates are limited to U.S. sites. OpenAI also said site-specific monthly water-use data was available for only 24% of the compute-capacity-weighted dataset; the rest relied on cloud-region averages.
+
+Shane Snider is a senior news writer at TechTarget, covering AI infrastructure, hyperscale data centers, cloud platforms, and the power and energy systems driving modern compute expansion. You can reach Shane at [email protected] or on LinkedIn.

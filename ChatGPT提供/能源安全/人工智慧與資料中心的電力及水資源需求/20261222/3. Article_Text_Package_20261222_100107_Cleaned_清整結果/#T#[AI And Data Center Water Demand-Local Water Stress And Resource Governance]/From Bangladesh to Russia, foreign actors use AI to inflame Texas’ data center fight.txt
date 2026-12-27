@@ -1,0 +1,93 @@
+AUSTIN – A water tower overlooking the Colorado River in Austin bore a message for Texas' booming data center industry: "YOU CAN'T DRINK DATA."
+
+This video created with the assistance of AI.
+
+Dozens of Texans shared the image on Facebook. But the water tower doesn't exist, and the people behind the dig at developers are half a world away, in Bangladesh.
+
+They're among a group of overseas Facebook operators posing as Texans and using AI-generated images and fabricated stories attacking data centers to cash in on legitimate concerns about the industry's demands on water, land and electricity.
+
+Russian propaganda networks have also spread misleading claims about the industry in an apparent effort to deepen rifts among Texans, according to a new report from digital threat intelligence firm Alethea shared with The Dallas Morning News.
+
+The findings document how foreign-generated misinformation can magnify public opposition and distort a homegrown political debate just as Texas lawmakers prepare to regulate the rapidly expanding industry.
+
+More than two dozen data center bills have been filed ahead of the legislative session that begins Jan. 12. Democratic Gov.-elect Gina Hinojosa has pledged to halt new approvals until lawmakers act.
+
+"One fake water tower won't move a vote," the report states. "But dozens of them, served to the same feeds of real Texans through an election and now into a legislative session, can make a manufactured grassroots consensus look real."
+
+The report was commissioned by Texans for Economic Liberty, a nonprofit advocacy group that promotes data center development.
+
+Researchers noted that opposition to data centers predates the foreign messaging and cuts across party lines.
+
+They also found AI-generated posts promoting the industry, including suggestions that data centers had found ways to reduce water use. But researchers warned that Texans may not realize when they're being misled online.
+
+"When a Bangladesh-run page, a Kremlin-aligned Telegram channel and a rancher down the road all post the same grievance, they look the same in a feed," the report states.
+
+Even when deception is exposed, researchers said, Texans with valid objections could be dismissed as "bots."
+
+A field bearing the slogan "TX. NOT FOR SALE" is depicted in a phony image posted Oct. 8 on the Facebook page "Only In Texas" as part of an overseas effort to capitalize on opposition to data centers, according to Alethea. (AI-generated image)
+
+Some of the Facebook posts and images cited in the report are laughably off the mark.
+
+One Texas Facebook page warned against using Great Lakes water to cool data centers. Another rallied to protect the state's salmon population. Still another betrayed its origins by including a chatbot's reply about tailoring an anti-data center message to Texans.
+
+The fabricated water tower image placed the Capitol and Austin's skyline on opposing sides of the Colorado River.
+
+What the operators lack in familiarity with Texas, they appear to make up for in their understanding of what gets Texans talking.
+
+Alethea identified 17 Facebook pages and groups operated primarily from Bangladesh, with a combined 632,000 followers and members.
+
+With names like "I Grew Up In Texas" and "Texas Everything," the groups built audiences with largely innocuous posts celebrating Texas life, then seized on mounting opposition to the industry's expansion.
+
+One post invented a ranching family that turned down millions from a data center developer. Others depicted farmers who had supposedly carved protest slogans into their crops, such as "TX. NOT FOR SALE."
+
+A fabricated aerial view of Texas farmland shows an anti-data center message carved into crops. The AI-generated image appeared Oct. 20 in the Bangladesh-administered Facebook group "I Grew Up In Texas," according to Alethea. (AI-generated image)
+
+The same stories popped up in other states, with only the landmarks and state names changing. Alethea identified at least 49 Facebook pages nationwide that appear to be part of the same enterprise, stretching from Hawaii to Maryland.
+
+On five days in October, two Texas-themed Facebook pages published identical posts less than 75 seconds apart.
+
+The operators appear to be in it for the money, not politics, potentially collecting payments through Facebook's Content Monetization Program, which rewards popular content.
+
+"For actors chasing engagement revenue, outrage over data centers is more lucrative than scenic views," the report states.
+
+Facebook parent company Meta told The News on Friday it is reviewing the accounts and groups identified in the report and would take action against those that violate its policies, which prohibit misleading users about an account's identity or origin.
+
+Interest in Texas data centers surged on social media. The monthly number of posts about the industry nearly quadrupled between May and December, peaking in the days before early voting began Oct. 19.
+
+Separately, researchers documented how an unsubstantiated claim linking data centers to stillbirths in cattle, promoted by Texas Agriculture Commissioner-elect Clayton Tucker, drew millions of views on social media.
+
+While the Bangladesh operators appear to be chasing Facebook revenue, the payoff for Russian propaganda networks seems to be political rather than financial.
+
+Rybar, a pro-Kremlin Telegram channel with more than 1 million subscribers, described Gov. Greg Abbott's September order pausing data center permit reviews as "a real political minefield ahead of the 2026 midterms." It later highlighted an anti-data center attack ad from Hinojosa.
+
+Researchers said the goal of the Russian operations wasn't to influence a particular policy outcome. "It was to keep data centers and energy costs a source of division, whichever side benefited," the report states.
+
+The channel has meddled in Texas politics before.
+
+Ahead of the 2024 presidential election, the State Department linked Rybar to a social media account aimed at inflaming tensions between Texas and Washington over border security.
+
+Another Russian group targeted Democratic Sen.-elect James Talarico, a supporter of data center regulation, with fake videos disguised as news reports.
+
+Researchers said Russian propaganda had limited reach among American audiences. But some of it appears to have been written for machines, not people.
+
+For example, a Russia-linked network published articles on Texas data centers that researchers believe were designed to feed misinformation into AI chatbots and search results.
+
+Among the distortions: Texas had banned new data centers statewide and electricity prices had nearly doubled.
+
+Resistance to the industry's growth was widespread long before overseas operators sought to capitalize on it.
+
+A Gallup poll published in May found that seven in 10 Americans oppose building AI data centers in their local area.
+
+As legislators prepare to take up the issue, researchers said elected officials could mistake manufactured outrage for genuine public sentiment.
+
+That could lead to taxpayer-funded investigations of unsubstantiated complaints or delays in approving projects, while Texans' worries about water supplies and electricity costs go unheard.
+
+In an interview, Lisa Kaplan, CEO of New York-based Alethea, said online manipulation campaigns are "alive and happening" and urged social media users to look beyond the political images in their feeds.
+
+"Take the extra couple clicks to understand where information is coming from," Kaplan said.
+
+And the tactics are unlikely to stop with data centers.
+
+The Bangladesh operators already have posted content about property taxes and farmland. Researchers said the next target could be a proposed transmission line, water permit or solar farm.
+
+"The Bangladesh network did not create Texas's data center fight, and taking it down would not end it," the report states. "What it shows is how cheaply a real local debate can now be copied, scaled and sold back to the people living through it."

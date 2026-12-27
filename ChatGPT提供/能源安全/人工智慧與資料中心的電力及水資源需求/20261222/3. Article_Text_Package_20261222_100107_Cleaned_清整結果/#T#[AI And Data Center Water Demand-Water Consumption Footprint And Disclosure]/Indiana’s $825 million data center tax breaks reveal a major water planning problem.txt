@@ -1,0 +1,91 @@
+Indiana reviews its data center incentives
+
+The Indiana Finance Authority and Indiana Economic Development Corporation released a 102-page report on December 1, 2026. The study examines tax incentives, utility expenses, water supplies, and environmental effects associated with the state's expanding industry.
+
+Indiana recorded $825 million in data center sales and use tax exemptions between fiscal year 2019 and June 2026, excluding local property tax abatements. Researchers also found that existing planning methods may underestimate water consumption at facilities using certain cooling technologies.
+
+Indiana exempts qualifying technology purchases
+
+Indiana established its primary data center tax incentive in 2019 to attract technology investments. Qualifying operators can avoid paying the state's 7% sales tax on eligible equipment and electricity used to operate their computing facilities.
+
+Several developments approved for exemptions have yet to report qualifying purchases, according to the December 2026 study. The cumulative figures do not include future qualifying purchases that developers have yet to make or report.
+
+konoplizkaya/Depositphotos
+
+Amazon leads Indiana's tax exemptions
+
+Amazon accounted for approximately $611 million in state tax exemptions, representing about 74% of the recorded statewide total. Its reported benefits increased from $50.5 million in 2024 to $561 million in 2025, according to researchers.
+
+Indiana announced Amazon Web Services' planned $11 billion investment in April 2024, centered on New Carlisle in St. Joseph County. The development carried an initial commitment to create at least 1,000 jobs in northern Indiana.
+
+Indiana offers exemptions lasting 50 years
+
+Hatchworks accounted for approximately $172 million in exemptions covered by Indiana's December 2026 report. DX Hammond Opco recorded $28.4 million, while Blocke received $12.3 million through the state's incentive program for qualified data center operators.
+
+Indiana generally limits exemption certificates to 25 years for qualifying investments below $750 million. Projects involving investments of $750 million or more can qualify for 50 years of tax relief on eligible equipment and energy.
+
+Indiana may underestimate water consumption
+
+Indiana's statewide water planning model uses a general estimate of 10% consumption for industrial water withdrawals rather than measuring consumption at individual facilities. Research cited in the December report indicates that evaporative cooling systems can lose approximately 80% of their withdrawals through evaporation.
+
+The difference means existing estimates may understate consumption at certain data centers by a factor of eight. Closed-loop systems that release heat without evaporation generally require less freshwater during normal operations than evaporative cooling installations.
+
+snehitdesign/Depositphotos
+
+Indiana faces seasonal water supply limits
+
+Indiana's regional water studies identify July through September as the period when available supplies face the greatest pressure. River flows decline during these months as evaporation, water loss through vegetation and competing demands increase seasonally.
+
+Summer also brings higher cooling requirements for computing facilities and increased electricity demand. The state report recommends examining proposed developments during periods of limited supply rather than relying exclusively on annual water consumption estimates.
+
+Marcus E Jones/Shutterstock.com
+
+Indiana tracks major water withdrawals
+
+Indiana requires facilities capable of withdrawing more than 100,000 gallons daily to register with the Department of Natural Resources. Operators must submit annual reports documenting withdrawals from groundwater, surface sources, or both.
+
+The registration system does not separately record how much water facilities consume or which cooling technologies they employ. Researchers recommend collecting these details from data center operators to improve statewide estimates of industrial freshwater consumption.
+
+Indiana considers indirect water consumption
+
+Data centers rely on electricity from generating facilities that may require substantial quantities of water for cooling. Indiana's December report identifies power generation as typically accounting for the largest share of the industry's water consumption.
+
+Researchers recommend evaluating the electricity sources that serve the proposed data centers. Combining estimates of water consumed at power plants with consumption at computing facilities would give state officials a more complete picture of regional freshwater demands.
+
+Meta funds public infrastructure
+
+Meta broke ground on its Lebanon data center campus in February 2026, representing an investment exceeding $10 billion. The company expects the project to support more than 4,000 construction jobs at peak activity and approximately 300 operational jobs.
+
+Meta committed over $75 million to public water and wastewater infrastructure and approximately $45 million toward road improvements and stream restoration. The developer pledged $1 million annually for 20 years to support household energy affordability.
+
+Indiana compares projected financial returns
+
+The Indiana Economic Development Corporation projected a 2.26% state financial return from a central Indiana data center project. The agency estimated a higher return of 3.77% from a comparable advanced manufacturing development in the area.
+
+The analysis projected combined state and local returns of 4.52% for the computing facility and 9.38% for manufacturing. These estimates account for anticipated incentives and expected revenues rather than financial results from the completed developments.
+
+Fun fact: A single Google search uses computing infrastructure that needs cooling, meaning even checking tomorrow's weather online can indirectly contribute to freshwater consumption.
+
+AES Indiana projects $770 million in savings
+
+The Indiana Utility Regulatory Commission approved AES Indiana's plan to supply Google's proposed Monrovia data center on October 7, 2026. The utility projects approximately $770 million in customer savings over 15 years under the arrangement.
+
+Google must cover 100% of the energy and infrastructure costs necessary to serve its facilities under the agreement. AES Indiana previously estimated that meeting the project's electricity demand would require approximately $1.3 billion in investments.
+
+Indiana regulates large water transfers
+
+Indiana introduced additional water transfer regulations through Senate Enrolled Act 4, effective July 1, 2025. The legislation requires water utilities to obtain approval from the Indiana Utility Regulatory Commission before constructing certain long-distance water pipelines.
+
+Users transferring water between basins at an annual average exceeding 30 million gallons per day, or transferring water from restricted-use areas, generally require permits from the Indiana Department of Natural Resources, subject to statutory exemptions.
+
+To explore how rising energy expenses could affect everyday purchases, see Indiana's diesel shock threatens another round of higher consumer costs.
+
+DC BLOX withdraws $113 million tax request
+
+DC BLOX withdrew its request for approximately $113 million in Indianapolis property tax abatements on December 2, 2026. The incentives were intended for a proposed data center campus near Irvington at the site of a former Ford manufacturing plant.
+
+A City-County Council committee voted 11-2 on November 9 to recommend rejecting the incentives. Indiana's December report separately identified the absence of a centralized public record detailing all local data center tax abatements.
+
+For another look at how Indiana's tax policies affect everyday expenses, explore why Indiana drivers face a possible 70-cent gas price jump as tax relief expires.
+
+How should Indiana balance economic growth, data center tax incentives, and the protection of local water supplies? Share your thoughts in the comments.

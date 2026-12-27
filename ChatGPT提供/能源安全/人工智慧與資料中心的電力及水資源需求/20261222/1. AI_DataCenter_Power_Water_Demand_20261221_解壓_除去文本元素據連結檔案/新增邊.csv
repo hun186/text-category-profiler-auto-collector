@@ -1,0 +1,18 @@
+﻿#母類別,子類別,日期,關係,備註
+Information Infrastructure,Data Centers,20261221,contains,新增必要中間節點；於資訊基礎建設下建立資料中心之可擴充分類節點；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+Data Centers,AI And Data Center Power And Water Demand,20261221,contains,新增主要層級；建立人工智慧與資料中心電力及水資源需求核心主題節點；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+AI And Data Center Power And Water Demand,AI And Data Center Power Demand,20261221,contains,新增必要中間節點；區分電力需求主軸並作為底層語意錨點；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+AI And Data Center Power And Water Demand,AI And Data Center Water Demand,20261221,contains,新增必要中間節點；區分水資源需求主軸並作為底層語意錨點；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+AI And Data Center Power Demand,AI And Data Center Power Demand-Electricity Load Growth And Forecasting,20261221,contains,新增底層細緻類別；以AI與資料中心用電負載成長、電力消費占比及中長期需求預測為主要敘事，不含特定發電採購合約或電價爭議主軸；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+AI And Data Center Power Demand,AI And Data Center Power Demand-Power Sourcing And Dedicated Generation,20261221,contains,新增底層細緻類別；以資料中心電力採購合約、核電與小型模組化反應爐、天然氣、再生能源及表後專屬發電配置為主要敘事；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+AI And Data Center Power Demand,AI And Data Center Power Demand-Grid Strain And Electricity Pricing,20261221,contains,新增底層細緻類別；以電網併網排隊、輸配電負荷瓶頸、供電可靠性壓力、大用電戶費率設計與一般用戶電價分攤爭議為主要敘事；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+AI And Data Center Water Demand,AI And Data Center Water Demand-Water Consumption Footprint And Disclosure,20261221,contains,新增底層細緻類別；以AI訓練推論與資料中心直接或間接耗水量估算、用水效率指標及企業環境永續揭露透明度為主要敘事；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+AI And Data Center Water Demand,AI And Data Center Water Demand-Cooling Technologies And Water Efficiency,20261221,contains,新增底層細緻類別；以直接液冷、浸沒式冷卻、閉環零蒸發冷卻、再生水與中水利用及資料中心節水效率工程方案為主要敘事；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+AI And Data Center Water Demand,AI And Data Center Water Demand-Local Water Stress And Resource Governance,20261221,contains,新增底層細緻類別；以乾旱與缺水地區選址衝突、民生農業用水競合、社區反對、環境影響評估與地方用水許可監管為主要敘事；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+Energy Consumption And Efficiency,AI And Data Center Power Demand,20261221,contains,新增結構型交叉父類別；AI與資料中心用電需求直接屬於能源消費與效率之專門領域，供能源安全向上向下檢索；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+Water Resource,Water Consumption And Efficiency,20261221,contains,新增必要中間節點；於水資源下建立與能耗與效率對稱之用水與效率節點，可容納工業、半導體、農業與資料中心用水分支；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+Water Consumption And Efficiency,AI And Data Center Water Demand,20261221,contains,新增結構型交叉父類別；AI與資料中心水資源需求屬於用水與效率之專門分支，供水資源與資源安全向下檢索；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+Artificial Intelligence,Artificial Intelligence-Compute Infrastructure,20261221,contains,新增檢索橋接中間節點；將人工智慧技術領域轉接至算力與實體基礎設施維度，未來可容納AI算力叢集、主權算力與營運設施等兄弟主題；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+Artificial Intelligence-Compute Infrastructure,AI And Data Center Power And Water Demand,20261221,contains,新增檢索型主題包含；透過算力基礎設施橋接節點供人工智慧上層主題穩定向下展開檢索電力與水資源需求資訊；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+Small Modular Reactors-Power And Industrial Applications,AI And Data Center Power Demand-Power Sourcing And Dedicated Generation,20261221,supports,新增明確非階層語意關係；小型模組化反應爐之電力與工業應用直接支援AI與資料中心專屬低碳基載供電配置；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity
+Electric Power Infrastructure And Resilience,AI And Data Center Power Demand-Grid Strain And Electricity Pricing,20261221,is affected by,新增明確非階層語意關係；電力基礎設施與系統韌性直接受AI與資料中心電網負荷衝擊、併網瓶頸與費率機制影響；目標類別：人工智慧與資料中心的電力及水資源需求；＠Antigravity

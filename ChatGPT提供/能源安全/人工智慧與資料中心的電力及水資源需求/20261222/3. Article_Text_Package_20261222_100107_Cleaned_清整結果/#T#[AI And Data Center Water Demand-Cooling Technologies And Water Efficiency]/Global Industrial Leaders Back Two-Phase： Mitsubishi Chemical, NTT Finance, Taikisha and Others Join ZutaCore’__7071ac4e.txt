@@ -1,0 +1,29 @@
+Round originally backed by Mitsubishi Electric, Carrier Ventures and Samsung Ventures puts the weight of the global thermal and data center industry behind waterless two-phase cooling for AI
+
+FOSTER CITY, Calif., December 09, 2026--(BUSINESS WIRE)--The companies that cool, build and supply the world's data centers are putting their capital behind two-phase. ZutaCore®, the leader in waterless, direct-to-chip, two-phase liquid cooling, today announced that its Series C has grown to $125 million. Mitsubishi Chemical (through its corporate venture arm Diamond Edge Ventures), Taikisha, NTT Finance, Banpu Group (through its Corporate Venture Capital), NextLeap Ventures and OurCrowd have joined the round, which was originally backed by Mitsubishi Electric, Carrier Ventures and Samsung Electronics (via its CVC arm, Samsung Ventures).
+
+ZutaCore's investors span the full thermal value chain: HVAC and thermal systems from Mitsubishi Electric and Carrier, semiconductors and electronics from Samsung, advanced materials from Mitsubishi Chemical, data center operations from NTT, and data center engineering from Taikisha. Together they give ZutaCore customers the scale, supply chain and global reach to deploy two-phase with confidence.
+
+AI has hit the power wall
+
+Power, not silicon, now decides how fast AI can grow. Chip power has roughly tripled in three generations, multi-kilowatt processors are arriving, and every megawatt spent on chillers, cooling towers and water treatment is a megawatt lost to compute. Cooling that depends on water has become the constraint.
+
+ZutaCore removes it. Its waterless two-phase platform takes water out of the data center and gives that power back to AI, for hyperscalers, neoclouds, enterprise and distributed AI deployments, and high-frequency trading (HFT) firms.
+
+Z₂O™: zero water, near-zero cooling energy. ZutaCore's reference architecture for the waterless data center runs a single two-phase loop from the chip to Munters SyCool® heat rejection, eliminating chillers, cooling towers, CDUs and the facility water loop. Modeled annualized pPUE: 1.03*, meaning cooling overhead of roughly 3% of IT power, with zero water.
+
+Two-Phase Matrix Flow Boiling™: built for what comes next. The technology inside ZutaCore OmniTherm™ cold plates holds multi-kilowatt chips and their shifting hot spots at a stable, uniform temperature, in plates as thin as 11.6 mm, with deployments underway on the NVIDIA RTX PRO™ 6000 Blackwell Server Edition.
+
+Proven at scale. More than 80 ZutaCore HyperCool® deployments across the Americas, Europe and Asia run on the same dielectric fluid, connections, racks and CDUs, so customers can move to next-generation cold plates without rebuilding their data center.
+
+The expanded Series C will accelerate global delivery and manufacturing scale with ZutaCore's OEM and infrastructure partners, bring new Z₂O partner solutions to market in 2027, and take Two-Phase Matrix Flow Boiling into chip packages and, ultimately, the silicon itself.
+
+"AI is asking more of the world's data centers than ever before, and we cannot meet that demand by using more water and more energy to cool it," said Erez Freibach, Chairman and CEO of ZutaCore. "Two-phase cooling lets AI grow sustainably. We are proud that companies who have shaped how the world is cooled and built have chosen to stand with us, and we take that trust seriously. It means we can be there for our customers for the long term, as they build the sustainable AI infrastructure the world needs."
+
+Discover Z₂O and OmniTherm with Two-Phase Matrix Flow Boiling.
+
+ZutaCore® is a global provider of waterless, direct-to-chip, two-phase liquid cooling for AI and high-performance data centers. Its HyperCool®, OmniTherm™ and Z₂O™ technologies remove heat at the chip using a safe, non-conductive dielectric fluid, cooling the most power-dense processors with zero water and minimal cooling energy. With more than 80 deployments across the Americas, Europe and Asia, ZutaCore works with leading server OEMs, infrastructure partners and data center operators to deliver sustainable AI infrastructure at scale. The company is backed by global industrial and technology leaders and is headquartered in Foster City, California, with research and development in Israel. Learn more at www.zutacore.com.
+
+*Annualized pPUE of 1.03 is modeled on the Z₂O launch reference design with Munters (ASHRAE 2026), using hour-by-hour Dulles, VA bin data, a 43 °C saturation temperature, an 80/20 liquid/air split and 100% IT load.
+
+ZutaCore, HyperCool, OmniTherm, Z₂O and Two-Phase Matrix Flow Boiling are trademarks of ZutaCore, Inc. Munters and SyCool are trademarks of Munters. All other trademarks are the property of their respective owners.

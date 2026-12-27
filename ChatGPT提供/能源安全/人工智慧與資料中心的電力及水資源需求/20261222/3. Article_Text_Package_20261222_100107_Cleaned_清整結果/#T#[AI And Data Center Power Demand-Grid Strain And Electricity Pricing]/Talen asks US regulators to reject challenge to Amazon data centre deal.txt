@@ -1,0 +1,23 @@
+TALEN Energy has asked US regulators to reject a challenge to its recent Amazon data centre deal, which is being opposed by a group of electric utilities that say the agreement could raise power bills for the public, according to a filing on Friday (Jul 5).
+
+Talen said the challenge, brought by utilities including American Electric Power and Exelon, was inaccurate and that its interconnection agreement for the Amazon data centre site would not cause spiking power costs for utility customers or grid reliability problems.
+
+“It is an unlawful attempt to hijack this limited interconnection service agreement amendment proceeding that they have no stake in and turn it into an ad hoc national referendum on the future of data centre load,” Talen said in its filing with the Federal Energy Regulatory Commission (FERC).
+
+Technology companies are in a race to access massive amounts of electricity supplies to power and cool the data centres, or giant computer warehouses, needed to roll out technologies like generative AI.
+
+Nuclear energy, which is virtually carbon free and provides around-the-clock power, has become a top pick for the data centre industry.
+
+FERC’s decision could set a precedent for deals like the one with Talen, where data centres are located on the site of the power plants that feed them, allowing the centres to power up quickly without toiling in interconnection queues that can take years to clear.
+
+Talen announced in March it had entered into an agreement to sell electricity and a data centre campus located at its Pennsylvania nuclear power plant to Amazon Web Services. The deal would provide Amazon’s computer warehouses with an electric capacity of up to 960 megawatts, or enough to power about a million homes.
+
+A handful of electric utilities, including American Electric Power and Exelon, last month asked FERC to hold a hearing to more deeply scrutinise Talen’s interconnection agreement with Amazon or deny it outright. The group said the interconnection agreement for the data centre could result in a US$140 million per year cost shift to everyday ratepayers.
+
+Talen says if FERC allows the hearing, or rejects its plan, it would have a chilling effect on data centre expansion and deter new power plants from getting built in a time of US electricity demand growth not seen in decades.
+
+Amazon bets US$150 billion on data centres required for AI boom
+
+AEP and Exelon say if the deal is allowed, as is, it could saddle everyday ratepayers with the costs of power infrastructure that does not benefit them, or suddenly sap the grid of large loads of power when the plants that act as a direct energy source to the data centres have unexpected interruptions.
+
+It was unclear when FERC might issue a decision on the case. REUTERS

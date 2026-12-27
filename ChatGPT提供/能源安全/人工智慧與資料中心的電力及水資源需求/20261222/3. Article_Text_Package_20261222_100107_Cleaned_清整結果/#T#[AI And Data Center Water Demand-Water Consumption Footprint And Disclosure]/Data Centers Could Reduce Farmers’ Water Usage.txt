@@ -1,0 +1,17 @@
+I mentioned back in July that data centers may not consume as much water as we fear and that data centers may use less water per acre than irrigated cropland. At a Farmers Union panel discussion yesterday in Huron, SDSU water expert Ryan Lefers said the data farmers get from SkyNet could reduce agriculture’s outsized water consumption:
+
+Lefers said crop irrigation is the number one user of water in the state. A 2024 report by the South Dakota Association of Rural Water Systems says irrigation accounts for 53% of water use in the state and livestock account for 12%.
+
+The panel discussed how data centers could help agriculture conserve water with soil moisture data and precision irrigation technology.
+
+“We could save something like 20% to 30% of that irrigation water,” Lefers said. “Now you’re talking about reducing the total water use in South Dakota by like 10 to 15%” [Joshua Haiar, “Farmers Relying More on Technology While Remaining Concerned About Data Centers, Convention Shows,” South Dakota Searchlight, 2026.12.10].
+
+Lennox data center advocate Scott Sandal, who makes money selling tech to manage data centers, told the Farmers Union crowd that everybody loves data, so everybody has to love data centers:
+
+Scott Sandal, of Lennox, who works in data center infrastructure, participated in the data center panel. He said afterward that the disconnect between farmers’ enthusiasm for data and their concerns about data centers shows the need for conversation.
+
+“We all love data. We want to dive deeper and deeper and deeper into any data set that we can find for whatever practical use that makes our lives better,” Sandal said. “And that data requires compute, and compute comes from data centers” [Haiar, 2026.12.10].
+
+Of course, instead of buying into a technology that’s driving more fossil fuel usage and carbon emissions, farmers could save water and the environment by unplugging from the tech frenzy and helping restore a stable, non-warming climate.
+
+Email a link to a friend (Opens in new window) Email

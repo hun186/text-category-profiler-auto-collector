@@ -1,0 +1,33 @@
+Artificial intelligence runs on physical infrastructure. The servers that train and operate AI systems sit in large data centers, where they draw electricity around the clock and require cooling. A new study estimates the climate impact of a significant slice of this infrastructure in the United States.
+
+Researchers estimate that 403 US hyperscale data centers were responsible for about 25.7 million metric tons of carbon dioxide during the year ending in April 2025. This is roughly comparable to Denmark's annual carbon dioxide emissions. The facilities support cloud computing and other digital services, as well as AI.
+
+The carbon footprint of America's biggest data centers rivals the entire country
+
+The analysis, published November 16 in Nature Sustainability, estimates that the 403 facilities used about 82 terawatt-hours of electricity between May 2024 and April 2025. This represented approximately 1.8% of all US electricity consumption over the period.
+
+The researchers' lower and higher load scenarios put demand between 68 and 99 terawatt-hours, with associated emissions ranging from 21 million to 31 million metric tons of CO2. The Denmark comparison concerns carbon dioxide emissions attributed to electricity use and not every category of greenhouse gas.
+
+Denmark's CO2 emissions, excluding land use and forestry, were about 25.6 million metric tons in 2024. This estimate is two to three times previous assessments. The analysis covers hyperscale sites, the large facilities built to provide computing and storage capacity. It should not be taken as a complete inventory of every US data center.
+
+The source of electricity is as important as the amount consumed. In the researchers' central scenario, fossil fuels supplied about 54% of the generation attributed to the facilities. Natural gas accounted for roughly 38%, while coal contributed about 15%. Nuclear power supplied around 21%, and renewable sources supplied about 25%.
+
+Fossil fuels remain a major part of AI's energy problems
+
+Emissions also depend on where the data center connects to the grid. Virginia, Oregon, Ohio, and Iowa together accounted for more than half of the electricity demand in the study. A facility drawing power in a region that relies heavily on fossil fuels can carry a different emissions burden from one served by a cleaner generation mix.
+
+Researchers estimated the facility-level electricity demand and then matched it with regional power-generation and emissions data. They did not directly measure each building's electricity use or trace the exact power that reached its servers.
+
+The study also does not separate AI electricity use from cloud storage, business software, and other workloads. The paper reports a range because operators did not publish consistent, facility-level electricity figures. To estimate the demand, the team combined information about individual sites with a model of their likely electrical loads.
+
+The researchers then attributed the emissions using power-plant data for the balancing authorities serving these locations. This approach offers a way to compare facilities, but it is not the same as measuring each operator's actual emissions inventory. Its central estimate is 314 grams of CO2 per kilowatt-hour, below the US average of 348 grams.
+
+The AI infrastructure boom could make the environmental cost worse
+
+This is a snapshot of 403 facilities operating from May 2024 through April 2025, and should not be treated as a forecast. Harvard researchers also point to plans for about 2,000 additional data centers, although planned projects are not guaranteed to be built.
+
+Lawrence Berkeley National Laboratory projects that US data centers could use 11.8% of the country's electricity by 2030, with scenarios ranging from 9.5% to 15.3%. At COP31 in Antalya, the conference presidency and the International Telecommunication Union launched a voluntary pledge calling for greater use of cleaner power, improved energy and water efficiency, and better reporting of AI infrastructure's environmental impacts.
+
+Such commitments do not guarantee lower emissions. The challenge is cleaning up the electricity behind AI as demand grows, while requiring operators to disclose enough information to assess their progress and environmental impact.
+
+Sources: The Associated Press, European Commission, Reuters, The Guardian

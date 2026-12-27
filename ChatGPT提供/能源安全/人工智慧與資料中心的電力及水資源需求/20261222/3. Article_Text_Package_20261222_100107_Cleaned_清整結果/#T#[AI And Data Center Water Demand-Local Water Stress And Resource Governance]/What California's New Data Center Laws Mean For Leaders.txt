@@ -1,0 +1,63 @@
+Karishma Mandal, Founder and CEO of Aidni, writes about AI infrastructure and system designs.
+
+It’s hard to believe, but a full environmental review wasn’t clearly mandatory to win approval to construct a data center in California. But many have shared concerns about connecting data centers to the grid, other electricity customers absorbing part of the data center cost and the little information shared about the power and water consumption.
+
+On September 21, 2026, that started to change.
+
+Governor Gavin Newsom signed seven bills that have been described as the “most comprehensive data center laws in the nation,” according to a press release. The new laws do not ban data centers; they aim to improve transparency and prevent costs from landing on families, the press release said. This could, in turn, change the paperwork timeline and costs for those building a center.
+
+I have been leading AI-infrastructure development for a decade, working with teams building data centers, deploying compute hardware and applying AI models at massive scale. In that time, I’ve found data center rules have been split between general building codes and technical service standards, with very little written for data centers themselves.
+
+This package is a start, but I definitely do not expect it to be the last. It covers four general areas: environmental review; water; energy and noise reporting; and who pays for the grid. Here is a brief summary of each.
+
+1. Environmental Review: A Mandate
+
+Certain qualifying projects are exempt from California Environmental Quality Act (CEQA) requirements.
+
+With the new SB 887, data center projects are prohibited from receiving a categorical exemption from the CEQA. However, projects that meet strict standards, including those related to energy, water and community benefit, may qualify for permit streamlining under CEQA. The governor can certify these projects until January 1, 2032.
+
+It’s also worth noting that Proposition 45, which would have fast-tracked CEQA review for some projects and which opponents said may have overridden SB 887, was rejected by voters on November 3. So the CEQA review under SB 887 stays as it is.
+
+2. Water: No Permit Without Plans
+
+Under AB 2469, a builder will not be approved to construct a new data center, or expand an existing one that would increase the maximum peak water use, without providing a water supply assessment, a projection on water use and efficiency measures and a workforce disclosure. The workforce disclosure includes the proportion of workers expected to live within the county and state of the project, among other details.
+
+Beginning January 1, 2028, a water scarcity plan, or a report that shares the measures that will be implemented during a drought year, is required as well. The bill also says the applicant is responsible for paying for any water upgrade.
+
+AB 2619 adds “good faith” water estimates before a business license and actual usage at every renewal, both under penalty of perjury.
+
+3. Energy And Noise: Going On The Record
+
+AB 1577 requires all data center facilities of 10 megawatts (MW) or more to submit an estimation of their expected energy use, on-site electricity generation and sound levels while seeking permits. The bill also requires the State Energy Resources Conservation and Development Commission to include an electrical load trends assessment for data centers, starting with its 2029 integrated energy policy report.
+
+4. Grid Costs: A Data Center’s Responsibility
+
+Many utilities require significant grid upgrades as the energy data centers demand continues to grow. Now, the data center itself may have to help pay for the transmission upgrades they trigger.
+
+SB 1168 directs the Public Utilities Commission to “assess opportunities for rate structures” that ensure data centers pay a proportionate share of costs from transmission and distribution needs, as well as load increases and procurements. SB 886 caps any interconnection cost refunds at 75% of the utility’s annual net transmission revenue from the facility. Facilities that leave within 10 years of the initial interconnection, or never ramp up to their projected load, will owe an exit fee.
+
+AB 2383 outlines requirements for data centers to “pay a reasonable share of costs relating to wildfire mitigation, wildfire liability, electrification and environmental programs, and other costs typically collected from distribution-level ratepayers.” Although on-site zero-emission power may help reduce what they owe for utility incremental generation costs.
+
+Tariff numbers are still under development, and AB 2469 does not define the baseline for an “increase in peak water use,” as law firm Holland & Knight explained.
+
+This matters for leaders in the data center space because the numbers that are eventually set will decide what new capacity actually costs, so it is worth following those proceedings closely.
+
+For leaders in the data center space, there are a few things I suggest to adapt to these changes:
+
+• Budget for CEQA on every project, including fit-outs of existing buildings.
+
+• Plan for water supply prior to proposal. Water supply is now gated, and the developer pays for upgrades.
+
+• Keep every number consistent. Water and energy figures go to various agencies. Builders should account for potential upfront transmission payments, collateral, 10-year minimum payments, exit fees and wildfire charges.
+
+• Shape the design from day one. Factors such as storage, clean power and recycled water conditions may decide whether a project qualifies for faster court review.
+
+• Look hard at onsite zero-emission power. It could help lower tariff obligations as well as emissions.
+
+• Watch the calendar. SB 886’s rules start applying to interconnection agreements signed on or after January 1, 2027.
+
+My final thought for anyone building data centers, or providing solutions for them, is this: Treat these rules as the starting point, not the finish line. Water, power and the community are now part of the design, not something to sort out at permitting. Get involved in the rule making now, plan for the rules that are coming and don’t wait for the final numbers to start.
+
+The information provided here is not legal advice and does not purport to be a substitute for advice of counsel on any specific matter. For legal advice, you should consult with an attorney concerning your specific situation.
+
+Forbes Business Council is the foremost growth and networking organization for business owners and leaders. Do I qualify?

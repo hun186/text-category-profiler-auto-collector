@@ -1,0 +1,31 @@
+HUNTSVILLE, Ala. (WAFF) - Huntsville residents asked the City Council on Thursday night for specific information about the water and electricity used at the Meta data center off Pulaski Pike.
+
+For nearly two hours, residents brought questions to the council about the data center and the resources it uses. The hyperscale data center has operated since 2021.
+
+“We want actual numbers instead of just estimates and guesses,” Huntsville resident Keely Finnegan said.
+
+“I’d like those numbers... you can email them to me,” Huntsville councilwoman Michelle Watkins said during the meeting.
+
+The numbers are publicly available in Meta’s reports. In 2021, the Huntsville data center withdrew 10 million gallons of water. By 2025, that figure had grown to 93 million gallons, up about 69% from the year before.
+
+huntsville-charts.pdf by beastwuest
+
+That is equal to filling 141 Olympic-size swimming pools, or the amount an average 18-hole golf course uses in a year.
+
+Meta also reports that 85 million gallons of water were consumed at the Huntsville site in 2025. Withdrawn water and consumed water are different measures, according to Meta. Withdrawals are water drawn for the facility and are not necessarily all consumed. The reports do not give a wastewater discharge number.
+
+“It seems like an awful lot of water. And frankly, one of the more, we’ll call it disturbing things, is the growth of the water capacity over those years,” Huntsville councilman John Meredith said.
+
+Electricity use at the data center grew from about 85,000 megawatt-hours in 2021 to more than 1.1 million megawatt-hours in 2025.
+
+huntsville-data-2021-2026.pdf by beastwuest
+
+Meta receives its power directly from the Tennessee Valley Authority, not from Huntsville Utilities.
+
+Councilman John Meredith said that if that arrangement stays in place, with no rate change for utility customers, he can live with it.
+
+“Because that does not affect the city of Huntsville, HU, or the citizens that pull their power from Huntsville Utilities,” Meredith said.
+
+Meta leaders said the data center is not going to raise anyone’s electricity bill.
+
+Data for 2026 is not yet available in Meta’s sustainability report.

@@ -1,0 +1,63 @@
+PJM’s market monitor says data centers have already locked in $29.4 billion in capacity costs and expects the auction closing December 15 to add $5 billion to $10 billion more.
+
+Bidding in PJM Interconnection’s 2029/2030 Base Residual Auction opened December 9 and closes December 15. PJM posts results December 22 after 4 p.m. Eastern. ENB’s December 7 preview explained why the sale is expected to clear at the $337.83 per megawatt-day cap and fall short again. This story asks who pays.
+
+What Changed Since December 7
+
+Delay request: A December 3 FERC notice denied the five consumer advocates’ request for a shortened comment period and PJM’s request for more time, setting answers for 5:00 p.m. Eastern December 17, after bidding closes. The notice does not rule on postponement, and PJM opened the auction on schedule.
+
+FERC meeting: On December 17 at 10:00 a.m. Eastern, FERC’s agenda lists Item E-1, PJM docket EL25-49-003, in the large-load co-location proceeding. The notice does not say what E-1 will decide.
+
+Monitoring Analytics, PJM’s Independent Market Monitor, says including data-center demand in the capacity market caused “an irreversible increase of $29.4 billion in capacity market costs for all customers to date.” Its October 30 analysis splits that by delivery year: $9.33 billion for 2025/2026, $7.27 billion for 2026/2027, $6.50 billion for 2027/2028 and $6.27 billion for 2028/2029.
+
+For December, the monitor says PJM’s delayed backstop filing leaves most forecast data-center load in the auction, which “effectively ensures” a maximum-price result that will “add another $5 to $10 billion of data center related costs to all customers.”
+
+PJM’s board answers that under the cap, “consumer costs associated with the capacity market would not rise from where they are now between mid-2029 and mid-2030.” Both can hold: the monitor measures against an auction without data-center load, the board against today’s capacity costs under the same cap.
+
+November 12, 2026: The monitor reports $29.4 billion and warns of more.
+
+November 25, 2026: PJM’s board declines to seek a delay.
+
+November 27, 2026: Five consumer advocates file at FERC, docket EL27-21-000.
+
+December 9 to 15, 2026: Bidding window.
+
+December 17, 2026: FERC meets at 10:00 a.m. Eastern.
+
+December 22, 2026: PJM posts results after 4 p.m. Eastern.
+
+Bills: Maryland’s consumer advocate says customers have paid data-center-driven capacity costs since June 1, 2025, and will through May 31, 2029. This auction covers June 2029 through May 2030 across 13 states and Washington, D.C.
+
+Indiana: On December 9, regulators approved an interim cut of about 5% in Indiana Michigan Power’s residential non-fuel rates, about $8.08 a month at 1,000 kilowatt-hours, starting January 1, 2027. The state’s consumer counselor said the “sole reason” is revenue from large-load customers. PJM says retail regulators decide how wholesale costs reach data centers.
+
+This is information, not investment advice. A cap clearing would be the fourth straight. The $337.83 cap is 3.9% above the $325 cleared for 2028/2029, but PJM says that reflects a lower accreditation factor for its reference plant, 76% versus 79%, not a higher cap. PJM’s board says the 2030/2031 auction, due in May, “would stand to clear at a substantially higher price than will result from the current cap,” and PJM is considering delaying it.
+
+No result exists yet; a cap clearing is an expectation. The $5 billion to $10 billion range is the monitor’s forecast for this one auction, not a result. The $29.4 billion is a monitor counterfactual: its four yearly figures sum to $29,368,774,464, and it states $29,368,774,465.
+
+PJM’s own board agrees data centers are a root cause of the cost increase, and its monitor puts the damage at $29.4 billion so far. My view: the companies that signed the AI power deals should carry the capacity bill, not households in Ohio or New Jersey, who did not sign those deals and cannot negotiate them. Indiana shows a state can make that happen when large-load revenue is on the books. A price cap only delays the pain; the real cure is new supply, and it is years away. Watch FERC on December 17, PJM on December 22, and then your own bill.
+
+Energy News Beat, “PJM’s 2029/30 Auction Is Expected to Clear at the Cap and Fall Short Again,” December 7, 2026: https://energynewsbeat.co/electrical-generation/pjms-2029-30-auction-is-expected-to-clear-at-the-cap-and-fall-short-again/
+
+PJM Interconnection, “PJM Capacity Auction for 2029/2030 Delivery Year Opens,” December 9, 2026: https://insidelines.pjm.com/pjm-capacity-auction-for-2029-2030-delivery-year-opens/
+
+PJM Interconnection, 2029/2030 Base Residual Auction planning parameters: https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-planning-period-parameters-for-base-residual-auction-report.pdf
+
+PJM Interconnection, Board response to consumer advocates, November 25, 2026: https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20261125-board-response-to-the-consumer-advocates-letter-urging-postponement-of-upcoming-bra.pdf
+
+PJM Interconnection, 2028/2029 auction results release, July 14, 2026: https://www.pjm.com/-/media/about-pjm/newsroom/2026-releases/20260714-pjm-capacity-auction-procures-138318-mw-of-generation-resources.ashx
+
+Monitoring Analytics, press release on the Q3 2026 State of the Market report, November 12, 2026: https://www.monitoringanalytics.com/reports/Market_Messages/Messages/2026q3-som-pjm-press-release.pdf
+
+Monitoring Analytics, 2026 Quarterly State of the Market Report for PJM, January through September: https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2026/2026q3-som-pjm.pdf
+
+Monitoring Analytics, Analysis of the 2028/2029 RPM Base Residual Auction Part A, October 30, 2026: https://www.monitoringanalytics.com/reports/Reports/2026/IMM_Analysis_of_the_20282029_RPM_Base_Residual_Auction_Part_A_20261030.pdf
+
+Federal Register, FERC notice establishing comment period, Docket EL27-21-000, 91 FR 80176, December 8, 2026: https://thefederalregister.org/documents/2026-24850/the-office-of-the-ohio-consumers-counsel-maryland-office-of-people-s-counsel-pennsylvania-office-of-consumer-advocate-de
+
+Federal Energy Regulatory Commission, Sunshine Act notice for the December 17, 2026 open meeting: https://www.ferc.gov/sites/default/files/2026-12/CA12-17-026.pdf
+
+Maryland Office of People’s Counsel, complaint release, November 30, 2026: https://content.govdelivery.com/accounts/MDOPC/bulletins/4348cfe
+
+Indiana Capital Chronicle, “I&M customers to see lower electricity rates starting January under interim deal,” December 9, 2026: https://indianacapitalchronicle.com/2026/12/09/im-customers-to-see-lower-electricity-rates-starting-january-under-interim-deal/
+
+Indiana Utility Regulatory Commission, Interim Order, Cause No. 46454, December 9, 2026 (copy posted by Indiana Capital Chronicle): https://indianacapitalchronicle.com/wp-content/uploads/2026/12/ord_46454_120926.pdf

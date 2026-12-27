@@ -1,0 +1,89 @@
+BAAJA targets rising electricity costs
+
+Nobody enjoys opening an electricity bill and finding an unexpected increase. President Donald Trump signed the Bipartisan American Affordability and Jobs Act of 2026 (BAAJA) into law on December 3, introducing new protections against data center electricity costs being passed on to households.
+
+The new law establishes requirements for qualifying data centers to cover additional power generation and transmission costs associated with their operations, aiming to protect other electricity customers from those expenses.
+
+BAAJA clears both chambers of Congress
+
+The Bipartisan American Affordability and Jobs Act of 2026 received support from lawmakers across party lines. The Senate approved the legislation by a 62–33 vote on November 19, followed by a 249–176 vote in the House on December 1.
+
+President Donald Trump signed the legislation on December 3, completing its passage into law. Federal agencies must now implement its provisions addressing energy infrastructure, permitting procedures, and data center electricity costs.
+
+BAAJA makes operators cover their costs
+
+Under BAAJA, new and existing qualifying data centers face stronger financial obligations for using the electricity grid. The law addresses both existing transmission expenses and additional infrastructure costs attributable to these facilities.
+
+Operators may also be required to cover infrastructure expenses incurred to meet their expected electricity demand, even if their facilities use less power than anticipated or close early. This approach aims to limit costs passed to other customers.
+
+Noman Pixel/Depositphotos
+
+Energy consumption becomes more transparent
+
+Understanding how much electricity large computing facilities consume could become easier under the legislation. The law establishes reporting requirements for covered computing facilities, giving federal regulators more information about their electricity use and associated grid costs.
+
+Greater transparency could help regulators understand where additional electricity infrastructure is needed. The additional information could also help regulators evaluate how electricity infrastructure expenses are allocated among customers.
+
+Little-known fact: The Energy Act of 2020 directed the Department of Energy to study electricity consumption at American data centers.
+
+Cryptocurrency facilities face new rules
+
+Artificial intelligence companies are not the only businesses affected by the legislation. Cryptocurrency mining facilities that meet the law's definition of computational load sites are also subject to provisions designed to prevent additional electricity infrastructure expenses from being shifted to other customers.
+
+Mining proof-of-work cryptocurrencies such as Bitcoin involves computers performing intensive calculations that can require substantial amounts of electricity. Including these facilities broadens the scope of the legislation beyond the rapidly expanding AI industry.
+
+Power projects could move faster
+
+Building new electricity infrastructure often requires developers to navigate lengthy federal approval processes. The law establishes a two-year target for major federal environmental reviews, strengthens coordination among government agencies, and introduces clearer deadlines for certain permitting decisions.
+
+These changes could help utilities expand their systems more efficiently. Faster construction may also reduce delays that prevent new electricity sources from reaching communities with growing power needs.
+
+America's power grid could expand
+
+Electricity generated in one region is not always easily delivered to another. Limited transmission capacity can prevent communities from accessing available power, especially when local demand increases faster than utilities can expand their existing infrastructure.
+
+The legislation would strengthen federal authority over certain interstate transmission projects. In one central modeling scenario, researchers estimate that total U.S. electricity transmission capacity could be approximately 30% higher in 2041 than it would be under the previous policy baseline.
+
+urban_light/Depositphotos
+
+Renewable energy projects could benefit
+
+Wind and solar projects frequently face delays when developers attempt to connect them to existing electricity networks. Expanding transmission infrastructure could allow more renewable energy projects to deliver electricity to homes, businesses, and large industrial facilities.
+
+Research by Rhodium Group projected that key provisions in the original BAAJA proposal could support an additional 17 to 249 gigawatts of clean electricity-generating capacity by 2040, compared with a scenario without the legislation.
+
+Households could see future savings
+
+Americans hoping for lower electricity bills may eventually benefit from changes to the nation's energy infrastructure. Rhodium Group estimated that provisions in the original BAAJA proposal could reduce average annual household electricity bills by $50 to $78 in 2040 compared with a scenario without those changes.
+
+The analysis modeled the legislation as introduced in September 2026, before lawmakers approved the final version. Its findings represent projections rather than guaranteed household savings. Actual electricity bills will continue to depend on regional energy supplies, utility investments, fuel expenses, and other market conditions.
+
+Local communities retain approval powers
+
+Residents concerned about large data center developments would still have opportunities to participate in state and local approval processes. The federal legislation does not automatically replace local zoning requirements or eliminate the permits that developers must obtain from local authorities.
+
+Communities could continue examining potential effects on water supplies, land use, noise, and nearby neighborhoods. Although the law changes certain federal permitting procedures, data center developers must still comply with applicable state and local approval requirements.
+
+Environmental groups remain divided
+
+Environmental organizations have expressed different views about the legislation's potential effects. Some welcome provisions that could expand transmission networks and help renewable energy projects connect to the grid, potentially reducing reliance on electricity generated from fossil fuels.
+
+Others worry that changes to federal environmental reviews could weaken existing protections and limit public participation. These differing reactions highlight the challenges of balancing infrastructure development with environmental safeguards.
+
+Data center companies prepare for changes
+
+The Data Center Coalition, an industry trade association, has emphasized the industry's role in supporting economic growth and electricity affordability. The organization was reviewing the legislation's details ahead of its passage and had not formally endorsed the measure.
+
+Data center operators may need to adjust their infrastructure agreements, financial planning, and electricity purchasing arrangements as the new requirements are implemented. The extent of these changes will depend on federal rulemaking, state regulations, and existing electricity service agreements.
+
+For another data center update tied to tax incentives, electricity demand, and water use, see why Washington state is reconsidering major industry tax breaks.
+
+What happens now that BAAJA is law?
+
+With BAAJA now signed into law, federal regulators must develop rules governing data center electricity costs and energy infrastructure. Several provisions require further regulatory action before their financial effects become apparent to American households.
+
+Expanding power generation and transmission networks will also take time. Changes in household electricity bills will depend on regulatory implementation, regional energy markets, construction progress, and decisions made by local utility companies.
+
+For another data center update tied to local growth, infrastructure concerns, and community planning, see why a Tennessee town's expansion plans have stalled over a mysterious project.
+
+How should electricity infrastructure costs be divided between data center operators, utilities, and households? Share your thoughts in the comments.

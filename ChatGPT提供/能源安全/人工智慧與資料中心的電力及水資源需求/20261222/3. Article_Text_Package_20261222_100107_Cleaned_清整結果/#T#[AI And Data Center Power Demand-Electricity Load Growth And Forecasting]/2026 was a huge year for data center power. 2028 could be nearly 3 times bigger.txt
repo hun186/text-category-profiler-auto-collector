@@ -1,0 +1,15 @@
+Think this year's been a big one for data centers and their relentless power demands? Wait until you get a load of 2028.
+
+A new report from Goldman Sachs Research estimates that the US will add about 52 gigawatts of data center power capacity in 2028 — nearly triple the 18 gigawatts expected this year and more than five times last year's additions. That's after data center power capacity and demand grew nearly 30% year over year so far in 2026, with data centers accounting for more than a third of all US power demand growth.
+
+The forecast suggests that many of the issues associated with the AI boom — from rising electricity bills to competition for power and growing community opposition to data centers — could get considerably worse before the decade is out.
+
+It's not just that tech companies are building more data centers. They're building bigger and more power-hungry ones. Goldman expects the average power capacity of a US data center building to reach 49 megawatts in 2028, up from 31 this year and 16 in 2020. The growth is also expected to be highly concentrated geographically. Virginia and Texas alone are projected to account for 36% of new US data center power capacity in 2028.
+
+The projected growth in 2028 far exceeds the assumptions underpinning Goldman's existing natural gas outlook, which anticipates average annual data center power capacity additions of 28 gigawatts from 2027 through 2035. The analysts said the new estimates reinforced their bullish outlook for US natural gas prices through 2030.
+
+But that growth isn't guaranteed. While Goldman's estimates already account for historical rates of project delays and cancellations, roughly half of the data center power capacity expected to come online in 2028 isn't yet under construction. The analysts warned that political changes following the midterm elections, as well as growing local opposition to data centers, could lead to more project delays and cancellations than expected.
+
+In other words, the AI industry's appetite for power is growing just as political tolerance for that appetite is being tested.
+
+Follow Rani Molla on X at @ranimolla or email her at rani.molla@yahooinc.com.

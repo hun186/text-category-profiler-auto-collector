@@ -1,0 +1,41 @@
+The rapid proliferation of data centers to support the ongoing AI boom has triggered widespread public backlash in the United States and Europe, with one of the major issues being the potential for these facilities to compete with local communities for limited supplies of energy and water.
+
+A new study underscores that concern, showing that at least 25 percent of the world's data centers operate in places where water demand exceeds supply for part of the year. The findings provide a valuable starting point for efforts to measure and mitigate the facilities' environmental impact.
+
+Recent estimates suggest that the world's data centers use between 313 and 764 billion liters of water annually for cooling. Though substantial, this volume is dwarfed by other sources of water demand, according to Stanford University engineer and hydrologist Lorenzo Rosa, who led the research team. "Irrigation is almost 1,000 times more, so, globally, it's very small," he said.
+
+Get Climate Coach newsletter
+
+And while not all data centers are big guzzlers, every drop matters in arid or drought-prone regions, where an individual facility's needs could trigger fierce competition for water in the surrounding area when supply runs short.
+
+To identify such water-stressed sites, Rosa and colleagues utilized a database of 9,347 data centers around the world — one of the largest inventories available, though probably not a complete list, the researchers noted.
+
+They then deployed a supercomputer to determine the local water supply and demand by existing communities as well as agricultural and industrial users in 50-kilometer-by-50-kilometer map "pixels" encompassing those data centers. (The hydrologic measurements, based on extensively validated data from 2001 to 2010, may represent an underestimate of water stress, given the steady march of climate change.)
+
+The team determined that a quarter of these data centers sit within areas experiencing a shortfall of water supply for at least one month annually but that a small though sizable number are in far drier locales. "Globally, 6 percent of data centers are located in regions that face nine to 12 months of scarcity," Rosa said.
+
+Most Read From The Washington Post
+
+Texas lieutenant governor supports stripping Democratic successor of powers
+
+Statue mocking Trump's bone spurs appears on Mall before Veterans Day
+
+Mississippi reaches deadline to count Senate ballots; Democrat still has lead
+
+Hegseth impeachment effort is blocked by House Republicans
+
+Hegseth impeachment effort begins in House, focused on Iran war
+
+The researchers also projected how rising global temperatures might influence water stress by replicating their model in a world that has warmed by 3 degrees Celsius — a possible outcome in many models if greenhouse gas emissions are not brought under control. In that scenario, one-third of all existing data centers would be in areas experiencing water shortfalls for at least one month every year.
+
+"Now we have a really rigorous study that tells us … the water-stress levels of the specific locations where those data centers are located," said Eric Masanet, an engineer specializing in sustainable technology at the University of California at Santa Barbara. He was not involved in the work.
+
+The study, published in Environmental Science & Technology, does not directly link data centers to water shortages, and their impact on water-stressed regions depends heavily on how water is used in the facilities' cooling process.
+
+"There are data centers that can use very little or no water," Masanet said, whereas others use evaporative cooling that consumes water pulled from municipal or natural sources. Unfortunately, he added, the companies constructing and operating these facilities remain close-lipped about their design and capacity. "There's not a lot of transparency."
+
+Rosa wants to drill deeper into localized use at specific locations where water stress and shortages might become particularly problematic, findings that he hopes might provide guidance for companies looking to build out their processing capacity in a more sustainable manner. "They have the capital to do that, but sometimes they don't know how to do it," he said.
+
+Masanet pointed out that existing data centers can be upgraded to improve their water-use footprint, with the Rosa team's study providing the foundation for the development of evidence-based regulations and incentives to ensure sustainable planning and operation.
+
+"We need to think about this as an enabling set of research that's going to help us maybe start solving these problems," he said.

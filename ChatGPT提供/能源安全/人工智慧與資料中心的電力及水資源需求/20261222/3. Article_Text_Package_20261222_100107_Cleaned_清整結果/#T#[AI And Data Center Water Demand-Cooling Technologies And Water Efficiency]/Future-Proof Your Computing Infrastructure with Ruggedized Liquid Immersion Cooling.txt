@@ -1,0 +1,23 @@
+Own the Edge®: Bringing Xeon-Powered Computing to the Tactical Edge with IcePiercer®
+
+The demand for computing power is moving beyond the traditional data center. In defense and public sector environments, artificial intelligence, sensor data processing, and increasingly complex applications must operate closer to where information is collected. Yet the places that need this capability most, including ships, vehicles, and other remote or mobile settings, often have limited space and demanding environmental conditions.
+
+To own the edge is to give operators greater control over where data is processed, how information is managed and how quickly insights can support mission decisions. Leonardo DRS IcePiercer helps address those constraints. The ruggedized, self-contained system uses single-phase liquid immersion cooling to support high-density computing in harsh environments. Paired with servers powered by Intel® Xeon® processors, it offers a way to bring demanding workloads closer to the point of need.
+
+Processing Power for Critical Workloads
+
+Intel Xeon processors are designed to support a broad range of demanding workloads. Built-in accelerators can improve performance for applications involving AI, data analytics, networking, storage, and high-performance computing. For public sector users, those capabilities are relevant to intelligence, surveillance and reconnaissance systems, command and control applications, and communications networks.
+
+Running these workloads at the edge can help teams process information nearer to its source rather than relying exclusively on distant infrastructure. But greater processing capability also brings a practical challenge: advanced servers generate heat, and conventional air cooling can limit how much computing equipment can be deployed in a constrained space. Processing data closer to the source gives customers greater control and helps put actionable insight in operators’ hands at mission speed.
+
+Cooling Designed for Demanding Environments
+
+IcePiercer provides a solution to that challenge by submerging computing components in a circulating, nonconductive cooling fluid. The fluid draws heat away from the electronics, allowing the system to manage thermal loads associated with dense computing infrastructure. Leonardo DRS has ruggedized this established cooling approach for harsh and mobile applications, with a scalable, all-in-one design and minimal site requirements.
+
+For operators, the potential benefits extend beyond cooling alone. IcePiercer is designed to increase computing density while reducing the physical footprint and noise associated with traditional fan-based systems. Improved cooling efficiency and payload reliability can also help organizations make better use of available power and support long-term operational needs. Owning the edge means giving customers a practical, resilient way to operate and control critical workloads wherever the mission takes them.
+
+These considerations matter when deploying critical computing capabilities on a ship, in a mobile vehicle or at another location where infrastructure is limited. Xeon processors supply the performance and workload acceleration needed for complex applications. IcePiercer supplies a ruggedized thermal management approach that helps make dense computing more practical outside the data center. Together, they address two sides of the same challenge: how to deliver substantial computing capability while working within the space, power and environmental constraints of the tactical edge.
+
+As public sector workloads continue to grow, that combination offers a flexible foundation for placing more processing power where it can be put to work. By helping customers bring data processing, AI-enabled applications and computing capacity closer to the mission, IcePiercer helps them own the edge: maintaining greater control over their data, their infrastructure and the decisions that matter most.
+
+Learn more about how Leonardo DRS IcePiercer® helps customers bring high-density computing to the tactical edge: LeonardoDRS.com/IcePiercer

@@ -1,0 +1,47 @@
+From left, Ryan Lefers, director of the South Dakota Water Resource Institute, Mike Jaspers with East River Electric Power Cooperative, and Scott Sandal, who works in data center infrastructure, participate in the South Dakota Farmers Union's data center panel on Wednesday in Huron. (Photo by Joshua Haiar/South Dakota Searchlight)
+
+HURON — A gathering of South Dakota farmers this week showed that some are embracing the data and technology that make their operations more efficient, while remaining concerned about the potentially negative effects of data centers that help enable those advancements.
+
+During a data center panel discussion hosted by South Dakota Farmers Union at its annual convention Wednesday in Huron, farmers and ranchers raised questions about the economic benefits of data centers and concerns about water consumption, electricity rates and environmental impacts.
+
+Other speakers at the convention highlighted how dependent modern agriculture has become on the technology that data centers help support. From GPS-guided equipment to automated fertilizer applications and virtual fencing, farmers are using increasingly sophisticated technology to manage their operations.
+
+Advanced computing, supported by data centers, is also helping researchers improve crop and livestock genetics, develop more accurate weather models and identify ways to cut input costs and conserve natural resources.
+
+Board advances policy requiring inclusion of AI in South Dakota university degree programs
+
+Scott Sandal, of Lennox, who works in data center infrastructure, participated in the data center panel. He said afterward that the disconnect between farmers' enthusiasm for data and their concerns about data centers shows the need for conversation.
+
+"We all love data. We want to dive deeper and deeper and deeper into any data set that we can find for whatever practical use that makes our lives better," Sandal said. "And that data requires compute, and compute comes from data centers."
+
+Multiple farmers questioned whether the benefits of that computing power justify the natural resources and energy it requires.
+
+Water consumption was a recurring concern throughout the discussion. One farmer questioned whether expanding data centers would create another source of competition between agricultural and nonagricultural water users.
+
+"It sure looks like a fight is coming," he told the panel.
+
+The panel's water resources expert, Ryan Lefers, said water consumption varies considerably depending on a data center's size and cooling technology. Lefers directs the South Dakota Water Resource Institute at South Dakota State University in Brookings.
+
+He said while some data centers rely heavily on water to cool equipment, others can operate with minimal water consumption by using alternative cooling systems. However, he said those systems may require additional electricity.
+
+Lefers said crop irrigation is the number one user of water in the state. A 2024 report by the South Dakota Association of Rural Water Systems says irrigation accounts for 53% of water use in the state and livestock account for 12%.
+
+The panel discussed how data centers could help agriculture conserve water with soil moisture data and precision irrigation technology.
+
+"We could save something like 20% to 30% of that irrigation water," Lefers said. "Now you're talking about reducing the total water use in South Dakota by like 10 to 15%."
+
+Electricity demand was another prominent concern. Multiple farmers questioned whether large-scale data centers would drive up utility rates or compromise the reliability of the electrical grid.
+
+SUBSCRIBE: GET THE MORNING HEADLINES DELIVERED TO YOUR INBOX.
+
+East River Electric Power Cooperative's Mike Jaspers served on the panel. He said the cooperative, based in Madison, is requiring prospective large data centers to cover engineering studies and the costs of additional electrical generation and transmission infrastructure needed to serve their facilities.
+
+"We need to build generation to serve your load, and you're going to cover that upfront," he said.
+
+Panelists said people should encourage local governments to evaluate developments individually, establish appropriate zoning requirements and seek commitments from developers. Sandal said communities could require continuous monitoring and public reporting of water consumption, electricity demand and noise levels.
+
+Underlying many of the questions was a broader concern about who ultimately benefits and whether those benefits outweigh the costs, including more demand for burning fuels that contribute to climate change.
+
+Sandal pointed to things like medical research and agricultural innovation as examples of data centers being put to good use. He suggested communities consider how a proposed facility would be used when deciding whether its development is worthwhile.
+
+Farmers are not alone. Similar concerns are playing out across the state as local governments grapple with how to regulate data center development. In Huron, where the Farmers Union convention occurred, the City Commission recently approved a 62-day moratorium on data centers, after a proposal surfaced for a 200-megawatt facility. Data centers consuming that much power are described as "hyperscale." Although there are smaller data centers operating in the state, there are currently no hyperscale facilities.

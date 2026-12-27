@@ -1,0 +1,101 @@
+If you like this article, share it with your friends.
+
+With exorbitant construction costs, intense competition for fresh water, and the jostle for space amid a housing crisis, Australia may seem like a strange place for data centre investment. But years after they began spreading across places like Ireland and the rural United States, this digital infrastructure — increasingly and intricately linked to the global economy — has come knocking on our shores.
+
+Not everyone’s happy about it. Just this week, Sydney’s north shore fended off the $1.2 billion “Project Mars” development that would have seen a data centre sandwiched between homes and schools. Developer Goodman Group announced on Monday it was pulling the proposed centre after a sustained community campaign to stop its construction.
+
+But this growing chorus of concerns is unlikely to stop the boom in data processing plants elsewhere. But with the infrastructure being powered by eye-watering amounts of electricity and water, the federal government has been pushed to act, pledging that data centre operators will be required to fully offset their energy use with renewables.
+
+However, a national cabinet meeting in August saw only an agreement to mandate “standards” for energy, water and land usage by data centres (leaving out what would mean in practice). Those standards likely won’t be retrospective, with ABC reporting showing that the dozens of bigger data centres already approved (but not yet built) won’t have to comply.
+
+Is Donald Trump hyping AI for the economy or the memes?
+
+Australia now has a raft of proposals, investigations and dollars on the table, including but not limited to: SA’s royal commission on AI, an office of AI within the prime minister’s department, a national AI plan, a condition for wind energy to make up 40% of electricity powering NSW centres, a hyperscale centre in western Sydney in partnership with OpenAI, billion-dollar investments from Microsoft and Amazon, and a proposed ban on data centres being built within 150 metres of Victorian homes.
+
+Independent. Irreverent. In your inbox
+
+A consultation paper on the draft national standards for AI reads like any government paper saying both everything and nothing: data centre construction and operation “must be on terms that work for Australians”, but they are considered “critical infrastructure”.
+
+You’d be forgiven for wondering what that will even mean.
+
+Energy Minister Chris Bowen has been steadfast on his plan to make data centres use renewable energy rather than siphon off more oil and gas resources, despite Queensland and the Northern Territory repeatedly saying they want to be able to use fossil fuels.
+
+Currently, there are at least 162 data centres across Australia that power not only large language models such as ChatGPT, but also host cloud storage and make the internet-at-large possible. A further 90 are planned, mostly in NSW, according to Climate Council research, the sum of which could use 13% of Australia’s national electricity market by 2035-36, according to the Australian Energy Market Operator.
+
+The future impact on power prices for Australia’s grid could be up to 25% hikes in the next 10 years if new sources of power (such as new wind or solar farms) aren’t brought online, according to Genevieve Henderson, a senior researcher at the Climate Council.
+
+“There’s a lot that needs to happen before legislation is introduced,” Henderson says, citing the need for “watertight” laws that actually ensure operators are accountable for the energy sources they use.
+
+Despite Anthony Albanese maintaining the “social licence” of data centres is important, the Australian Energy Market Operator has forecast that data centre demand will increase seven-fold by 2035.
+
+The back and forth has been roundly criticised, foremost by the Greens, who have called for a moratorium on data centre approvals until standards are agreed — something Ireland tried in 2021, with mixed results.
+
+Ireland’s ‘cautionary tale’
+
+Thanks to its low corporate tax rate, Ireland was one of the first countries to welcome the data centre industry, with at least 129 now built across a country only slightly larger than Tasmania.
+
+And come they did. By 2026, the country was cited as a “cautionary example” by the UN, with an often-quoted effective moratorium on data centres from 2021 actually a regulator’s ban on new data centres being connected to the grid because of fears for energy security. In other words, brown-outs.
+
+Patrick Bresnihan, associate professor at Maynooth University near Dublin, says data centres in Ireland are given an “irrational allocation” of resources based on what they contribute to the economy and society.
+
+He cites research by fellow Irish academic Hannah Daly that found all new wind energy — the majority of Ireland’s renewables sector — was absorbed by data centre operations between 2017 and 2023, meaning there was no net reduction in fossil fuel emissions.
+
+Today, data centres occupy 23% of Ireland’s electrical grid, up from 5% in 2015, which Bresnihan says is “colossal”. Simultaneously, Ireland has the highest household electricity prices in the European Union.
+
+“We’re so far out on our own in that sense, in terms of the concentration here,” he says, that the Irish have become “a public that knows more about data centres than other publics”, with increasing protests and backlash to building proposals.
+
+Officially, Ireland’s energy regulator has announced most new data centres will have to be powered by 80% renewables within six years, but the softly spoken academic pointed out this does not account for what happens to the infrastructure used to generate power in the interim.
+
+Humanity’s end of days is good for business — just ask the AI cartel
+
+Data centres were still being built after the 2021 grid lock-out, Bresnihan notes, “[they] just built gas plants instead”.
+
+“So what you’d see was planning permissions or developments that were for data centres plus very large gas-fired power plants — which is also terrible, because that locks us into gas infrastructure, and is bad for emissions, and so on.”
+
+He says Ireland’s government has run a similar line to the Albanese cabinet, in encouraging more tech companies to set up shop and defining them as “good energy citizens” in providing digital and energy infrastructure.
+
+Bresnihan is one of the authors of a working paper published in September that says claims about the economic benefits and value of data centres to Ireland are wildly exaggerated, including total jobs generated, and the actual costs to the Irish environment and society are significant.
+
+“[Their] investment is debt-fuelled and not producing anything of great social or economic value … and it’s so intensively extractive,” Bresnihan says.
+
+The issue, as in Australia, is how to regulate them.
+
+Spain’s government recently suggested a wildly different approach: drafting laws requiring four-fifths of data centres’ power to come from renewables installed before the power is switched on, alongside a host of national digital security measures.
+
+“We need a pause in which to think a little bit more strategically about the industrial strategy that we need and want… [rather than] the arms race happening now,” Bresnihan says. He and his fellow authors are calling for a formal moratorium on data centres in Ireland based on the findings of their research.
+
+Based on the response to OpenAI’s Medicare breach, more regulation rather than less may be a more attractive end result for Australia.
+
+And as a recent submission from the UNSW AI Institute to a Tasmanian inquiry notes: “Data centres do not, by themselves, build a local AI industry or deliver lasting community benefit.”
+
+Germany, which hosts at least 500 data centres — second in the world behind the US — introduced a world-first law in 2023 requiring data centres over a certain capacity to offset their power usage with 100% renewable energy by 2027, known as the Energieeffizienzgesetz or “EnEfG”.
+
+Kristin Weiß, an energy research fellow at the University of Würzburg in southern Germany, describes the country’s approach to regulation as an attempt to reconcile the need for data centres more broadly while maintaining an efficient energy grid.
+
+Germany’s minister for digital transformation, Karsten Wildberger, has said his government wants to double Germany’s data centre capacity by 2030, while the EU announced a €20 billion (A$33 billion) fund for AI gigafactories in early 2025 — one-tenth of a €200 billion (A$330 billion) commitment to AI investment across the union.
+
+While a proposed amendment now before the German parliament would postpone the renewables requirement to 2030, Weiß says the objectives were still the same: keeping Germany’s economy in the digital race while also meeting its climate goals.
+
+However, Weiß tells Crikey it’s “too early” to tell if Germany’s approach is working, given timing and evidence.
+
+“I think there’s just empirical data missing to actually assess whether it was effective or not in practice,” Weiß says.
+
+While some of this could be viewed as irrelevant given the UN’s warning that the world will likely pass a 1.5°C increase in global temperatures by 2030, there is the immediate impact for residents living nearby, which is an increasing concern in metropolitan areas of Australia such as Western Sydney.
+
+Doomsday AI cultists aren’t just good marketers — they’re capturing governments
+
+Weiß stresses using solely renewable energy is not up to data centre operators alone, and depends on things like the availability of such energy sources, the capacity of the German grid, and whether operators can get supply in the first place. “It’s very complex,” she says.
+
+“The objectives [of the EnEfG] are broader than just requiring data centres to use renewable energy … I would be careful to measure the success of the act against only one of these objectives,” she adds.
+
+The German Green party — the second-largest opposition after the far-right Alternative fur Deutschland — have roundly rejected the government’s data centre strategy, however, decrying it as “greenwashing”.
+
+Bundestag members Rebecca Lenhard and Anna Lührmann said in March the global race to build data centres “must not be a license for uncontrolled and purely investor-driven expansion in Germany” and called for further work to better regulate sustainable growth of the industry.
+
+For Germans, however, the debate seems a lot less uncertain than what Australians fear might be moving in next door.
+
+“I can’t tell you why it is, but it doesn’t seem to be such a big topic in the [German] public discussion right now,” Weiß says when asked what the population makes of the super-sized blocks now a common sight across Europe.
+
+“[It’s] not an actual fear that people have.”
+
+Esther Linder is a freelance photojournalist.

@@ -1,0 +1,61 @@
+Venkatesh Gokulraju, technical director of forward deployed-engineering at Lancesoft, specializes in AI-driven network automation.
+
+In November 2026, OpenAI launched its Global Protectors Program to build grid flexibility into future campuses. As part of this program, its planned Effingham County, Georgia campus is expected to need about 3,200 megawatts of electricity, and Georgia Power can curtail up to 1,000 megawatts of that demand. The campus is still in development, and Georgia Power declined to say when it can call on the resource or how reductions will be verified.
+
+In a related example, Google reported in August 2025 that it was reducing machine learning (ML) demand during three grid events at a site served by Omaha Public Power District. At the same time, they also announced two new utility agreements targeting ML workloads.
+
+In other words, workload flexibility is now a concrete data center engineering consideration.
+
+For example, an AI campus can be ready for customers while its electricity remains conditional. When grid conditions deteriorate, the utility agreement may require a reduction in demand. And the grid’s right to “unplug” a campus is shorthand for defined curtailment rights, but this often affects only part of its demand, with provisional connections, interruptible tariffs and demand-response agreements each having different rules.
+
+Power projects built in 2025 took a median of more than five years from interconnection request to commercial operation, according to Berkeley Lab data. That figure describes the new power supply pipeline, not a wait for data centers, but it shows why conditional access is attractive.
+
+Because of the impact on the ability to complete workloads, defining access belongs in the architecture discussion before the operator sells computing capacity. This creates the ability to translate power restrictions into dependable customer service.
+
+Two promises share one power budget.
+
+The emerging problem is a mismatch between two promises. The power agreement may permit reduced supply, while the customer service-level agreement (SLA) promises availability, response times or job completion. A permitted grid event can still leave the operator failing its customers.
+
+That’s why data center architectural conversations should begin with the operating terms. Establish who can call an event, how much notice is provided, the required reduction or import ceiling and how long restrictions may last. Similarly, understand event frequency and cumulative exposure, including where limits are absent. Define measurement, restoration conditions and the consequences of missed commitments.
+
+Then express the customer promise in workload terms: Interactive inference needs latency and availability targets; batch processing needs completion deadlines; training needs an agreed limit on lost progress and a recovery objective. Simply excluding grid events from an uptime calculation leaves customers without an explanation of the service they can expect.
+
+Decide which work yields.
+
+Engineering starts with a measured minimum operating load: essential networking, storage, security, cooling and controls, plus protected applications. Reserve this protected load before offering flexible capacity. The remaining power budget can then go to work that can slow down, move or pause.
+
+I sort that work into three tiers:
+
+• Protected work keeps running.
+
+• Adaptable work, such as some inference, accepts bounded degradation or moves elsewhere.
+
+• Deferrable work, such as check pointable training and batch analytics, pauses and resumes within an agreed deadline.
+
+To get a full picture, classify each workload by deadline, saved state, checkpoint duration and restart cost, and then specify its permitted action in advance.
+
+Moving work requires destination power and compute, prepared data and acceptable latency. Two cloud regions, for instance, may still share exposure to the same weather event or electrical constraint.
+
+Turn warnings into actions that finish in time.
+
+My company is developing an early-warning system for data centers, which impacts my view here, but I believe this design rule applies regardless of how it’s achieved: Connect every warning to a protective action that can finish in time.
+
+For interruptible power, that means combining utility instructions with facility telemetry and workload state to judge whether a proposed response is actually executable.
+
+Forecasts can create preparation time, but their uncertainty must stay visible. Use them to save checkpoints, reserve alternate capacity or stop admitting long jobs. Execute curtailment through authenticated instructions and approved policies, with independent electrical protection and local controls.
+
+Consider an illustrative campus drawing 100 megawatts that must reach an 80-megawatt import ceiling within 10 minutes and hold it for two hours. Pausing one-fifth of its GPUs does not prove compliance, as cooling and other facility loads still draw power, and checkpointing can briefly raise storage activity. As Neil Osnato, an energy analyst from the Persistence Analytics Group, told TechTarget, a campus should be credited for “the megawatts it can demonstrably release to the grid.” Verify the result at the agreed facility meter.
+
+If saving state and reducing demand take longer than the available notice, the operator needs a faster path: earlier checkpoints, immediate throttling or an approved stop with bounded work loss. A forecast cannot become a prerequisite for honoring the agreement.
+
+Plan the return alongside the cut.
+
+Recovery deserves equal attention. Restarting deferred jobs while recharging batteries and recovering cooling can create a second demand peak.
+
+To mitigate this concern, require a release condition consistent with the utility agreement, then bring workloads back within a defined ramp. Batteries used for flexibility also need an explicit reserve for essential operations.
+
+The commercial case should reflect these costs. Compare earlier access to power with deferred output, lost computation, reserved failover capacity and recovery overhead. Nameplate megawatts alone cannot describe the capacity a customer can depend on.
+
+Before commissioning, run a witnessed exercise that includes short notice, a missed forecast and a second event during recovery. Measure the time to meet the power limit, the verified reduction, customer service performance and lost work.
+
+Finally, assign one accountable owner across facilities, platform engineering and commercial commitments. The next AI capacity purchase should include a tested curtailment-and-recovery plan before the first customer workload arrives.

@@ -1,0 +1,71 @@
+A new report published by ERCOT says Texas Data centers to receive up to $214 billion in taxpayer funds. Gov.-elect Gina Hinojosa and members of the state legislature have said they plan to reverse taxpayer-funded subsidies for data centers.
+
+Published: December 16, 2026 10:57pm
+
+A new report published by the Electric Reliability Council of Texas, ERCOT, about approved data center projects in Texas highlights key facts related to water usage, job creation and foreign ownership.
+
+It also details that multi-million- and billion-dollar companies would be getting billions of dollars in taxpayer-funded “financial assistance” over the next decade and construction jobs would rely on out-of-state labor.
+
+Gov.-elect Gina Hinojosa and members of the state legislature have said they plan to reverse taxpayer-funded subsidies for data centers. Hinojosa has also said that construction of data centers should ensure that union workers and Texans are hired, The Center Square reported. When asked to comment on the latest data in the report, her transition team did not immediately respond to requests for comment.
+
+Of the several directives issued by outgoing Gov. Greg Abbott, data centers were required to pay for their own costs, use their own water, minimize noise and impact on local communities, among other restrictions. Most companies said they were complying, The Center Square reported. Data in the report indicates new projects likely aren’t.
+
+In response to one of Abbott’s directives, ERCOT surveyed and audited more than 400 data center companies. It published its findings in a new “Data Center State and Community Impact Report,” detailing responses from 429 of 433 data center companies. They represent 177.4 GW of requested grid demand, The Center Square reported.
+
+While publishing the data, ERCOT also said it approved hundreds of data center projects.
+
+Data centers to receive up to $214 billion in taxpayer funds
+
+Respondents to ERCOT’s survey said they plan to make a combined capital investment of $4 trillion, 96% of it for Large Loads (projects of 75 MW or more). Roughly one third, $1.5 trillion, is expected to go to Texas companies or residents, according to the report.
+
+About a third said they applied or were receiving “taxpayer-funded assistance” totaling a combined $214 billion, or 14% of “Texas-linked investment.” ERCOT said it could only confirm one quarter of this amount.
+
+Taxpayer funds would be received in the 2030s, peaking at $12 billion a year in 2033, according to the report.
+
+24% represent foreign ownership; 11% foreign government investor
+
+More than half of respondents said their companies have changed or expect to change ownership and foreign ownership is “common,” ERCOT said.
+
+About 24% of respondents that represent 34% of requested grid demand, “report at least one entity in their direct or indirect ownership chain that is organized or headquartered outside the United States,” according to the report. Because ERCOT says it didn’t “ask the size of these stakes,” it didn’t receive complete responses. The “responses do not show whether that entity is the sole owner, a majority owner, or one of several minority investors,” it said. When asked why ERCOT didn’t ask this, it didn’t immediately respond.
+
+“Separately, 11% of facilities report a foreign government investor holding or controlling a direct or indirect interest of any size, such as a sovereign wealth fund, public pension fund, or state-owned enterprise,” according to the report.
+
+“Four facilities (0.7% of requested grid demand) report that a Chinese citizen directly or indirectly holds or controls 5% or more, and the same four report an interest held by an entity that Chinese citizens majority-own or control.”
+
+Majority of jobs would be temporary construction jobs, from out of state
+
+According to ERCOT’s survey, respondents said there will be a combined 598,000 construction jobs created at a peak and roughly 74,000 permanent jobs.
+
+ERCOT estimates this is “roughly eight construction workers for every permanent hire.”
+
+“Because each site reaches its construction workforce peak at a different time, statewide construction employment across all sites would top out at about 418,000 in early 2028, nearly half of the 924,000 construction jobs in Texas,” ERCOT said.
+
+“A workforce at that scale would rely on regional and out-of-state labor and add temporary demand for housing, roads, and services near sites,” it added. Whereas permanent jobs “are more likely to directly support local residents.”
+
+“Larger projects expect to hire less locally: under a fifth of construction hiring is local at projects investing more than $25 billion,” ERCOT said.
+
+Developers plan about $29 billion of off-site infrastructure. Combined facilities, if all are built, will occupy about 150,000 acres, about three-quarters the size of Austin. Facilities expect to operate for decades, but fewer than half have an end-of-life plan, the report notes. Most reported little or no local setback requirements, and few plan to exceed it; two-thirds said they don’t currently have an end-use customer, according to the report.
+
+Water usage: nine facilities alone to draw 100 million gallons of water a year
+
+Of those who responded, planned data center facility water use amounts to 0.1% of Texas' 2024 water use, however, a quarter of facilities (104) did not report planned water use. Because of this, actual withdrawals “could be substantially higher,” ERCOT said.
+
+Those who did respond said they plan to withdraw 4.4 billion gallons a year with 65% of withdrawals coming from municipal supplies. Of 325 respondents, nine facilities said they “each plan to withdraw at least 100 million gallons a year.”
+
+Majority of companies haven’t done noise, light, traffic impact studies
+
+“Most protections for neighbors are planned but not yet studied, and with few state or county requirements in place, they rest largely on developers' own commitments,” ERCOT said. “The typical facility expects noise to peak at 55 dBA at the nearest home … right at the outdoor level EPA identifies as protecting against annoyance,” creating “a steady background hum, louder than a quiet urban night.”
+
+Most facilities said they plan to limit noise by creating “noise or visibility barriers (88%) and shielded or downward-facing lighting (96%) among those that answered, but few have completed the studies that would show how well those measures limit effects on neighbors,” ERCOT said.
+
+Only 22% of respondents said they completed a noise study; 6% a lighting impact assessment; 21% conducted a traffic impact analysis. Construction is expected to bring five to six times the daily traffic of normal operations, ERCOT said.
+
+Half haven’t coordinated with emergency responders about hazardous materials
+
+Most facilities that plan to store hazardous materials would hold large volumes of diesel; half have not yet coordinated with local emergency responders, according to the report.
+
+Of the 241 facilities planning to store hazardous materials, 81% said they will be storing a large enough volume of diesel to require an EPA spill prevention plan and annual chemical inventory filings with local emergency planners and fire departments.
+
+“However, half of the facilities (120 of 241) have taken none of the four steps the RFI asked about to prepare local responders: coordinating with local fire, EMS and law enforcement; setting up a process to notify the community in an emergency; providing training or equipment to responders; or signing mutual aid agreements,” ERCOT said.
+
+When asked why ERCOT approved hundreds of data center projects that haven’t performed community impact assessments related to light, noise and traffic, why projects were approved that include $214 billion in taxpayer “financial assistance,” why the majority haven’t taken emergency preparedness steps, don’t have end of life plans and at least more than a third are tied to foreign ownership, including China, ERCOT did not immediately respond.

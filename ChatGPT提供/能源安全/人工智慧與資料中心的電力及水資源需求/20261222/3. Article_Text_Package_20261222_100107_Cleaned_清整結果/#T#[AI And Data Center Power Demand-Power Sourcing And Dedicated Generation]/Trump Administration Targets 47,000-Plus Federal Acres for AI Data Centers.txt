@@ -1,0 +1,39 @@
+More than 47,200 acres of federally owned land have been identified as suitable for, under consideration for, or already selected for AI data center infrastructure, according to a CNN tally. That footprint, larger than Washington, DC, spans former nuclear weapons and uranium-enrichment sites managed by the Department of Energy, public lands overseen by the Bureau of Land Management, and underused parcels at military installations.
+
+Local opposition is reshaping where developers look for land
+
+Voters have backed data center restrictions in 44 of 45 local referendums cited in Associated Press reporting, signaling broad public resistance.
+
+Federal land offers developers a potential path around that opposition. Concerns about electricity demand, water consumption, noise, and effects on utility rates have driven communities to impose restrictions, making federally owned parcels an increasingly attractive alternative.
+
+Ohio's former uranium site is the furthest-along project
+
+SB Energy is building on a DOE property in Piketon where uranium enrichment once took place and where cleanup remains unfinished.
+
+The most advanced project is in Piketon, Ohio, where SB Energy, a SoftBank Group company, is constructing on a DOE site that formerly housed a uranium-enrichment plant. Cleanup at the site is not complete. Construction began in March 2026, and the first phases are expected to come online in early 2028. SB Energy has described the planned development as the world's largest AI data center, though that description is the company's own and has not been independently verified.
+
+Kentucky and South Carolina nuclear sites are also in play
+
+DOE has also advanced plans at two additional former nuclear facilities, including one tied to the US weapons stockpile.
+
+At a former uranium-enrichment facility in Paducah, Kentucky, a partnership involving Brookfield, NextEra Energy Resources, and several regional utilities is planning a data center campus on part of a 3,556-acre DOE site. At the Savannah River Site in South Carolina, a major federal complex associated with materials for the US nuclear-weapons stockpile, the National Nuclear Security Administration selected Amentum and DC Blox to explore a potential 1-gigawatt data center paired with a 2-gigawatt onsite power plant, according to trade reporting.
+
+Military installations offer land, but raise security questions
+
+The Defense Department component spans more than 15,300 acres across 19 bases, from Alaska to New Jersey.
+
+Army contracting documents require applicants to explain how their facilities would supply at least two weeks of backup electricity for the host base. Proposals capable of providing up to 90 days of backup power could receive preference. Nuclear-security experts have raised questions about whether small modular reactors proposed for some bases could become vulnerabilities during a conflict or attack.
+
+The Army has conditionally selected two companies for exclusive negotiations at Fort Bliss, Texas, and Dugway Proving Ground, Utah. Fort Bliss is expected to begin operating in 2027; Dugway is slated for 2029.
+
+Incoming governors in several states are pushing back
+
+Democratic governors-elect in Ohio, Texas, Nevada, and Alaska have signaled support for moratoriums or stricter oversight.
+
+Ohio Gov.-elect Amy Acton wants developers to cover all utility costs, use union labor, and comply with Ohio environmental standards. Her office did not clarify whether she believes Ohio can halt a project located partly on federal land. Even where federal ownership limits direct state authority, states may retain leverage through utility approvals, water rights, and transmission permitting.
+
+Critical project details remain unavailable to the public
+
+Lease prices, water requirements, facility sizes, power sources, and cleanup responsibilities are missing for most proposals.
+
+BLM said it is reviewing more than two dozen applications and will evaluate each under applicable environmental laws and land-use plans, but the agency had not publicly released application specifics as of the time of this reporting. The 47,200-acre figure reflects land identified across various stages of consideration and selection. It does not represent a guarantee that all of that acreage will be developed.

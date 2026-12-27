@@ -1,0 +1,29 @@
+MIT and Carbon Mapper used NASA's TEMPO satellite to estimate Colossus 2 released an average of 870 kg of NOx per hour.
+
+Only 14 of the Memphis facility's 69 gas turbines had selective catalytic reduction installed as of July 2026; peak emissions hit 1,250 kg per hour.
+
+The PNAS paper is the first satellite-based quantification of a hyperscale data center's air pollution, framed against a projected 150 GW behind-the-meter gas buildout.
+
+Gas turbines at the Colossus 2 data center in Memphis released an average of 870 kilograms of nitrogen oxides per hour between August 2025 and August 2026, roughly 19 times what the site would emit with standard pollution controls, according to an MIT and Carbon Mapper paper in PNAS. Peak emissions hit 1,250 kilograms per hour in August 2026.
+
+It is the first time scientists have quantified a hyperscale data center's air pollution from orbit. The team used NASA's TEMPO satellite to isolate the NOx plume over the Memphis site, before and after Colossus 2 came online in January 2026.
+
+"We've shown that satellites are a tool for monitoring air pollution from hyperscale AI data centers," said Daniel Varon, an MIT assistant professor of aeronautics and astronautics who led the work. As of July 2026, 14 of the facility's 69 gas turbines were equipped with selective catalytic reduction, which can remove more than 90% of NOx. The site is still running on temporary trailer-mounted turbines. "Turbines that are not equipped with this technology will emit a lot of NOx, which is what we're seeing," Varon said.
+
+Co-author Kevin Gauld, an MIT graduate student, argued the technique scales beyond one site: "We've shown a way to monitor these sites that don't have in-stack monitoring and don't have ground validation tools."
+
+Varon placed Colossus 2 against a much larger wave. "To power data centers, there are projections of as much as 150 gigawatts of behind-the-meter gas turbine capacity that will be built out in the U.S. over the next few years," he said. The paper lands among 39 AI-climate stories we have tracked in the past 90 days. Varon closed on a hope: "Hopefully what we will see over time is that the emissions go down as the fleet is updated."
+
+Shared on Bluesky by 3 AI experts
+
+H Hypervisible @hypervisible.blacksky.app: “Colossus 2 is located in Memphis, Tennessee, and is currently one of the largest, most energy-intensive data centers in the United States. … →
+
+"Data centers can produce pollution that is detectable from space, MIT study finds" news.mit.edu/2026/data-ce...
+
+Hypervisible @hypervisible.blacksky.app
+
+“Colossus 2 is located in Memphis, Tennessee, and is currently one of the largest, most energy-intensive data centers in the United States. The ‘hyperscale’ facility began operating in January 2026 and has mainly been po…
+
+Originally reported by news.mit.edu
+
+Original headline: MIT PNAS Study Finds SpaceX Colossus 2 Memphis Data Center Emitting 19x Expected NOx From Turbines

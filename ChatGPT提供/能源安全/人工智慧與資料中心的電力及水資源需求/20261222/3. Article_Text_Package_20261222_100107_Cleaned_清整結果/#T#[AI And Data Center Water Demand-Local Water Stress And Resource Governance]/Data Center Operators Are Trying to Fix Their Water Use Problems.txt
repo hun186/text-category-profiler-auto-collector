@@ -1,0 +1,33 @@
+It isn’t the only tech company trying to assess how water scarcity might impact its business. Water use is emerging as one of the most contentious data center issues. A recent Gallup poll found that seven out of 10 Americans are opposed to data center development, with water scarcity ranking as the top resource concern. Facing increasingly fierce resistance, some tech companies are scrambling to assure the public that they’re facing the issue head-on.
+
+Data centers primarily use water to cool server racks, which throw off massive amounts of heat. One popular technique, known as evaporative cooling, uses fresh water to absorb the heat, which is then pumped to cooling towers where it evaporates outside.
+
+Using more water can save money and reduce emissions for big tech companies by reducing the power needed for cooling that relies on energy-intensive pumps to recirculate water. But it can also come with a large water footprint: Google’s facility in Council Bluffs, Iowa, for instance, which uses evaporative cooling, consumed more than 1 billion gallons in 2024.
+
+Lawrence Berkeley National Laboratory predicted in a 2024 report that hyperscale data centers could consume up to 33 billion gallons of water by 2030 if they relied heavily on evaporative cooling. That’s on par or even less than other thirsty industries, like agriculture or oil and gas—a single fracked well can use 1.5 to 16 million gallons of water—but it poses a risk in regions where water is already scarce. The risk is particularly acute in summer, when data center cooling needs tend to skyrocket at the same time as municipal water use.
+
+“Water is a highly local, highly regional issue,” says Shaolei Ren, a professor of engineering at UC Riverside. “It's a limited resource, and we have to manage it very carefully.”
+
+Some tech giants, including Microsoft, OpenAI, and Oracle, have made statements in recent months indicating that they are moving away from evaporative cooling entirely in order to save water. That includes OpenAI and Oracle’s massive Stargate expansion in a number of states, including a water-stressed region of Texas.
+
+Google is taking a different approach. On Wednesday, the company rolled out a series of water-related commitments to communities where it has data centers, along with funding announcements for water-related projects in the US.
+
+They include pledges to replenish more freshwater than the company consumes, via investments in local water projects; to scale up the use of reclaimed and recycled water; and to disclose annual water use in data centers. (Other tech companies, including Microsoft, have similar promises around water replenishment and local investment. Google has been working on most of these pledges for a few years.) There’s also a promise to use “a data-driven framework” to decide what data center designs would work best with local watersheds.
+
+Ben Townsend, the global head of infrastructure and sustainability at Google, says that data center design is a lot more complicated than simply swearing off one type of cooling in all cases. The company, he says, has been doing detailed hydrologic assessments of its sites for the past four years to determine what types of cooling would work best.
+
+“Water is scarce in some regions and plentiful in others,” he says. “A one-size-fits-all strategy just doesn't work.”
+
+In April, Google defended evaporative cooling for areas with what it called “abundant” water in a filing to the European Union as necessary for developing truly sustainable data centers. Google’s arguments line up with new research from Ren and his team, who found that if all data centers in the US were to adopt some kind of evaporative cooling during peak demand, it could free up an additional 10 to 30 gigawatts of power. In areas where grids are stressed but water resources aren’t, using evaporative cooling could provide a meaningful headroom to utilities trying to balance load.
+
+“If you don't use water, the challenge is that you're going to be using a lot more power in the summer, and that will push up the cost,” Ren says.
+
+Most tech giants, including Google, have seen their carbon emissions skyrocket as a result of the AI boom. Totally avoiding evaporative cooling could increase emissions if data centers rely on dirty energy to keep facilities cool. Using less evaporative cooling could also mean more water used offsite for electric generation, depending on how data centers are getting their electricity.
+
+Despite efforts to curb water use, tech companies are still struggling to do so—and it could eventually impact business. Even as Microsoft is moving away from evaporative cooling, The New York Times reported in February that the company’s internal records indicate that its water use is set to skyrocket. In 2024, Google halted plans for a data center outside of Santiago, Chile, after a court partially revoked its permits over water concerns. (The permits for that data center were granted in 2020; Townsend says the company adopted its water scarcity framework for new locations a few years after that.)
+
+In 2021, Google funded a lawsuit filed by a town in Oregon fighting a local newspaper to avoid disclosing how much water the tech giant would use for an expansion of its existing data center. The company began disclosing water use from specific data centers in annual reports in 2023.
+
+Priscilla Johnson, an independent consultant who served as Microsoft’s director of water strategy between 2017 and 2020, agrees with Ren that there’s trade-offs between water and power. However, she says, there are ways to push companies to develop better designs that use both less water and energy. Public pushback and regulation, she says, is crucial.
+
+“The industry has to be challenged to design smarter and simplify things,” she says.

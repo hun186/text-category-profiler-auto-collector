@@ -1,0 +1,103 @@
+Several companies pitching closed-loop systems in New Brunswick
+
+Companies behind data centres proposed for New Brunswick say their planned use of closed-loop cooling would be the answer to the large amounts of water these projects typically consume.
+
+But opponents and some researchers have questions.
+
+Beacon AI Centers and VoltaGrid want to build a 390-megawatt data centre in the rural Saint John community of Lorneville. Fredericton-based FTL, or Faster Than Light, is planning a 375-megawatt data centre in Miramichi.
+
+Frustrated Saint John residents press AI data-centre proponents on unanswered questions
+
+Miramichi data centre would eventually create 600 permanent jobs, company says
+
+The projects are among several nationwide saying closed-loop cooling technology — common in apartment building HVAC systems, cars and offices — will use a lot less water than evaporative cooling, the method typically used to cool data centres.
+
+Anne Pasek, a Trent University researcher and associate professor, said closed-loop cooling methods objectively use less water than evaporative cooling but come with their own potential challenges and concerns. (Nipun Tiwari/CBC)
+
+Anne Pasek, a Trent University associate professor who researches data centres, said evaporative cooling works a lot like sweat.
+
+“When you work out, you get a sweat on, that sweat evaporates, that cools you down," she said. "Same process but applied to a giant, mega-Costco-sized facility.
+
+“That thermal energy gets moved through the pipe to the roof and then the water evaporates away.”
+
+Read more of CBC's coverage of data centres in New Brunswick
+
+A 100-megawatt hyperscale project, according to one report out of the United Kingdom, can consume about two million litres of water a day or more than 700 million a year.
+
+A 100-megawatt hyperscale project, according to one report out of the U.K., can consume about two million litres of water per day, which is over 3,000 times that of an average Canadian household, or the size of a small town. Some projects are claiming they will consume fractions of that. (Brooke Schreiber/CBC)
+
+This is more than 3,000 times that of an average household which, according to 2024 Statistics Canada data, can consume about 535 litres per day. This would put 100-megawatt data centre consumption near that of a small town.
+
+But some projects are claiming they will consume about five per cent or less of what is considered typical by using closed-loop cooling.
+
+FTL, for example, said its project would use 400,000 litres a year for its initial 100-megawatt build — comparable to the amount of two average households
+
+Estimates don’t include energy-related costs, researcher says
+
+With closed-loop cooling, water absorbs the heat from data centre chips and takes it outside into cooler air, where fans remove the heat. The process then repeats.
+
+Other project proponents, including one planned for Cape Breton in Nova Scotia and a Bell Canada project in Saskatchewan, said they’d use the same method.
+
+N.S. government addresses data centre concerns, rejects call for emergency debate
+
+Bell AI data centre expansion raises questions over power, water and local impact
+
+Pasek emphasized that the method will objectively use less water, but the estimates often don’t consider the “water cost” of the electricity needed for the cooling system.
+
+“Closed-loop systems are way more energy-intensive than traditional evaporation,” she said.
+
+Pasek said some studies show much more water is used through the extra electricity needed to run a closed-loop system than is saved.
+
+Data-centre proponents say special cooling method will minimize impact on water
+
+She said there is no single study that definitively links indirect water usage amounts related to data centres using closed-loop cooling. A 2024 study, however, on U.S. data centres shows reason for concern.
+
+It found data centre sites across the U.S. directly used about 66 billion litres of water. The indirect water use was estimated at about 800 billion litres.
+
+“So it's great for companies, because they get to say, "Look at how small our numbers are," but those numbers don't represent what's happening in the wider system,” Pasek said.
+
+“So if it is to be a water measuring contest, we should be finding ways to measure correctly.”
+
+Marina Freire-Gormaly, an associate professor in mechanical engineering at York University, said the method makes sense both economically and environmentally.
+
+“Since we have the geography with a cold climate overall, it makes more economic sense to run a closed-loop system,” she said.
+
+Some closed-loop data centres do resort to evaporative cooling during warmer times of the year.
+
+Josh Vautour, head of FTL, said his project will use what's called “closed-loop dry cooling,” so the facility would not have to resort to evaporative cooling during long hot weather stretches.
+
+FTL CEO Josh Vautour said his project would use a closed-loop dry cooling system that wouldn't need to resort to evaporative cooling during hot stretches. (City of Miramichi)
+
+He said a data centre would take electricity the same way a home or any other business would, just in larger amounts.
+
+“The data centre taking 100 megawatts versus a pulp and paper mill drawing 100 megawatts —both of those, from N.B. Power's perspective, will consume the same amount of water,” he said.
+
+Beacon AI said the Saint John facility would use 3.5 million litres of water for its closed-loop’s initial fill, but the company did not provide a response when asked about the project's estimated annual water consumption.
+
+N.B. Power said in a statement said there is no direct relationship between the megawatts a data centre draws from the grid and a specific amount of water used by the utility to generate that electricity.
+
+In an announcement about a new data centre policy, the New Brunswick government said projects will not be approved unless they are designed to minimize environmental impacts, including impacts to water.
+
+In a statement, the province’s Growth Office said there is not a provincewide consumption threshold that determines whether a project is approved or denied.
+
+Proponents are required to minimize water use through design and use of available technologies, “such as closed-loop cooling systems."
+
+Concern for potential ‘forever chemicals’
+
+There are also concerns among some people about the cooling agent the process would use.
+
+At an early November meeting in Lorneville, residents pressed Beacon AI on chemicals that are generally used in the systems, such as glycol — typically used in cars — referring to it as a “forever chemical."
+
+“That's ethylene glycol, which is incredibly poisonous,” Vautour said. “Propylene glycol, on the other hand, is biodegradable and is actually used in food production.”
+
+Residents are concerned about potential leaks, such as occurred in Cambridge, Ont., in July which was confirmed in November to be a 5,000-litre glycol spill from a nearby data centre.
+
+Cambridge residents suspect the leak is responsible for an odorous substance that appeared in the water in July, but the company behind the data centre said it is unrelated to the leak.
+
+Health Canada said propylene glycol doesn’t “present unacceptable risks to human health or the environment."
+
+Freire-Gormaly said companies would need to adhere to environmental management considerations and hazardous waste removal systems.
+
+“But if [propylene] glycol gets in the environment, it's an organic compound which essentially breaks down naturally in the environment,” she said.
+
+Nipun Tiwari is a reporter assigned to community engagement and based in Saint John, New Brunswick. He can be reached at nipun.tiwari@cbc.ca.

@@ -1,0 +1,39 @@
+Neuralwatt, an energy optimization software layer for AI compute and data center infrastructure, has raised a $7 million seed round. Blue Bear Capital led the round, with participation from Powerhouse Ventures, Remarkable Ventures Climate, Translink Capital, and Banyan Ventures. Translink invested through the BIPROGY and Translink Sustainability & Innovation Fund.
+
+The round brings Neuralwatt’s total funding to $9.25 million. The company said the financing marks its move from early pilot validation to full enterprise deployment.
+
+Neuralwatt will use the capital to scale its engineering and deployment teams. Its goal is to unlock stranded capacity and bring energy-priced compute to data center operators and AI developers.
+
+The company argues that power, not chips, is now the primary constraint on AI compute growth. The Department of Energy expects U.S. data centers to consume between 6.7% and 12% of the nation’s electricity by 2028. The International Energy Agency has found that data centers run at only about half of their installed power capacity.
+
+Neuralwatt’s software measures and optimizes the energy behind each workload, so power that would otherwise go to waste can be put to use.
+
+At the core of the platform is Neuralwatt Optimize, a GPU power-management engine that meters energy per workload and adjusts GPU power every 100 milliseconds. The engine powers two products.
+
+Neuralwatt Deploy integrates the engine into existing data centers and AI cloud environments. It helps operators reclaim stranded capacity within the power they already have.
+
+Neuralwatt Cloud lets developers run leading open models on the same engine. Each request is billed by its measured energy, capped at the token price, and comes back with an estimated carbon footprint.
+
+The company pointed to early results. In a live pilot with one of the largest U.S. utilities and Mercury Computing, Neuralwatt cut server-fleet power by 23.3% while still serving 100% of traffic within the service speed objective.
+
+Neuralwatt also partners with ZutaCore, a provider of waterless two-phase direct-to-chip liquid cooling. In joint testing on servers cooled by ZutaCore’s HyperCool system, Neuralwatt’s software reduced server power draw by an additional 18% to 19% with no measurable loss in inference performance. That equals an estimated 6.3 kilowatts of facility power saved per eight-GPU system.
+
+Neuralwatt Cloud is gaining bottom-up adoption among developers and enterprises. Companies including AdGuard and Replay.io are building on the platform, where paying for energy instead of tokens yields more inference per dollar with no performance trade-off.
+
+Headquartered in Seattle, Neuralwatt describes itself as the first company to meter and price AI compute by the energy it consumes.
+
+The round comes as investors pour capital into startups tackling AI’s power bottleneck. Goldman Sachs expects AI to drive data center power consumption up 175% by 2030.
+
+In August 2026, Emerald AI, which helps data centers adjust power use based on grid conditions, raised a $150 million Series A at a $1.05 billion valuation. In June 2026, Nvidia-backed Verse raised $54 million to help AI data centers secure power faster.
+
+“AI has reached an inflection point, where access to power, not access to chips, is now the primary constraint on compute growth. But the fastest way to add capacity isn’t to build new supply. It’s to reclaim the power already stranded inside today’s data centers, power that has been allocated, connected, and paid for, but never used. Neuralwatt turns that stranded power into compute.”
+
+Chad Gibson, Co-Founder and CEO of Neuralwatt
+
+“The software managing AI infrastructure was built assuming speed was the primary goal regardless of how much power it used. The result is that data centers operate both inefficiently and with lots of unused electrical capacity lurching between times of idleness and times of peak power draw. Neuralwatt measures the energy behind every AI request and optimizes the power at the hardware level so teams can see exactly what their compute draws and run more of it on the power they already have.”
+
+Scott Chamberlin, Co-Founder and CTO of Neuralwatt
+
+“Power constraints threaten to stall the next wave of technological innovation if we rely solely on building new power plants and transmission lines. Neuralwatt offers a scalable software solution that operates at the nexus of AI and power. By providing real-time transparency and dynamic energy optimization, Neuralwatt is setting the standard for sustainable, high-performance compute.”
+
+Vaughn Blake, Partner at Blue Bear Capital

@@ -1,0 +1,41 @@
+AI companies are racing to build data centers, but power shortages, regulatory hurdles and local opposition are slowing expansion.
+
+The AI industry is spending billions to expand computing capacity, but money alone isn't enough to ensure new data centers are built.
+
+Power shortages, environmental challenges and local opposition are complicating AI infrastructure expansion. And unlike the technology inside a data center, these are problems AI companies can't necessarily solve on their own.
+
+Two developments this week illustrate the challenges companies face.
+
+A federal judge rejected xAI's attempt to dismiss a Clean Air Act lawsuit involving gas turbines in Mississippi used to power its Colossus 2 data center in Tennessee. Companies turning to on-site power generation to avoid utility delays still face air-permitting requirements, even when turbines are mounted on trailers or described as temporary. The case illustrates how efforts to secure electricity for AI infrastructure can create legal and environmental challenges, even when companies pursue alternatives to traditional grid connections.
+
+OpenAI, meanwhile, is taking a different approach. The company is expanding a power-flexibility initiative intended to ease pressure on local power systems by enabling future data centers to reduce electricity consumption when grids are under strain. Its Georgia campus is the first example, although important details of the agreement have not been made public.
+
+The two developments reflect a growing challenge for AI infrastructure developers. Building more computing capacity increasingly requires negotiating how that capacity will affect nearby communities and electrical systems.
+
+Power shortages and local opposition are already delaying data center development, while onsite generation comes with its own challenges. Nuclear power is getting renewed attention, but building new plants takes years, leaving little relief for today's power shortages.
+
+Technology companies can purchase GPUs, secure financing and sign long-term infrastructure agreements. But they still depend on utilities to deliver electricity, regulators to approve projects and communities to accept the facilities being built.
+
+Those dependencies are becoming more consequential as AI infrastructure expands beyond established data center markets into areas where electrical capacity, water availability and local infrastructure might already be under pressure.
+
+For enterprises, the implications extend beyond where a data center gets built. Delays in bringing new computing capacity online can affect the availability, cost and timing of AI services that businesses increasingly expect to use.
+
+The AI industry has spent years competing to build the most powerful models and secure the most computing capacity. The next phase of AI expansion might depend less on how much capacity companies can afford to build and more on how much they can actually bring online.
+
+Also in AI news this week:
+
+Baidu's new world model highlights value, challenge of physical AI: Baidu trained its Apollo World model on millions of miles of robotaxi data, underscoring the importance of real-world training data for physical AI.
+
+AWS goes inside the enterprise to find the real value of AI: AWS is working more closely with customers to move AI beyond experimentation and into everyday business operations.
+
+Google targets agentic AI accuracy with latest flurry of features: New Google Cloud data and knowledge-management capabilities aim to give AI agents more reliable information to work with.
+
+McDonald's aims for nationwide drive-thru AI in 2027: McDonald's is targeting a broader rollout of automated ordering, although some franchisees remain skeptical about customer acceptance.
+
+Greeter exploit framework hides cloud theft on AI servers: Attackers are exploiting unpatched Flowise AI servers to steal credentials and investigate cloud environments while disguising their activity.
+
+AI remakes IT work but puts the talent pipeline at risk: As AI takes over routine IT tasks, businesses face questions about how less-experienced workers will develop the skills needed to oversee AI output.
+
+Liz Hughes is an award-winning editor and writer covering AI and emerging technology and the former editor of AI Business and IoT World Today.
+
+Nuclear renaissance is hyperscaler PR hype, experts agree By Everett Bishop • Sept. 25, 2026

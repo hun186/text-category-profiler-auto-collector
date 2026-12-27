@@ -1,0 +1,59 @@
+A standard hyperscale shell now costs around $11 million per MW to build, but an AI-optimized facility runs $15–20 million or more per MW. At gigawatt scale, a fully built AI campus lands between $45 and $55 billion per GW.
+
+Compute (GPUs and memory) absorbs roughly 60% of that; power and cooling infrastructure take about a quarter; land and shell make up the rest. The single biggest swing factors are rack density, power strategy, and location, which can move the final number by more than 40%.
+
+What does it cost to build an AI data centre for large-scale model training?
+
+There is no single price, because the number is highly sensitive to a handful of design choices. But the benchmarks have tightened enough to give real ranges.
+
+To answer what it costs to build an AI data centre for large-scale model training, across compute, power, cooling, and land components, start by separating the four cost layers, because they scale very differently.
+
+Per MW: JLL puts standard shell-and-core at about $11.3 million per MW in 2026, up from $7.7 million in 2020. AI-optimized halls with high rack densities run materially higher; Goldman Sachs places next-generation AI facilities in the $15–20 million per MW range, and some liquid-cooled builds exceed $20 million per MW.
+
+Per facility: A 100 MW hyperscale build reaches roughly $1.6–2.2 billion for the building, electrical fit-out, and cooling before a single server is installed. AI-optimized, that same footprint can cost $2 billion or more in construction alone.
+
+Per GW (campus scale): Turner & Townsend estimates a fully built-out AI campus, power, land, connectivity, and equipment, at $45–55 billion per gigawatt.
+
+All-in with compute: Epoch AI’s 2026 model of a 1 GW GB200-class facility puts upfront capital expenditure at about $38 billion, of which roughly 60% is servers and GPUs rather than facility infrastructure.
+
+Industry-wide, McKinsey has projected around $5.2 trillion in AI-specific data centre capital expenditure through 2030. The per-project math below is what sits underneath that headline.
+
+The four cost layers, side by side
+
+The percentages shift by design, but the ordering rarely does: compute first, power second, cooling third, land last.
+
+The power train: where budgets and schedules break
+
+The power train is the most underestimated part of an AI build. An AI training cluster draws peak load synchronously across the whole hall, rather than as a diversified average, which fundamentally changes how UPS systems, switchgear, and utility interconnection must be sized, a distinction Schneider Electric details in its AI Factory technical work. Get the sizing wrong, and you either overspend on redundancy or starve the cluster.
+
+Three forces are inflating this layer. First, density: AI racks already draw 120–150 kW, and next-generation platforms are projected to push single racks past 1 MW by 2027–2028. Second, architecture: 800 VDC distribution is emerging to move that much energy efficiently, though analysts expect only 15–25% of facilities to adopt it by 2030, concentrated in megawatt-scale training clusters. Third, supply: switchgear lead times and permitting have stretched average hyperscale build times to 18–24 months, up from about 12.
+
+The strategic response has moved upstream to power procurement itself. Fast project starts now come from securing electricity, not pouring concrete faster, hence the wave of behind-the-meter generation and nuclear power agreements among the largest operators. Providers such as Schneider Electric, Vertiv, and Eaton supply the electrical backbone that turns that secured power into usable, resilient capacity at the rack.
+
+Cooling architecture: the fastest-rising line item
+
+Cooling is where AI-optimized facilities separate most sharply from standard cloud builds. Above roughly 20–30 kW per rack, air cooling can no longer keep up, and direct-to-chip liquid cooling becomes necessary, a threshold now well below where AI racks operate. Water carries heat far more effectively than air, and many current-generation AI servers ship with no fans at all, shifting the entire thermal load to facility-level liquid infrastructure.
+
+That has real cost consequences. The premium from an $11 million-per-MW standard build to a $20 million-plus AI-ready one is driven substantially by the cooling scope: coolant distribution units, cold plates, rear-door heat exchangers or immersion tanks, and the piping and controls to run them. Cooling failures also account for a meaningful share of data centre outages, so redundancy in the cooling loop is not optional.
+
+The trade-off is efficiency: liquid cooling can cut cooling energy use dramatically versus air, improving the tokens-per-watt economics that increasingly define an AI facility’s operating cost. Full-stack providers now offer direct-to-chip, immersion, and hybrid options as validated reference designs precisely because matching the cooling method to rack density is where money is won or lost.
+
+What drives the biggest cost variables?
+
+If you’re building a budget, these five variables move the number more than anything else:
+
+Rack density. The jump from 15 kW to 130 kW racks reshapes power distribution and forces liquid cooling, the largest single driver of the AI-ready premium.
+
+Power strategy. Grid interconnection queues versus behind-the-meter or on-site generation can decide both cost and whether the project starts at all.
+
+Location. Construction cost spreads exceed 40% between markets, driven by electricity availability, labour, land price, and supply-chain congestion.
+
+GPU generation and refresh cadence. Silicon is the majority of capital, so replacement timing moves cumulative spend by hundreds of billions industry-wide.
+
+Cooling method. Air, direct-to-chip, or immersion, each carries a different capital and efficiency profile.
+
+What infrastructure do high-density GPU clusters require?
+
+For teams sizing a build, “AI-ready” translates to a concrete facility checklist: power sized for synchronous peak load rather than diversified average; direct-to-chip liquid cooling for racks above ~20–30 kW; high-density, increasingly 800 VDC power distribution; prefabricated or modular construction to compress time-to-ready; and unified monitoring software spanning power and cooling with cybersecurity built in. A credible partner should be able to map every one of those to a validated design, not a promise.
+
+The honest answer to “what does it cost” is a range, not a figure, because compute, power, cooling, and land each respond to different pressures. Compute sets the scale of the spend, but power and cooling architecture decide whether the facility ships on time and runs efficiently once it does. Model those two layers carefully, pin down your density and power strategy early, and the trillion-dollar headlines resolve into a budget you can actually defend.

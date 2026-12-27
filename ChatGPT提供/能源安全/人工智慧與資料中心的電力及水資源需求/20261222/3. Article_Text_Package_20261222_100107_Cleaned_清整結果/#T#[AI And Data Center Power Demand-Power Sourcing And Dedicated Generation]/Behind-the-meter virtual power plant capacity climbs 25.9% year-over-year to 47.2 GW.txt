@@ -1,0 +1,23 @@
+Homeowners and commercial sites are playing a larger role in keeping electricity flowing when heatwaves or data center loads strain local grids. By coordinating distributed batteries, smart thermostats, and electric vehicles, virtual power plants allow grid operators to trim peak demand or dispatch stored power instead of waiting years for new centralized plants or transmission lines.
+
+Behind-the-meter virtual power plant capacity in North America reached 47.2 GW, up 25.9% year-over-year, according to Wood Mackenzie’s 2026 North America virtual power plant market report. The deployment builds on a U.S. market that had already reached nearly 40 GW by mid-2025, enough to supply roughly 30 million homes under typical operating conditions.
+
+Rather than spreading across a wide wave of new entrants, the latest expansion deepened existing capacity. Growth in total gigawatts outpaced gains in company deployments, unique offtakers, and monetized market or utility programs, each of which rose less than 15%.
+
+Escalating gas turbine costs, affordability concerns, and slow supply response to large loads are driving more interest in VPPs, said Elham Akhavan, principal analyst at Wood Mackenzie.
+
+Capital costs for heavy power turbines have climbed more than 80% since 2020, making battery energy storage system virtual power plants competitive on a cost-per-kilowatt basis and keeping distributed storage as the most cost-effective choice over that span.
+
+Residential programs are also making bigger moves in wholesale markets. Historically, commercial and industrial loads accounted for about 90% of VPP capacity while residential programs made up roughly 10%. Now residential VPP capacity in wholesale electricity markets jumped 155% year-over-year, more than doubling its share of wholesale VPP capacity.
+
+Residential’s share of wholesale-market VPP capacity more than doubled, reflecting opt-out enrollment and retailer-led battery growth, said Max Issokson, senior research analyst at Wood Mackenzie. Distributed storage and electric vehicles grew 19.7% year-over-year relative to thermostats, accelerating past 2025 growth, while economic participants were the lone category to contract, falling 13.5% year-over-year.
+
+Large partnerships and real-world grid events show how household hardware is scaling into utility-grade support. Sunrun, Tesla, and Renew Home have moved to pool capacity across 9 million American homes for up to 16.8 GW of flexible capacity, including 9.0 GW from Renew Home smart thermostats and 7.8 GW from Tesla and Sunrun home batteries, with more than $67 million paid out to participating households in 2025. During grid emergencies in Puerto Rico in 2025, when central generation tripped during peak demand, 70,000 enrolled Tesla residential battery systems injected power into the distribution network, helping Luma avoid rolling blackouts.
+
+Regional activity is shifting alongside load growth and policy rules. PJM and ERCOT lead both utility commitments to data center capacity and disclosed VPP offtake capacity. In MISO, summer capacity prices surged from $30 to between $384 and $424 per MW-day, though aggregation rules still restrict how much VPP capacity can participate. New programs are developing in Arizona, Illinois, and Virginia, while California, which leads states individually at 4.66 GW within broader totals of 6.2 GW in western states, 6.0 GW in eastern territories, and 4.6 GW in the central U.S., faces policy choices around SB 913 versus one-off DSGS funding.
+
+VPP providers also disclosed a 1 GW capacity pipeline aimed specifically at data center load, a category absent from Wood Mackenzie’s prior scorecard. As commercial and industrial aggregators compete more closely on battery ownership and optimization, financiers remain split over pricing VPP revenues directly into storage leases versus passing them to customers through bill credits or direct incentives.
+
+Even with stronger economics and rising demand, installed hardware does not turn into grid capacity automatically. Opt-out enrollment can shift enrolled capacity quickly, whereas opt-in rules and data access barriers continue to hold back wider participation.
+
+This content is protected by copyright

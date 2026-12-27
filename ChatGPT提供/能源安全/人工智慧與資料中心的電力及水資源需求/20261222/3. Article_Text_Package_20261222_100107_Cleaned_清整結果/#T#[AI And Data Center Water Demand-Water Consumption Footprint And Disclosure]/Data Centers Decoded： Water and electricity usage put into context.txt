@@ -1,0 +1,51 @@
+LINCOLN, Neb. (KOLN) - The exact amount of water and electricity data centers use had been a mystery until data centers in Nebraska had to submit an annual report at the end of September. But comprehending the scale of use, especially what water usage looks like, has been more difficult to decode.
+
+10/11 took these reported figures to experts to better understand how much water and electricity all six data centers in the state are using.
+
+In total, the six data centers reported using 779,557,504 gallons of water. But geologist at the University of Nebraska-Lincoln Aaron Young says, it’s best to understand water use in inches.
+
+“780 million gallons of water works out to very similar to applying approximately 8.9 inches of irrigation water to about five sections of land,” Young said. “That’s about what it takes in a moderate to dry year to grow a section of corn.”
+
+For city folk- a section is a square mile. Each section is 640 acres.
+
+Young says 8.9 inches being the average is geographically dependent, it’s a little high for eastern Nebraska and low for the western part of the state.
+
+As for concerns that data centers are depleting the state’s Ogallala aquifer and causing groundwater to decline, Young says he’s found nothing to support that.
+
+“The CSD, Nebraska’s Geological Survey, has been looking into this for the last several months. I can say that as of mid-September, no data centers have applied for large water user permits to any of the NRDs (Natural Resource Districts.),” Young said. “So what that means is no data centers currently have large capacity wells to draw water for cooling. That water is currently coming from municipal systems.”
+
+10/11 confirmed with Lincoln Transportation and Utilities that the Google Data Center in Lincoln is a customer.
+
+So where does blame belong for declining groundwater? 10/11 spoke with Director Jesse Bradley of the Department of Water, Energy and Environment this summer. He pointed to lack of snowpack feeding rivers in Nebraska and lack of rainfall.
+
+“Statewide, obviously, we’ve been kind of in a pesky persistent drought here for a few years kind of on and off,” Bradley said. “We would expect those declines to recover when we kind of get back to those above average and average years, that we will string those together again, I’m sure.”
+
+The six data centers reported electricity usage differently, so 10/11 spoke with Lincoln Electric System and John Krajewski, of JK Energy Consulting, LLC to get a better understanding of scale.
+
+According to Scott Benson, the director of Strategy and Innovation with LES, during peak electric demand, the Google Data Center in Lincoln used the same amount of electricity as 13,162.5 average Lincoln homes. He estimates it takes 250 homes to use 1 megawatt of electricity.
+
+“Certainly, the last three, four years what’s going on with data centers has been easily the most significant change I’ve been through,” Krajewski said. “This is clearly the most disruptive thing we’ve had to deal with in the utilities I work with.”
+
+Data centers reported in megawatts used during peak demand and megawatt-hours.
+
+“A megawatt is a million watts. That’s a measure of how much electricity a customer is using at a specific moment. Think of it like the speedometer in your car,” Krajewski said. “Megawatt-hour, that’s energy. Think of that like the odometer on your car. If you use one megawatt, the same amount for an hour, you will have used one megawatt-hour of energy.”
+
+Krajewski said a typical house in Nebraska uses probably a thousand kilowatt-hours a month.
+
+“One of these data centers can use basically what I use in a month in about three or four seconds,” he said. “And here I am running around the house, shutting my lights off to make sure that I... conserve energy and these data centers are just running full out.”
+
+10/11 spoke with LES, who supplies the electricity to the data center in Lincoln. Benson said none of the site’s electricity usage is passed on to your residential bill.
+
+“We’re buying all the energy from the Southwest Power Pool to serve you at your house, just like we’re buying all the energy from the Southwest Power Pool to serve Google up at the interchange of I-80 and North 56th Street. What we do under that special rate is every week, when the Southwest Power Pool renders us a bill, they render us a bill for LES’s system without Google, and they render us a bill specific to the part that serves Google,” Benson said. “We take that bill and turn right around and pass it on to Google and they pay 100% of it. So the importance of that is, the Southwest Power Pool, their electricity price changes every five minutes. The price that we give you as a residential customer is a fixed price for an entire year.”
+
+Benson says setting a fixed rate for Google is placing “too many eggs in one basket,” but a fixed rate is a risk the utility is willing to take on for your bill. Additionally, Google funded the upgrades made to infrastructure to accommodate the data center coming to town.
+
+“We also have a series of contracts with them. Contracts that cover things like all the upgrades we have to make to the transmission system to be able to serve you, you have to pay for 100% of those,” Benson said. “What that means is the rate for all these individual, large customers ends up being specific to them because it depends on the underlying components of all those contracts and such.”
+
+Still, many say their electricity bill is rising, and it coincides with the arrival of the data center. Benson says that is likely due to inflation.
+
+“Google happened to come at a time when we’re experiencing rate increases because the pressures, most of them, the pressures out there in the world, just like everybody’s seeing the price of everything they’re dealing with going up these days. We’re not immune to that and that’s been going on, but that just happens to coincide with the timing where Google came to town,” Benson explained.
+
+And if the data center boom were to become a data center bust, Benson says it won’t be a loss for the utility.
+
+“What is LES left holding the bag for with our existing customers? Nothing. Now granted, would there be some buildings to your point sitting out there not being used? Yes, I guess there would be. There’d be empty buildings out there,” Benson said. “But that didn’t cost LES’s customers anything. And probably what you’ve done is you’ve just made a ready-made site for the next economic development project to come in and say, ‘Well, this place is already here. Here’s a bunch of buildings, maybe we’ll move in and then they start paying the bills.’”

@@ -1,0 +1,63 @@
+The Utah County Commission introduced water-use and noise limits, but commissioners warned against regulating data centers too much.
+
+(Trent Nelson | The Salt Lake Tribune) Meta's Eagle Mountain Data Center on Friday, May 2, 2025. The Utah County Commission introduced new water-use and noise limits for data center developments.
+
+If a developer wants to build a data center in Utah County, they will have to take at least 50 acres of land to do it, according to regulations the Utah County Commission passed Wednesday.
+
+Any new data center in the county also needs to follow new noise and water-use limits, as well other environmental restrictions.
+
+Commissioner Skyler Beltran said he and his colleagues have spent months working on the new regulations, adding that “I hope we strike the best balance between property rights and the interest of saving and protecting the environment.”
+
+“I have no affinity for data centers,” Beltran said before Wednesday’s vote, joking that “I actually hate data centers after going through this process.”
+
+Another commissioner, Amelia Powers Gardner, said the new restrictions are “absolutely reasonable” and “beneficial.” But she felt its wise that governments not overregulate the industry.
+
+She compared data center concerns to nuclear power, asserting that 50 years ago, “we overregulated it because of fear, and now our nation is behind almost every other nation on earth.”
+
+“We need to be very careful that, as we look at new industries, we don’t let fear cause us to cause a problem for our children and our grandchildren,” she said.
+
+Utah County is already home to one of the state’s largest data centers, owned by Meta — the parent company of Facebook, Instagram and WhatsApp — and operating in Eagle Mountain. Meta broke ground on that facility in 2018.
+
+The new regulations require a minimum space of 50 acres for any data center built in Utah County that is powered by 50 megawatts or less. Data centers that use more energy would have to add one acre for every megawatt it plans to use.
+
+The number of megawatts would also limit how much water a data center could use. Under the new rules, a data center could not use more than 50,000 gallons a water a year for every megawatt used — with an upper limit of 25 million gallons.
+
+A Silicon Valley tech expert, Ken Kajikawa, told the commissioners that “modern data centers don’t use water” in their cooling systems, but a fluid similar to antifreeze in closed-loop systems.
+
+Kajikawa, who is credited as one of the inventors of the technology behind USB ports, said he’s involved with a group developing research-and-development labs for cybersecurity and other applications — and that “Utah County has an extraordinary opportunity to participate in the next generation of technology innovation.”
+
+He was one of 10 people to speak during the public comment portion of Wednesday’s meeting. Some supported the regulations and the development of data centers in the county, while others spoke against new centers.
+
+Wednesday’s meeting followed a contentious October meeting of the Utah County Planning Commission about data center regulations that saw several protesters removed.
+
+A Utah County Sheriff’s Office deputy slammed one of those protesters to the concrete floor in the chamber’s lobby, as depicted in a video shared on social media.
+
+The American Civil Liberties Union of Utah on Wednesday filed a lawsuit on behalf of that protester, Aspen Azalea, against Utah County and the deputy, Phil Crawford. The lawsuit alleges Crawford, who it says was previously reprimanded for a similar event in 2019, used unreasonable and excessive force.
+
+One person who spoke at Wednesday’s meeting, Orem student Sam Chilton, referenced the Oct. 20 meeting. “That part of the story is never going to go away,” Chilton said.
+
+Several Utah jurisdictions have enacted rules to regulate data center development in recent months:
+
+• On Dec. 2, the Tooele County Commission approved “guardrails” to prohibit so-called “mega” data centers, capping the size of a center’s energy use to 300 megawatts for the entire complex, unless the center uses low-emission energy sources like wind or solar.
+
+• The Iron County Commission approved new rules in October that would require a developer proposing to use more than 50,000 gallons of water per day to submit a plan to prove such use would not harm the county’s aquifer.
+
+• And the Salt Lake City Council in November passed its own six-month moratorium on data centers, while the city looks at what permanent rules it can enact.
+
+The Utah Legislature also is expected to weigh in on data centers when it convenes in January. A group of Republican lawmakers gathered in November to consider new rules for data centers, including reducing tax incentives and adding environmental mitigation and improvements.
+
+There are public meetings to sit through, people to call and records to comb through. A story like the one you just read can take weeks of reporting, dozens of conversations or a search through thousands of public records.
+
+The Salt Lake Tribune is a nonprofit newsroom. Your donation helps our reporters put in that time, get answers Utahns can use and share what they find. And, you ensure that news is free to access.
+
+Help us raise $200,000 by December 31 to keep this reporting going in 2027.
+
+Utah County sheriff’s deputy who ‘slammed’ data center protester into ground was previously reprimanded for similar use of force
+
+As a Utah county nails down its data center rules, some brace for a ‘moving target’
+
+Neighbors fear a data center on LDS Church land in Utah would deplete drinking water and sink property values
+
+‘Shame on you’: Protester interrupts Gov. Spencer Cox’s keynote speech at Utah’s ‘pro-human’ A.I. summit
+
+The Army greenlit a large data center in Tooele County. Another proposal could be on the way.

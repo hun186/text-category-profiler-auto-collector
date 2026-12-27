@@ -1,0 +1,23 @@
+(The Center Square) – The Public Utility Commission of Texas Thursday approved permanent rules requiring large data centers to pay upfront for connections to the state's main power grid, shifting risks away from everyday ratepayers if proposed AI or cryptocurrency mining projects stall or never get built.
+
+The 5-0 vote by the commission, days after a state report showed almost 60% of the state's 177-gigawatt waiting list for grid connections lacks signed customers, comes about a month before Democratic Gov.-elect Gina Hinojosa takes office in Austin.
+
+Under the new rules, data centers and other large users drawing 75 megawatts or more from the grid, enough electricity to power more than 15,000 Texas homes during peak demand, must pay minimum monthly transmission fees covering at least 85% of their contracted capacity over 15 years. Any forfeited deposits or termination fees from canceled large-load projects must be used to offset transmission costs for other ratepayers.
+
+"I do tend to agree with roughly 85% at approximately 15 years," Commissioner Patrick Rhode said before the vote. "I think that puts this state at the forefront of what we've seen nationally with regards to ratepayer protections at a time of many unknowns."
+
+Commissioner Courtney Hjaltman noted that studies of other states showed 85% is on the aggressive end, while most states set commitment terms at 12 to 15 years. Commissioner Morgan Johnson said internal agency data showed that the 85% floor provides strong ratepayer protection while still preserving a pro-investment environment in Texas attractive to business.
+
+While utilities in states such as Ohio and Virginia have adopted similar 85% minimum monthly charges over 12- to 15-year terms, regional power grids PJM and MISO remain bound by federal regulation and a patchwork of state rules. Because Texas's main grid operates entirely within its borders, regulators can enforce uniform rules across the market.
+
+Electric Reliability Council of Texas President and CEO Pablo Vegas said on CNBC Wednesday that only about 73 gigawatts of Texas's 177-gigawatt queue of proposed projects have land, equipment and likely customers in place—calling that "probably the top end" of what actually gets built. Vegas noted that data centers already operating are currently drawing only about half the electricity they were approved to use.
+
+The vote by the commission—whose members were all appointed by Republican Gov. Greg Abbott—locks in the rules weeks before Hinojosa takes office on Jan. 19. While the five commissioners serve staggered six-year terms, Hinojosa will be able to reshape a majority of the board in 2027 through an expired seat, unconfirmed recess appointments and a September term expiration.
+
+University of Houston energy fellow Ed Hirs told The Center Square that many developers in the 177-gigawatt queue are acting as "placeholders" trying to claim spots in line for cheap power before securing actual tech tenants. He also warned that utilities risk being stuck with stranded investments if single-purpose AI or crypto facilities fold, adding that Texas's wholesale power market is poorly suited for around-the-clock data centers.
+
+"The ERCOT market rewards scarcity. It doesn't reward reliability," Hirs said. "It doesn't reward the capital that's necessary to build power plants that can go 24/7—and that's what these data centers require."
+
+Across the 13-state PJM Interconnection grid, where a city-sized data center can connect in under 18 months while new power plants take seven years to build, President and CEO David Mills warned on CNBC this week of a "classic supply and demand crunch" fueled by "irrational exuberance" in project queues. Pointing to ERCOT's finding that most queued Texas data centers lack signed contracts with customers, Mills said PJM is "taking another look" at its own demand forecasts after delays were announced over the weekend for almost 8 gigawatts of large-load projects in its Mid-Atlantic territory.
+
+"When a company reserves transmission capacity, the cost of that capacity should be covered by that company rather than shifted to other customers," said Cameron Poursoltan, Texas director for energy policy at the Data Center Coalition. "We appreciate the commission's careful consideration of stakeholder input in refining the minimum billing demand so that it works alongside the financial security, interconnection fees, and contributions supporting construction that large loads already provide."

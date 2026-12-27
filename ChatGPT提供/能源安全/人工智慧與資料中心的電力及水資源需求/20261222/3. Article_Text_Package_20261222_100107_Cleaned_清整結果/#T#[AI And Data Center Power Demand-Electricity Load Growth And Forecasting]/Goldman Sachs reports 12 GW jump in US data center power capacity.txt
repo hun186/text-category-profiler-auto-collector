@@ -1,0 +1,39 @@
+US data center capacity rose 33% in a year even as AI stocks and credit wobble, and Goldman expects the buildout to accelerate
+
+Sun 29 Nov 2026 · 20:09 EST · 3 min read
+
+The AI trade has had a rough few months. The electricity meters at America’s data centers apparently did not notice.
+
+US data center power capacity climbed 12 gigawatts in a single year, a 33% increase, according to research from Goldman Sachs power analyst Hongcen Wei. The figure measures maximum power capacity as of end-October 2026, and it arrives while chip stocks and AI-linked credit are under real pressure.
+
+The buildings keep getting plugged in
+
+Goldman’s research ties the expansion to demand for artificial intelligence. AI-driven data center growth now accounts for more than one-third of the growth in national electricity demand, according to the findings.
+
+Goldman expects the curve to get steeper
+
+The past year’s 12 GW increase may turn out to be the warm-up act. Goldman forecasts US data center power capacity additions of 18 GW in 2026, 28 GW in 2027, and 52 GW in 2028.
+
+If the 2028 figure materializes, annual additions that year would be more than four times the 12 GW added over the past year.
+
+Earlier projections pointed in the same direction. Those estimates had US data center demand rising from 31 GW in 2025 to 41 GW in 2026 and 66 GW in 2027.
+
+Natural gas gets a supporting role
+
+Electricity has to come from somewhere, and Goldman’s research points squarely at natural gas. Data centers are expected to lift gas demand and tighten power markets through 2028.
+
+The bank sees the data center boom as a potential upside risk for both power and natural gas demand. That view feeds into a bullish stance on Henry Hub natural gas futures for 2028 through 2030.
+
+CoreWeave shows the financing side is shakier
+
+Not every part of the AI infrastructure story looks this healthy. CoreWeave, a prominent AI cloud provider, has seen its bonds slide into distressed territory.
+
+The company’s high-yield bonds traded at about 75 to 80 cents on the dollar in November 2026.
+
+The Henry Hub view is the clearest market expression of that thesis. If data center additions follow anything close to the 18 GW, 28 GW, and 52 GW path, gas demand could tighten over the next several years.
+
+The risks are real, and Goldman’s research flags several of them. Grid constraints could slow how quickly new capacity connects, supply chain problems could delay equipment, and policy could shift after the midterm elections.
+
+The CoreWeave bond prices add a second reason for caution. The forecast for 2027 and 2028 depends on projects that still need financing, and a credit market already discounting AI infrastructure debt may not fund them on easy terms.
+
+The signals worth tracking are straightforward: quarterly capacity additions, grid interconnection queues, natural gas futures, and the trading levels of AI-linked corporate bonds.

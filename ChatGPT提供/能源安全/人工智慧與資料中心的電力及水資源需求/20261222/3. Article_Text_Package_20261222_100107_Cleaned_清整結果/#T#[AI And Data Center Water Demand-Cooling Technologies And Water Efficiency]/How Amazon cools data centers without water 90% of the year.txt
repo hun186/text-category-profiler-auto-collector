@@ -1,0 +1,27 @@
+Amazon’s data centers are seven times more water-efficient than the industry average.
+
+Amazon cools each data center based on local climate, water, energy, and community needs.
+
+Amazon is 75% of the way to its 2030 water positive goal of returning more water than its data centers use.
+
+The ‘closed-loop cooling’ myth: What the label gets wrong about data center water use
+
+‘Closed-loop’ systems recirculate coolant to cool chips, but the label doesn‘t actually measure water use. Amazon data centers are seven times more water-efficient than the industry average.
+
+How does Amazon cool its data centers?
+
+How heat is removed from the chip
+
+Air-cooled racks: how air cools servers without using water
+
+Liquid-cooled racks: how Amazon handles heat from AI chips
+
+How a data center gets rid of heat from the building
+
+Free air cooling with direct evaporative cooling
+
+How Amazon sources, reuses, and replenishes water
+
+Amazon sets goal to cut electricity carbon intensity 65% by 2030
+
+As energy demand grows, Amazon is setting a new, science-aligned interim target for electricity emissions as a leading corporate buyer of carbon-free energy.

@@ -1,0 +1,69 @@
+India's data centre boom is intensifying pressure on water-stressed regions, while weak regulations and limited disclosure leave conservation and reuse largely unenforced.
+
+India’s rapid data centre expansion is raising concerns over water consumption and groundwater depletion in already water-stressed regions. | Image: Shutterstock
+
+Indian states chasing investments for data centres that power the artificial intelligence (AI) boom should note the impact on water. A simple prompt to an AI chatbot consumes about half a litre of fresh water, according to Professor Juliano Pamplona Ximenes Ponte, a Brazilian architect and urban planner. Complex queries push demand higher as millions of chips go into overdrive.
+
+AI workloads require up to 50 times more power than standard computing, straining India’s shrinking water resources. As billions of queries drive data centre activity, these facilities need heavy cooling and electricity — much of it from coal-fired plants in water-stressed regions that supply over 70 per cent of the country’s power.
+
+“The states hosting the largest concentrations of data centres — Maharashtra, Uttar Pradesh, Telangana and Tamil Nadu — are the same states rated high to extremely high on baseline water-stress indices,” said Ritu Mathur and Anshuman, directors at think tank Teri, in a joint study authored with Danish water technology firm Grundfos. Data centres’ cooling-water demand will surge 139 per cent, from 150 billion litres to 358 billion litres by 2030, as capacity grows from 1.5 gigawatt to 8 Gw, excluding water needed for new power generation.
+
+Around 75 per cent of India’s data centres are in water-scarce regions, notably around Chennai, Bengaluru and Hyderabad, where summer temperatures of up to 48 degrees Celsius raise cooling demand, said Anshuman, head of Teri’s water resources division (He uses one name). Intensified El Niño patterns and climate change are worsening shortages across 21 major cities.
+
+According to NITI Aayog and S&P Global studies, 60-80 per cent of India’s data centres will face high water stress this decade, with key hubs like Mumbai, Bengaluru, Delhi and Chennai confronting severe crises. Government data shows steep daily deficits: Delhi-NCR (1,100 million litres), Chennai (713 million litres), Hyderabad (300 million litres) and Navi Mumbai (80 million litres).
+
+“Per-capita availability is already below the 1,700 cubic metre stress threshold. The Observer Research Foundation projects it falling to about 1,367 cubic metres,” said Anjal Prakash, professor of public policy at FLAME University in Pune.
+
+The Aqueduct Atlas of the World Resources Institute (WRI) rates South Asia as a region of extreme water risk. Over half of India’s population and its major data centre hubs face extreme water stress. By 2050, Aqueduct data shows that 31 per cent of global gross domestic product ($70 trillion) will face high water stress, up from $15 trillion (24 per cent) in 2010. Over half of this future exposure sits in just four countries: India, Mexico, Egypt and Turkey.
+
+A 20 Mw data centre operating at a water usage effectiveness of 2.0 litres per kilowatt-hour (kWh) uses roughly 300-400 million litres of water annually. Indian data centres typically range between 1.5 and 2.5 litres per kWh because of the country’s largely hot climate.
+
+Larger data centres find liquid and evaporative cooling economical compared with traditional air cooling. The latter involves running fresh water over hot surfaces and is the most energy-efficient option, but about 80 per cent escapes as vapour. Industry sources say capturing and recycling this steam is costly, whereas municipal water is nearly free. India also offers some of the cheapest electricity available.
+
+Stricter rules and public protests in the United States are pushing tech giants like OpenAI, Google and Amazon to build data centres in India, says Magsaysay award winner Rajendra Singh, known as India’s Water Man. Singh, who is guiding the Andhra Pradesh High Court in a lawsuit by Vizag residents against Google and the Adani Group over a data centre, says companies are exploiting India’s weak water regulations, lax enforcement and opaque government-operator agreements to protect their own resources at India’s expense.
+
+Singh said he is not against data centres, but objects to clustering them in water-stressed regions.
+
+“Data centres are manageable; [they are] not a reason for a ban,” said FLAME University’s Prakash, a senior contributor to the Intergovernmental Panel on Climate Change (IPCC). Explaining the trade-offs, he noted that dry cooling saves water but uses 10 to 65 per cent more electricity — which, on a thermal grid, can ultimately raise total water use.
+
+Maharashtra highlights this sharply: 42.5 per cent of the state is water-stressed, even though it hosts the largest concentration of data centres nationally.
+
+Large data centres pump water so heavily that they suck it from nearby areas — such as Tusyana village in Uttar Pradesh, beside the 820,000-square-foot Yotta Data Centre Park. There, 2,000 residents reported digging to roughly 80 feet for groundwater that lay at only 20-30 feet two decades ago, environmental magazine Down to Earth reported. The UP government has approved a ₹39,000 crore investment for six more data centres in Tusyana’s neighbourhood.
+
+India’s data centre expansion includes Google’s $15 billion, 1 gigawatt (Gw) campus with Adani and Bharti Airtel in Visakhapatnam — its largest outside the US. Then there are Reliance’s gigawatt-scale Jamnagar hub and Adani’s $10 billion multistate investment, according to the Teri-Grundfos report. Meanwhile, Google’s 2026 environmental report shows its global water consumption surged 34 per cent in 2025 to 10.9 billion gallons, more than double its 2021 usage, driven mainly by its data centres.
+
+Politicians care more about revenue than water security, while corporations gravitate towards well-developed states with strong infrastructure and incentives. This explains why water-rich Eastern and Northeastern states fail to attract tech companies, said Aditi Mukherjee, a water specialist and climate scientist with the International Livestock Research Institute who has authored reports for the IPCC.
+
+Singh said that while politicians tout data centres as drivers of jobs and development, these facilities are largely automated, minimally staffed real estate ventures. Countering claims by the Maharashtra government that ₹20 trillion in investments would create 217,000 jobs, independent legislator Satyajeet Tambe told the assembly earlier in December that most data centres offer only about 150 permanent jobs, with most employment limited to temporary construction work.
+
+Telangana Chief Minister Revanth Reddy boasted about securing about ₹2.1 trillion in data centre investments at a business summit earlier this month. This came amid the state’s worst water crisis, driven by a Super El Niño weather pattern that has dried out South Asia. Storage in Hyderabad’s largest reservoirs has plummeted by 74 per cent, while critical drinking water sources like Singur and Manjeera retain barely 5 per cent capacity.
+
+“Compounding the problem are water conveyance losses as high as 60 per cent in some cities,” said Nitin Bassi, a fellow at policy think tank Council on Energy, Environment and Water (CEEW). For example, Hyderabad’s daily water losses doubled over the decade to 2026 to 80 million litres — enough to supply half a million residents.
+
+Digital technologies are vital for tackling water scarcity, improving efficiency, and ensuring water quality, said Saju S R, Senior Vice-President , Electrification – Smart Power, ABB India. In Surat, over 240 ABB digital flow meters help the municipal corporation track real-time consumption and spot network leaks. Yet these systems require heavy investment, with prices starting around ₹100,000 and rising with the line size of the flow meter.
+
+Data centre disputes would carry less weight if India had invested in water infrastructure in line with its growing economic heft. Global water infrastructure investment reached $300 billion in 2022, leaving a $700 billion annual financing gap to reach 2030 water security, with cumulative needs put at $6.7 trillion by 2030 and $22.6 trillion by 2050, according to the 2026 UN World Water Development Report. Against this backdrop, India’s federal spending totalled under $3 billion in FY26.
+
+“Without intervention — such as investment in water infrastructure and better water governance — water stress will continue to get worse, particularly in places with rapidly growing populations and economies,” said Samantha Kuzma and Liz Saccoccia, water experts at the WRI.
+
+Experts say that India lacks cohesive policies to incentivise investment and regulate water use, leading to delayed corporate disclosures. For example, a September CEEW study found that New Delhi alone has over 60 relevant policy instruments across 12 ministries, each designed and monitored separately. Compare that with Singapore. The city-state imposes mandatory water efficiency standards on data centres for cooling, backed by penalties of up to $780,900 or 10 per cent of annual local turnover.
+
+Global emissions from data centres are projected to rise 70 per cent by 2030, according to the International Energy Agency. In response, climate scientist Mukherjee questioned the logic of building clean energy to cut emissions while allowing high-emission data centres to expand unchecked. For instance, planned data centres in the US will add at least 130 new gas-fired power plants that will emit 864 million tonnes of greenhouse gas emissions a year at capacity — as much planet-heating pollution as Canada or Germany, a Guardian report said, citing the Environmental Integrity Project.
+
+While the data centre policies of Maharashtra, Tamil Nadu, Uttar Pradesh, Telangana, Karnataka, and Andhra Pradesh offer 24×7 water supply alongside steep electricity and stamp-duty relief, the Teri-Grundfos report noted that none made water conservation or reuse binding. For example, Uttar Pradesh’s 2026 policy stresses capital incentives rather than water-use mandates. Singh, who was awarded the Stockholm Water Prize, said that at best states posted advisories on water use, with neither binding mandates nor a requirement to disclose their water-management practices.
+
+Actual disclosure by major Indian data centre and colocation operators remains thin. The report found that across eight leading firms — Nxtra by Airtel, Tata Communications, Reliance Industries, Adani Enterprises Limited/Adani ConneX, Sify, STTGDC and CtrlS — none disclosed their renewable energy factor or energy reuse factor.
+
+Emails to data centre operators NTT Global, Nxtra, Yotta, CtrlS and STTGDC on water usage remained unanswered.
+
+Despite the 16th Finance Commission’s recommendation of ₹2.9 trillion in grants for local sanitation, waste, and water management for 2026–31, actual funding remains minimal. Budget data shows federal water supply spending in FY26 was just ₹25,000 crore — dwarfed by semiconductor incentives and a tiny fraction of the ₹53 trillion total budget. Furthermore, FY26 budget estimates for the Jal Jeevan (rural water supply) Mission plummeted from ₹67,000 crore to ₹17,000 crore, leaving 75 per cent of planned funds unutilised. Separately, outcomes from allocations totalling around ₹12,000 crore for irrigation, Ganga rejuvenation and river-interlinking proposals have been spotty, experts said.
+
+India’s water infrastructure offers vast investment opportunities, with CEEW estimating market potential by 2047 of ₹3.04 trillion ($35 billion) in used-water reuse, Bassi said. However, weak revenue streams, poor creditworthiness, and high risks often deter commercial finance, leaving the sector heavily reliant on public funding.
+
+“India’s growing industrial footprint and increasing pressure on freshwater resources make sustainable water management an important priority. The answer lies in moving towards a circular water economy, where wastewater is treated as a valuable resource that can be recovered and reused,” said Guillaume Dourdin, the India chief executive officer of Veolia, a French water and waste management company. India treats just 28 per cent of its urban sewage, and experts warn that even this treatment is often poor quality, showing how underdeveloped wastewater treatment and reuse remain.
+
+The worsening crisis led the United Nations to hold its third water summit in 50 years in Abu Dhabi from December 8 to 10. Singh, the water resources activist, said the summit had failed because it viewed water with a corporate lens rather than as a living community resource.
+
+A positive outcome at the summit was a resolution to make UN water conferences permanent and triennial from 2031, giving observers a possible path towards a global treaty.
+
+“Now we have put water high on the global agenda, a moment that the world has been eagerly waiting for several decades,” said Li Junhua, the Secretary-General of the Conference and UN Under-Secretary-General for Economic and Social Affairs.

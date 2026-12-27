@@ -1,0 +1,59 @@
+A data center can take years to plan and build, but securing enough electricity to operate it can take even longer. In some markets, grid connection delays now threaten to become one of the biggest obstacles to new data center development, particularly as AI workloads push power requirements higher.
+
+The International Energy Agency (IEA) estimates that global data center electricity consumption will nearly double, from approximately 485 TWh in 2025 to 950 TWh by 2030. Traditional grid infrastructure cannot always expand at the same pace. For operators, on-site power generation offers a practical way to secure additional capacity, maintain operational reliability, and bring projects online without relying entirely on grid upgrades.
+
+Containerized power generation is one option gaining attention. It packages modular generating equipment and supporting systems into a compact, pre-engineered unit, giving data center developers more flexibility in how and where they secure electricity.
+
+Why Data Centers Need More Flexible Power Solutions
+
+Modern data centers require a continuous, stable electricity supply. Even a brief interruption can disrupt critical workloads, affect connected services, and create serious financial consequences.
+
+AI facilities put additional pressure on power infrastructure. High-density server racks require substantially more electricity than conventional computing environments, and AI workloads can also cause rapid fluctuations in demand.
+
+Grid congestion, lengthy permitting processes, and equipment shortages make the situation harder. The European Network of Transmission System Operators for Electricity (ENTSO-E) reports that data center grid connection lead times in some European markets range from a few years to more than a decade. Its 2026 report on data centers and the power system also highlights the strain that concentrated data center development places on transmission capacity..
+
+How Containerized Power Generation Works
+
+Containerized power generation places an engine-generator set and its supporting equipment inside a purpose-designed enclosure. Depending on the configuration, the package can include ventilation, cooling, electrical systems, exhaust treatment, and other auxiliary components.
+
+Unlike a conventional power plant that requires extensive on-site construction, these systems arrive with major components already assembled and integrated. On-site generation gives developers another option: they can secure power independently of some grid constraints while longer-term infrastructure upgrades move forward.
+
+For data center developers, container generators offer multiple practical advantages. They include:
+
+Modular capacity: Multiple generator units can operate together, allowing you to match installed capacity to current demand and expand as computing requirements grow
+
+Simplified installation: Pre-engineered packages reduce on-site assembly and help limit the amount of infrastructure work required
+
+Flexible configurations: Equipment can be adapted to site conditions, environmental requirements, and specific power or combined heat and power applications
+
+For example, Jenbacher, an INNIO brand, offers containerized generator sets based on its Type 2, 3, 4, and 6 gas engines. Its Type 6 configurations use two or three preassembled modules, depending on the engine and application. The company also offers options such as exhaust after-treatment, heat recovery, sound attenuation, and medium-voltage equipment to accommodate different project requirements.
+
+INNIO's September 2026 announcement of a 450 MW order for Jenbacher J624 containerized engines provides another indication of the technology's growing role in large-scale power projects. The engines will support prime power installations for North American data centers, with delivery expected by 2028.
+
+Where On-Site Generation Fits Into Data Center Operations
+
+Containerized systems can serve different roles depending on your site's grid connection and operational strategy. For instance, if the utility can provide some electricity but cannot meet the facility's full demand, on-site generation can supplement the grid and provide additional capacity.
+
+Alternatively, developers can use engine-generator systems for prime power while pursuing a permanent grid connection. They can also serve as standby or emergency generators, provided the installation includes suitable redundancy, switchgear, and automatic transfer systems.
+
+A good example comes from Dublin, where INNIO supplied 22 containerized Jenbacher Type 6 engines for a hyperscale data center power plant. The installation provides 60 MW of continuous rated output and supports emergency backup, grid stabilization, and renewable energy integration.
+
+The project also shows how on-site generation can complement the wider electricity network. Rather than operating as an isolated power source, a properly integrated installation can provide additional capacity when demand rises and support grid stability.
+
+What to Consider Before Investing
+
+Containerized generation can address capacity constraints, but it is not an automatic solution. You still need to evaluate several factors before selecting a system.
+
+Start with your actual load profile, including peak demand, expected growth, and the power quality requirements of your IT equipment. Then assess fuel availability, emissions limits, noise restrictions, permitting requirements, maintenance access, and the space available for installation.
+
+You should also consider how the generators will work alongside batteries, UPS systems, and utility connections. These components serve different purposes: batteries and UPS systems provide immediate ride-through protection, while engine generators can supply power for longer periods.
+
+Combining the two helps maintain continuity while giving operators more flexibility in managing grid disruptions. For a closer look at how operators are approaching this combination, you can read our article on data centers using batteries and microgrids to secure power faster.
+
+Fuel strategy deserves particular attention. Natural gas engines can provide dispatchable electricity, while hydrogen-ready or alternative-fuel configurations may offer additional options as fuel infrastructure develops. However, hydrogen readiness does not automatically mean a system can operate on 100% hydrogen today; actual capabilities depend on the engine and configuration.
+
+A More Flexible Approach to Data Center Power
+
+Grid expansion remains essential, but data center developers cannot always afford to wait for every infrastructure upgrade before securing power. Containerized generation provides another route to reliable capacity, with modular equipment that can adapt to changing operational requirements.
+
+A well-planned power strategy combines on-site generation with appropriate grid connections, energy storage, and sufficient redundancy. By evaluating these elements together, you can address immediate capacity constraints without losing sight of future expansion, operating costs, and emissions targets.

@@ -1,0 +1,49 @@
+Data center development continues to grow — along with concerns about their water consumption.
+
+The facilities need water for cooling, but also for construction and day-to-day operations. In drying New Mexico, some developers are seeking solutions to those water needs in the billions of barrels of "produced water" — a byproduct of oil and gas drilling — that are now shipped to Texas.
+
+Produced water is often highly saline and contains other substances that make it too toxic to consume or to put directly into the environment. Data centers need clean water to protect their sensitive internal components, which means produced water would need to be sufficiently treated prior to use in a cooling system. Heavy metals and toxins removed during the cleaning process would need to be disposed of appropriately.
+
+New Mexico generates a significant and rising amount of produced water — about 2.7 billion barrels in 2026, particularly in the Permian Basin, where the oil and gas industry has grown over the past decade. Gov. Michelle Lujan Grisham and the Legislature in 2019 formally introduced the question of whether this briny oil and gas wastewater — often mixed heavy metals like lead, organic material, radioactive elements and chemicals used in drilling operations — could be used for data centers and other industries through the Produced Water Act. The law delegated regulatory authority of produced water to the New Mexico Environment Department.
+
+While Lujan Grisham has supported expanding produced water uses to offset a growing tech industry's potential impacts on a dwindling water supply, the Environment Department's Water Quality Control Commission has approved only limited treatment and reuse, prohibiting the water from being discharged into surface waterways and groundwater. A request to reconsider those restrictions is pending and will be left to Gov.-elect Deb Haaland's administration to decide amid increasing community pushback to data center developments.
+
+Pei Xu, the research director at the New Mexico Produced Water Research Consortium, has pointed to a separate reason to find ways to treat and reuse or safely discharge produced water.
+
+The majority of produced water generated in New Mexico is now injected back into the ground — about 60%, according to Xu. A 2023 report found these injections have resulted in increased seismic events in the Permian Basin.
+
+"On one side, we have the freshwater pressure in New Mexico from the increasing water scarcity, due to the competing water demands for economic development, agriculture, community uses," Xu told members of the legislative Radioactive and Hazardous Waste Committee at a recent meeting.
+
+"On the other side, we also have the produced water pressure, and we generate the large volume of the produced water that needs to be transported to the disposal facilities, through pipelines, and then there is the risk related to the induced seismicity," Xu added.
+
+New Mexico's 2024 Strategic Water Feasibility Supply Study estimated data centers consume up to 450,000 gallons of water per day. But this figure can vary widely depending on the cooling method used, and the size and location of the facility. A report from the American Public Media Research Lab found in 2021 data center water consumption varied between 100,000 gallons and 845 million gallons annually.
+
+Hyperscale developments like Oracle's Project Jupiter in Doña Ana County or Google's Project Rancho proposal in Lea County would use "closed-loop systems," in which water circulates in sealed coils or pipes to cool the servers, minimizing water loss. Though, these data centers will still require millions of gallons of water.
+
+The strategic water study outlined a scenario in which treated produced water could be used for closed-loop cooling systems in data centers and how that could be regulated.
+
+"NMED could issue a permit before the treated produced water is used in industrial cooling. To create certainty for this type of project, NMED could create a streamlined permit (not the groundwater permit that exists today) that requires financial assurance and provides that the use of the water is authorized because there is no allowance for discharge, planned or unplanned," the study states.
+
+The consortium Xu heads was established in 2019 to help fill scientific and technical gaps needed to understand whether produced water could be cleaned to a point at which it could be put to use in such facilities. According to the U.S. Department of Energy, the byproduct's "diverse composition presents unique challenges" for managing it, and "requires energy intensive and costly treatment to enable alternative uses."
+
+Still, officials and researchers are exploring various processes.
+
+Texas Pacific Water Resources broke ground in August on a test treatment facility using newer freeze desalination technology it hopes could be used in "commercial opportunities to utilize the high-spec freshwater," including data centers.
+
+Members of Xu's consortium told legislators earlier this month much of their research, including a dozen pilot projects, also has helped fill gaps in data on how produced water could be treated to safe standards for both human and environmental health.
+
+However, Xu argued, "we still need more pilot demonstration projects if we want to use this water for agricultural irrigation."
+
+The Water Quality Control Commission in 2025 adopted rules prohibiting the discharge of produced water to surface and groundwater, but allowed nondischarging pilot projects to move forward.
+
+That rule-making decision was closely followed by petitions from the Water Access Treatment and Reuse Alliance to reverse course. The WATR Alliance's board consists of representatives from Chevron, ConocoPhillips and engineering company Bechtel. The commission agreed to move forward with the petition, but a hearing has not been scheduled since it was filed in March 2026.
+
+Lujan Grisham's support for exploring produced water uses has faced scrutiny from environmental organizations for years. A 2024 report by a coalition of groups like Santa Fe-based New Energy Economy and New Mexico Social Justice and Equity criticized her for backing the use of state tax dollars to fund research to help solve an oil and gas industry issue.
+
+Water conservation nonprofit Amigos Bravos is one of several groups arguing there is a lack of sufficient scientific evidence showing produced water is safe outside the oil and gas industry. Sarah Knope, a policy analyst with the nonprofit, noted waste left after treating produced water has to be considered before scaling such technologies.
+
+"As produced water is treated, only about 50% of the product is treated water, and 50% is waste that still needs to be disposed in deep well disposals," Knope lawmakers on the Radioactive and Hazardous Waste Committee.
+
+Melissa Troutman, a climate and health advocate at WildEarth Guardians, also cautioned legislators to consider the impacts of expanding produced water use, noting the possibility of infrastructure impacts and spills.
+
+Troutman said spills in other states have left communities with a myriad of health impacts and limited options for accountability.

@@ -1,0 +1,79 @@
+Giant data centres — racks of computers, housed in warehouses, that are powering the artificial-intelligence boom — need copious quantities of water. But it is not yet clear precisely how much water they consume, where it comes from or the impact it has on communities. Studies are starting to emerge, however. As the three-day United Nations Water Conference got under way in Abu Dhabi on 8 December, Nature spoke to some of those working to find out.
+
+Data centres use water to cool servers and for everyday operational needs such as sanitation and drinking water for staff. They also require vast amounts of electricity, and so contribute to the consumption of water off-site by power plants. But measuring AI’s water footprint is not straightforward.
+
+Researchers say that there’s no accurate count of the world’s data centres or their locations. On top of that, it’s difficult to calculate AI-specific water use for such facilities, because some also house non-AI cloud-based computing services. Moreover, data centres disclose only limited information on their use of resources1.
+
+For these reasons, in June, outgoing UN secretary-general António Guterres announced the launch of an initiative on environmental transparency in AI and called on AI companies to publicly disclose their systems’ environmental footprints and commit to powering all data centres with renewable energy by 2030.
+
+Electrical and computer engineer Shaolei Ren at the University of California, Riverside, who studies data centres and sustainability, says that such data need to include information on both the water sources used by data centres and how and when water is consumed.
+
+Present estimates for AI water use vary widely. One reason is that numbers depend on “the size of the facility, how it’s cooled, the location of it [and] how it’s operated”, says Heather Cooley, chief research and programme officer at the Pacific Institute, a water-policy think tank in Oakland, California.
+
+One measure researchers use is water withdrawal, the amount of water taken from sources such as reservoirs and municipal supplies by a user such as a data centre. Some of this water might later be returned to the source, albeit in a different condition.
+
+Most AI-related water withdrawals are for potable water — water that is safe for drinking and cooking. According to an estimate published in September by the Pacific Institute, average daily water withdrawals from 65 data centres around the world ranged from 270 gallons to 3.9 million gallons.
+
+Another measure is how much of the withdrawn water is consumed. This is water that is lost — for example, to evaporation — meaning none of it is returned to its original source. Water consumption tends to be higher at data centres than for other kinds of user, says Ren.
+
+For 36 data centres that reported both their withdrawal and consumption of water, up to 94% of the withdrawn water was consumed, according to an estimate by Cooley and her colleague Morgan Shimabuku, a programme manager at the Pacific Institute in Spokane, Washington.
+
+“By comparison, residential customers or regular public water-supply users in the US only consume about 12% of the water they withdraw,” says Ren. “The rest can be recycled and reused locally or further downstream,” adds Cooley.
+
+In a larger analysis that was posted on the University of California Riverside’s website on 7 December, but hasn’t yet been peer reviewed, Ren and his colleagues estimated that 1,451 data centres in the United States consumed nearly 104 million gallons of water per day on site and at power plants in 2024.
+
+Communities of opposition
+
+Around the world, people are protesting about the siting of data centres in neighbourhoods and on farmland, citing concerns about job losses, pollution, electricity costs, water use and noise.
+
+A data centre under construction in Wisconsin. The site occupies more than 120 hectares.Credit: Tannen Maury/UPI/Shutterstock
+
+“If we look at total data centres’ water use at a national level, it’s still relatively small compared to other uses. But water is a hyper-local issue,” says Cooley. And the local communities feel the impact of these thirsty hubs, she adds.
+
+Cooley also notes that data centres are increasingly being built in rural and water-scarce areas that “may not have as much capacity to manage some of the impacts on the water or the wastewater side”. She says standards are needed to ensure that data centres are developed in a way that engages with and consults local communities.
+
+Cooley adds that “there’s a real need to do that on a global level so that we aren’t shifting the problem from one community to the next”. And this should not be a “check-a-box kind of exercise”.
+
+The analysis by Ren and his colleagues reported that only 857 of the United States’ 86,733 water units provided the 1,451 data centres with the water they consumed. These thirsty hubs are likely to affect the water needs of 42.2 million residents.
+
+Enjoying our latest content? Log in or create an account to continue
+
+Access the most recent journalism from Nature's award-winning team
+
+Explore the latest features & opinion covering groundbreaking research
+
+Nature 660, 623-624 (2026)
+
+doi: https://doi.org/10.1038/d41586-026-04017-8
+
+Xiao, T., Nerini, F. F., Matthews, H. D., Tavoni, M. & You, F. Nature Sustain. 8, 1541–1553 (2025).
+
+How 3D printing could reduce humanity’s ‘material footprint’
+
+The UN is in turmoil — here’s how that could harm science
+
+Reversible lignin stabilization during aqueous alkaline pulping
+
+Perovskite/silicon tandem solar modules for automotive photovoltaics
+
+An in situ redox-converted molecule for all-perovskite tandem solar cells
+
+China’s AI-powered smart-city model is going global
+
+The UN loses a science-focused leader at a time of peril
+
+How the oil crisis is reshaping the electric-vehicle transition
+
+The Cancer & Blood Diseases Institute at Cincinnati Children’s invites applications for a faculty position in Cellular & Immune Therapy.
+
+The Cancer & Blood Diseases Institute, Cincinnati Children’s, invites applications for a faculty position in Brain Tumor research or CNS malignancies.
+
+Job Title: Associate Editor or Senior Editor, Communications Engineering Location: Shanghai, Milan and Pune - Hybrid Working Model. Closing date: 8...
+
+Shanghai, Milan and Pune - Hybrid Working Model.
+
+Job title: Associate or Senior Editor (Materials science), Nature Communications Locations: Shanghai, Beijing, Nanjing, Pune or New Delhi (hybrid) ...
+
+Shanghai, Beijing, Nanjing, Pune or New Delhi (hybrid) - Hybrid Working Model
+
+Job Title: Assistant Editor Location: Nanjing, China Application Deadline: Jan 10th, 2027 About Springer Nature Springer Nature is one of...

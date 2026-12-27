@@ -1,0 +1,53 @@
+Per the International Energy Agency's ("IEA") latest World Energy Outlook report, global data center electricity consumption could double to roughly 1,000 terawatt-hours annually by 2030, with artificial intelligence (AI) accounting for three-quarters of that growth. This projection, backed by insatiable demand, along with aging grids and tight supply chains for transformers, cables, and copper, is creating what the IEA calls "one of the biggest energy investment stories of the next decade."
+
+Grid spending alone is projected to rise 75% under current policies, while peak electricity demand is expected to climb 40-50% by 2035. For utilities that physically produce and distribute electricity, maintain and upgrade the grid infrastructure, these projections represent a structural inflection point after years of stagnant load growth.
+
+Regulated utilities earn returns on capital deployed to upgrade infrastructure, while competitive generators can lock in lucrative long-term contracts with hyperscalers.
+
+Given these projections, investors seeking diversified exposure without picking individual winners may find utility exchange-traded funds (ETFs) attractive, as they offer baskets of companies positioned to capitalize on the power crunch.
+
+Before identifying those funds, it's worth digging deeper into which utility stocks are gaining the most traction — particularly in the IEA's identified hotspots of Texas and Virginia in the United States — so that one's ETF selection can be strategic.
+
+Utility Stocks Most Leveraged to Data Center Load Growth
+
+Texas and Virginia remain central hubs of the data center power boom in America, and the utilities with the deepest exposure to these markets are already converting pipeline into contracted revenues.
+
+In Virginia, Dominion Energy D serves Northern Virginia's "Data Center Alley," the world's highest concentration of data centers. In its third-quarter 2026 earnings call, Dominion reported over 54 gigawatts (GW) of data center capacity in various stages of contracting, including more than 12 GW under executed electric service agreements. This marks a 13% increase since the end of the prior year.
+
+American Electric Power AEP initiated the Daleville Area Project to power Google Data Center Campus at Virginia's Botetourt County. The project includes building a new substation, upgrading four existing substations, and rebuilding roughly 17 miles of 138-kV transmission lines.
+
+In Texas, the competitive market structure has created multiple winners. For example, in late September 2026, NextEra Energy NEE, in partnership with Lewis Energy Group, was selected under a U.S.–South Korea investment framework to develop a $22 billion-plus energy infrastructure facility to support an adjacent 5 GW data center campus.
+
+Earlier, in August, NextEra secured $3.3 billion in funding backed by the U.S. Department of Commerce and Japan to build up to 10 GW of new natural gas generation across Texas and Pennsylvania to power data centers, as reported by Data Center Dynamics.
+
+In August, NRG Energy outlined a $3.2 billion Texas data center power project with a cloud/AI hyperscaler for a 1.2 GW first phase (scalable to 2.4 GW).
+
+Beyond the IEA-identified states, several other regions are gaining traction and thus utility stocks operating in those states warrant attention for strategic ETF selection.
+
+For instance, Georgia has quietly become a major data center hotspot lately. Southern Company SO, through its Georgia Power subsidiary, supplies electricity to dozens of Georgia's data centers. In July 2026, SO signed a long-term agreement to provide electric service to OpenAI's planned AI data center in Effingham County, GA
+
+Then there is North Carolina, where Duke Energy DUK has signed contracts with multiple hyperscalers, including Amazon, Microsoft, Google and Meta, for roughly 6.7 GW of new load across its Carolinas systems over two years, nearly all of it for data centers.
+
+Considering the aforementioned discussion, the implication is clear: funds weighted toward Dominion, Vistra, NRG, Southern, and AEP capture both the concentrated Texas-Virginia growth and the emerging second wave in states like Georgia, without requiring a bet on any single contract announcement.
+
+Against this backdrop, with the utility sector evolving from a defensive yield play into a growth-oriented infrastructure trade, the following ETFs offer an investor strategic access to this structural shift:
+
+State Street Utilities Select Sector SPDR ETF XLU
+
+This fund, with assets under management (AUM) worth of $23.35 billion, offers exposure to 31 companies from the electric utilities; water utilities; multi-utilities, independent power and renewable electricity producers; and gas utility industries. NEE enjoys the first spot in this fund, holding 12.94% of its assets. SO and DUK hold the second and third positions in XLU, carrying 7.94% and 7.42% weights, respectively.
+
+AEP and D hold the fifth and sixth positions in XLU, carrying 5.04% and 4.34% weights, respectively. XLU charges 8 basis points (bps) in fees and traded at a good volume of 33.90 million shares in the last trading session.
+
+Vanguard Utilities Index Fund ETF VPU
+
+This fund, with net assets worth $8.2 billion, includes 68 electric, gas, and water utility companies as well as companies that operate as independent producers and/or distributors of power. NEE enjoys the first spot in this fund, holding 11.51% of its assets. SO and DUK hold the second and third positions in VPU, carrying 6.97% and 6.55% weights, respectively.
+
+AEP and D hold the fifth and sixth positions in VPU, carrying 6.97% and 6.55% weights, respectively. VPU charges 9 bps in fees and traded at a volume of 0.41 million shares in the last trading session.
+
+iShares U.S. Utilities ETF IDU
+
+This fund, with net assets worth $1.36 billion, includes 46 U.S. companies that supply electricity, gas and water. NEE enjoys the first spot in this fund, holding 10.96% of its assets. SO and DUK hold the second and third positions in IDU, carrying 6.73% and 6.28% weights, respectively.
+
+AEP and D hold the fifth and sixth positions in IDU, carrying 4.27% and 3.67% weights, respectively. IDU charges 37 bps in fees and traded at a volume of 0.08 million shares in the last trading session.
+
+Want the latest recommendations from Zacks Investment Research? Today, you can download 7 Best Stocks for the Next 30 Days. Click to get this free report

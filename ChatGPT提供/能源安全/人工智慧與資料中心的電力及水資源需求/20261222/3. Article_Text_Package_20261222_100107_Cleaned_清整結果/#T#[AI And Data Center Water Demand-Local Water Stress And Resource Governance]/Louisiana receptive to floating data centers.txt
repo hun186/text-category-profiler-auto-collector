@@ -1,0 +1,41 @@
+International Workboat Show
+
+Facing a public backlash over data centers' strain on power, water, and communities, Louisiana industry leaders say the answer may be floating them offshore, where the state's existing maritime workforce, ports, and shipyards could give the "not in my backyard" problem a new address.
+
+Large data centers have not ingratiated themselves with the U.S. public. What once sounded like a possible answer to the power needs of the future is now seen by many as tycoon-owned interlopers that create major strain on power grids, water supplies, air quality, and local communities.
+
+Among the many questions about what to do with them is where to put them. They are, after all, inevitable. Many communities don’t want them, but like oil refineries and prisons, data centers are a necessity of the future, even though most citizens have a “not in my backyard” attitude toward them.
+
+Louisiana might just have an answer to that — the floating offshore data center. The state already has floating offshore oil and gas structures. Why not a floating data center?
+
+Industry concepts like the Hockema Group's floating data center barge (340' x 105' steel barge, ~25 MW capacity, water cooling) and Samsung Heavy Industries' river-based floating AI data center plans show how barges and inland waterways are being evaluated to bypass land constraints and utilize water cooling.
+
+Louisiana Gov. Jeff Landry is a big proponent of data centers and is actively courting them for his state, offering tax incentives and signing executive orders to fast-track environmental reviews, permitting, and utility generation approvals.
+
+Louisiana already has an established offshore marine industry, major ports, shipyards — all the offshore infrastructure needed to support offshore data center ventures.But where to begin?
+
+“Try to develop things closer to shore to begin with,” Jan Sherman, co-founder/chief development officer, Carbonvert, Denver, said during a panel discussion entitled “Louisiana’s future fleet: Building low emissions floating data centers, at the recent International WorkBoat Show in New Orleans. “Very much like oil and gas. It started onshore, spread to near shore, and finally deepwater.”
+
+“Offshore has the workforce, the knowledge,” said Joseph G. Tirone, partner, Jones Walker LLP law firm, New Orleans. “Water and power needs are reduced.”
+
+The data centers would have to have carbon capture systems.
+
+According to Rice University, carbon captured from these data centers can be permanently stored underground or turned into industrial products. The important thing is to “make sure we are doing it in an environmentally responsible way,” said Tirone.
+
+“We have to do something with the carbon,” agreed Sherman.
+
+All the onshore infrastructure that is now being built and all that has come before it can be used as a starting point for offshore data centers.
+
+“Developing offshore is easier than onshore,” said Rafael Riva, vice president, North America business development, ABS.
+
+Riva said regulatory questions concerning the size of each data center and where it will operate will only be the beginning. “Cyber security is a very important question,” he said.
+
+Seattle-based Hockema Group’s floating data center is designed to be carried by barge, and because it’s located on water, the facility would be self-sufficient, generating its own power and cooling with water in harbors, bays, and rivers.
+
+If you can float these things in harbors, bays, and rivers, why not the Gulf of Mexico?
+
+So, what must happen over the next year?
+
+“Engagement,” said Tirone.
+
+Ken Hocke was senior editor of WorkBoat from 1999 to 2025 and the magazine's associate editor from 1997 to 1999. Prior to that, he was the editor of the Daily Shipping Guide, a transportation daily in New Orleans. He has written for other publications, including The Times-Picayune. He graduated from Louisiana State University with an arts and sciences degree, with a concentration in English, in 1978.

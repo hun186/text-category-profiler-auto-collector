@@ -1,0 +1,25 @@
+The partnership targets plutonium-bearing fuels and Oklo's Pluto fast reactor, with the company's first reactor still targeted for 2028 or 2029.
+
+Fri 11 Dec 2026 · 11:10 EST · 2 min read
+
+Oklo has signed a partnership with Nvidia and Los Alamos National Laboratory to use artificial intelligence to speed up nuclear fuel validation. The deal was announced on April 23, 2026.
+
+What the partnership covers
+
+The work has three parts. The first uses AI models grounded in physics and chemistry to support fuel research and development.
+
+The second is materials science for plutonium-bearing fuels. The third is a set of studies on AI data centers at Los Alamos, aimed at supporting nuclear-powered AI infrastructure at the lab.
+
+The work applies directly to Pluto, Oklo’s sodium-cooled fast reactor. Pluto is part of the Department of Energy’s Reactor Pilot Program.
+
+Oklo CEO Jacob DeWitte said the effort pulls together several areas of expertise. He described it as a boost to both reactor deployment and materials science.
+
+Building on earlier experiments
+
+Oklo and Los Alamos have worked together before. The two ran plutonium criticality experiments in December 2025, and the new partnership extends that work.
+
+The timeline is the part to watch. Oklo’s first reactor could come online in 2028 or 2029, with larger projects planned for the 2030s.
+
+So the company has no power revenue yet. Partnerships like this one are meant to reduce the risk in the hard science before commercial deployment.
+
+Fuel validation is one of the slowest steps in nuclear development. If AI modeling can shorten it, Oklo’s projected schedule becomes more believable, though the company still has to meet it.

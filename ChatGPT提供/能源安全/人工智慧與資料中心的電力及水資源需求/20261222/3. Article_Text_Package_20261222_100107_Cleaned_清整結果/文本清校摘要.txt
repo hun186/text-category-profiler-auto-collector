@@ -1,0 +1,49 @@
+文本清校摘要
+==============================================
+原始 ZIP：Article_Text_Package_20261222_100107(1).zip
+原始分類目錄數量：9
+原始 TXT 數量（僅分類正文候選）：1118
+最終保留 TXT 數量：1059
+保留並清理：595
+保留原文：286
+完整移動：176
+切割來源檔：1
+切割後片段：2
+重複文本排除：22
+正文不足排除：1
+抓取失敗排除：0
+類別不符排除：37
+其他排除：0
+總排除：60
+CSV 記錄列數（不含標頭）：1119
+
+各分類清校前後數量：
+#T#[AI And Data Center Power And Water Demand]：1 → 40
+#T#[AI And Data Center Power Demand-Electricity Load Growth And Forecasting]：200 → 160
+#T#[AI And Data Center Power Demand-Grid Strain And Electricity Pricing]：180 → 177
+#T#[AI And Data Center Power Demand-Power Sourcing And Dedicated Generation]：195 → 239
+#T#[AI And Data Center Power Demand]：5 → 25
+#T#[AI And Data Center Water Demand-Cooling Technologies And Water Efficiency]：180 → 185
+#T#[AI And Data Center Water Demand-Local Water Stress And Resource Governance]：194 → 99
+#T#[AI And Data Center Water Demand-Water Consumption Footprint And Disclosure]：162 → 134
+#T#[AI And Data Center Water Demand]：1 → 0
+
+重要情況與人工注意事項：
+- 全部 1,118 篇（含 Stage1Reuse 與 Stage2Crawler）均進入同一逐檔處理流程；並未按取得方式跳過。保留原有分類名稱、層級及根目錄原始紀錄。
+- 採正文段落清理、跨篇重複網站片段辨識、雙語主題線索、疑似錯類候選複核，以及正規化六字片段包含率／相似度比對。不是以檔名或單一關鍵詞自動分類，也未重寫／摘要正文。
+- 來源新聞中同事件但有獨立解說或補充事實的不同報導不一概移除；跨語言改寫及語意近重複沒有可靠逐一確定，避免錯刪。
+- arXiv 網頁若有完整、具內容的作者研究摘要，予以保留；此類非完整論文正文，CSV 備註標明。
+- 本次未外部重抓、查證文章內容或補全文本中缺失的字句；格式及去重檢查為離線。原抓取記錄可能已標為失敗／受限且未生成 TXT，89 筆不屬本次 1,118 個 TXT，原紀錄仍保留。
+- 60 份保留原類的文本存在主題詞彙或類別邊界不一致訊號，CSV 備註標記「類別邊界需人工抽查」；自動與候選人工複核無法保證每個長文所有細節的語意正確性。
+- 仍可能存在未被規則辨識的非典型網頁雜訊、來源缺頁、付費牆後未取得全文，以及非逐字轉載的語意近重複。勿將結構性檢查視為全量人工驗收。
+- 字數採 Python Unicode 字元計數（原始含空白換行、清理後去除首尾空白）；非分詞後詞數。
+
+最終品質檢查：
+[PASS] 輸入 ZIP CRC 正常；全數原始 TXT 可用 UTF-8 解碼。
+[PASS] 最終分類 TXT 均可用 UTF-8 解碼且非空白；原字詞與語言保留，無新增分析文字。
+[PASS] 最終 TXT 逐位元組及正規化全文均無完全重複。
+[PASS] CSV 覆蓋所有原始 TXT，保留／移動／切割輸出與實體檔逐一對應。
+[PASS] 原有類別名稱 100% 一致；切割檔名符合 _P<n>.txt；切割正文段落無非預期遺失或重複。
+[PASS] 四份原始非正文紀錄逐位元組相同，未重算或更改原始取得雜湊。
+[部分確認] 雜訊與分類適合度已逐檔程序檢查及候選複核；無法宣稱每篇均經人眼完整全文審讀，請按 CSV 的邊界標記複核。
+[PASS] 交付 ZIP CRC、路徑／檔名、內部 UTF-8 中文檔名及所有檔案位元組將於打包後驗證。

@@ -1,0 +1,95 @@
+Anyone who has built or upgraded a PC knows the rule: if heat isn't dissipated from the processor and graphics card, performance drops and components fail. A data centre faces the same problem, multiplied many thousands of times. The scale varies widely:
+
+► Traditional enterprise data centres: from no GPUs to a small handful, typically 8 to 64
+
+► Mid-to-large GPU clusters: roughly 1,000 to 10,000 GPUs working together
+
+► Hyperscale and frontier "AI factories": 100,000 GPUs or more, extending to multi-site campuses
+
+The best enterprise cooling for a GPU-heavy data centre aligns with rack density. In practice, that means direct-to-chip liquid cooling with coolant distribution units (CDUs) for current GPU racks, rear-door heat exchangers for mixed or transitional halls, and contained air for residual heat. What has changed is the timeline. Any facility designed after 2026 to host AI should be liquid-ready from day one, because the next generation of GPU racks will not run on air at all.
+
+Why does 2026 mark the shift?
+
+Rack density has outgrown what air can remove. Schneider Electric's White Paper 133 puts the threshold for direct-to-chip cooling at roughly 20–30 kW per rack, while IntuitionLabs reports that an NVIDIA GB200 NVL72 rack draws 120–140 kW. Air cannot carry that much heat away from a single rack, so many AI servers now ship without fans and rely entirely on cold plates fed by a CDU.
+
+► The next platform is fully liquid-cooled. As Facilities Dive reported in January 2026, NVIDIA chief executive Jensen Huang said the Vera Rubin rack will be "100% liquid-cooled".
+
+► Buildings outlive hardware. Schneider Electric notes that AI hardware changes every 12 to 18 months, so a hall built in 2026 will host several GPU generations over its life.
+
+What are the best enterprise cooling solutions available for GPU-heavy data centres?
+
+There is no single answer, which is why the question is often answered badly. The best enterprise cooling solutions for GPU-heavy data centres combine several technologies, each matched to a density band. The table below follows the White Paper 133 threshold.
+
+Two points are often missed:
+
+► Liquid doesn't remove all the heat. Direct-to-chip cooling captures heat only from the chips. Schneider Electric's Steven Carlini notes that supplemental air can still account for 20–30% of cooling needs.
+
+► Most halls run several bands at once. An enterprise facility will usually host GPU, CPU, storage and network racks side by side, so the cooling design must handle a mix rather than a single average density.
+
+NOTE: If you are wondering how to evaluate integration depth before choosing a data centre partner read here: https://www.techcircle.in/2026/08/20/on-premises-to-hybrid-ai-infrastructure-how-to-evaluate-integration-depth-before-choosing-a-data-centre-partner
+
+How should you choose? Five questions worth asking early
+
+These are the questions that separate a smooth liquid cooling deployment from a difficult one.
+
+► How is the CDU's capacity rated?
+
+Schneider Electric has warned buyers to check how CDU capacity is specified, including whether filtration is accounted for. Two CDUs with the same headline rating can perform very differently at your supply temperature.
+
+► In-rack or floor-mounted CDU?
+
+In-rack units suit smaller, incremental deployments. Floor-mounted units serve rows of high-density racks and simplify maintenance away from the IT.
+
+► Which coolant and loop type?
+
+Single-phase direct-to-chip systems typically use about 75% water and 25% glycol, according to Schneider Electric. Single-phase is the established choice for most enterprise deployments today.
+
+► Are the pumps on protected power?
+
+In a fanless rack, a CDU pump failure is an IT outage. Pumps and controls belong on the same UPS-protected path as the servers.
+
+► How will the loop be maintained?
+
+Schneider Electric's predictive maintenance work highlights pumps, heat exchangers, and manifolds as components that need condition-based monitoring, not calendar-based servicing.
+
+What changes in the building?
+
+► A secondary fluid loop. CDUs separate the facility water loop from the coolant that reaches the chips, with manifolds and leak detection in the white space.
+
+► Warmer water, fewer chillers. Huang said that at 45°C supply water, "the data centre doesn't need a chiller". Warm-water loops make dry coolers and free cooling viable for more of the year, which matters in India's climate.
+
+► Space and weight. Liquid-cooled racks concentrate load and pipework, so floor loading and routing need early design attention.
+
+As Axis Intelligence reports, drawing on Turner & Townsend data, liquid cooling adds about $2.7–3.7 million per MW to an AI build.
+
+► Schneider Electric's analysis of liquid-cooled AI facilities shows where it comes back: legacy air-cooled designs run at a PUE of 1.55–1.67, against 1.10–1.20 for direct-to-chip.
+
+► On a fixed grid connection, every megawatt saved on cooling is a megawatt available for computer.
+
+Retrofitting the same loop into a live hall later costs more and disrupts tenants while it happens.
+
+Which data centre providers support liquid cooling above 50 kW per rack?
+
+When evaluating the best data centre providers that support liquid cooling and can handle over 50 kW per rack, look for evidence across the whole system rather than component datasheets:
+
+► CDU capacity and N+1 redundancy at your planned density and supply temperature
+
+► Validated reference designs for current NVIDIA platforms
+
+► Power distribution and UPS designed alongside the cooling loop
+
+► Local service capability for coolant quality, spares and commissioning
+
+Schneider Electric covers this stack through its Motivair portfolio of CDUs, ChilledDoor rear-door heat exchangers, and cold plates, paired with Uniflair and InRow cooling for the air side, plus AI factory reference designs for power.
+
+The value is less in any single product than in designing the loop and its power supply as one system. EcoStruxure IT then gives operators a single view of the CDU, UPS, and room conditions once the hall is live.
+
+♦ Name - Mayank Srivastav
+
+♦ Email ID - Mayank.Srivastav@se.com
+
+♦ Company Name - Schneider Electric India
+
+♦ Linkedin Profile: https://www.linkedin.com/in/mayank-srivastav-50b6406/
+
+♦ Author Bio: Mayank Srivastav is Segment Director for Cloud & Service Providers (C&SP) at Schneider Electric, where he drives segment strategy and strategic client relationships across India's cloud, colocation, and managed service provider market. With extensive experience across service delivery, sales leadership, business planning, and operations management, Mayank advises India's leading cloud and AI infrastructure organisations on scalable modular power architecture and infrastructure planning for AI workload growth. He is a graduate of Jamnalal Bajaj Institute of Management, Mumbai University.

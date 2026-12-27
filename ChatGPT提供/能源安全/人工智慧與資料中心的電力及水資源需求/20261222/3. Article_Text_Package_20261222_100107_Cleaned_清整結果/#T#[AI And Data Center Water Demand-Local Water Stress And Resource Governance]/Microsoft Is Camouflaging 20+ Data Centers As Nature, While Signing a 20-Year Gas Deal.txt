@@ -1,0 +1,41 @@
+Walk the perimeter of Microsoft's Fairwater campus in Mount Pleasant, Wisconsin, and you might see ongoing wetland restoration, native prairie, and riparian buffers along Lamparek Creek. Step inside the fence, and you're looking at what Microsoft calls the world's most powerful AI data center. That gap between what's visible at the edge and what's running behind it is the central question of the company's biomimicry program.
+
+Microsoft has applied the approach at more than 20 sites across the United States and Germany, with plans to extend it to all new U.S. projects.
+
+What Microsoft Is Actually Building
+
+Ecological restoration has become an increasingly central part of Microsoft's data-center design approach, with site-specific habitat work spanning multiple countries.
+
+At Mount Pleasant, Microsoft partnered with the Root-Pike Watershed Initiative Network on Lamparek Creek restoration, adding approximately 100 acres of prairie and forest alongside wetlands and riparian buffers, according to Microsoft. In Mecklenburg County, Virginia, the company reports restoring 185 acres of native pollinator habitat, planting more than 25,000 trees, and establishing 45 acres of forested buffers.
+
+At East Point, Georgia, the campus is planned to include walking trails, mature trees, and native plants intended to screen it visually. European sites follow a similar pattern: Bedburg, Germany incorporates ecological corridors, wetland and stormwater features, and native habitat, while the program itself began at Microsoft's Middenmeer, Netherlands facility in 2022 with 150 trees and 2,300 square meters of native greenery.
+
+Microsoft's Ecosystem Intelligence tool, running on Azure, is designed to quantify ecosystem functions including water quality, biodiversity, and noise reduction, giving the company a stated framework for tracking restoration outcomes.
+
+In San Antonio, Microsoft spokesperson Jennifer Lyons said the company is investing in more than 400 acres of woodland and pollinator-prairie restoration and intends to leave the land "more productive than we received it."
+
+The Numbers That Don't Blend In
+
+Behind the native plantings, Microsoft's emissions rose sharply and a major gas deal adds to the scrutiny.
+
+Microsoft's total emissions climbed 25% in fiscal 2025, from approximately 16.2 million to 20.3 million metric tons of CO2-equivalent, according to the company's 2026 Environmental Sustainability Report. Microsoft attributed the increase primarily to data-center expansion and the suspension of certain unbundled renewable-energy certificates.
+
+In June, Microsoft signed a 20-year agreement to purchase power from a planned Chevron natural gas plant in West Texas. Chevron says the facility could supply approximately 2.67 gigawatts, with planned first power in 2028.
+
+In San Antonio, a 2022 approval allowed Microsoft to remove 2,642 trees from a 33-acre tract for one data-center project, according to Tom's Hardware. San Antonio City Council District 6 Councilmember Ric Galvan, whose district has more than a dozen AI data centers with additional projects proposed, cited traffic, tree removal, and environmental effects as unresolved community concerns.
+
+Texas Gov. Greg Abbott paused approvals for data centers seeking connections to the state's main power grid while regulators conduct an audit, according to Tom's Hardware. He also barred the state environmental agency from issuing new data-center permits in the interim.
+
+The Houston Advanced Research Center estimated data centers accounted for roughly 0.4% of Texas' total water use in 2025. That share could reach between 0.5% and 2.7% by 2030, according to the center's projections.
+
+Adrian Shelley, Texas director of Public Citizen, was direct about the juxtaposition of ecological landscaping and a long-term gas supply deal: Adrian Shelley, Texas director of Public Citizen, was direct about the juxtaposition of ecological landscaping and a long-term gas supply deal: "Basically lipstick on a pig."
+
+Restoration commitments mean little without transparent, independently verifiable data on actual ecological outcomes.
+
+Holly Alpine, who previously led ecosystem restoration work near Microsoft data centers, said a gap remains between the pace of data-center buildouts and the company's sustainability goals. Erin Kinney of the Houston Advanced Research Center said the real test is how Microsoft calculates, tracks, and shares ecological outcomes with communities, not whether the plantings exist.
+
+Galvan said Microsoft may be "covering their bases," while noting that restoration would be more acceptable if residents' broader concerns were addressed. He supported a proposed moratorium on new data centers; the San Antonio council instead pursued zoning rules.
+
+Microsoft maintains its 2030 goals to become carbon negative and water positive, and says it met its water-positive goal in fiscal 2025 under its own methodology. The company has said that AI at global scale requires a range of energy solutions in the near term, framing its gas power agreement as part of a transitional strategy.
+
+The credibility of the biomimicry program will depend on independent, long-term verification of ecological outcomes. Transparent measurements of habitat survival, water quality, and noise levels will matter far more than the number of trees planted at the fence line.

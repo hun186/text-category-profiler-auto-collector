@@ -1,0 +1,31 @@
+Only three local measures in 2026 sided with data center development, though Goldman still projects strong power capacity growth.
+
+Sat 19 Dec 2026 · 15:05 EST · 2 min read
+
+The AI buildout has a new obstacle, and it isn’t chips or capital. It’s the local ballot box.
+
+Goldman Sachs analysts report that 52 local ballot measures in the 2026 elections favored limits on AI data centers. Only 3 supported development, a margin that would make most campaign managers wince.
+
+Goldman’s tally draws on data from Ballotpedia, which tracks local ballot initiatives across the country. The measures either aimed to restrict data center projects or to reject proposals friendly to development.
+
+Ballotpedia’s own count is similar. Of 56 measures it tracked, those favoring limits prevailed in 53 cases, or 95%.
+
+Most of the votes happened on a single day. Some 47 of the measures went to voters on November 3, 2026, with additional votes held in December.
+
+Ohio had the most measures by far, accounting for more than 20 of them.
+
+The votes centered on energy consumption, land use and environmental impact. Data centers need a lot of electricity and a lot of space, and neighbors have opinions about both.
+
+Where the capacity is at stake
+
+The geography matters more than the vote count. Goldman expects local restrictions may temporarily slow capacity expansion in states holding roughly 45% of planned US data center capacity.
+
+Texas is the largest of those states. It alone represents about 25% of the planned capacity, so restrictions there would affect the industry’s build schedule more than restrictions anywhere else.
+
+Goldman describes these restrictions as temporary. The bank still projects US data center power capacity to rise by 18 gigawatts in 2026 and another 28 gigawatts in 2027.
+
+In other words, Goldman expects local opposition to slow the buildout but not stop it.
+
+Goldman’s growth forecast suggests demand is strong enough to route around local resistance over time. Still, a 52-to-3 split is hard to read as anything other than a clear signal from voters.
+
+What to watch: whether Ohio’s wave of measures spreads to other states, and how Texas, with its large share of planned capacity, handles local opposition. The 18-gigawatt and 28-gigawatt projections will show whether ballot-box opposition actually slows the buildout.

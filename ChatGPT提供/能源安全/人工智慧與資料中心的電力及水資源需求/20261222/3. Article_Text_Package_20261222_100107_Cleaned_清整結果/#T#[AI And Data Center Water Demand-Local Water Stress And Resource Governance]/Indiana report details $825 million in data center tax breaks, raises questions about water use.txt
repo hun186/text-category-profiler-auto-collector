@@ -1,0 +1,127 @@
+The Meta data center site in Boone County is a mix of excavators and cranes on Tuesday, Dec. 1, 2026. (Photo by Niki Kelly/Indiana Capital Chronicle)
+
+Indiana has granted $825 million in state sales and use tax exemptions to data center operators since 2019, but state officials say they cannot yet definitively quantify the industry's overall fiscal impact.
+
+Nearly three-fourths of those exemptions went to Amazon alone — and the statewide total is expected to climb more in the coming years as technology companies build out their multibillion-dollar Indiana campuses, according to a new report released Tuesday by the Indiana Finance Authority.
+
+The 102-page document was developed in collaboration with the Indiana Economic Development Corp. and largely defends the state's existing data center incentives, arguing that much of the investment would not have occurred in Indiana without the considerable tax breaks.
+
+But the agencies also identified gaps in the state's ability to assess the industry's effects on electricity costs, water supplies and the environment.
+
+Among the findings is that data centers relying on evaporative cooling could consume up to eight times as much water as Indiana's current water planning estimates suggest.
+
+HEA+1406+§27+-+Data+Center+Report_
+
+The study was mandated by lawmakers earlier this year under House Enrolled Act 1406, which directed state officials to review data center tax incentives and the industry's broader economic and environmental impacts.
+
+Hoosier lawmakers specifically asked for recommendations on whether the continued availability of each tax incentive is beneficial to Indiana's state and local economies and workforces.
+
+The report stops short, however, of taking a position on individual incentives.
+
+The recommendations are instead offered as "options for … consideration, not as a position on whether any incentive should be continued, modified, or repealed."
+
+Indiana lawmakers created the state's primary data center incentive in 2019, allowing qualifying operators to avoid paying the state's 7% sales tax on equipment and electricity used to operate their facilities.
+
+Most exemptions awarded to date extend for 25 to 50 years, according to the report.
+
+Of the $825 million in exemptions reported from fiscal year 2019 through the end of June 2026, roughly $611 million went to Amazon in just two years. The company's reported exemptions jumped from $50.5 million in 2024 to $561 million in 2025.
+
+Amazon's data center campus in New Carlisle, west of South Bend, was announced in April 2024 as an $11 billion investment. The state awarded the company a 50-year sales tax exemption on eligible investments.
+
+Hatchworks LLC accounted for $172 million, followed by DX Hammond Opco LLC at $28.4 million and Blocke LLC at $12.3 million. Two Digital Egg projects accounted for about $1.4 million combined.
+
+Amazon accounts for nearly three-fourths of the $825 million in state sales and use tax exemptions reported by Indiana data center operators since 2019. (Screenshot from Indiana Finance Authority report)
+
+Several other projects that have been awarded exemptions have not yet started reporting qualifying purchases.
+
+"The $825 million confirmed to date reflects only the early years of the program," the report said. "The cumulative value of exempted purchases will continue to grow as those projects are built out, together with the new investment, employment, and tax base associated with them."
+
+That's what worries Rep. Ed DeLaney, a Democrat from Indianapolis and member of the tax code-writing House Ways and Means Committee.
+
+"I think the report is only a first look at a far larger number than the $800-and-some-million that is reflected herein. So, yeah, my concern has only gone up," he told the Capital Chronicle. Incomplete data on incentives means "we don't know what's going on, but the potentials are enormous."
+
+A 2024 analysis by the nonpartisan Indiana Legislative Services Agency estimated that purchases of initial data center equipment eligible for the exemption could range from $2.2 billion to $13.2 billion.
+
+The estimate covers equipment purchases — not the value of the tax breaks — and excludes electricity and replacement equipment.
+
+The $825 million figure doesn't account for local property tax abatements, either. No centralized public accounting of those abatements currently exists.
+
+The report's authors argued, though, that the exemptions should not necessarily be considered lost tax revenue. Their analysis relies heavily on a so-called "but-for" framework — the premise that projects would not have located in Indiana but for the incentives offered by the state.
+
+Under that approach, exempted taxes would not be counted against the state's existing revenue base. Instead, the fiscal benefit of each project would be measured by the new tax revenue it generates.
+
+The IFA and IEDC suggested lawmakers consider formally adopting that methodology and incorporating an estimate of how much data center investment is attributable to the incentive itself.
+
+"I reject that out of hand," DeLaney said of the "but-for" concept.
+
+"I do not make any such assumption," he said. "The idea that we only got the plants we're getting because we didn't charge sales tax, I think is, well, … ill-founded."
+
+"There's obviously a massive nationwide group of industries that want a lot of these plants, so they are prepared to pay something for the privilege, clearly," DeLaney argued. "So our job is to get a reasonable amount of 'something,' and do it in a way that does not disrupt our entire state tax system, our utility system, our homeowners' electric bills, and so on."
+
+What's Indiana getting in return?
+
+Indiana has not carried out a comprehensive economic impact analysis of IEDC-supported data centers, but the agency calculates the expected return on investment for individual projects before offering incentives, the report said.
+
+One example in the report projected a 2.26% rate of return for the state on a central Indiana data center project, compared to 3.77% for a nearby advanced manufacturing development. Including local revenues, those returns increased to 4.52% and 9.38%, respectively.
+
+Details on long-expected Meta data center campus unveiled
+
+The data center model assumed the company would pay no additional state corporate income tax. About 93% of the state's projected net revenue over 25 years would instead come from income taxes associated with employees, construction workers and construction activity.
+
+The authors said the estimates are conservative because the IEDC's model subtracts the value of incentives from projected revenues.
+
+The report also highlighted job creation, infrastructure improvements and additional local tax revenue as benefits of data center development.
+
+Among Indiana's largest projects is Meta's planned $10 billion-plus campus at the LEAP Research and Innovation District in Lebanon. The company received a 35-year, 100% personal property tax abatement and a 10-year, 50% real property tax abatement, in addition to a state sales tax exemption that can extend for up to 50 years.
+
+Meta has committed more than $75 million toward public water and wastewater infrastructure, about $45 million toward road improvements and $1 million annually for 20 years to support energy affordability in Boone County.
+
+The report also detailed a proposed renegotiation of Meta's agreement with Lebanon. Under the October proposal, the company would pay the city $7.5 million annually from the start rather than $1.5 million annually for each completed phase. City officials proposed using the money to reduce residential property tax bills in 2027.
+
+Questions about water use, electricity costs
+
+The report additionally found that Indiana's current water planning methods could significantly underestimate how much water some data centers consume, depending on the cooling systems they use.
+
+Existing estimates assume industrial facilities consume 10% of the water they withdraw. But data centers that rely on evaporative cooling can lose roughly 80% of their water through evaporation, while those using closed-loop cooling systems consume relatively little water on site.
+
+That 1% incentive to encourage data center approvals? Final deal watered it down
+
+Water consumed at power plants generating electricity for data centers also typically exceeds the amount consumed directly at the facilities, the authors noted.
+
+And even if data centers account for a relatively small share of statewide water use, individual facilities could significantly affect local rivers, aquifers or utility systems.
+
+"Indiana's water availability is most constrained from July through September, the same period in which data center cooling demand and peak electricity demand are highest," the report said.
+
+The report also disputed claims that data centers are driving up electricity bills for other customers but said Indiana lacks sufficient data to reliably assess the industry's statewide impact on utility costs.
+
+The report highlighted projected savings for existing customers under two major utility agreements: $770 million through AES Indiana's partnership with Google and roughly $1 billion through Northern Indiana Public Service Co.'s arrangement with Amazon.
+
+The authors cautioned, however, that those projected savings are not necessarily representative of what customers could see statewide.
+
+Often, however, utility service agreements are heavily redacted, with specific numbers considered confidential, proprietary business secrets.
+
+DeLaney said he believe data center developers "should be literally forthcoming with this information."
+
+"This isn't about their profits," he said. "It's about whether what are they doing to our water, what are they doing to our air, what are they doing to our energy supplies."
+
+Recommendations for lawmakers
+
+Many of the report's recommendations focus on improving how Indiana tracks data center development and its costs rather than changing existing incentives or imposing new restrictions.
+
+The IFA and IEDC authors suggested compiling a statewide accounting of local property tax abatements and examining whether statewide guidance on abatement terms or data center siting would be useful to local governments.
+
+They also proposed requiring data centers to report their cooling technologies and accounting for water consumed at power plants that supply the facilities. Lawmakers could additionally consider evaluating proposed data centers' seasonal water needs before construction.
+
+Continued disclosure of large-load customer costs in Indiana Utility Regulatory Commission proceedings would further help lawmakers determine whether existing ratepayer protections are working, the report said.
+
+On environmental impacts, the report concluded that available evidence suggests that data centers are comparable to other large industrial developments. But Indiana-specific data on noise, land conversion and air emissions are still limited.
+
+The agencies suggested local governments review whether their noise ordinances adequately address facilities that operate around the clock.
+
+"Because this report's environmental findings rely substantially on out-of-state and national data, those findings should be revisited as Indiana projects accumulate an operating history and IDEM permitting and monitoring data grows," the report said.
+
+DeLaney favors a rewrite of what he framed as a scattered approach to data centers formed "before ChatGPT existed, before we knew that these things would be $10 billion operations, rather than quote 'only' $1 billion or $2 billion."
+
+"We need to take out a fresh piece of paper and say what are the issues, and we need to start addressing them," he said. "And those issues include the environment, they include the local taxes, they include the state taxes, they include many many issues, and so we need a front-to-back bill."
+
+SUBSCRIBE: GET THE MORNING HEADLINES DELIVERED TO YOUR INBOX.

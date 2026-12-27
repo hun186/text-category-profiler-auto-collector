@@ -1,0 +1,55 @@
+Democratic lawmakers have proposed a federal tax on the electricity used by the largest artificial intelligence data centers.
+
+An analysis by the Budget Lab at Yale, prepared at the request of the office of Sen. Elizabeth Warren of Massachusetts, estimates the tax would raise approximately $441 billion over 10 years.
+
+Elizabeth Warren, Lisa Blunt Rochester and Brad Schneider introduce the Tax AI Data Centers Act
+
+Warren, Sen. Lisa Blunt Rochester of Delaware and Rep. Brad Schneider of Illinois introduced the Tax AI Data Centers Act on December 15. It would impose an excise tax on the electricity use of large AI data centers and put the revenue toward workers and families.
+
+Warren sits on the Senate Finance Committee and Schneider is on the House Ways and Means Committee.
+
+Data centers with peak electricity demand of 20 to 500 megawatts would pay 10 cents per kilowatt-hour. Those exceeding 500 megawatts would pay twice that rate. Facilities below 20 megawatts would be exempt. According to the lawmakers, 20 megawatts is roughly equivalent to the power demand of 20,000 homes.
+
+The bill excludes data centers owned or operated exclusively by higher education institutions, federally funded research centers, federal, state or local governments and tribes.
+
+Tax rates would be adjusted annually for inflation, and utilities would be required to submit annual electricity consumption and peak demand figures to the Treasury Department.
+
+Warren said the bill would ensure the winnings from AI “benefit everyone, not just the wealthy few.” She said it would generate nearly half a trillion dollars to invest in American families and that AI should not be allowed to “rig our economy even further.”
+
+Blunt Rochester said AI development without regulation poses risks and expressed concern that communities are shouldering the cost of data center expansion through higher electricity bills. She said the bill is meant to make the AI industry pay its fair share.
+
+Schneider said the United States should remain a global leader in AI, but not without guardrails. He said his constituents are worried about higher utility bills and strained local resources and that the largest data centers with the greatest community impact should pay their share.
+
+What the Yale Budget Lab analysis says about the data center tax
+
+The Budget Lab’s analysis covers the 10-year budget window of 2027 through 2036. It says revenue rises each year as data centers now under construction begin operating and that most of the large facilities expected to be built would qualify for the higher tax rate.
+
+The analysis describes the rates as high relative to the price of commercial electricity, which it says could push operators to use electricity more efficiently and keep some planned facilities from being built at all. It also says the two-tier design gives facilities a strong incentive to hold peak consumption below 500 megawatts, and it expects operators to cluster just under that threshold.
+
+The analysis cautions that its results are sensitive to projections of planned data centers, electricity use and the ratio of peak load to total capacity.
+
+Randi Weingarten and consumer advocates back Elizabeth Warren’s data center tax
+
+The bill is endorsed by the American Federation of Teachers, Americans for Tax Fairness, Public Citizen, Americans for Financial Reform, the Tech Oversight Project and the Consumer Federation of America.
+
+American Federation of Teachers President Randi Weingarten said in the sponsors’ release that the bill makes AI companies take responsibility for their impact on communities. She urged the Senate to pass it without delay and said the revenue should support schools, hospitals, infrastructure, water and power.
+
+Jodie Rubenstein, executive director of Americans for Tax Fairness, praised the bill for targeting the industry’s biggest electricity consumers while protecting smaller operations and newcomers. She added that revenue should grow as AI companies’ energy use grows.
+
+Meghan Pazik, a senior policy advocate with Public Citizen’s Climate Program, said Big Tech’s data center buildout has driven up utility bills and worsened the cost-of-living crisis.
+
+Karim D. Marshall, director of climate and energy policy at the Consumer Federation of America, said ordinary consumers should not bear the cost of data center infrastructure.
+
+Sacha Haworth, founder and CEO of the Tech Oversight Project, said voters in every part of the country had told Washington they were angry about energy bills tied to data centers.
+
+Why data centers became a bipartisan flashpoint
+
+Opposition to data center construction emerged as an issue for voters in both parties during the 2026 election cycle. According to The Hill, lawmakers on both sides of the aisle have proposed measures to address residents’ concerns about rising utility costs.
+
+Warren has pursued the issue for more than a year. In December 2025, she, Sen. Chris Van Hollen of Maryland and Sen. Richard Blumenthal of Connecticut opened an investigation into whether Big Tech data centers are driving up household utility costs. They sent letters to Google, Microsoft, Amazon, Meta, CoreWeave, Digital Realty and Equinix.
+
+In September, Warren led lawmakers in writing to the CEOs of Amazon, Meta, Alphabet and Microsoft. The letter sought transparency on how much of their AI and data center spending has been subsidized by tax breaks.
+
+In October, Warren, Van Hollen and Blumenthal released a report titled “Power and Profits: How the AI Data Center Boom Costs Households and Communities.” It summarized their nearly yearlong investigation.
+
+According to the senators’ findings, companies have not committed to covering all the infrastructure costs associated with their data centers and continue to benefit from tax incentives.

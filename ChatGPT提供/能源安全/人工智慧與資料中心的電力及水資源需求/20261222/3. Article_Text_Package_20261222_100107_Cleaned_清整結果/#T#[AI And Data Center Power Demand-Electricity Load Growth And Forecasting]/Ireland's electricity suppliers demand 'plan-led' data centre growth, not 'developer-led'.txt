@@ -1,0 +1,37 @@
+Data centres accounted for 23% of Ireland's total metered electricity consumption in 2025, up from 5% in 2015.
+
+Ireland's electricity suppliers have written to the Department of Enterprise to ask that further expansion of cloud and AI infrastructure is "plan-led" rather than "developer-led".
+
+ESB and EirGrid made these statements in submissions on the Cloud and AI Development Act, proposed by the European Commission earlier this year, which aims to triple data centre capacity across Europe in the next five to seven years.
+
+The underlying reason for the new law is an over-dependence on non-European hyperscalers in the cloud market, three of which have a 70% stake in the market. The commission sees this as a threat to European economic competitiveness and security.
+
+However, Irish energy companies have expressed a concern that rapid deployment of new data centres "should not override electricity network constraints."
+
+"Electricity infrastructure must be recognised as a foundational enabler of digital development, industrial competitiveness and long-term economic prosperity," EirGrid's submission read.
+
+Data centres accounted for 23% of Ireland's total metered electricity consumption in 2025, up from 5% in 2015. EirGrid forecasts this demand to reach 31% by 2034 in their median growth scenario.
+
+Across the EU, the commission said it expects data centres to at least triple their electricity usage between 2025 and 2036, but to eventually contain their power demand to around 13% of the bloc's electricity generation.
+
+Both EirGrid and ESB requested that the legislation include mechanisms that shared information about growth trajectories for data centres and associated electricity demand with their organisations, to support better infrastructure planning.
+
+EirGrid broadly supported the act as a "means of supporting a more strategic approach to the location of data centres." If enacted, the laws will introduce 'acceleration zones', where data centres can be developed efficiently, with access to reliable energy supplies.
+
+Industry bodies, Irish technology companies and US tech giant Amazon Web Services (AWS) also wrote submissions on the proposed act.
+
+Chambers Ireland said Irish businesses "should not be expected to carry the cost of addressing long-standing underinvestment in national infrastructure" through raised electricity prices from data centres.
+
+The Banking and Payments Federation of Ireland (BPFI) asked for a part of the legislation that extends voluntary risk assessment requirements to private entities to be removed, due to implementation and compliance concerns. This wish was echoed by several other companies and representative groups.
+
+What's your view on this issue?
+
+Representing the US tech companies that will have reduced access to the European market under the proposed legislation, the American Chamber of Commerce Ireland argued that the rules "risk systematically excluding the EU’s closest international partners".
+
+It says the EU should instead focus on restricting companies providing AI and cloud-computing services that "pose verified national security threats".
+
+It offered a second fear, that confining EU data to the territory as proposed in the new law will create potential security gaps and diminish the capacity of global threat defence networks.
+
+Similarly, AWS argued that "sovereignty is most robustly delivered by verifiable technical and operational controls ... rather than by the corporate nationality of a provider".
+
+Climate groups Not Here Not Anywhere and Climate Justice Universities Union opposed the data centre expansion policy entirely due to the increase in carbon emissions associated with it.

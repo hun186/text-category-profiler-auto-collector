@@ -1,0 +1,47 @@
+A Texas air-quality application seeking approximately 4.3 gigawatts of Bloom fuel cells for a Starbase AI data center sent shares sharply higher, though no supply contract has been signed
+
+Sat 5 Dec 2026 · 10:32 EST · 3 min read
+
+Bloom Energy just had the kind of two-day run most companies only get after an earnings blowout. Shares climbed nearly 39% after a regulatory filing showed SpaceX wants a huge amount of Bloom’s hardware for a new AI data center in Texas.
+
+The catch is that the document is a permit application, not a purchase order. Investors bought the stock anyway, and they bought a lot of it.
+
+What SpaceX filed, and what the market did with it
+
+On November 13, SpaceX submitted an air-quality permit application to the Texas Commission on Environmental Quality. The filing requests approximately 4.3 gigawatts of Bloom’s solid-oxide fuel cells.
+
+The power would feed a planned AI data center at SpaceX’s Starbase site. The application describes a potential investment of up to $24 billion for the project.
+
+The facility is meant to support operations linked to SpaceX’s Starmind satellite network.
+
+Once the filing surfaced, the stock reacted fast. Bloom closed at $163.02 on November 27, according to data from S&P Global Market Intelligence.
+
+On November 30, shares rose 18% to close at $192.42. The rally kept going into the following session, with intraday trading reaching the $225 to $230 range.
+
+Across those two days, the gain came to nearly 39%. At the peak, the move added around $18 billion to Bloom’s market capitalization.
+
+The crypto and markets news you actually need, every morning.
+
+Why 4.3 gigawatts is a big number for Bloom
+
+The size of the request is what makes this filing stand out. As of January 2026, Bloom’s global deployed capacity stood at about 1.5 gigawatts.
+
+The proposed Starbase installation would be nearly three times that figure. Put differently, a single customer site could dwarf everything Bloom has installed worldwide to date.
+
+Elon Musk has indicated that total power needs at Starbase could eventually reach 8 to 10 gigawatts, which points to possible future expansion beyond the current request.
+
+Bloom was not exactly struggling before the SpaceX news. The company reported third-quarter 2026 revenue of $1.2358 billion, a 138% increase from the same period a year earlier.
+
+Mizuho has kept an Outperform rating on the stock with a $351 price target. The firm’s view reflects the earnings uplift a project of this scale could bring.
+
+What this means for investors
+
+The rally priced in a lot of good news before most of it has happened. Shares that jumped nearly 39% on a permit application leave little cushion if the process stalls.
+
+Two risks stand out. Regulators could delay the permit, or the final contract terms between SpaceX and Bloom may never materialize.
+
+There is also the question of timing. Even with a permit and a contract in hand, a deployment of approximately 4.3 gigawatts would need to roll out over time, and revenue would follow that schedule rather than arriving all at once.
+
+Musk’s comment about 8 to 10 gigawatts also matters. It suggests the initial request may be a first phase rather than the full scope.
+
+The things to watch are straightforward. Progress on the Texas Commission on Environmental Quality permit, any announcement of a signed supply agreement, and Bloom’s next quarterly report will each test whether the market’s enthusiasm was early or simply premature.

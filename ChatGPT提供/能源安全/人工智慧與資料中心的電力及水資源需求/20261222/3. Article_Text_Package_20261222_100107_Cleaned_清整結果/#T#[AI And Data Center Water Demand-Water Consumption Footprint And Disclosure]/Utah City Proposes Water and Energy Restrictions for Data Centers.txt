@@ -1,0 +1,33 @@
+Utah City Proposes Water and Energy Restrictions for Data Centers
+
+Proposed regulations would limit water consumption, restrict large-scale facilities and require environmental reporting.
+
+• By Stasia DeMarco
+
+• December 10, 2026
+
+Logan, Utah, is considering new regulations that would limit water consumption, restrict large-scale data center development and establish environmental reporting requirements for smaller facilities.
+
+The city's Planning Commission is scheduled to review the proposed amendments Dec. 10 as officials consider how to manage the environmental and infrastructure impacts of data center development.
+
+Under the proposal, large-scale data centers would be prohibited within city limits, while smaller facilities would be permitted in designated industrial areas with conditional use approval.
+
+The proposed regulations would cap annual water consumption at 10 million gallons per facility and prohibit open-loop cooling systems. Data centers would instead be required to use closed-loop cooling or other water-conserving technologies.
+
+Applicants would also need to submit water management and wastewater pretreatment plans addressing cooling chemicals, dissolved solids, biocides, temperature and surfactants. A non-domestic wastewater discharge permit would be required.
+
+The proposed ordinance would establish three categories of data centers based on facility size and electricity demand. Small-scale facilities would be limited to 100,000 square feet, eight acres and less than 10 megawatts of connected electrical load. Larger facilities would not be permitted within city limits.
+
+Small-scale data centers would also be required to maintain a minimum 1,000-foot buffer from residential areas, schools and parks. Additional requirements would address noise, vibration, landscaping and screening of cooling equipment and generators.
+
+To address electricity demand, applicants would need to obtain a utility service determination and submit an electrical service plan detailing anticipated loads, backup generation and other operating requirements.
+
+The proposal would also require annual reporting of electricity consumption, water use, wastewater, noise and vibration. Operators would maintain publicly accessible websites providing monthly power and water consumption information.
+
+Facilities would be subject to decommissioning requirements, including financial assurances to cover site remediation, utility disconnection and hazardous material removal.
+
+Logan adopted a temporary moratorium on data center applications June 30 to allow officials to develop the proposed regulations. The city subsequently held public meetings in August and October to gather input.
+
+City planning staff have recommended approval of the amendments. The Planning Commission's review is part of the legislative process, and the Municipal Council will make the final decision.
+
+The proposed regulations reflect efforts to address water demand, electricity use and other environmental impacts associated with expanding data center infrastructure.

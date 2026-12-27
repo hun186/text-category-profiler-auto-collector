@@ -1,0 +1,57 @@
+A Texas permit filing shows SpaceX plans a natural gas fuel cell setup to train AI for its planned Starmind satellite network
+
+Mon 30 Nov 2026 · 20:34 EST · 4 min read
+
+SpaceX wants to train an AI model for satellites that don’t exist yet. To do it, the company plans to run a Texas data center on Bloom Energy fuel cells.
+
+The size of the project is the news. According to an air-quality permit application filed November 13 with the Texas Commission on Environmental Quality (TCEQ), the planned installation would have roughly 4.3 gigawatts of generating capacity. That is utility-scale power for a single computing project.
+
+What SpaceX filed, and why Texas regulators care
+
+The paperwork exists because Texas law requires it. Under the Texas Clean Air Act, most new or expanding industrial projects that emit air pollutants must secure a TCEQ permit before construction begins.
+
+Fuel cells that run on natural gas still count. They are cleaner than burning gas, but they are not emissions-free, so the state reviews them before anything gets built.
+
+The filing also says what the electricity is for. The data center would train an AI model for Starmind, SpaceX’s planned network of orbital data-center satellites.
+
+Research compiled on the project places the facility at SpaceX’s Starbase campus. The site spans 444 acres near Brownsville, Texas. The same research puts the estimated overall investment for the campus at $24 billion.
+
+The research also describes this as the first public acknowledgement of a commercial partnership between SpaceX and Bloom.
+
+How Bloom’s fuel cells actually work
+
+Conventional gas turbines burn fuel to spin a generator. Bloom’s fuel cells don’t burn anything.
+
+They convert natural gas into electricity through an electrochemical reaction. The research identifies the technology as solid oxide fuel cells, a type that operates at high temperatures.
+
+The crypto and markets news you actually need, every morning.
+
+Bloom says the approach has practical advantages over turbines. According to the company, its fuel cells use less water, make less noise, and produce less air pollution than conventional gas-fired turbines.
+
+Investors responded quickly. Bloom Energy shares rose approximately 18% on November 30, 2026, with additional after-hours gains of around 9%.
+
+The jump makes sense next to Bloom’s existing footprint. The research puts the company’s global installed capacity at about 1.5 GW before this project. A single 4.3-gigawatt deployment would be nearly three times everything Bloom has installed worldwide to date.
+
+The bigger Starbase power picture
+
+The fuel cells are not SpaceX’s only power plan at the site. According to the research, TCEQ issued a separate permit on November 16 for 35 natural gas turbines providing 750 MW of power.
+
+The fuel cell installation is more than five times larger than the turbine setup.
+
+The satellite plans are moving too. The research reports that on November 25, the Federal Communications Commission granted partial authorization for the Starmind constellation to deploy up to one million satellites.
+
+The stated goal, per the research, is to reach up to one million satellites in orbit by 2040. The AI model being trained in Texas is meant to support that.
+
+What this means for AI power demand and Bloom
+
+The most immediate point concerns how much power AI needs. Data centers training frontier models now need electricity on a scale once reserved for small cities, and grids cannot always deliver it fast enough.
+
+On-site generation is one workaround. Rather than waiting in line for grid connections, companies can build their own power next door. SpaceX’s filing applies that strategy at gigawatt scale.
+
+Still, investors should keep the timeline in view. This is a permit application, and no power plant has been built. Construction cannot start until TCEQ signs off.
+
+There is also a manufacturing question. Delivering capacity close to three times Bloom’s entire installed base would test the company’s production and deployment capabilities.
+
+The environmental case is mixed. Bloom’s fuel cells may run cleaner than turbines, but they still depend on natural gas.
+
+Then there is Starmind itself. The FCC authorization is partial, and a million-satellite constellation remains a plan with a 2040 horizon. The Texas data center is an early investment in satellites that still have to be built and launched.

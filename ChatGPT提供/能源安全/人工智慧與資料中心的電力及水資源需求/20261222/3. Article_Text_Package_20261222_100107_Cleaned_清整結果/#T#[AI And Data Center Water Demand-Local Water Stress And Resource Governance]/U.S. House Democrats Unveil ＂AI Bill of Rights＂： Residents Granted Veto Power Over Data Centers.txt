@@ -1,0 +1,27 @@
+The U.S. House Democratic Party has announced an 'AI Bill of Rights' that includes pre-screening of advanced AI models, the suspension or decommissioning of high-risk models, and veto power for local residents regarding the construction of data centers. The Democratic Party, which will be the majority party in the next House, plans to use this as a basis to push for legislation for AI safety and job protection.
+
+AI Regulatory Principles in 10 Areas
+
+The Artificial Intelligence and Innovation Economy Committee within the House Democratic Party unveiled policy guidelines in 10 areas on the 16th (local time), including ensuring AI safety, final human decision-making, and the protection of workers and children. This document, named the 'AI Bill of Rights', contains the basic direction for AI legislation that the Democratic Party will pursue in the next Congress.
+
+The guidelines include content that advanced AI models must be safety-tested before use, and that models found to pose serious risks should be suspended or discarded. Security threats that could arise from the use of AI in the military or for cyberattacks were also presented as subjects for control.
+
+Veto Power for Data Center Residents and Cost Burden
+
+Regarding the construction of data centers necessary for the expansion of AI services, local residents have been granted the right to reject projects. The principle that companies must bear the costs of electricity and water used by data centers was also included.
+
+Transparency in the decision-making process using AI was also emphasized. A clause states that if AI is used in judgments that significantly affect an individual's life, such as hiring, housing, loans, education, and medical care, the person concerned must be informed of that fact. The intent is that humans must be able to make final judgments and raise objections.
+
+Inclusion of Jobs, Personal Information, and Child Protection
+
+To respond to the situation where jobs are being reduced by AI, content guaranteeing job training opportunities and workers' collective bargaining rights was also included. Protection of minors, personal information protection, and copyright protection were also included in the 10 principles.
+
+Rather than banning AI entirely, the Democratic Party is focusing on establishing safety standards for advanced technology and protecting human rights and civil liberties. The office of Rep. Jeffries stated that it would utilize hearings and subpoena power in the next Congress to examine the risks of AI and push for enforceable safety laws.
+
+Possibility of Conflict with the Trump Administration
+
+Rep. Hakeem Jeffries, a candidate for the next Speaker of the House, also approved the guidelines. Rep. Jeffries stated that we must urgently address the significant risks facing the public to fully enjoy the benefits of AI, and that he would focus on AI safety, protecting communities from data centers, protecting jobs, and a people-first principle.
+
+The Democratic Party plans to use its majority status in the 120th Congress, which launches on January 3, 2027, to pursue related hearings and legislation, and to submit the AI Bill of Rights as a resolution. For Rep. Jeffries to be elected Speaker of the House, he must obtain a majority of support in the next congressional plenary session.
+
+The Democratic Party's plan may clash with the policy stance of President Donald Trump, who has viewed AI development as a key means to secure an edge in the hegemony competition with China and has been wary of regulations. The Republican Party has also prioritized development over AI regulation. In the United States, incidents of federal agencies and the private sector suffering damages from AI-powered hacking continue, and opposition from local communities surrounding the construction of data centers is growing.
