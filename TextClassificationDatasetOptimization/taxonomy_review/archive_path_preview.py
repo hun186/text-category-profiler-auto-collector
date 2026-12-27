@@ -176,6 +176,25 @@ def _check_expected_hashes(expected_archive_hashes, *, zip_payload_verified):
     return dict(expected_archive_hashes)
 
 
+def _single_wrapper_prefix(all_file_parts):
+    """Return the redundant single top-level wrapper directory name, or None.
+
+    Strips only when EVERY file member in the archive lives under the exact
+    same top-level folder that is neither the Stage 1 link container nor a
+    `#T#[...]` label directory.
+    """
+    if not all_file_parts or any(len(parts) < 2 for parts in all_file_parts):
+        return None
+    top_names = {parts[0] for parts in all_file_parts}
+    if len(top_names) != 1:
+        return None
+    wrapper = next(iter(top_names))
+    cf = wrapper.casefold()
+    if cf == LINK_CONTAINER.casefold() or "#t#" in cf:
+        return None
+    return wrapper
+
+
 def _verify_stage_members(archive, dest_root, *, stage, zp):
     kept_rel = []
     excluded_count = 0
@@ -184,10 +203,12 @@ def _verify_stage_members(archive, dest_root, *, stage, zp):
     max_units = _units(str(dest_root))
     long_path_count = 0
 
-    for info in archive.infolist():
-        if info.is_dir():
-            continue
-        parts = zp._parts(info)
+    file_entries = [
+        (info, zp._parts(info)) for info in archive.infolist() if not info.is_dir()
+    ]
+    wrapper = _single_wrapper_prefix([parts for _, parts in file_entries])
+
+    for info, parts in file_entries:
         if stage == 1:
             if any(p.casefold() == LINK_CONTAINER.casefold() for p in parts[:-1]):
                 if parts[-1] in zp.CANDIDATES:
@@ -203,11 +224,12 @@ def _verify_stage_members(archive, dest_root, *, stage, zp):
             if zp._label(parts) is None or not parts[-1].lower().endswith(".txt"):
                 raise ArchivePathError("unexpected train-like file in stage 3")
 
+        dest_parts = parts[1:] if wrapper is not None else parts
         allow_label = (stage == 3)
-        for seg in parts:
+        for seg in dest_parts:
             _validate_member_segment(seg, allow_label=allow_label)
 
-        full_dest = dest_root.joinpath(*parts)
+        full_dest = dest_root.joinpath(*dest_parts)
         units = _units(str(full_dest))
         if units >= 32767:
             raise ArchivePathError("member destination exceeds Windows extended-path ceiling")
@@ -216,19 +238,19 @@ def _verify_stage_members(archive, dest_root, *, stage, zp):
         if units > 240:
             long_path_count += 1
 
-        fold_parts = tuple(seg.casefold() for seg in parts)
+        fold_parts = tuple(seg.casefold() for seg in dest_parts)
         if fold_parts in seen_files_fold or fold_parts in seen_dirs_fold:
-            raise ArchivePathError(f"case-insensitive member destination collision: {'/'.join(parts)}")
+            raise ArchivePathError(f"case-insensitive member destination collision: {'/'.join(dest_parts)}")
         for prefix_len in range(1, len(fold_parts)):
             prefix = fold_parts[:prefix_len]
             if prefix in seen_files_fold:
-                raise ArchivePathError(f"file/directory destination collision: {'/'.join(parts)}")
+                raise ArchivePathError(f"file/directory destination collision: {'/'.join(dest_parts)}")
             seen_dirs_fold.add(prefix)
         seen_files_fold.add(fold_parts)
-        kept_rel.append("/".join(parts))
+        kept_rel.append("/".join(dest_parts))
 
     kept_rel.sort()
-    return kept_rel, excluded_count, max_units, long_path_count
+    return kept_rel, excluded_count, max_units, long_path_count, wrapper
 
 
 def verify_member_destinations(stage1, stage2, stage3, domain, topic, task_date,
@@ -269,12 +291,12 @@ def verify_member_destinations(stage1, stage2, stage3, domain, topic, task_date,
             stage2_dest = Path(plan["Stages"][1]["Destination"])
             stage3_dest = Path(plan["Stages"][2]["Destination"])
 
-            s1_rel, s1_excl, s1_max, s1_long = _verify_stage_members(
+            s1_rel, s1_excl, s1_max, s1_long, s1_wrapper = _verify_stage_members(
                 archives[0], stage1_dest, stage=1, zp=zp
             )
             s2_units = _units(str(stage2_dest))
             s2_long = int(s2_units > 240)
-            s3_rel, _, s3_max, s3_long = _verify_stage_members(
+            s3_rel, _, s3_max, s3_long, s3_wrapper = _verify_stage_members(
                 archives[2], stage3_dest, stage=3, zp=zp
             )
             if hashes != [zp._archive_hash(h) for h in handles]:
@@ -309,8 +331,10 @@ def verify_member_destinations(stage1, stage2, stage3, domain, topic, task_date,
         "MemberSummary": {
             "Stage1KeptFiles": len(s1_rel),
             "Stage1ExcludedFiles": s1_excl,
+            "Stage1StrippedWrapperDir": s1_wrapper,
             "Stage2Action": "COPY_ORIGINAL_ZIP_UNEXTRACTED",
             "Stage3ExtractedFiles": len(s3_rel),
+            "Stage3StrippedWrapperDir": s3_wrapper,
             "MaxDestinationUtf16Units": max_units,
             "LongPathMemberCount": long_path_count,
         },

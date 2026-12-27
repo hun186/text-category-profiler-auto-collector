@@ -96,6 +96,10 @@ def archive_destination_text(report):
             f"Stage 3 解壓 {summary['Stage3ExtractedFiles']} 檔、"
             f"最長路徑 {summary['MaxDestinationUtf16Units']} UTF-16 units。"
         )
+        if summary.get("Stage1StrippedWrapperDir"):
+            lines.append(f"已自動去除第 1 階段多餘單層外殼資料夾：{summary['Stage1StrippedWrapperDir']}")
+        if summary.get("Stage3StrippedWrapperDir"):
+            lines.append(f"已自動去除第 3 階段多餘單層外殼資料夾：{summary['Stage3StrippedWrapperDir']}")
     lines.extend(plan["Warnings"])
     if plan.get("MemberDestinationPathsVerified"):
         lines.append("此結果為唯讀路徑驗證，尚未建立目錄，也不是正式入庫核准。")
