@@ -31,3 +31,5 @@
 | ADAE-024 | P0 | Review | Optional V15 evaluation in launcher/CLI, Stage2 receipt schema 3, backwards compatible history and per-model KPI GUI/Markdown/HTML; no new crawler gate. Exact-head CI/Review and real V15 delivery pending. |
 
 | ADAE-025 | P0 | Review | Unified #67–70 candidate against main plus independent V15 preflight logging before parser block and determinate package KPI. Latest full CI/Review and merge authorization pending. Real V15 / Stage3 / user Windows still open. |
+
+> 後續狀態變更依有效交付規範（AG-039 候選採用後生效）：保留完成證據或 Dropped 原因，不無聲移除；新標 `Done` 須附實際程式碼檔案／符號或測試識別與可查證 SHA／PR。既有項目、狀態及歷史證據保留，不因模板更新而宣稱補驗已完成。
