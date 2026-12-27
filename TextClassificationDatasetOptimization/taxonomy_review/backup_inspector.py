@@ -1,4 +1,4 @@
-"""ATEI-003 strictly read-only backup inventory, retention & pair version diff inspector.
+"""ATEI-003 backup inventory, retention & pair version diff inspector.
 
 Provides CLI and GUI front ends over existing read-only APIs:
 - `transaction_diagnostics.diagnose_baseline_state` (baseline-linked, locked read)
@@ -6,11 +6,15 @@ Provides CLI and GUI front ends over existing read-only APIs:
 - `paired_version_store.load_pair_version` (cryptographically verified pair loader)
 
 Safety guarantees:
-- 100% strictly read-only: zero writes, zero lock-file creation, zero journal/backup/CSV
+- `inspect_backups_readonly`, `compare_backup_versions`, and the CLI are 100%
+  strictly read-only: zero writes, zero lock-file creation, zero journal/backup/CSV
   mutations, and zero deletion capability (`PruningAllowed=False`, `FilesDeleted=False`,
   `FilesModified=False`, `Approved=False`).
 - Never reads `.atei-pair-state.json` or `.atei-backup-retention.json` outside the writer
   lock; baseline-linked inspection always delegates to `diagnose_baseline_state`.
+- The GUI (`open_backup_inspector_window`) additionally exposes human-confirmed
+  retention management actions delegated exclusively to `backup_retention_service`
+  (two-phase read-only preflight -> explicit checkbox modal -> locked re-verification).
 """
 from __future__ import annotations
 
@@ -25,6 +29,7 @@ import stat
 import sys
 import threading
 
+from taxonomy_review import backup_retention_service as ret_svc
 from taxonomy_review import paired_backup_inventory as inv
 from taxonomy_review import paired_delta_plan as delta
 from taxonomy_review import paired_transaction_journal as journal
@@ -786,6 +791,124 @@ def run_version_diff_worker(kwargs: dict, results: Queue) -> None:
         results.put(("diff_error", f"{type(exc).__name__}: {exc}"))
 
 
+def _confirm_retention_action_modal(
+    parent,
+    *,
+    title: str,
+    heading: str,
+    details_text: str,
+    checkbox_label: str,
+    confirm_label: str,
+    dpi_scale: float,
+) -> bool:
+    """Modal requiring explicit checkbox + confirm click (Cancel / Escape / X -> False)."""
+    import tkinter as tk
+    from tkinter import ttk
+
+    accepted = [False]
+    win = tk.Toplevel(parent)
+    win.title(title)
+    apply_scaled_window_bounds(win, 760, 560, 560, 420, dpi_scale)
+    win.transient(parent)
+    win.columnconfigure(0, weight=1)
+    win.rowconfigure(1, weight=1)
+
+    header = ttk.Frame(win, padding=(12, 10))
+    header.grid(row=0, column=0, sticky="ew")
+    ttk.Label(header, text=heading, font=("Microsoft JhengHei UI", 11, "bold")).pack(anchor="w")
+
+    body = ttk.Frame(win, padding=(12, 0, 12, 8))
+    body.grid(row=1, column=0, sticky="nsew")
+    body.columnconfigure(0, weight=1)
+    body.rowconfigure(0, weight=1)
+    text = tk.Text(
+        body, wrap="word", font=("Microsoft JhengHei UI", 10),
+        padx=8, pady=8, spacing1=1, spacing3=2,
+    )
+    bar = ttk.Scrollbar(body, orient="vertical", command=text.yview)
+    text.configure(yscrollcommand=bar.set)
+    text.grid(row=0, column=0, sticky="nsew")
+    bar.grid(row=0, column=1, sticky="ns")
+    configure_readonly_copyable_text(text, win)
+    text.insert("1.0", details_text)
+
+    footer = ttk.Frame(win, padding=(12, 6, 12, 12))
+    footer.grid(row=2, column=0, sticky="ew")
+    checked = tk.BooleanVar(master=win, value=False)
+
+    buttons = ttk.Frame(footer)
+    buttons.pack(fill="x", pady=(8, 0))
+    confirm_btn = ttk.Button(buttons, text=confirm_label, state="disabled")
+
+    def on_toggle():
+        confirm_btn.configure(state="normal" if checked.get() else "disabled")
+
+    def on_confirm():
+        if not checked.get():
+            return
+        accepted[0] = True
+        win.destroy()
+
+    def on_cancel():
+        accepted[0] = False
+        win.destroy()
+
+    confirm_btn.configure(command=on_confirm)
+    ttk.Checkbutton(footer, text=checkbox_label, variable=checked, command=on_toggle).pack(anchor="w")
+    cancel_btn = ttk.Button(buttons, text="取消（不寫入）", command=on_cancel)
+    cancel_btn.pack(side="right")
+    confirm_btn.pack(side="right", padx=(0, 8))
+
+    win.protocol("WM_DELETE_WINDOW", on_cancel)
+    win.bind("<Escape>", lambda _e: on_cancel())
+    win.update_idletasks()
+    try:
+        win.wait_visibility()
+        if not win.winfo_exists():
+            return False
+        win.grab_set()
+        cancel_btn.focus_set()
+    except tk.TclError:
+        return False
+    parent.wait_window(win)
+    return accepted[0]
+
+
+def run_retention_plan_worker(fn, kwargs: dict, results: Queue) -> None:
+    """Off-thread read-only worker preparing a retention action plan (no Tk calls)."""
+    try:
+        plan = fn(**kwargs)
+        results.put(("retention_plan", plan))
+    except Exception as exc:
+        results.put(("retention_error", f"{type(exc).__name__}: {exc}"))
+
+
+def run_retention_execute_worker(fn, plan: dict, results: Queue) -> None:
+    """Off-thread worker executing a human-confirmed retention action (no Tk calls)."""
+    try:
+        result = fn(plan, confirmed=True)
+        results.put(("retention_done", result))
+    except Exception as exc:
+        results.put(("retention_execute_error", f"{type(exc).__name__}: {exc}"))
+
+
+_RETENTION_EXECUTE_MAP = {
+    "PIN": ret_svc.execute_pin_backup_plan,
+    "UNPIN": ret_svc.execute_unpin_backup_plan,
+    "SET_RETAIN": ret_svc.execute_set_retain_count_plan,
+    "SYNC_RETENTION": ret_svc.execute_sync_retention_plan,
+    "PRUNE": ret_svc.execute_prune_backups_plan,
+}
+
+_RETENTION_MODAL_META = {
+    "PIN": ("釘選備份版本 — 人工確認", "確認釘選此備份版本（加入保留保護）：", "我已核對 VersionId，確認釘選保護", "確認釘選"),
+    "UNPIN": ("取消釘選備份版本 — 人工確認", "確認取消釘選此備份版本（不會刪除檔案）：", "我了解取消釘選不會立即刪除備份，確認更新保留帳本", "確認取消釘選"),
+    "SET_RETAIN": ("調整保留上限 — 人工確認", "確認更新完整備份保留上限（不會刪除檔案）：", "我了解調整上限不會刪除既有備份，確認更新保留帳本", "確認更新上限"),
+    "SYNC_RETENTION": ("同步保留帳本 — 人工確認", "確認將最新已提交世代寫入備份保留帳本：", "我已核對世代資訊，確認同步保留帳本", "確認同步帳本"),
+    "PRUNE": ("裁剪過期備份 — 最後人工確認", "⚠ 確認永久刪除下列已驗證過期備份：", "我已逐筆核對刪除清單與受保護根目錄，確認永久刪除上述過期備份", "確認永久刪除"),
+}
+
+
 def open_backup_inspector_window(
     parent,
     *,
@@ -793,24 +916,26 @@ def open_backup_inspector_window(
     archive_root: Path | str = DEFAULT_ARCHIVE_ROOT,
     initial_backup_root: Path | str | None = None,
 ):
-    """Open HiDPI read-only backup inventory, retention & version diff inspector window."""
+    """Open HiDPI backup inventory, retention management & version diff inspector window."""
     import tkinter as tk
-    from tkinter import filedialog, ttk
+    from tkinter import filedialog, messagebox, simpledialog, ttk
 
     win = tk.Toplevel(parent)
-    win.title("ATEI-003 備份盤點、保留狀態與版本差異比對（唯讀）")
+    win.title("ATEI-003 備份盤點、保留管理與版本差異比對")
     scale = get_dpi_scale(win)
-    apply_scaled_window_bounds(win, 1120, 760, 860, 580, scale)
+    apply_scaled_window_bounds(win, 1120, 790, 860, 600, scale)
 
     base_tree_path = Path(baseline_dir) / store.TREE_NAME
     base_class_path = Path(baseline_dir) / store.CLASS_NAME
     results: Queue = Queue()
     state = {
         "busy": False,
+        "writing": False,
         "backup_root": None,
         "standalone_root": None,
         "last_bundle": None,
         "last_diff": None,
+        "versions_by_id": {},
     }
     mode_var = tk.StringVar(master=win, value="基準目錄連動模式（唯讀）")
     status_var = tk.StringVar(master=win, value="正在執行唯讀備份盤點與保留狀態診斷…")
@@ -819,7 +944,7 @@ def open_backup_inspector_window(
     frame = ttk.Frame(win, padding=scaled_px(12, scale))
     frame.pack(fill="both", expand=True)
     frame.columnconfigure(0, weight=1)
-    frame.rowconfigure(4, weight=1)
+    frame.rowconfigure(5, weight=1)
 
     header = ttk.Frame(frame)
     header.grid(row=0, column=0, sticky="ew")
@@ -833,7 +958,7 @@ def open_backup_inspector_window(
     base_btn.grid(row=0, column=3, padx=(scaled_px(6, scale), 0))
 
     tv_wrap = ttk.LabelFrame(
-        frame, text="已驗證備份版本（選取 1 筆可與現行基準比對；Ctrl/Shift 選取 2 筆可互相比較）",
+        frame, text="已驗證備份版本（選取 1 筆可比對現行基準或釘選；Ctrl/Shift 選取 2 筆可互相比較）",
         padding=scaled_px(6, scale),
     )
     tv_wrap.grid(row=1, column=0, sticky="ew", pady=(scaled_px(8, scale), 0))
@@ -870,12 +995,25 @@ def open_backup_inspector_window(
     progress = ttk.Progressbar(actions, mode="indeterminate", length=scaled_px(130, scale))
     progress.pack(side="left", padx=(scaled_px(8, scale), 0))
 
+    mgmt_actions = ttk.LabelFrame(
+        frame, text="保留與裁剪管理（須人工勾選確認）", padding=scaled_px(6, scale),
+    )
+    mgmt_actions.grid(row=3, column=0, sticky="ew", pady=(0, scaled_px(4, scale)))
+    pin_btn = ttk.Button(mgmt_actions, text="釘選版本…", state="disabled")
+    pin_btn.pack(side="left")
+    retain_btn = ttk.Button(mgmt_actions, text="調整保留上限…", state="disabled")
+    retain_btn.pack(side="left", padx=(scaled_px(8, scale), 0))
+    sync_btn = ttk.Button(mgmt_actions, text="同步保留帳本…", state="disabled")
+    sync_btn.pack(side="left", padx=(scaled_px(8, scale), 0))
+    prune_btn = ttk.Button(mgmt_actions, text="裁剪過期備份…", state="disabled")
+    prune_btn.pack(side="left", padx=(scaled_px(8, scale), 0))
+
     ttk.Label(
         frame, textvariable=status_var, wraplength=scaled_px(1040, scale),
-    ).grid(row=3, column=0, sticky="w", pady=(0, scaled_px(6, scale)))
+    ).grid(row=4, column=0, sticky="w", pady=(0, scaled_px(6, scale)))
 
     notebook = ttk.Notebook(frame)
-    notebook.grid(row=4, column=0, sticky="nsew")
+    notebook.grid(row=5, column=0, sticky="nsew")
 
     def make_tab(title: str, *, monospace: bool = False):
         pane = ttk.Frame(notebook)
@@ -906,26 +1044,73 @@ def open_backup_inspector_window(
         widget.delete("1.0", "end")
         widget.insert("1.0", value)
 
-    def update_diff_buttons(_event=None) -> None:
+    def _retention_mgmt_eligible() -> bool:
+        bundle = state["last_bundle"]
+        if state["busy"] or state["standalone_root"] is not None or not isinstance(bundle, dict):
+            return False
+        if bundle.get("InspectionScope") != "BASELINE_LINKED":
+            return False
+        diag = bundle.get("Diagnostics") or {}
+        owner = diag.get("BackupOwner") or {}
+        ret = bundle.get("RetentionSummary") or {}
+        if owner.get("Verified") is not True:
+            return False
+        if ret.get("Initialized") is not True or ret.get("Valid", True) is not True:
+            return False
+        if diag.get("RecoveryRequired"):
+            return False
+        return bundle.get("OverallStatus") in (
+            "HEALTHY_IDLE", "HEALTHY_PRUNE_ADVISORY", "RETENTION_SYNC_REQUIRED",
+        )
+
+    def update_action_buttons(_event=None) -> None:
+        sel = tv.selection()
         if state["busy"] or not state["backup_root"]:
             diff_live_btn.configure(state="disabled")
             diff_pair_btn.configure(state="disabled")
-            return
-        sel = tv.selection()
-        diff_live_btn.configure(state="normal" if len(sel) == 1 else "disabled")
-        diff_pair_btn.configure(state="normal" if len(sel) == 2 else "disabled")
+        else:
+            diff_live_btn.configure(state="normal" if len(sel) == 1 else "disabled")
+            diff_pair_btn.configure(state="normal" if len(sel) == 2 else "disabled")
 
-    def set_busy(busy: bool) -> None:
+        if not _retention_mgmt_eligible():
+            pin_btn.configure(text="釘選版本…", state="disabled")
+            retain_btn.configure(state="disabled")
+            sync_btn.configure(state="disabled")
+            prune_btn.configure(state="disabled")
+            return
+
+        bundle = state["last_bundle"]
+        overall = bundle.get("OverallStatus")
+        advisory = bundle.get("PruneAdvisory") or {}
+        retain_btn.configure(state="normal")
+        sync_btn.configure(state="normal" if overall == "RETENTION_SYNC_REQUIRED" else "disabled")
+        prune_btn.configure(
+            state="normal"
+            if (overall == "HEALTHY_PRUNE_ADVISORY" and advisory.get("PruneCandidateCount", 0) > 0)
+            else "disabled"
+        )
+        if len(sel) == 1:
+            meta = state["versions_by_id"].get(sel[0]) or {}
+            pin_btn.configure(
+                text="取消釘選…" if meta.get("IsPinned") else "釘選版本…",
+                state="normal",
+            )
+        else:
+            pin_btn.configure(text="釘選版本…", state="disabled")
+
+    def set_busy(busy: bool, *, writing: bool = False) -> None:
         state["busy"] = busy
+        state["writing"] = bool(busy and writing)
         for b in control_buttons:
             b.configure(state="disabled" if busy else "normal")
-        update_diff_buttons()
+        update_action_buttons()
         if busy:
             progress.start(15)
         else:
             progress.stop()
 
     def populate_treeview(versions: list[dict]) -> None:
+        state["versions_by_id"] = {item["VersionId"]: item for item in versions}
         for item_id in tv.get_children():
             tv.delete(item_id)
         for item in versions:
@@ -940,7 +1125,47 @@ def open_backup_inspector_window(
                     item["Name"],
                 ),
             )
-        update_diff_buttons()
+        update_action_buttons()
+
+    def _handle_retention_plan(plan: dict) -> None:
+        status = plan.get("Status")
+        action = plan.get("Action")
+        if status != "READY_FOR_CONFIRMATION":
+            msg_map = {
+                "ALREADY_PINNED": "所選版本已處於釘選保護狀態（無需異動）。",
+                "NOT_PINNED": "所選版本目前未釘選（無需異動）。",
+                "NO_CHANGE": "輸入的保留上限與目前設定相同（無需異動）。",
+                "ALREADY_SYNCHRONIZED": "備份保留帳本已與最新提交世代同步（無需異動）。",
+                "NO_PRUNE_CANDIDATES": "目前沒有可裁剪的過期備份版本（未刪除任何檔案）。",
+            }
+            status_var.set(msg_map.get(status, f"保留管理檢查結果：{status}"))
+            return
+        exec_fn = _RETENTION_EXECUTE_MAP.get(action)
+        modal_meta = _RETENTION_MODAL_META.get(action)
+        if exec_fn is None or modal_meta is None:
+            status_var.set(f"未支援的保留管理動作：{action}")
+            return
+        title, heading, checkbox_label, confirm_label = modal_meta
+        if not _confirm_retention_action_modal(
+            win,
+            title=title,
+            heading=heading,
+            details_text=plan["ConfirmationText"],
+            checkbox_label=checkbox_label,
+            confirm_label=confirm_label,
+            dpi_scale=scale,
+        ):
+            if win.winfo_exists():
+                status_var.set("已取消操作（未修改保留帳本或任何備份檔）。")
+            return
+        if not win.winfo_exists():
+            return
+        set_busy(True, writing=True)
+        status_var.set("正在於寫入鎖保護下執行保留管理操作，請勿關閉視窗…")
+        threading.Thread(
+            target=run_retention_execute_worker, args=(exec_fn, plan, results), daemon=False,
+        ).start()
+        win.after(80, poll)
 
     def poll() -> None:
         if not win.winfo_exists():
@@ -952,6 +1177,7 @@ def open_backup_inspector_window(
             return
         if not win.winfo_exists():
             return
+        followup = None
         try:
             if kind == "inspect_result":
                 state["last_bundle"] = value
@@ -1004,6 +1230,16 @@ def open_backup_inspector_window(
                 set_text(diff_txt, str(value))
                 notebook.select(diff_pane)
                 status_var.set("唯讀版本差異比對失敗，請檢視「版本差異比對」分頁。")
+            elif kind == "retention_plan":
+                followup = ("retention_plan", value)
+            elif kind == "retention_done":
+                followup = ("retention_done", value)
+            elif kind == "retention_error":
+                status_var.set(f"保留管理操作失敗（未改變既有盤點檢視）：{value}")
+                followup = ("retention_error", value)
+            elif kind == "retention_execute_error":
+                status_var.set(f"保留管理寫入／裁剪失敗（磁碟狀態可能已部分變更，正在重新盤點）：{value}")
+                followup = ("retention_execute_error", value)
             else:
                 state["backup_root"] = None
                 state["last_bundle"] = None
@@ -1019,6 +1255,32 @@ def open_backup_inspector_window(
         finally:
             if win.winfo_exists():
                 set_busy(False)
+        if followup is not None and win.winfo_exists():
+            f_kind, f_val = followup
+            if f_kind == "retention_plan":
+                _handle_retention_plan(f_val)
+            elif f_kind == "retention_done":
+                done_status = f_val.get("Status", "DONE")
+                done_msg = {
+                    "PINNED": f"已完成釘選：{str(f_val.get('VersionId', ''))[:12]}…",
+                    "UNPINNED": f"已取消釘選（未刪除檔案）：{str(f_val.get('VersionId', ''))[:12]}…",
+                    "RETAIN_COUNT_UPDATED": f"已更新保留上限為 {f_val.get('NewRetain')} 版（未刪除檔案）。",
+                    "RETENTION_SYNCHRONIZED": "已完成備份保留帳本同步。",
+                    "BACKUP_PRUNE_COMPLETE": f"已完成裁剪，共刪除 {len(f_val.get('DeletedVersions') or [])} 個過期備份。",
+                    "BACKUP_PRUNE_NO_OP": "無符合裁剪條件的過期備份（未刪除檔案）。",
+                }.get(done_status, f"保留管理操作完成：{done_status}")
+                start_inspect(None)
+                status_var.set(done_msg + " 正在重新盤點…")
+            elif f_kind == "retention_error":
+                messagebox.showerror("備份保留管理失敗", str(f_val), parent=win)
+            elif f_kind == "retention_execute_error":
+                start_inspect(None)
+                status_var.set(f"保留管理寫入／裁剪失敗（磁碟狀態可能已部分變更，正在重新盤點）：{f_val}")
+                messagebox.showerror(
+                    "備份保留管理執行失敗",
+                    f"執行期間發生錯誤，磁碟狀態可能已部分變更，已自動重新盤點以反映最新狀態：\n\n{f_val}",
+                    parent=win,
+                )
 
     def start_inspect(standalone_root: str | None) -> None:
         if state["busy"]:
@@ -1035,6 +1297,107 @@ def open_backup_inspector_window(
             target=run_backup_inspect_worker, args=(kwargs, results), daemon=True,
         ).start()
         win.after(80, poll)
+
+    def start_retention_plan(fn, kwargs: dict, busy_msg: str) -> None:
+        if state["busy"]:
+            return
+        set_busy(True, writing=False)
+        status_var.set(busy_msg)
+        threading.Thread(
+            target=run_retention_plan_worker, args=(fn, kwargs, results), daemon=True,
+        ).start()
+        win.after(80, poll)
+
+    def begin_pin_toggle() -> None:
+        if not _retention_mgmt_eligible():
+            return
+        sel = tv.selection()
+        if len(sel) != 1:
+            return
+        vid = sel[0]
+        is_pinned = bool((state["versions_by_id"].get(vid) or {}).get("IsPinned"))
+        if is_pinned:
+            start_retention_plan(
+                ret_svc.prepare_unpin_backup_plan,
+                {"version_id": vid, "baseline_dir": baseline_dir},
+                f"正在準備取消釘選預覽（{vid[:12]}…，尚未寫入）…",
+            )
+        else:
+            start_retention_plan(
+                ret_svc.prepare_pin_backup_plan,
+                {"version_id": vid, "baseline_dir": baseline_dir},
+                f"正在準備釘選預覽（{vid[:12]}…，尚未寫入）…",
+            )
+
+    def begin_set_retain() -> None:
+        if not _retention_mgmt_eligible():
+            return
+        ret = (state["last_bundle"] or {}).get("RetentionSummary") or {}
+        current = ret.get("RetainCompleteVersions", store.DEFAULT_RETAIN_COMPLETE_VERSIONS)
+        chosen = simpledialog.askinteger(
+            "調整完整備份保留上限",
+            "請輸入新的完整備份保留上限（1～512；調整上限不會立即刪除任何備份）：",
+            initialvalue=current,
+            minvalue=1,
+            maxvalue=512,
+            parent=win,
+        )
+        if not win.winfo_exists():
+            return
+        if chosen is None:
+            return
+        start_retention_plan(
+            ret_svc.prepare_set_retain_count_plan,
+            {"retain": int(chosen), "baseline_dir": baseline_dir},
+            f"正在準備保留上限調整預覽（{current} → {chosen}，尚未寫入）…",
+        )
+
+    def begin_sync_retention() -> None:
+        if not _retention_mgmt_eligible():
+            return
+        start_retention_plan(
+            ret_svc.prepare_sync_retention_plan,
+            {"baseline_dir": baseline_dir},
+            "正在準備保留帳本同步預覽（尚未寫入）…",
+        )
+
+    def begin_prune_backups() -> None:
+        if not _retention_mgmt_eligible():
+            return
+        extra = simpledialog.askstring(
+            "額外訓練掃描根目錄",
+            "歸檔根目錄已自動列入保護。請輸入所有其他訓練掃描根目錄（絕對路徑，以 | 分隔）；"
+            "確定沒有其他根目錄才留空。取消不裁剪。",
+            parent=win,
+        )
+        if not win.winfo_exists():
+            return
+        if extra is None:
+            return
+        if extra == "":
+            scan_roots = ()
+        else:
+            raw_parts = [part.strip() for part in extra.split("|")]
+            if any(not part for part in raw_parts):
+                msg = "額外訓練掃描根目錄不可包含空白區段；確定沒有其他根目錄才請完全留空。"
+                status_var.set(msg)
+                messagebox.showwarning("額外訓練掃描根目錄格式無效", msg, parent=win)
+                return
+            if any(not Path(part).is_absolute() for part in raw_parts):
+                msg = "額外訓練掃描根目錄必須全部為絕對路徑。"
+                status_var.set(msg)
+                messagebox.showwarning("額外訓練掃描根目錄格式無效", msg, parent=win)
+                return
+            scan_roots = tuple(raw_parts)
+        start_retention_plan(
+            ret_svc.prepare_prune_backups_plan,
+            {
+                "baseline_dir": baseline_dir,
+                "archive_root": archive_root,
+                "training_scan_roots": scan_roots,
+            },
+            "正在檢查過期備份裁剪預覽（尚未刪除任何檔案）…",
+        )
 
     def pick_backup_root() -> None:
         if state["busy"]:
@@ -1096,13 +1459,28 @@ def open_backup_inspector_window(
             cb()
             status_var.set("已複製目前分頁全文至剪貼簿。")
 
-    tv.bind("<<TreeviewSelect>>", update_diff_buttons)
+    def on_close() -> None:
+        if state["writing"]:
+            messagebox.showwarning(
+                "保留管理操作進行中",
+                "備份保留帳本寫入或裁剪操作正在執行中，請待操作完成再關閉視窗。",
+                parent=win,
+            )
+            return
+        win.destroy()
+
+    win.protocol("WM_DELETE_WINDOW", on_close)
+    tv.bind("<<TreeviewSelect>>", update_action_buttons)
     refresh_btn.configure(command=lambda: start_inspect(state["standalone_root"]))
     pick_btn.configure(command=pick_backup_root)
     base_btn.configure(command=lambda: start_inspect(None))
     diff_live_btn.configure(command=diff_with_live)
     diff_pair_btn.configure(command=diff_two_versions)
     copy_btn.configure(command=copy_current_tab)
+    pin_btn.configure(command=begin_pin_toggle)
+    retain_btn.configure(command=begin_set_retain)
+    sync_btn.configure(command=begin_sync_retention)
+    prune_btn.configure(command=begin_prune_backups)
 
     start_inspect(None)
     return win
