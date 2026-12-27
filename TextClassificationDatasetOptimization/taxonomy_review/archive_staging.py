@@ -19,7 +19,8 @@ import zlib
 
 from taxonomy_review import task_zip_plan as zp
 from taxonomy_review.archive_path_preview import (
-    DEFAULT_ARCHIVE_ROOT, _root, _real_directory, _units, plan_archive_paths,
+    DEFAULT_ARCHIVE_ROOT, _root, _real_directory, _single_wrapper_prefix, _units,
+    plan_archive_paths,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -106,21 +107,25 @@ def _extract(snapshot, local, final, stage, expected):
             raise StagingError("overlapping ZIP member offsets")
         # Validate destinations before creating any member. Empty dirs are
         # deliberately omitted, including empty excluded link containers.
+        file_entries = [
+            (info, boundary, zp._parts(info))
+            for info, boundary in zip(ordered, offsets[1:])
+            if not info.is_dir()
+        ]
+        wrapper = _single_wrapper_prefix([parts for _, _, parts in file_entries])
         selected = []
-        for info, boundary in zip(ordered, offsets[1:]):
-            if info.is_dir():
-                continue
-            parts = zp._parts(info)
+        for info, boundary, parts in file_entries:
             if stage == 1 and not _stage1_keep(parts):
                 excluded += 1
                 continue
-            _validate_destination(parts, local, final)
+            dest_parts = parts[1:] if wrapper is not None else parts
+            _validate_destination(dest_parts, local, final)
             if stage == 3 and zp._legacy_train_like(parts):
                 if zp._label(parts) is None or not parts[-1].lower().endswith(".txt"):
                     raise StagingError("unexpected train-like file in stage 3")
-            selected.append((info, boundary, parts))
-        for info, boundary, parts in selected:
-            target = local.joinpath(*parts)
+            selected.append((info, boundary, dest_parts))
+        for info, boundary, dest_parts in selected:
+            target = local.joinpath(*dest_parts)
             # Fresh private root; create only regular files, never restore
             # ZIP permission bits or follow archive-supplied link metadata.
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -143,7 +148,12 @@ def _extract(snapshot, local, final, stage, expected):
             count += 1
         if zp._archive_hash(handle) != expected:
             raise StagingError("private snapshot changed during extraction")
-    return {"ExtractedFiles": count, "ExcludedFiles": excluded, "ExtractedBytes": total}
+    return {
+        "ExtractedFiles": count,
+        "ExcludedFiles": excluded,
+        "ExtractedBytes": total,
+        "StrippedWrapperDir": wrapper,
+    }
 
 
 @contextmanager

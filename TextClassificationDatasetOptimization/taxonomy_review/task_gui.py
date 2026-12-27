@@ -17,6 +17,7 @@ from taxonomy_review import gui_execution_service as exec_svc
 from taxonomy_review.backup_inspector import open_backup_inspector_window
 from taxonomy_review.kpi_report import open_kpi_window
 from taxonomy_review.multi_task_merge_preview import open_multi_task_merge_window
+from taxonomy_review.snapshot_inspector import open_snapshot_inspector_window
 from taxonomy_review.taxonomy_topology_view import (
     apply_scaled_window_bounds,
     configure_hidpi_ui,
@@ -95,6 +96,10 @@ def archive_destination_text(report):
             f"Stage 3 解壓 {summary['Stage3ExtractedFiles']} 檔、"
             f"最長路徑 {summary['MaxDestinationUtf16Units']} UTF-16 units。"
         )
+        if summary.get("Stage1StrippedWrapperDir"):
+            lines.append(f"已自動去除第 1 階段多餘單層外殼資料夾：{summary['Stage1StrippedWrapperDir']}")
+        if summary.get("Stage3StrippedWrapperDir"):
+            lines.append(f"已自動去除第 3 階段多餘單層外殼資料夾：{summary['Stage3StrippedWrapperDir']}")
     lines.extend(plan["Warnings"])
     if plan.get("MemberDestinationPathsVerified"):
         lines.append("此結果為唯讀路徑驗證，尚未建立目錄，也不是正式入庫核准。")
@@ -542,6 +547,10 @@ class ReviewWindow:
             dest_tools, text="匯出已提交雙表快照…", command=self.begin_snapshot_export,
         )
         self.snapshot_button.pack(side="left")
+        self.snapshot_inspector_button = ttk.Button(
+            dest_tools, text="檢驗已匯出快照…", command=self.show_snapshot_inspector,
+        )
+        self.snapshot_inspector_button.pack(side="left", padx=(8, 0))
         self.merge_preview_button = ttk.Button(
             dest_tools, text="多任務合併預覽…", command=self.show_multi_task_merge,
         )
@@ -721,6 +730,11 @@ class ReviewWindow:
             initial_backup_root=initial_backup_root,
         )
 
+    def show_snapshot_inspector(self):
+        if self.busy:
+            return
+        open_snapshot_inspector_window(self.root)
+
     def copy_current_tab(self):
         if self.busy:
             return
@@ -765,6 +779,7 @@ class ReviewWindow:
             *self.select_buttons, self.start, self.commit_button, self.clear,
             self.root_button, self.runtime_button, self.copy_tab_button,
             self.kpi_button, self.diag_button, self.snapshot_button,
+            self.snapshot_inspector_button,
             self.merge_preview_button, self.backup_inspector_button,
             *self.archive_inputs,
         ]:

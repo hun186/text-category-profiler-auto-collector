@@ -219,3 +219,71 @@ class MemberDestinationVerificationTests(unittest.TestCase):
                 self.s1, self.s2, self.s3, "金融", "主題", "20261203", self.root,
             )
 
+    def test_strips_single_wrapper_dir_and_preserves_label_and_link_roots(self):
+        from taxonomy_review.archive_path_preview import verify_member_destinations
+
+        s1_wrap = "Stage1_Wrapped"
+        s3_wrap = "Article_Text_Package_20261222_100107(1)_Cleaned"
+        s1_flat = {
+            "新增邊.csv": b"#\xe6\xaf\x8d\xe9\xa1\x9e\xe5\x88\xa5,\xe5\xad\x90\xe9\xa1\x9e\xe5\x88\xa5,\xe6\x97\xa5\xe6\x9c\x9f,\xe9\x97\x9c\xe4\xbf\x82,\xe5\x82\x99\xe8\xa8\xbb\r\nA,B,20261222,contains,AI\xe6\x96\xb0\xe5\xa2\x9e\r\n",
+            "report.md": b"summary",
+            "文本元素據連結檔案/index.txt": b"excluded index",
+            "文本元素據連結檔案/#T#[B]/url.txt": b"excluded url",
+        }
+        s3_flat = {
+            "#T#[B]/clean.txt": "清整正文".encode("utf-8"),
+            "文本清校處理紀錄.csv": b"log",
+        }
+        s2_files = {"#T#[B]/raw.txt": b"raw text"}
+
+        # 1. Wrapped Stage 1 & Stage 3 report stripped wrapper dirs and match flattened lengths
+        self.write_zip(self.s1, {f"{s1_wrap}/{k}": v for k, v in s1_flat.items()})
+        self.write_zip(self.s2, s2_files)
+        self.write_zip(self.s3, {f"{s3_wrap}/{k}": v for k, v in s3_flat.items()})
+        res_wrapped = verify_member_destinations(
+            self.s1, self.s2, self.s3, "金融", "主題", "20261222", self.root,
+        )
+        self.assertEqual(res_wrapped["MemberSummary"]["Stage1StrippedWrapperDir"], s1_wrap)
+        self.assertEqual(res_wrapped["MemberSummary"]["Stage3StrippedWrapperDir"], s3_wrap)
+        self.assertEqual(res_wrapped["MemberSummary"]["Stage1KeptFiles"], 2)
+        self.assertEqual(res_wrapped["MemberSummary"]["Stage1ExcludedFiles"], 2)
+        self.assertEqual(res_wrapped["MemberSummary"]["Stage3ExtractedFiles"], 2)
+
+        # Verify MaxDestinationUtf16Units matches the exact unwrapped archive layout
+        self.write_zip(self.s1, s1_flat)
+        self.write_zip(self.s3, s3_flat)
+        res_flat = verify_member_destinations(
+            self.s1, self.s2, self.s3, "金融", "主題", "20261222", self.root,
+        )
+        self.assertIsNone(res_flat["MemberSummary"]["Stage1StrippedWrapperDir"])
+        self.assertIsNone(res_flat["MemberSummary"]["Stage3StrippedWrapperDir"])
+        self.assertEqual(
+            res_wrapped["MemberSummary"]["MaxDestinationUtf16Units"],
+            res_flat["MemberSummary"]["MaxDestinationUtf16Units"],
+        )
+
+        # 2. Single-category Stage 3 ZIP with only #T#[OnlyLabel]/... NEVER strips label dir
+        from taxonomy_review.archive_path_preview import LINK_CONTAINER, _single_wrapper_prefix
+        self.assertIsNone(_single_wrapper_prefix([("#T#[OnlyLabel]", "clean.txt")]))
+        self.assertIsNone(_single_wrapper_prefix([(LINK_CONTAINER, "index.txt")]))
+        self.write_zip(self.s3, {
+            "#T#[OnlyLabel]/clean.txt": "單類別".encode("utf-8"),
+            "#T#[OnlyLabel]/文本清校處理紀錄.csv": b"log",
+        })
+        res_single_label = verify_member_destinations(
+            self.s1, self.s2, self.s3, "金融", "主題", "20261222", self.root,
+        )
+        self.assertIsNone(res_single_label["MemberSummary"]["Stage3StrippedWrapperDir"])
+
+        # 3. Stage 1 ZIP with sub/新增邊.csv + root 文本元素據連結檔案/... does NOT strip sub/
+        self.write_zip(self.s1, {
+            "sub/新增邊.csv": s1_flat["新增邊.csv"],
+            "文本元素據連結檔案/#T#[B]/url.txt": b"excluded url",
+        })
+        self.write_zip(self.s3, s3_flat)
+        res_mixed = verify_member_destinations(
+            self.s1, self.s2, self.s3, "金融", "主題", "20261222", self.root,
+        )
+        self.assertIsNone(res_mixed["MemberSummary"]["Stage1StrippedWrapperDir"])
+
+

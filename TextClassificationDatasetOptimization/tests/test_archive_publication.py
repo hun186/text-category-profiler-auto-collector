@@ -418,3 +418,24 @@ class ArchivePublicationTests(unittest.TestCase):
         self.assertTrue(task_dir.is_dir())
         stage3_dir = task_dir / Path(self.plan["Stages"][2]["Destination"]).name
         self.assertTrue((stage3_dir / "#T#[A]" / "clean.txt").is_file())
+
+    def test_publish_strips_redundant_stage3_wrapper_directory(self):
+        wrapper = "Article_Text_Package_20261222_100107(1)_Cleaned"
+        self.clean = {
+            f"{wrapper}/#T#[A]/clean.txt": "正文內容".encode("utf-8"),
+            f"{wrapper}/文本清校處理紀錄.csv": b"legacy record",
+        }
+        self.write_zips()
+        preview = self.preview()
+        result = self.publish(human_confirmation=confirm_from(preview))
+        self.assertEqual(result["Status"], "ARCHIVE_PUBLICATION_COMPLETE")
+        self.assertEqual(result["Stages"][2]["StrippedWrapperDir"], wrapper)
+        task_dir = Path(result["TaskDirectory"])
+        stage3_dir = task_dir / Path(self.plan["Stages"][2]["Destination"]).name
+        self.assertFalse((stage3_dir / wrapper).exists())
+        self.assertEqual((stage3_dir / "#T#[A]" / "clean.txt").read_bytes(), "正文內容".encode("utf-8"))
+        self.assertTrue((stage3_dir / "文本清校處理紀錄.csv").is_file())
+        manifest = pub.build_directory_manifest(task_dir)
+        self.assertEqual(manifest["ManifestSha256"], result["ManifestSha256"])
+        self.assertTrue(pub.verify_published_archive(task_dir, manifest)["Verified"])
+
