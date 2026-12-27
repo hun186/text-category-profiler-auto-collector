@@ -609,3 +609,92 @@ class SnapshotInspectorTests(unittest.TestCase):
             close_in_picker[0] = True
             created_buttons["選擇快照／匯出目錄…"].command()
             inspect_worker.assert_not_called()
+
+    def test_incomplete_snapshots_and_explicit_inspect_modes(self):
+        # 1. Default snapshot-* dir missing snapshot-manifest.json fails closed directly
+        default_dir = Path(self._export(name="snapshot-missing-manifest", fallback=True)["SnapshotDirectory"])
+        (default_dir / snap_ex.SNAPSHOT_MANIFEST_NAME).unlink()
+        res_default = si.inspect_snapshots_readonly(default_dir, baseline_dir=self.live)
+        self.assertEqual(res_default["InspectionScope"], "SINGLE_SNAPSHOT")
+        self.assertEqual(res_default["OverallStatus"], "ISSUES_DETECTED")
+        self.assertEqual(res_default["VerifiedCount"], 0)
+        self.assertEqual(res_default["Issues"][0]["Kind"], "SNAPSHOT_VERIFICATION_FAILED")
+
+        # 2. Custom-named snapshot missing manifest fails closed both directly and from parent
+        custom_dir = Path(self._export(name="custom-snap", fallback=True)["SnapshotDirectory"])
+        (custom_dir / snap_ex.SNAPSHOT_MANIFEST_NAME).unlink()
+        res_custom_direct = si.inspect_snapshots_readonly(custom_dir, baseline_dir=self.live)
+        self.assertEqual(res_custom_direct["InspectionScope"], "SINGLE_SNAPSHOT")
+        self.assertEqual(res_custom_direct["OverallStatus"], "ISSUES_DETECTED")
+        self.assertEqual(res_custom_direct["Issues"][0]["Kind"], "SNAPSHOT_VERIFICATION_FAILED")
+
+        res_parent = si.inspect_snapshots_readonly(self.exports, baseline_dir=self.live)
+        self.assertEqual(res_parent["InspectionScope"], "EXPORT_ROOT")
+        self.assertEqual(res_parent["OverallStatus"], "ISSUES_DETECTED")
+        failed_names = {
+            i["Name"] for i in res_parent["Issues"]
+            if i["Kind"] == "SNAPSHOT_VERIFICATION_FAILED"
+        }
+        self.assertIn("snapshot-missing-manifest", failed_names)
+        self.assertIn("custom-snap", failed_names)
+
+        # 3. Empty snapshot-wiped/ dir treated as SINGLE_SNAPSHOT failure
+        wiped = self.root / "snapshot-wiped"
+        wiped.mkdir()
+        res_wiped = si.inspect_snapshots_readonly(wiped, baseline_dir=self.live)
+        self.assertEqual(res_wiped["InspectionScope"], "SINGLE_SNAPSHOT")
+        self.assertEqual(res_wiped["OverallStatus"], "ISSUES_DETECTED")
+        self.assertEqual(res_wiped["Issues"][0]["Kind"], "SNAPSHOT_VERIFICATION_FAILED")
+
+        # 4. Export root named snapshot-exports/ containing a valid child snapshot stays EXPORT_ROOT
+        named_root = self.root / "snapshot-exports"
+        named_root.mkdir()
+        snap_ex.export_frozen_snapshot(
+            self.live, named_root, snapshot_name="snapshot-valid",
+            allow_uninitialized_fallback=True,
+            training_scan_roots=[self.scan], archive_root=self.archive,
+        )
+        res_named_root = si.inspect_snapshots_readonly(named_root, baseline_dir=self.live)
+        self.assertEqual(res_named_root["InspectionScope"], "EXPORT_ROOT")
+        self.assertEqual(res_named_root["OverallStatus"], "EXPORT_ROOT_VERIFIED_OK")
+        self.assertEqual(res_named_root["VerifiedCount"], 1)
+
+        # 5. Explicit mode="single", mode="export_root", and invalid mode
+        empty_any = self.root / "empty-any"
+        empty_any.mkdir()
+        res_force_single = si.inspect_snapshots_readonly(
+            empty_any, baseline_dir=self.live, mode="single",
+        )
+        self.assertEqual(res_force_single["InspectionScope"], "SINGLE_SNAPSHOT")
+        self.assertEqual(res_force_single["OverallStatus"], "ISSUES_DETECTED")
+        self.assertEqual(res_force_single["Issues"][0]["Kind"], "SNAPSHOT_VERIFICATION_FAILED")
+
+        valid_snap = Path(self._export(name="snapshot-mode-test", fallback=True)["SnapshotDirectory"])
+        res_force_root = si.inspect_snapshots_readonly(
+            valid_snap, baseline_dir=self.live, mode="export_root",
+        )
+        self.assertEqual(res_force_root["InspectionScope"], "EXPORT_ROOT")
+
+        with self.assertRaises(si.SnapshotInspectorError):
+            si.inspect_snapshots_readonly(valid_snap, baseline_dir=self.live, mode="bad")
+
+        # 6. CLI --mode single / export_root and mutual exclusion with diff flags
+        out_single = io.StringIO()
+        with redirect_stdout(out_single):
+            rc = si.main(["--target", str(empty_any), "--baseline-dir", str(self.live), "--mode", "single"])
+        self.assertEqual(rc, 0)
+        parsed_single = json.loads(out_single.getvalue())
+        self.assertEqual(parsed_single["InspectionScope"], "SINGLE_SNAPSHOT")
+        self.assertEqual(parsed_single["OverallStatus"], "ISSUES_DETECTED")
+
+        out_root = io.StringIO()
+        with redirect_stdout(out_root):
+            rc = si.main(["--target", str(valid_snap), "--baseline-dir", str(self.live), "--mode", "export_root"])
+        self.assertEqual(rc, 0)
+        self.assertEqual(json.loads(out_root.getvalue())["InspectionScope"], "EXPORT_ROOT")
+
+        err_buf = io.StringIO()
+        with redirect_stderr(err_buf), self.assertRaises(SystemExit) as cm:
+            si.main(["--target", str(valid_snap), "--mode", "export_root", "--diff-live"])
+        self.assertEqual(cm.exception.code, 2)
+

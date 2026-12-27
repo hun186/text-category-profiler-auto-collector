@@ -39,6 +39,13 @@ from taxonomy_review.taxonomy_topology_view import (
 
 MAX_SCAN_ENTRIES = 512
 
+_SNAPSHOT_MARKERS = (
+    snap_ex.SNAPSHOT_MANIFEST_NAME,
+    store.TREE_NAME,
+    store.CLASS_NAME,
+)
+_INSPECT_MODES = ("auto", "single", "export_root")
+
 _ISSUE_LABELS = {
     "SNAPSHOT_VERIFICATION_FAILED": "快照完整性驗證失敗",
     "CASE_COLLISION": "目錄名稱大小寫碰撞",
@@ -112,14 +119,62 @@ def _build_snapshot_entry(verified_desc: dict, live_vid: str | None) -> dict:
     }
 
 
+def _has_snapshot_marker(directory: Path) -> bool:
+    return any(os.path.lexists(directory / name) for name in _SNAPSHOT_MARKERS)
+
+
+def _should_inspect_as_single(target: Path, mode: str) -> bool:
+    if mode not in _INSPECT_MODES:
+        raise SnapshotInspectorError(f"不支援的檢驗模式：{mode}")
+    if mode == "single":
+        return True
+    if mode == "export_root":
+        return False
+    if _has_snapshot_marker(target):
+        return True
+    if target.name.casefold().startswith("snapshot-"):
+        count = 0
+        try:
+            with os.scandir(target) as it:
+                for entry in it:
+                    count += 1
+                    if count > MAX_SCAN_ENTRIES:
+                        raise SnapshotInspectorError(
+                            f"目錄項目數量超過上限（{MAX_SCAN_ENTRIES}）：{target}"
+                        )
+                    entry_path = Path(entry.path)
+                    try:
+                        info = entry_path.lstat()
+                    except OSError:
+                        continue
+                    if (stat.S_ISDIR(info.st_mode)
+                            and not stat.S_ISLNK(info.st_mode)
+                            and not (getattr(info, "st_file_attributes", 0) & 0x400)):
+                        cf = entry.name.casefold()
+                        if (cf.startswith("snapshot-")
+                                or cf.startswith(".atei-snap-stage-")
+                                or _has_snapshot_marker(entry_path)):
+                            return False
+        except SnapshotInspectorError:
+            raise
+        except OSError as exc:
+            raise SnapshotInspectorError(f"無法掃描目錄：{target}（{exc}）") from exc
+        return True
+    return False
+
+
 def inspect_snapshots_readonly(
     target_dir: Path | str,
     *,
     baseline_dir: Path | str = DEFAULT_TREE.parent,
+    mode: str = "auto",
 ) -> dict:
     """Strictly read-only verifier for a single frozen snapshot or an export root."""
+    if mode not in _INSPECT_MODES:
+        raise SnapshotInspectorError(f"不支援的檢驗模式：{mode}")
     target = _validate_plain_dir(target_dir, "target_dir")
     base_dir = _validate_plain_dir(baseline_dir, "baseline_dir")
+    single_mode = _should_inspect_as_single(target, mode)
     live_pair = bi._inspect_live_pair_safe(base_dir)
     live_vid = live_pair["VersionId"] if isinstance(live_pair, dict) else None
 
@@ -127,7 +182,7 @@ def inspect_snapshots_readonly(
     issues: list[dict] = []
     unrecognized: list[str] = []
 
-    if os.path.lexists(target / snap_ex.SNAPSHOT_MANIFEST_NAME):
+    if single_mode:
         scope = "SINGLE_SNAPSHOT"
         try:
             desc, _ = snap_ex.verify_frozen_snapshot(target)
@@ -214,8 +269,7 @@ def inspect_snapshots_readonly(
                         "ErrorType": "LeftoverStaging",
                         "Message": "偵測到殘留的快照匯出暫存目錄，疑似先前匯出未完成。",
                     })
-                elif (os.path.lexists(entry_path / snap_ex.SNAPSHOT_MANIFEST_NAME)
-                        or cf.startswith("snapshot-")):
+                elif _has_snapshot_marker(entry_path) or cf.startswith("snapshot-"):
                     try:
                         desc, _ = snap_ex.verify_frozen_snapshot(entry_path)
                     except (snap_ex.SnapshotExchangeError, ValueError, OSError) as exc:
@@ -851,12 +905,18 @@ def main(argv=None) -> int:
     parser.add_argument("--diff-live", action="store_true")
     parser.add_argument("--against-snapshot", type=Path)
     parser.add_argument(
+        "--mode", choices=_INSPECT_MODES, default="auto",
+        help="Inspection mode: auto (default), single snapshot, or export_root.",
+    )
+    parser.add_argument(
         "--summary", action="store_true",
         help="Print human-readable Traditional Chinese output instead of JSON.",
     )
     args = parser.parse_args(argv)
     if args.diff_live and args.against_snapshot is not None:
         parser.error("--diff-live and --against-snapshot are mutually exclusive")
+    if args.mode == "export_root" and (args.diff_live or args.against_snapshot is not None):
+        parser.error("--mode export_root cannot be combined with --diff-live or --against-snapshot")
     try:
         if args.diff_live or args.against_snapshot is not None:
             diff_report = compare_frozen_snapshots(
@@ -873,6 +933,7 @@ def main(argv=None) -> int:
         bundle = inspect_snapshots_readonly(
             args.target,
             baseline_dir=args.baseline_dir,
+            mode=args.mode,
         )
     except (OSError, SnapshotInspectorError) as exc:
         bi._safe_write(sys.stderr, f"ERROR: {exc}\n")
