@@ -56,3 +56,4 @@
 ## PR 與合併閘門
 - 所有 PR 須滿足：最新 HEAD CI（`.github/workflows/atei-readonly-review.yml`）通過、依 `.ai/DELIVERY.md` 多層次獨立審查規則完成審查（Tier 1 優先正式 Codex Review；外部配額耗盡／不可用時，僅一般低風險 PR 允許 Tier 2 備援：最新 HEAD 完整 Hosted CI + 獨立乾淨上下文對抗式子代理人審查，嚴禁偽裝並於回報建議可選強化如 Codex GitHub Bot；高風險 PR 不得降級）、必要核准通過，且不得繞過分支保護。
 - 詳見 `.ai/DELIVERY.md` 與 `.ai/project.md` 專案專屬安全閘門；資料寫入與跨 repo 清除另行驗收。
+- **PR 觀測摘要（ADR-0008 / AG-041）**：依 `.ai/decisions.md` `ADR-0008` 與 `.ai/FRAMEWORK_LOG.md`，本專案後續開發 PR 內文底部應附上非敏感單行註解 `<!-- AARM-OBS:v1 version=<tag_or_sha> entry=<entry> review_tier=<T1|T2|T3> ai_conflicts=<n> drift_fixes=<n> rework_events=<n> -->`（嚴禁敏感資訊、自由文字或 raw log；不取代 CI、Review 或合併授權）。
