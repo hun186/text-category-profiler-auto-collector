@@ -32,3 +32,5 @@
 - 所有 accepted／in-progress backlog。
 - 所有 active decisions 及 supersede 關係。
 - 未完成 stub 與必要 handoff。
+
+- [`update-2026-12-v1.2.0-report.md`](update-2026-12-v1.2.0-report.md) — v1.2.0 選擇性更新候選的基準、逐檔來源映射、前瞻驗收矩陣及阻擋 (2026-12-28); 未正式採用。
