@@ -7,7 +7,7 @@
 - AI 框架來源：`hun186/ai-project-md-template`
 - 框架狀態：`UNIVERSAL_ACTIVE`（已完成一次性跨平台遷移、L1–L6 驗收、人工核准、正式切換 PR #19 `7051fed` 與 `main` 最終煙霧驗證）
 - 已導入框架 Commit SHA：`2d568174d0b1a5d5202ce8ccb842b89568a15655`
-- 選擇性框架更新：`2026-12-03` 採用 `hun186/ai-project-md-template@9569bb775f3c543e5ef1f16660a80601a4105e08`（`.ai/CORE.md`、`.ai/DELIVERY.md` 多層次獨立審查規範，見 `ADR-0004`）；`2026-12-14` 採用 Stable `v1.1.3`（`0293f35bb868787f653a2c5b1075a8174a6e010a`，PR #76 `364f2ad`，見 `ADR-0006`；共用框架與 Antigravity 實機及 repo-state 接續已驗收，其他平台實機與跨平台實機切換維持 `UNVERIFIED`）
+- 選擇性框架更新：`2026-12-03` 採用 `hun186/ai-project-md-template@9569bb775f3c543e5ef1f16660a80601a4105e08`（`.ai/CORE.md`、`.ai/DELIVERY.md` 多層次獨立審查規範，見 `ADR-0004`）；`2026-12-14` 採用 Stable `v1.1.3`（`0293f35bb868787f653a2c5b1075a8174a6e010a`，PR #76 `364f2ad`，見 `ADR-0006`；共用框架與 Antigravity 實機及 repo-state 接續已驗收，其他平台實機與跨平台實機切換維持 `UNVERIFIED`）；`2026-12-28` 採用 Stable `v1.2.0`（`b1eec8531b00a504f2d7d37db7130f6f146f49b6`，template tree `2cb62627f8acc433fb2bfbb8b3fa1b2af8de11f7`，PR #85 `2ed00cc`，見 `ADR-0007`；共用框架、Antigravity 實機與 repo-state 接續及 `R-10` smoke `72d8aa11` 已驗收，`.ai/TEST_ONLY.md` 已退役，選用模組未自動啟用，其他平台實機與跨平台實機切換維持 `UNVERIFIED`）
 - 初始化狀態：`COMPLETE`
 - 最後查證日期：`2026-12-03`
 - 查證基準：`hun186/text-category-profiler-auto-collector` `main` @ `a62bc9e7a5d53e4639c29607aee24e05b1a57615`
