@@ -1,0 +1,83 @@
+A.T.M. Rahat Mohammad is the Cofounder and Head of BD & IR for SPONSOR (SCOP), AI climate fintech accelerating climate mitigation projects.
+
+The global conversation around climate finance often begins with the same premise: We need more capital.
+
+That is certainly true in aggregate. Meeting global climate and development objectives will require trillions of dollars of investment over the coming decades. But after working across renewable energy and climate infrastructure transactions, particularly in emerging markets, I believe another constraint deserves equal attention.
+
+There is capital looking for climate opportunities. What is often missing is a sufficient pipeline of projects that institutional capital can actually finance.
+
+This distinction matters because announcing a renewable energy target, identifying land or developing an attractive project concept does not automatically create an investable asset. Between project origination and financial close lies what I call the bankability gap.
+
+Consider a hypothetical 100-megawatt solar project in an emerging market. The government may support the project. The land may have been identified. Solar irradiation may be excellent. There may even be preliminary interest from an offtaker.
+
+From the developer’s perspective, this can look like a viable project. A lender, however, sees a different set of questions.
+
+Is the land legally secured? Is the grid connection confirmed? Is the tariff sufficient to service debt? Is the power purchase agreement bankable? What happens if the offtaker fails to pay? Are environmental and social requirements satisfied? Who bears construction and completion risk? Can revenues support an appropriate debt-service coverage ratio? Is foreign-exchange risk manageable? What happens if the government changes regulations?
+
+Until these questions have credible answers, the project is not necessarily an investment opportunity. It remains a development opportunity.
+
+That distinction explains why substantial amounts of proposed infrastructure can coexist with investors saying they cannot find enough investable projects.
+
+Development Capital: Unlocking Much Larger Pools Of Capital
+
+One of the most underappreciated components of climate finance is project preparation.
+
+Before institutional debt can enter a transaction, someone must finance feasibility studies, environmental and social assessments, legal structuring, technical engineering, grid studies, financial models and other development work.
+
+For a large infrastructure project, these activities can require millions of dollars before construction financing becomes available. This creates a difficult financing paradox.
+
+Commercial lenders generally want projects that have already been substantially de-risked. Developers need capital to undertake the work necessary to achieve that de-risking.
+
+The relatively small pool of money required to bridge this gap can therefore determine whether hundreds of millions of dollars of downstream investment ever becomes deployable.
+
+Governments, development finance institutions and climate funds should consequently view project-preparation facilities not simply as grants or technical assistance but as capital-mobilization infrastructure.
+
+A dollar spent creating a finance-ready project can potentially unlock many more dollars of commercial capital later.
+
+Why Bankability Must Begin At Origination
+
+Another common problem is that projects are designed first and financing is considered later. The process should increasingly work in reverse.
+
+Developers should ask at origination: What would make an institutional lender finance this project? That question changes project development.
+
+Instead of simply maximizing generation capacity, developers begin examining revenue certainty, counterparty quality, risk allocation, financing structure, currency exposure and debt capacity from the beginning.
+
+A project can be technically excellent and still be financially unviable. Conversely, thoughtful structuring can sometimes transform a challenging project into a financeable transaction. This is why project finance cannot simply be introduced when the developer needs money. Financing strategy should influence how the project itself is designed.
+
+The Transaction Costs Standardization Could Reduce
+
+There is also considerable opportunity to improve the infrastructure-development process itself. Every project is different, but many components are repetitive: due diligence requirements, financial models, data rooms, risk matrices, power purchase agreements, engineering contracts, environmental documentation and lender information requirements.
+
+Greater standardization could significantly reduce the time and cost required to move projects toward investment. Technology, including artificial intelligence, can play an important role here.
+
+AI will not replace project finance professionals, engineers, lawyers or investment committees. Infrastructure transactions involve too many project-specific, regulatory and contractual judgments for that. But technology can help teams identify missing documentation earlier, compare contractual provisions, organize due diligence, stress-test assumptions and maintain standardized project information.
+
+Used appropriately, technology can compress the journey between project concept and investment decision. That could be particularly valuable in emerging markets, where development resources are often limited.
+
+How Governments Can Build Pipelines, Not Just Targets
+
+Emerging-market governments also have an important role. Renewable-energy targets are necessary, but investors ultimately finance projects rather than targets.
+
+Governments seeking international climate capital should therefore consider building structured national pipelines in which projects can progressively move through defined stages: concept, pre-feasibility, feasibility, bankability, procurement and financial close.
+
+That requires coordination among ministries, utilities, regulators, developers and financiers.
+
+It also requires governments to address recurring barriers such as land rights, permitting, grid access, tariff structures and offtaker creditworthiness.
+
+A pipeline of 20 well-prepared projects may ultimately attract more investment than a list of 200 projects without sufficient development work behind them.
+
+The Next Climate-Finance Opportunity: Execution
+
+The climate-finance industry has spent years building increasingly sophisticated pools of capital: green bonds, sustainability-linked finance, climate funds, infrastructure funds, guarantees, blended-finance vehicles and development-finance programs.
+
+The next major opportunity is to improve the infrastructure connecting that capital with projects.
+
+That means investing in project preparation, structuring projects around bankability from the beginning, standardizing development processes, applying technology intelligently and using concessional capital strategically.
+
+The world does need substantially more climate investment. But raising capital is only half of the equation.
+
+If we want trillions of dollars to move into climate infrastructure, particularly across emerging markets, we must become equally focused on creating the projects capable of absorbing it.
+
+The climate-finance challenge is therefore not simply a shortage of capital. It is a shortage of sufficiently prepared, appropriately structured and genuinely bankable opportunities.
+
+Closing that gap may prove to be one of the most important financial infrastructure opportunities of the energy transition.​

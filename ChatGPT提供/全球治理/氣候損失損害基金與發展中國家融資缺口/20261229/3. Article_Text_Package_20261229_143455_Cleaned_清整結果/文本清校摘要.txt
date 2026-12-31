@@ -1,0 +1,38 @@
+文本清校摘要
+
+原始 ZIP：Article_Text_Package_20261229_143455.zip
+原始分類目錄數量：8
+原始 TXT 數量：420
+最終保留 TXT 數量：312
+保留並清理數量：141
+保留原文數量：36
+完整移動數量：125
+切割來源檔數量：5
+切割後產生的片段數量：10
+重複文本排除數量：22
+正文不足排除數量：2
+抓取失敗排除數量：2
+類別不符排除數量：87
+其他排除數量：0
+CSV 紀錄列數（不含表頭）：425
+
+各分類目錄清校前後：
+#T#[Climate Loss And Damage Fund-Access Modalities And Disbursement]：93 → 50
+#T#[Climate Loss And Damage Fund-Funding Pledges And Capitalization]：45 → 16
+#T#[Climate Loss And Damage Fund-Governance And Institutional Architecture]：28 → 22
+#T#[Climate Loss And Damage Fund]：12 → 10
+#T#[Developing Countries Climate Financing Gap-Debt Burden And Grant Versus Loan Divide]：49 → 26
+#T#[Developing Countries Climate Financing Gap-Multilateral And Private Finance Mobilization]：88 → 71
+#T#[Developing Countries Climate Financing Gap-NCQG And Adaptation Finance Shortfall]：104 → 98
+#T#[Developing Countries Climate Financing Gap]：1 → 19
+
+重要注意事項：
+1. 全部來源均納入同一清校程序，不因 Stage1Reuse 或 RETRIEVED_CLEAN 而跳過；原始來源紀錄保持原始位元組及 SHA256 欄位。
+2. 正文與分類依各篇標題、正文內容、段落邊界及既有類別語意做判斷，移除非正文；沒有翻譯、改寫或摘要取代正文。
+3. 去重以正規化全文及字元五連組高度重疊、人工逐段辨識同文正簡／不同語言版本為依據；不同媒體對相同事件的獨立稿件不因事件相同直接刪除。
+4. 切割只取獨立章節，不複製原始正文段落；跨主題綜合報告中不符合既有類別的部分不另建標籤。
+5. 清校屬語意與正文邊界判斷，仍可能有邊界性分類、部分跨語言轉載或細微網站殘留需人工抽核；不是原文事實核驗。
+6. 字數為非空白 Unicode 字元數（中英同一規則）；排除列清理後字數為 0，表示沒有正文輸出。
+7. CSV 逐列可回溯原始檔；重複排除列備註所指的是實際保留檔。
+
+結構及機械品質檢查：PASS（全部原始 TXT 涵蓋、輸出對應一致、UTF-8、無空白正文、無正規化完全重複、原分類名稱不變、原始紀錄位元組一致）。

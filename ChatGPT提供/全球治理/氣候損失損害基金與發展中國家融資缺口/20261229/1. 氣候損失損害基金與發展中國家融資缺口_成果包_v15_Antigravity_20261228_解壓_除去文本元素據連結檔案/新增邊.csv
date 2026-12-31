@@ -1,0 +1,18 @@
+﻿#母類別,子類別,日期,關係,備註
+Climate Change Action,Climate Finance,20261228,contains,新增必要中間節點；於氣候變遷應對措施下建立氣候融資核心支柱，與碳中和及氣候調適並列並可持續擴充；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Climate Finance,Climate Loss And Damage Fund And Developing Countries Financing Gap,20261228,contains,新增主要層級；建立氣候損失損害基金與發展中國家融資缺口核心主題節點；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Climate Loss And Damage Fund And Developing Countries Financing Gap,Climate Loss And Damage Fund,20261228,contains,新增必要中間節點；區分氣候損失與損害基金主軸並作為底層語意錨點；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Climate Loss And Damage Fund And Developing Countries Financing Gap,Developing Countries Climate Financing Gap,20261228,contains,新增必要中間節點；區分發展中國家氣候融資缺口主軸並作為底層語意錨點；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Climate Loss And Damage Fund,Climate Loss And Damage Fund-Governance And Institutional Architecture,20261228,contains,新增底層細緻類別；聚焦UNFCCC與COP決議、董事會治理、世界銀行臨時託管、菲律賓主辦國協議、聖地牙哥網路銜接及巴貝多執行模式等制度架構，不以捐款金額缺口或單一國家撥付執行為主軸；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Climate Loss And Damage Fund,Climate Loss And Damage Fund-Funding Pledges And Capitalization,20261228,contains,新增底層細緻類別；聚焦已開發國家捐資承諾、實際到位資金、捐助國範圍擴張爭議、資金補充與基金資本規模不足，不以董事會制度安排或受援國申請撥付為主軸；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Climate Loss And Damage Fund,Climate Loss And Damage Fund-Access Modalities And Disbursement,20261228,contains,新增底層細緻類別；聚焦脆弱發展中國家資格條件、首輪申請案超額需求、直接取得管道、贈款快速撥付及經濟與非經濟損失涵蓋範圍，不以治理託管架構或捐資總額爭議為主軸；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Developing Countries Climate Financing Gap,Developing Countries Climate Financing Gap-NCQG And Adaptation Finance Shortfall,20261228,contains,新增底層細緻類別；聚焦COP29新集體量化目標NCQG三千億與一點三兆美元路線圖、UNEP調適差距報告量化缺口及整體氣候資金流量追蹤，不以債務負擔結構或單一金融動員工具為主軸；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Developing Countries Climate Financing Gap,Developing Countries Climate Financing Gap-Debt Burden And Grant Versus Loan Divide,20261228,contains,新增底層細緻類別；聚焦氣候融資過度仰賴非優惠貸款而非贈款、主權償債擠壓氣候投資、高融資成本、債轉氣候互換與氣候韌性債務條款，不以整體NCQG目標統計或一般非氣候主權債務重組為主軸；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Developing Countries Climate Financing Gap,Developing Countries Climate Financing Gap-Multilateral And Private Finance Mobilization,20261228,contains,新增底層細緻類別；聚焦多邊開發銀行氣候放貸改革、綠色氣候基金、混合融資、風險分攤擔保、國家平台與創新氣候徵費等資本動員機制，不以宏觀缺口統計或債務擠壓為主軸；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+International Finance,Climate Finance,20261228,contains,新增結構型交叉父類別；國際氣候融資直接屬於國際金融之專門領域，供國際經濟與國際金融向下檢索；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Developing Countries Development Financing Gap,Developing Countries Climate Financing Gap,20261228,contains,新增結構型交叉父類別；發展中國家氣候融資缺口為發展融資缺口之核心專門分支，供既有發展中國家融資缺口分支向下展開檢索；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Global Governance,Global Climate Governance,20261228,contains,新增檢索橋接中間節點；將全球治理領域轉接至全球氣候治理維度，未來可容納COP談判、氣候條約與多邊氣候機制等兄弟主題；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Global Climate Governance,Climate Loss And Damage Fund,20261228,contains,新增檢索型主題包含；透過全球氣候治理橋接節點供全球治理上層主題穩定向下展開檢索損失與損害基金治理與運作資訊；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Developing Countries Climate Financing Gap,Developing Countries Debt Crisis-Debt Service Burden And Fiscal Space,20261228,is affected by,新增明確非階層語意關係；發展中國家氣候融資缺口直接受主權償債負擔與財政空間萎縮影響，使氣候投資更難負擔且被迫依賴貸款；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Developing Countries Development Financing Gap-Multilateral Development Banks And Concessional Finance,Developing Countries Climate Financing Gap-Multilateral And Private Finance Mobilization,20261228,supports,新增明確非階層語意關係；多邊開發銀行擴貸與優惠融資改革直接支援發展中國家多邊與私人氣候資本之動員；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity
+Climate Loss And Damage Fund-Access Modalities And Disbursement,Disaster Management,20261228,supports,新增明確非階層語意關係；損失與損害基金之快速撥付與災後復原贈款直接支援脆弱國家之氣候災害管理與重建；目標類別：氣候損失損害基金與發展中國家融資缺口；＠Antigravity

@@ -1,0 +1,83 @@
+Published 19 December 2026 8 min read
+
+Climate and disaster risk finance
+
+Why do climate-resilient debt clauses matter?
+
+How a CRDC works: the ICMA model term sheet
+
+Climate-resilient debt clauses in practice
+
+Debt-for-nature and debt-for-climate swaps
+
+CRDCs versus swaps and insurance
+
+What are the common mistakes?
+
+What should a borrower check before adopting a clause?
+
+How The Global Risks Alliance works on sovereign debt and disaster risk
+
+Related guides across the Nexus networks
+
+Frequently asked questions
+
+Climate-resilient debt clauses (CRDCs) are terms in a sovereign bond or loan that can defer a country's debt repayments after a pre-defined, severe climate shock or natural disaster [1]. They move cash to the moment it is most needed, for relief and recovery, and the deferred amounts are repaid later on agreed terms [2][3].
+
+ICMA (International Capital Market Association) published a model CRDC term sheet in November 2022 with a UK-convened Private Sector Working Group of creditors, borrowers and international financial institutions [2][3].
+
+The term sheet lists drought, earthquake, extreme flooding and extreme weather as possible deferral events and suggests a deferral period of one to two years [2].
+
+Grenada became the first country to use a bond hurricane clause in 2024, after Hurricane Beryl [5].
+
+The World Bank extended its CRDC in November 2024 to all natural disasters and pandemics; 14 of 45 eligible countries had signed it [4].
+
+Debt-for-nature and debt-for-climate swaps are a different tool: they cut debt service through refinancing and commit savings to conservation or resilience [6][7][8].
+
+After a severe disaster, a small state can face reconstruction costs equal to a large share of its output while its tax base shrinks. Debt service then competes directly with relief. The Private Sector Working Group put it plainly: debt service "can crowd out vital spending needed for disaster response and recovery" [3]. A CRDC suspends debt service for a pre-agreed period when a pre-defined shock hits, acting, in the working group's words, as "a form of disaster insurance" for countries at risk of severe liquidity problems [3].
+
+The clauses also protect creditors. By avoiding a pre-emptive restructuring or a payment default at a time of crisis, they can be "highly beneficial to borrowers and lenders alike" [3]. Debt instruments with CRDCs are a form of state-contingent debt instrument, whose payments depend on a defined state of the world [3].
+
+The model term sheet, published on 9 November 2022, is drafted for a sovereign issuer and is voluntary [2][3]. Its main elements are:
+
+Deferral events. The issuer selects from a drought event, an earthquake event, an extreme flooding event and an extreme weather event; triggers should be "well defined and observable" and correlate well with the risk covered [2].
+
+Reference to existing risk pools. Events can be defined by reference to regional pools such as the African Risk Capacity, the Pacific Catastrophe Risk Insurance Company, the Caribbean Catastrophe Risk Insurance Facility or the Southeast Asia Disaster Risk Insurance Facility, or by tailored parametric triggers [2].
+
+Trigger conditions and procedure. After an event, the issuer may elect to defer by delivering a certificate to the trustee and a notice to bondholders within a set number of weeks [2].
+
+Deferral period. The term sheet notes that the period "could be in 1-2 year range" [2].
+
+Frequency of use. The mechanism could be used one to three times over the life of the instrument, with two as the preference, and more for longer maturities [2].
+
+Repayment of deferred amounts. Deferred interest is added to principal and repaid at maturity, over a set period or pro rata; in Barbados's 2029 bonds, capitalised amounts are repaid in equal semi-annual amortisations, and the net present value impact must be considered [2].
+
+Optional pandemic clause. An annex offers pandemic-related deferral provisions for low-income countries, linked to World Health Organization declarations [2].
+
+The working group expected the term sheet to evolve with use, and noted that, as with aggregated collective action clauses introduced since 2014, it will take time for CRDCs to spread through a country's debt stock as old bonds mature [3].
+
+Grenada's case answered the main investor question, whether a clause would work as written. An adviser at White Oak Advisory said the clauses were "doing exactly what they were designed to do" [5].
+
+A swap tackles the stock of debt rather than its timing. A government buys back or exchanges expensive debt using cheaper financing, made possible by a credit guarantee or insurance from a development bank or agency, and commits part of the savings to conservation or climate resilience.
+
+The IMF's 2022 analysis offers a necessary caution. Debt-for-climate swaps are generally "less efficient forms of support" than conditional grants or comprehensive restructuring, because part of the benefit goes to creditors that do not take part [8]. They can do better where the climate commitment is effectively senior to debt service, or where a full restructuring would cause large dislocation, and they can add fiscal space when grants or fuller relief are not available [8].
+
+The working group was clear that CRDCs "would not operate in isolation", but as part of a layered disaster risk management system alongside insurance [3].
+
+Treating a CRDC as debt relief. It reschedules; the deferred amounts are still owed [2].
+
+Loose triggers. Disputed triggers undermine investor confidence; use observable, pre-agreed definitions [2].
+
+Partial coverage. Clauses help only for instruments that contain them, so coverage builds slowly [3].
+
+Overstating swap savings. Headline debt reductions depend on how savings and conservation commitments are counted [6][8].
+
+The trigger. Is the event defined by an independent, published measure, and does it match the hazards that actually threaten public finances?
+
+The deferral period and terms. How long can payments be deferred, and is the deferred amount capitalised in a way that keeps the deal net present value neutral for lenders?
+
+Coverage. Does the clause cover only new bonds and loans, or can it be added to existing debt with creditor consent?
+
+Interaction with other instruments. How does it sit beside insurance, contingent credit and catastrophe bonds, so that the layers do not overlap or leave gaps?
+
+Use of the freed cash. Is there a plan, set in advance, for spending the deferred payments on relief and recovery?

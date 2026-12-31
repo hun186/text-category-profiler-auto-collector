@@ -1,0 +1,59 @@
+Featuring John D. Macomber. By Desmond Dodd on September 20, 2026
+
+BiGS Actionable Intelligence:
+
+The entire world has watched the horrific images of California wildfires tearing through communities year after year, destroying homes and businesses, causing evacuations and costing lives. Seven of the 10 most destructive fires — and 8 of the 10 largest — have taken place in the last 15 years, according to the California Department of Forestry and Fire Protection. Without major investments to reduce fire risks, worse may lie ahead.
+
+Yet that scenario is not inevitable. New approaches are being deployed to successfully reduce fire risks in the west, including selective tree thinning, prescribed burns and better forest floor management. The problem is that state and federal officials lack the flexible public capital to execute them at scale. Constrained by rigid annual appropriations, agency budgets often stretch project timelines over a decade or more, leaving communities, natural resources and critical infrastructure exposed.
+
+John Macomber, a senior lecturer Harvard Business School who studies climate adaptation and infrastructure finance, says California’s problem is part of a broader systemic challenge and that private capital must be part of the solution.
+
+Macomber says planning for fires, extreme heat waves, urban flooding, coastal storm surges and other disasters requires innovative partnerships and financial tools that leverage private capital pools and align the shared interests of residents, businesses, utilities, local governments and investors. The core challenge is unlocking that upfront capital to execute protective projects before major weather events strike.
+
+“Very few governments in the world can cope with this,” Macomber says. “Partly because for the last 10,000 years they have never seen this rate of change in frequency and intensity of hazard events, and partly because they don't have any money. If they do have any money, it's going into housing and schools and fire departments and other current needs. They're not putting money against that future event that might or might not happen.”
+
+To aid in the effort, Harvard Business School's Institute for Business in Global Society (BiGS) and Business & Environment Initiative (BEI) will host a Hazard Adaptation Finance Workshop in October. The Boston event will bring together financiers, municipal leaders, technical experts and academic researchers to build multi-stakeholder financing models with a goal of accelerating capital deployment before disaster hits. [See video]
+
+The adaptation capital gap
+
+National numbers show that major disasters strike more often than many may realize.
+
+Between 1980 and 2024, the U.S. averaged nine weather events each year that caused more than $1 billion in damage, according to the National Centers for Environmental Information. But between 2020 and 2024, the average was 23 per year, and 2024 was the 14th year in a row with at least 10 such events annually. The record was set in 2023 with 28.
+
+The pace at which these disasters strike has also accelerated. In the 1980s, a new billion-dollar disaster struck every 82 days. Between 2016 and 2025, they struck roughly every 16 days, according to Climate Central. In 2025 alone, that gap narrowed further still, to an average of just 10 days between events.
+
+The current tracked capital dedicated to climate adaptation sits at roughly $63 billion annually, according to the Climate Policy Initiative (CPI), with commercial adaptation markets projected to top $100 billion by the 2030s. Yet experts say this represents a fraction of the actual exposure.
+
+The UN Environment Program estimates developing nations alone require $215 billion to $387 billion per year this decade, while McKinsey models indicate global adaptation needs scale into a market of trillions of dollars by 2050 to avert catastrophic structural losses.
+
+Despite a gap already in the hundreds of millions of dollars, CPI data shows that private capital accounts for less than 3% of tracked adaptation spending. Closing it requires financial models from blended finance to localized beneficiary pools that monetize avoided losses and allow private investors to price physical risk effectively.
+
+For Macomber, pooling local capital from institutions and businesses to pre-fund investments in protection is a critical alternative to traditional insurance. “Insurance is a financial fix after the fact,” he says. “It doesn't keep the event from happening. What we want to do is reduce the risk before the fact.”
+
+The central hurdle across real estate, urban infrastructure, coastal defense, and working landscapes, from farmlands to parks, forests, and nature reserves, is that protective measures avoid losses rather than producing revenue. When multiple parties share a localized physical risk, a challenge emerges: no single entity wants to foot the bill alone while neighbors benefit for free.
+
+Public-private arrangements can potentially solve this problem by binding multiple coordinated primary stakeholders into contractually shared repayment structures, aligning interests and assembling private capital to protect vulnerable assets before disaster strikes. This kind of tool addresses the two classic quandaries of “who pays versus who benefits” and “when they pay versus when they benefit.”
+
+A new model for upfront private capital
+
+One example is the Forest Resilience Bond, created by the non-profit Blue Forest, which demonstrates how public-private partnerships can mobilize immediate capital for urgent ecological work, stalling forest fires that can spread rapidly.
+
+Instead of waiting for federal allocations, Blue Forest raises upfront capital from private impact investors and philanthropic foundations. Liquid capital is deployed immediately to cover ground-level restoration work. The loans are then repaid over time through contracts with a local coalition of primary beneficiaries. These include public utilities protecting water infrastructure from siltation, state agencies avoiding emergency firefighting costs, and local water districts preserving water quality.
+
+“A challenge for the Forest Service could be potentially a multi-billion-dollar opportunity for investors,” says Zach Knight, co-founder and CEO of Blue Forest. “By harnessing this opportunity, the Forest Resilience Bond has the potential to scale forest restoration.”
+
+By decoupling initial capital expenses from long-term government agency budgets, Blue Forest compressed a Tahoe National Forest restoration project in California from a 12-year timeline down to just four.
+
+Quantifying risk behind the deal
+
+Before a pension fund, commercial bank, or utility writes a check to pre-fund hazard protection, it needs to understand the probability of incurring a devastating loss. Historically, lenders and developers evaluated real estate assets using static, rear-view actuarial data. But as weather volatility accelerates, those traditional models are collapsing, leaving insurers fleeing high-risk markets, with asset owners and lenders left holding unpriced physical exposure.
+
+Macomber says unlocking private credit hinges on bridging the gap between engineering risk models and financial underwriting through a three-variable framework: evaluating the specific risk and probability of a hazard, assessing an asset's physical readiness to absorb the impact, and deploying finite financial resources to “harden” the assets where probability-adjusted value best justifies the cost.
+
+“Nobody knows what's going to happen,” Macomber says. “It's really important that people understand how to look at these various models of probabilities going forward.”
+
+When risk is priced with precision, the case for capital investment often becomes straightforward, Macomber says. If a $10 million upfront investment in flood barriers or slope stabilization reduces the annual probability of a $50 million disaster from 10% to 1%, the spending pays for itself in avoided future cost. It’s like wearing in seatbelts in a car or installing a sprinkler system in a high-rise hotel. As lenders begin pricing physical hazard risk directly into loan terms, properties that invest in increased readiness will secure lower borrowing costs and maintain insurability, while assets with uncertain risk may become unfinanceable.
+
+Knight sees blended capital as essential to covering the upfront costs of ecological restoration needed to avoid catastrophes. He expects collaboration between governments, nonprofits, local groups, and private investment to grow as communities look to adopt solutions that are already working elsewhere.
+
+As he put it, “Stakeholders are increasingly aware that this is not a science problem. It is a finance problem.”

@@ -1,0 +1,13 @@
+{
+  "SchemaVersion": 1,
+  "Scope": "SOURCE_TXT_PARSER_ACCEPTANCE_NOT_SEMANTIC_QUALITY",
+  "TotalTxt": 555,
+  "SourceTxt": 555,
+  "NativeAccepted": 422,
+  "CompatibilityAccepted": 133,
+  "RejectedSourceTxt": 0,
+  "AncillaryTxt": 0,
+  "NativeAcceptancePct": 76.04,
+  "PostCompatibilityAcceptancePct": 100.0,
+  "BatchExecutable": true
+}

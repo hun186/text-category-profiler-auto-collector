@@ -1,0 +1,45 @@
+分類訓練正文抓取摘要
+================================
+完成時間：2026-12-29T14:39:01+08:00
+來源元素據：氣候損失損害基金與發展中國家融資缺口_成果包_v15_Antigravity_20261228.zip
+執行模式：正式模式
+每個搜尋集合上限：不限（展開端點回傳的全部候選）
+每類文章上限：不限
+完整路徑安全上限：停用
+路徑模式：Windows Long Paths 已啟用；自動停用 240 字元路徑預算
+原始記錄：555
+單篇來源記錄：519
+搜尋結果集合記錄：36
+成功展開的不重複搜尋索引：18
+未成功展開的搜尋索引記錄：18
+展開前文章工作：616
+網址去重移除：15
+類別數量上限移除：0
+實際文章工作：601
+不重複文章網址：590
+正文取得模式：adaptive
+重用正文網址：339
+成功輸出：420
+失敗／受限：181
+
+類別結果：
+- Climate Loss And Damage Fund: 成功 12 / 文章工作 12 / 原始記錄 12
+- Climate Loss And Damage Fund-Access Modalities And Disbursement: 成功 93 / 文章工作 121 / 原始記錄 110
+- Climate Loss And Damage Fund-Funding Pledges And Capitalization: 成功 45 / 文章工作 71 / 原始記錄 67
+- Climate Loss And Damage Fund-Governance And Institutional Architecture: 成功 28 / 文章工作 60 / 原始記錄 57
+- Developing Countries Climate Financing Gap: 成功 1 / 文章工作 1 / 原始記錄 1
+- Developing Countries Climate Financing Gap-Debt Burden And Grant Versus Loan Divide: 成功 49 / 文章工作 68 / 原始記錄 56
+- Developing Countries Climate Financing Gap-Multilateral And Private Finance Mobilization: 成功 88 / 文章工作 132 / 原始記錄 129
+- Developing Countries Climate Financing Gap-NCQG And Adaptation Finance Shortfall: 成功 104 / 文章工作 136 / 原始記錄 123
+
+處理規則：
+- 每個搜尋索引不設程式端篇數上限，合併 RSS 與 HTML 可取得的候選文章。
+- 每類文章不設篇數上限。
+- 網址去重範圍：category。
+- Bing News 索引優先以 RSS 展開，失敗時再解析搜尋頁 HTML。
+- 搜尋結果頁本身不會被存成訓練正文。
+- 每份成功 TXT 僅含正文候選，仍須 Stage 3 清校；類別由所在的 #T#[類別] 目錄表示。
+- #T#[正式類別 label] 目錄名稱永不截斷、雜湊或自動替換；路徑過長時只縮短文章檔名。
+- 若類別 label 本身含 Windows 不合法字元或單一目錄元件過長，程式會明確報錯而不是偷改類別名。
+- 未繞過登入、付費牆、CAPTCHA、robots.txt 或網站封鎖。
+- 詳細原因請查看抓取結果.csv與索引展開結果.csv。
