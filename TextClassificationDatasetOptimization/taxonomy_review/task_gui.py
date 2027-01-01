@@ -18,6 +18,11 @@ from taxonomy_review.backup_inspector import open_backup_inspector_window
 from taxonomy_review.kpi_report import open_kpi_window
 from taxonomy_review.multi_task_merge_preview import open_multi_task_merge_window
 from taxonomy_review.snapshot_inspector import open_snapshot_inspector_window
+from taxonomy_review.task_discovery import (
+    discover_task_directory,
+    format_discovery_text,
+    list_archive_domains_and_topics,
+)
 from taxonomy_review.taxonomy_topology_view import (
     apply_scaled_window_bounds,
     configure_hidpi_ui,
@@ -474,6 +479,113 @@ def _run_snapshot_export_worker(plan, results):
         results.put(("error", f"雙表快照匯出失敗：{exc}"))
 
 
+def _run_discover_folder_worker(directory, results):
+    try:
+        report = discover_task_directory(directory)
+        results.put(("discovered", report))
+    except Exception as exc:
+        results.put(("error", f"資料夾自動偵測 ZIP 失敗：{type(exc).__name__}: {exc}"))
+
+
+def _select_discovered_bundle_modal(parent, report, *, dpi_scale=1.0):
+    """Display discovered candidate bundles and let the user pick one explicitly (Cancel -> None)."""
+    import tkinter as tk
+    from tkinter import ttk
+
+    bundles = report.get("CandidateBundles") or []
+    if not bundles:
+        return None
+    selected = [None]
+    win = tk.Toplevel(parent)
+    win.title("選擇偵測到的任務 ZIP 組合（唯讀）")
+    apply_scaled_window_bounds(win, 820, 560, 620, 420, dpi_scale)
+    win.transient(parent)
+    win.columnconfigure(0, weight=1)
+    win.rowconfigure(1, weight=1)
+    win.rowconfigure(2, weight=1)
+
+    header = ttk.Frame(win, padding=(12, 10))
+    header.grid(row=0, column=0, sticky="ew")
+    ttk.Label(
+        header,
+        text="偵測到多組候選或配對差異，請明確選擇要載入的組合（尚未驗證任務身分）：",
+        font=("Microsoft JhengHei UI", 11, "bold"),
+    ).pack(anchor="w")
+
+    list_frame = ttk.Frame(win, padding=(12, 0, 12, 6))
+    list_frame.grid(row=1, column=0, sticky="nsew")
+    list_frame.columnconfigure(0, weight=1)
+    list_frame.rowconfigure(0, weight=1)
+    listbox = tk.Listbox(list_frame, font=("Microsoft JhengHei UI", 10), exportselection=False)
+    list_bar = ttk.Scrollbar(list_frame, orient="vertical", command=listbox.yview)
+    listbox.configure(yscrollcommand=list_bar.set)
+    listbox.grid(row=0, column=0, sticky="nsew")
+    list_bar.grid(row=0, column=1, sticky="ns")
+
+    scope_labels = {
+        "FULL_THREE_STAGE": "完整三階段",
+        "STAGE1_AND_STAGE2": "第 1＋2 階段",
+        "STAGE1_ONLY": "僅第 1 階段",
+    }
+    for idx, bundle in enumerate(bundles, 1):
+        s1_name = Path(bundle["Stage1"]).name
+        s2_name = Path(bundle["Stage2"]).name if bundle.get("Stage2") else "無"
+        s3_name = Path(bundle["Stage3"]).name if bundle.get("Stage3") else "無"
+        warn_mark = " ⚠" if bundle.get("Warnings") or bundle.get("CorrelationLevel") == "MISMATCH_WARNING" else ""
+        listbox.insert(
+            "end",
+            f"{idx}. [{scope_labels.get(bundle['Scope'], bundle['Scope'])}{warn_mark}] 1:{s1_name} | 2:{s2_name} | 3:{s3_name}",
+        )
+
+    detail_frame = ttk.Frame(win, padding=(12, 0, 12, 8))
+    detail_frame.grid(row=2, column=0, sticky="nsew")
+    detail_frame.columnconfigure(0, weight=1)
+    detail_frame.rowconfigure(0, weight=1)
+    detail = tk.Text(
+        detail_frame, wrap="word", font=("Microsoft JhengHei UI", 10),
+        padx=8, pady=8, spacing1=1, spacing3=2,
+    )
+    detail_bar = ttk.Scrollbar(detail_frame, orient="vertical", command=detail.yview)
+    detail.configure(yscrollcommand=detail_bar.set)
+    detail.grid(row=0, column=0, sticky="nsew")
+    detail_bar.grid(row=0, column=1, sticky="ns")
+    configure_readonly_copyable_text(detail, win)
+    detail.insert("1.0", format_discovery_text(report))
+
+    footer = ttk.Frame(win, padding=(12, 6, 12, 12))
+    footer.grid(row=3, column=0, sticky="ew")
+    load_btn = ttk.Button(footer, text="載入所選組合", state="disabled")
+
+    def on_select(_event=None):
+        sel = listbox.curselection()
+        load_btn.configure(state="normal" if sel else "disabled")
+
+    def on_load():
+        sel = listbox.curselection()
+        if not sel:
+            return
+        selected[0] = bundles[sel[0]]
+        win.destroy()
+
+    def on_cancel():
+        selected[0] = None
+        win.destroy()
+
+    listbox.bind("<<ListboxSelect>>", on_select)
+    listbox.bind("<Double-Button-1>", lambda _e: on_load())
+    load_btn.configure(command=on_load)
+    cancel_btn = ttk.Button(footer, text="取消", command=on_cancel)
+    cancel_btn.pack(side="right")
+    load_btn.pack(side="right", padx=(0, 8))
+
+    win.protocol("WM_DELETE_WINDOW", on_cancel)
+    win.bind("<Escape>", lambda _e: on_cancel())
+    win.grab_set()
+    cancel_btn.focus_set()
+    parent.wait_window(win)
+    return selected[0]
+
+
 class ReviewWindow:
     def __init__(self, root):
         # Lazy Tk imports keep headless unit tests dependency-light.
@@ -522,6 +634,9 @@ class ReviewWindow:
         self.topic = tk.StringVar(master=root)
         self.task_date = tk.StringVar(master=root)
         self.archive_inputs = []
+        self._archive_catalog = {"Domains": [], "TopicsByDomain": {}}
+        self.domain_combo = None
+        self.topic_combo = None
         ttk.Label(destination, text="歸檔根目錄").grid(row=0, column=0, sticky="w")
         ttk.Entry(destination, textvariable=self.archive_root, state="readonly").grid(
             row=0, column=1, sticky="ew", padx=4)
@@ -538,15 +653,26 @@ class ReviewWindow:
                                             ("任務日期 YYYYMMDD", self.task_date))):
             fields.columnconfigure(2*i+1, weight=1)
             ttk.Label(fields, text=label).grid(row=0, column=2*i, sticky="w", padx=(0, 4))
-            entry = ttk.Entry(fields, textvariable=value, width=12)
-            entry.grid(row=0, column=2*i+1, sticky="ew", padx=(0, 8))
-            self.archive_inputs.append(entry)
+            if i == 0:
+                widget = ttk.Combobox(fields, textvariable=value, width=14, state="normal")
+                self.domain_combo = widget
+            elif i == 1:
+                widget = ttk.Combobox(fields, textvariable=value, width=14, state="normal")
+                self.topic_combo = widget
+            else:
+                widget = ttk.Entry(fields, textvariable=value, width=12)
+            widget.grid(row=0, column=2*i+1, sticky="ew", padx=(0, 8))
+            self.archive_inputs.append(widget)
         dest_tools = ttk.Frame(destination)
         dest_tools.grid(row=3, column=0, columnspan=3, sticky="w", pady=(5, 0))
+        self.discover_button = ttk.Button(
+            dest_tools, text="從資料夾自動偵測 ZIP…", command=self.begin_discover_folder,
+        )
+        self.discover_button.pack(side="left")
         self.snapshot_button = ttk.Button(
             dest_tools, text="匯出已提交雙表快照…", command=self.begin_snapshot_export,
         )
-        self.snapshot_button.pack(side="left")
+        self.snapshot_button.pack(side="left", padx=(8, 0))
         self.snapshot_inspector_button = ttk.Button(
             dest_tools, text="檢驗已匯出快照…", command=self.show_snapshot_inspector,
         )
@@ -602,6 +728,9 @@ class ReviewWindow:
             frame,
             text="「執行唯讀審核預覽」支援第 1、第 1＋2 或完整三階段（不修改任何檔案）；「正式執行入庫…」須選齊三階段並通過衝突檢查、備份與人工勾選確認。",
         ).grid(row=9, column=0, columnspan=3, sticky="w", pady=(8, 0))
+        self._refresh_archive_catalog()
+        self.archive_root.trace_add("write", lambda *_: self._refresh_archive_catalog())
+        self.domain.trace_add("write", lambda *_: self._refresh_topic_values())
         for var in (self.archive_root, self.runtime_root, self.domain, self.topic, self.task_date):
             var.trace_add("write", lambda *_: self.invalidate())
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -778,8 +907,8 @@ class ReviewWindow:
         for button in [
             *self.select_buttons, self.start, self.commit_button, self.clear,
             self.root_button, self.runtime_button, self.copy_tab_button,
-            self.kpi_button, self.diag_button, self.snapshot_button,
-            self.snapshot_inspector_button,
+            self.kpi_button, self.diag_button, self.discover_button,
+            self.snapshot_button, self.snapshot_inspector_button,
             self.merge_preview_button, self.backup_inspector_button,
             *self.archive_inputs,
         ]:
@@ -791,6 +920,90 @@ class ReviewWindow:
             self.progress.start(15)
         else:
             self.progress.stop()
+
+    def _refresh_archive_catalog(self):
+        root_val = self.archive_root.get().strip() if getattr(self, "archive_root", None) else ""
+        if not root_val:
+            catalog = {"Domains": [], "TopicsByDomain": {}}
+        else:
+            catalog = list_archive_domains_and_topics(root_val)
+        self._archive_catalog = catalog
+        domain_combo = getattr(self, "domain_combo", None)
+        if domain_combo is not None:
+            domain_combo.configure(values=tuple(catalog.get("Domains", [])))
+        self._refresh_topic_values()
+
+    def _refresh_topic_values(self):
+        topic_combo = getattr(self, "topic_combo", None)
+        if topic_combo is None:
+            return
+        domain_val = self.domain.get().strip() if getattr(self, "domain", None) else ""
+        topics = getattr(self, "_archive_catalog", {}).get("TopicsByDomain", {}).get(domain_val, [])
+        topic_combo.configure(values=tuple(topics))
+
+    def begin_discover_folder(self):
+        if self.busy:
+            return
+        from tkinter import filedialog
+        chosen = filedialog.askdirectory(
+            parent=self.root,
+            title="選擇包含三階段成果 ZIP 的資料夾（唯讀自動偵測）",
+            mustexist=True,
+        )
+        if not chosen:
+            return
+        self.status.set("正在唯讀掃描資料夾並比對三階段 ZIP 關聯…")
+        self.set_busy(True, writing=False)
+        threading.Thread(
+            target=_run_discover_folder_worker,
+            args=(chosen, self.results),
+            daemon=True,
+        ).start()
+        self.root.after(80, self.poll)
+
+    def _apply_discovered_bundle(self, bundle, *, source_status):
+        self.paths[0].set(bundle.get("Stage1") or "")
+        self.paths[1].set(bundle.get("Stage2") or "")
+        self.paths[2].set(bundle.get("Stage3") or "")
+        self.invalidate()
+        scope_text = {
+            "FULL_THREE_STAGE": "完整三階段",
+            "STAGE1_AND_STAGE2": "第 1＋2 階段（第 3 階段待補）",
+            "STAGE1_ONLY": "僅第 1 階段（第 2／3 階段待補）",
+        }.get(bundle.get("Scope"), "候選組合")
+        warn_suffix = " ⚠ 含配對差異警告，請務必核對。" if bundle.get("CorrelationLevel") == "MISMATCH_WARNING" else ""
+        self.status.set(
+            f"已自動填入{scope_text} ZIP（{source_status}；尚未驗證任務身分，請點選「執行唯讀審核預覽」）。{warn_suffix}"
+        )
+
+    def _handle_discovery_result(self, report):
+        text = format_discovery_text(report)
+        details_json = json.dumps(report, ensure_ascii=False, indent=2)
+        recommended = report.get("RecommendedBundle")
+        candidates = report.get("CandidateBundles") or []
+        if recommended is not None:
+            self._apply_discovered_bundle(recommended, source_status=report.get("Status", "UNIQUE"))
+            self.set_text(self.summary, text)
+            self.set_text(self.details, details_json)
+            self._select_summary_tab()
+            return
+        if candidates:
+            picked = _select_discovered_bundle_modal(self.root, report, dpi_scale=self.dpi_scale)
+            if picked is not None:
+                self._apply_discovered_bundle(picked, source_status="已人工選擇")
+                self.set_text(self.summary, text)
+                self.set_text(self.details, details_json)
+                self._select_summary_tab()
+            else:
+                self.set_text(self.summary, text)
+                self.set_text(self.details, details_json)
+                self._select_summary_tab()
+                self.status.set("已取消自動填入；未變更目前選取。")
+            return
+        self.set_text(self.summary, text)
+        self.set_text(self.details, details_json)
+        self._select_summary_tab()
+        self.status.set(f"資料夾自動偵測完成：{report.get('Status', 'UNKNOWN')}（未變更目前選取）。")
 
     def begin_snapshot_export(self):
         if self.busy:
@@ -1044,6 +1257,8 @@ class ReviewWindow:
                     self.status.set(f"{prefix}；{adae_note}待第 3 階段備妥後再執行正式入庫。")
                 else:
                     self.status.set("唯讀預覽完成；任務配對尚未驗證，沒有正式入庫。")
+            elif kind == "discovered":
+                followup = ("discovered", value)
             elif kind == "snapshot_plan":
                 followup = ("snapshot_plan", value)
             elif kind == "snapshot_exported":
@@ -1118,7 +1333,9 @@ class ReviewWindow:
         finally:
             self.set_busy(False)
         if followup is not None:
-            if followup[0] == "snapshot_plan":
+            if followup[0] == "discovered":
+                self._handle_discovery_result(followup[1])
+            elif followup[0] == "snapshot_plan":
                 self._handle_snapshot_plan(followup[1])
             elif followup[0] == "commit_plan":
                 self._handle_commit_plan(followup[1])

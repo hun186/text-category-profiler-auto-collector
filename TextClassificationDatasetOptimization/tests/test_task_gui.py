@@ -431,7 +431,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "merge_preview_button", "backup_inspector_button", "snapshot_inspector_button", "topology_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "snapshot_inspector_button", "topology_button",
             "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -628,7 +628,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "merge_preview_button", "backup_inspector_button", "snapshot_inspector_button", "topology_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "snapshot_inspector_button", "topology_button",
             "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -709,7 +709,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "merge_preview_button", "backup_inspector_button", "snapshot_inspector_button", "topology_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "snapshot_inspector_button", "topology_button",
             "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -783,7 +783,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "merge_preview_button", "backup_inspector_button", "snapshot_inspector_button", "topology_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "snapshot_inspector_button", "topology_button",
             "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -845,7 +845,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "merge_preview_button", "backup_inspector_button", "snapshot_inspector_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "snapshot_inspector_button",
             "topology_button", "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -892,3 +892,192 @@ class GuiAdapterTests(unittest.TestCase):
             "已自動去除第 3 階段多餘單層外殼資料夾：Article_Text_Package_20261222_100107(1)_Cleaned",
             text,
         )
+
+    def test_discover_folder_worker_and_busy_guard(self):
+        q = Queue()
+        with patch.object(task_gui, "discover_task_directory", return_value={"Status": "UNIQUE_TRIPLE"}) as fn:
+            task_gui._run_discover_folder_worker("/some/dir", q)
+        fn.assert_called_once_with("/some/dir")
+        self.assertEqual(q.get_nowait(), ("discovered", {"Status": "UNIQUE_TRIPLE"}))
+
+        with patch.object(task_gui, "discover_task_directory", side_effect=ValueError("unsafe dir")):
+            task_gui._run_discover_folder_worker("/bad/dir", q)
+        kind, message = q.get_nowait()
+        self.assertEqual(kind, "error")
+        self.assertIn("unsafe dir", message)
+
+        class FakeWidget:
+            def __init__(self):
+                self.state = None
+
+            def configure(self, **kw):
+                if "state" in kw:
+                    self.state = kw["state"]
+
+            def start(self, *_args):
+                pass
+
+            def stop(self):
+                pass
+
+        win = object.__new__(task_gui.ReviewWindow)
+        win.root = object()
+        win.busy = False
+        win.write_in_progress = False
+        win.last_report = None
+        win.select_buttons = []
+        win.archive_inputs = []
+        for name in (
+            "start", "commit_button", "clear", "root_button", "runtime_button",
+            "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button",
+            "snapshot_inspector_button", "topology_button", "progress",
+        ):
+            setattr(win, name, FakeWidget())
+
+        win.set_busy(True)
+        self.assertEqual(win.discover_button.state, "disabled")
+        win.set_busy(False)
+        self.assertEqual(win.discover_button.state, "normal")
+
+        win.busy = True
+        with patch.object(task_gui.threading, "Thread") as thread:
+            win.begin_discover_folder()
+        thread.assert_not_called()
+
+    def test_handle_discovery_result_autofill_modal_and_no_clobber(self):
+        class FakeVar:
+            def __init__(self, val=""):
+                self.val = val
+
+            def get(self):
+                return self.val
+
+            def set(self, val):
+                self.val = val
+
+        win = object.__new__(task_gui.ReviewWindow)
+        win.root = object()
+        win.dpi_scale = 1.0
+        win.paths = [FakeVar("old1"), FakeVar("old2"), FakeVar("old3")]
+        win.task_date = FakeVar("")
+        win.status = FakeVar("")
+        win.summary = object()
+        win.details = object()
+        texts = []
+        win.set_text = lambda w, v: texts.append((w, v))
+        invalidated = []
+        win.invalidate = lambda: invalidated.append(True)
+        selected_tabs = []
+        win._select_summary_tab = lambda: selected_tabs.append(True)
+
+        # Case 1: UNIQUE_TRIPLE auto-fills paths, invalidates, NEVER touches task_date.
+        bundle = {
+            "Scope": "FULL_THREE_STAGE",
+            "Stage1": "/d/1.zip",
+            "Stage2": "/d/2.zip",
+            "Stage3": "/d/3.zip",
+            "CorrelationLevel": "CORROBORATED",
+            "Signals": ["SOURCE_ARCHIVE_NAME_MATCHES"],
+            "Warnings": [],
+        }
+        report_unique = {
+            "Directory": "/d",
+            "Status": "UNIQUE_TRIPLE",
+            "RecommendedBundle": bundle,
+            "CandidateBundles": [bundle],
+            "Stage1": ["/d/1.zip"],
+            "Stage2": ["/d/2.zip"],
+            "Stage3": ["/d/3.zip"],
+        }
+        win._handle_discovery_result(report_unique)
+        self.assertEqual([v.get() for v in win.paths], ["/d/1.zip", "/d/2.zip", "/d/3.zip"])
+        self.assertEqual(win.task_date.get(), "")
+        self.assertEqual(len(invalidated), 1)
+        self.assertIn("尚未驗證任務身分", win.status.get())
+
+        # Case 2: NO_TASK_ZIPS_FOUND does not clobber existing selected paths.
+        report_empty = {
+            "Directory": "/empty",
+            "Status": "NO_TASK_ZIPS_FOUND",
+            "RecommendedBundle": None,
+            "CandidateBundles": [],
+            "Stage1": [],
+            "Stage2": [],
+            "Stage3": [],
+        }
+        win._handle_discovery_result(report_empty)
+        self.assertEqual([v.get() for v in win.paths], ["/d/1.zip", "/d/2.zip", "/d/3.zip"])
+        self.assertIn("未變更目前選取", win.status.get())
+
+        # Case 3: MULTIPLE_CANDIDATES opens modal; picking applies selected bundle, cancel leaves paths.
+        b2 = {
+            "Scope": "STAGE1_AND_STAGE2",
+            "Stage1": "/m/1.zip",
+            "Stage2": "/m/2.zip",
+            "Stage3": None,
+            "CorrelationLevel": "CORROBORATED",
+            "Signals": [],
+            "Warnings": [],
+        }
+        report_multi = {
+            "Directory": "/m",
+            "Status": "MULTIPLE_CANDIDATES",
+            "RecommendedBundle": None,
+            "CandidateBundles": [bundle, b2],
+            "Stage1": ["/d/1.zip", "/m/1.zip"],
+            "Stage2": ["/d/2.zip", "/m/2.zip"],
+            "Stage3": ["/d/3.zip"],
+        }
+        with patch.object(task_gui, "_select_discovered_bundle_modal", return_value=None):
+            win._handle_discovery_result(report_multi)
+        self.assertEqual([v.get() for v in win.paths], ["/d/1.zip", "/d/2.zip", "/d/3.zip"])
+        self.assertIn("已取消自動填入", win.status.get())
+
+        with patch.object(task_gui, "_select_discovered_bundle_modal", return_value=b2):
+            win._handle_discovery_result(report_multi)
+        self.assertEqual([v.get() for v in win.paths], ["/m/1.zip", "/m/2.zip", ""])
+        self.assertEqual(win.task_date.get(), "")
+
+    def test_refresh_archive_catalog_and_topics(self):
+        class FakeVar:
+            def __init__(self, val=""):
+                self.val = val
+
+            def get(self):
+                return self.val
+
+        class FakeCombo:
+            def __init__(self):
+                self.values = None
+
+            def configure(self, **kw):
+                if "values" in kw:
+                    self.values = kw["values"]
+
+        win = object.__new__(task_gui.ReviewWindow)
+        win.archive_root = FakeVar("/arch")
+        win.domain = FakeVar("能源安全")
+        win.domain_combo = FakeCombo()
+        win.topic_combo = FakeCombo()
+        catalog = {
+            "Domains": ["國際經濟", "能源安全"],
+            "TopicsByDomain": {
+                "國際經濟": ["關稅"],
+                "能源安全": ["電網", "氫能"],
+            },
+        }
+        with patch.object(task_gui, "list_archive_domains_and_topics", return_value=catalog) as fn:
+            win._refresh_archive_catalog()
+        fn.assert_called_once_with("/arch")
+        self.assertEqual(win.domain_combo.values, ("國際經濟", "能源安全"))
+        self.assertEqual(win.topic_combo.values, ("電網", "氫能"))
+
+        win.domain.val = "國際經濟"
+        win._refresh_topic_values()
+        self.assertEqual(win.topic_combo.values, ("關稅",))
+
+        win.domain.val = "新領域"
+        win._refresh_topic_values()
+        self.assertEqual(win.topic_combo.values, ())
+
