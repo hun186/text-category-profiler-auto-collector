@@ -13,6 +13,8 @@
 | ADR-0005 | 使用者明確授權啟用 GUI 正式執行入庫（保留唯讀預覽與兩階段人工確認、隔離執行期目錄） | Proposed (PR #36) | 2026-12-04 | `taxonomy_review/gui_execution_service.py`, `task_gui.py`, `kpi_report.py` | 滿足 ADR-0002 前置條件後啟用 |
 | ADR-0006 | 選擇性更新通用 AI 框架至 AARM v1.1.3（含 Resource Stability、Minimum Intervention、A1 自適應範圍與品牌中立審查；保留專案專屬規則與唯讀／審查閘門，不自動啟用資源設定、協作或 Log，不以候選自我授權） | Accepted (PR #76 `364f2ad`) | 2026-12-14 | `AGENTS.md`, `.ai/CORE.md`, `.ai/DELIVERY.md`, `.ai/PROMPTS.md`, `.ai/UPDATE_FRAMEWORK.md`, `.ai/UPGRADE_VERIFICATION.md` 等 18 份共用框架規範／範本 | 延續原始導入 `2d56817` 與 `ADR-0004` (`9569bb7`)；取代已關閉之 `v1.1.0` PR #73、`v1.1.1` PR #74 與 `v1.1.2` PR #75（完整保留歷史證據） |
 | ADR-0007 | 選擇性更新通用 AI 框架至 AARM v1.2.0（含 AG-038–AG-042；退役 `.ai/TEST_ONLY.md`；保留專案專屬規則、唯讀／審查閘門與既有未驗證揭露，不自動啟用選用模組） | Accepted (PR #85 `2ed00cc`) | 2026-12-28 | `AGENTS.md`, `.ai/CORE.md`, `.ai/DELIVERY.md`, `.ai/COLLABORATION.md`, `.ai/UPDATE_FRAMEWORK.md`, `.ai/UPGRADE_VERIFICATION.md` 等共用框架規範／範本／入口（移除 `.ai/TEST_ONLY.md`） | 延續原始導入 `2d56817`、`ADR-0004` (`9569bb7`) 與 `ADR-0006` (`364f2ad`) |
+| ADR-0008 | 選擇性更新通用 AI 框架至 AARM v1.2.1（含 `AG-043` 知情同意與嚴格 `AARM-OBS:v1` 解析；新增 `.ai/OBSERVABILITY_NOTICE.md`；保留全部專案專屬規則、入口與既有未驗證揭露，不自動啟用觀測模組） | Accepted (PR #88 `12c11ff`) | 2027-01-01 | `.ai/BOOTSTRAP.md`, `.ai/CORE.md`, `.ai/DELIVERY.md`, `.ai/FRAMEWORK_LOG.md`, `.ai/OBSERVABILITY_NOTICE.md`, `.ai/PROMPTS.md`, `.ai/RESUME.md`, `.ai/UPDATE_FRAMEWORK.md`, `.ai/UPGRADE.md` | 延續 `ADR-0007` (`b1eec853`) |
+| ADR-0009 | 依 `AARM-OBS-NOTICE-1` 啟用本公開 repo 之 PR 結構化觀測摘要 `AARM-OBS:v1`（`ON`）；本地 `.ai/logs/framework/` 維持 `UNSET`（未啟用） | Accepted（待本 PR 經 owner 直接核准合併後正式跨會話生效） | 2027-01-01 | `.ai/project.md`, `.ai/workflows.md`, `.ai/decisions.md`（後續正常未合併 PR 內文） | 依 `AG-043` 建立；合併後取代未合併之舊提案 PR #87 |
 
 ## Decision Records
 
@@ -57,6 +59,23 @@
 - **背景**：上游正式發布 Stable `v1.2.0`（`b1eec8531b00a504f2d7d37db7130f6f146f49b6`，`template/` tree `2cb62627f8acc433fb2bfbb8b3fa1b2af8de11f7`，`published_at: 2026-12-25T12:13:40Z`），納入 `AG-038`（derived-state lean workflow）、`AG-039`（PR 前受影響知識最小檢核）、`AG-040`（Tier 2 標準 6 欄收據）、`AG-041`（`AARM-OBS:v1` 不可信觀察標記）與 `AG-042`（專案級常駐低風險 Auto-Merge ADR 重核及次版 L5 分級），並移除中央測試專用檔 `.ai/TEST_ONLY.md`。
 - **決策**：依 `v1.1.3` 生效規範完成 Tier 3 L1–L6 完整驗收（不適用新 `AG-042` 豁免）；將候選分支 `chore/update-framework-aarm-v1.2.0`（`r2` HEAD `905701831b1bf3959633d50a4c258f0c7af6a62f`，複用 `12bb1936` 實測證據）以 expected-HEAD merge 合併至 `f7d98bed`（產生 `2ed00cc7971980f324a42496992122662ea239bf`，完整保留 `TextClassificationDatasetOptimization` `075821fa...`、`ChatGPT提供` `28593280...` 與 `.github/workflows` `0773beb8...` 子樹），同步退役 `.ai/TEST_ONLY.md`（歷史 blob 保留於基準紀錄）；不自動啟用 `.ai/resource-profile.md` 或 `.ai/logs/framework/`；回復錨點為 `f7d98bedcff557375bb349fcd0cfad1295f55b7b`（原驗收基準 `5e568cc665e0acd4e92efd7959ae04475cda4e06`）。
 - **後果**：共用框架、Antigravity 實機及 repo-state 接續正式採用 `v1.2.0`，保留全部專案專屬核心規則、成對 CSV 唯讀閘門與 Tier 3 獨立審查要求；ChatGPT、Codex CLI/Cloud、Claude Code、Copilot、Web 原生 runtime 與跨平台實機切換仍維持 `UNVERIFIED`（所有入口檔完整保留）。
+
+### ADR-0008：選擇性更新通用 AI 框架至 AARM v1.2.1（源自 `hun186/ai-project-md-template@fb55fb95`）
+- **狀態**：`Accepted`（2027-01-01 經獨立稽核 Phase 1 `57c08ff0a54194def57eabd73bdab769` `PHASE1_PASS` 與 Phase 2 `2dd77102e0218004719eb630f1a3db25` `AUDIT_PASS`／`ELIGIBLE_FOR_REUSE`、26/26 Antigravity `inotifywait` 實測、PR #88 `r2` HEAD `1c03e2ea` Hosted CI `53075641168` 與 Tier 1/3 Codex GitHub Bot Review `#8271088447` 零 findings、綁定 L6 人工核准並合併至 `main` `12c11ff239f707719721edf6113da3f84426af55`，且通過合併後 push CI `53081951704` 與 `V-08` 冷啟動 smoke `8d4256ad` `SMOKE_PASS`）
+- **背景**：上游正式發布 Stable `v1.2.1`（`fb55fb95d6cd63c8f45176dc49d02534d839fe19`，`template/` tree `2ae2c6f50ebb2c5f0b9ffbbf0b1f8a27066e93dc`，`published_at: 2027-01-01T01:40:54Z`），新增 `AG-043` 選用觀測知情同意與隱私告知（`.ai/OBSERVABILITY_NOTICE.md` / `AARM-OBS-NOTICE-1`）、獨立 `ON`/`OFF`/`UNSET` 控制、即時撤銷、同意 ADR 排除於 `AG-042` Auto-Merge、以及嚴格 ASCII `AARM-OBS:v1` fail-closed 解析。
+- **決策**：依 `v1.2.0` 生效規範完成 Tier 3 L1–L6 完整驗收（不適用 `AG-042` 低風險豁免或 Tier 2 降級）；將 `cand_runtime` `464f5f65738092a7ec2587dd194feae37ad56931` 與 docs-only `r2` `1c03e2ea1f4eec497cb76d57629a49099b1f7ca8` 以 expected-HEAD merge 合併至 `4822098e`（產生 `12c11ff239f707719721edf6113da3f84426af55`，`TextClassificationDatasetOptimization` `61746555...`、`ChatGPT提供` `7b902e51...` 與 `.github/workflows` `0773beb8...` 子樹完全保留）；未隨本次升級自動啟用任何觀測模組；回復錨點為 `4822098e41fcd71e93e279b653f1737e49af5d17`。
+- **後果**：共用框架、Antigravity 實機及 repo-state 接續正式採用 `v1.2.1`，保留全部專案專屬核心規則、成對 CSV 唯讀閘門與 Tier 3 獨立審查要求；ChatGPT、Codex CLI/Cloud、Claude Code、Copilot、Web 原生 runtime 與跨平台實機切換仍維持 `UNVERIFIED`（所有入口檔完整保留）。
+
+### ADR-0009：依 `AARM-OBS-NOTICE-1`（`AG-043`）設定本公開 repo 之 PR 摘要觀測偏好
+- **狀態**：`Accepted`（**待本 PR `docs/aarm-v1.2.1-adoption-record` 經專案擁有者直接核准合併後正式跨會話生效**；依 `AG-043`，建立 `AARM-OBS` 同意 ADR `ON` 排除於 `AG-042` 低風險 Auto-Merge 之外）
+- **專案綁定**：`hun186/text-category-profiler-auto-collector`（公開倉庫，`isPrivate: false`）
+- **獨立選項狀態**：
+  - **PR 結構化觀測摘要（`AARM-OBS:v1`）**：**`ON`**
+  - **本地活動紀錄（`.ai/logs/framework/`，`AARM-LOG-1`）**：**`UNSET`**（未啟用；無建立、寫入或刪除授權；`.ai/resource-profile.md` 亦未啟用）
+- **告知版本**：`AARM-OBS-NOTICE-1`（[`.ai/OBSERVABILITY_NOTICE.md`](OBSERVABILITY_NOTICE.md)）
+- **核准的可見範圍、載體與用途**：本專案為**公開 repo**，PR HTML 註解**任何人都可能看見（隱藏註解並非保密）**，本偏好 ADR 亦隨 repo 公開可見。僅於**正常已授權建立／更新尚未合併的同一專案 PR 內文底部**附帶單行嚴格 ASCII 註解：`<!-- AARM-OBS:v1 version=<tag_or_sha> entry=<entry> review_tier=<T1|T2|T3> ai_conflicts=<n> drift_fixes=<n> rework_events=<n> -->`，用於跨會話唯讀自檢與版本比較。嚴禁填入自由文字、raw log、完整提詞、憑證、token、產品原始碼、私人路徑或內部端點；不得以 `0` 補缺；預設標 `agent_reported`（經實際工具與審查收據交叉核對後始得升為 `tool_observed`）。不得為觀測另開 PR／commit／留言／觸發 CI，不得事後修改已合併／關閉／他人／他庫 PR，亦不自動上傳中央 repo。
+- **非敏感 owner 核准參照**：owner 於 `2027-01-01` 完成 `AARM-OBS-NOTICE-1` 告知閱讀後明確回覆開啟 PR 摘要，並綁定本設定 PR（`docs/aarm-v1.2.1-adoption-record`）之直接核准與合併紀錄作為可查證跨會話核准來源（不含個人身分資訊）。
+- **日期、效期與撤銷方式**：自本 PR 合併至 `main` 起生效（`2027-01-01`），無固定到期日。隨時可透過明確指示撤銷：當前直接停用立即優先於歷史 `ON` 停止新蒐集與寫入，跨會話撤銷以取代 ADR 持久化；停用不自動刪除舊資料或修改舊 PR。若實質新增內容、目的、載體、可見範圍或目標 repo／fork，須重新取得知情同意。合併後取代尚未合併之舊 `AG-041` 提案 PR #87（由 owner 決定是否關閉）。
 
 ## 維護規則
 
