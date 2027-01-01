@@ -137,6 +137,13 @@
 - Classifies Stage 1 carefully before Stage 2 (because valid Stage 1 archives contain `#T#[label]/url.txt` link subtrees), marks mixed-marker archives `AMBIGUOUS`, and correlates candidates via `task_pairing` rules (source archive name, crawler record SHA-256, package timestamp). Never auto-recommends when mismatches, ambiguity, truncation, or multiple candidates exist.
 - `list_archive_domains_and_topics` reads plain immediate domain/topic subdirectories under `archive_root` (excluding `#T#[` and 8-digit `YYYYMMDD` directories) without creating directories. GUI exposes `"從資料夾自動偵測 ZIP…"` (auto-filling only unambiguous non-mismatched recommendations, opening an explicit picker modal otherwise, never clobbering on empty results) and editable `領域`/`主題` comboboxes while keeping `任務日期 YYYYMMDD` unguessed.
 
+## Read-only baseline taxonomy explorer and health auditor (ATEI-001 / ATEI-005)
+- `baseline_taxonomy_explorer` (`load_baseline_index`, `audit_baseline_health`, `search_taxonomy`, `inspect_node`, `build_node_subgraph`, `render_baseline_subgraph_html`, `open_baseline_explorer_window`, and CLI `python -m taxonomy_review.baseline_taxonomy_explorer`): strictly read-only (`FilesModified: false`, `LockFileCreated: false`, `Approved: false`).
+- Captures baseline CSV bytes exclusively through `backup_inspector._capture_live_pair_readonly` (no-create writer lock, symlink/reparse rejection, double-read stability check, canonical `VersionId`); refuses busy locks or sidecar-without-lock states.
+- Health audit runs iterative Tarjan SCC for hierarchy cycles (no recursion limits), plus self-loops, exact duplicate edges, case-insensitive collisions, trailing/leading whitespace endpoints, blank-relation edges, missing metadata (informational), and orphan ClassTable rows.
+- Subgraph builder enforces bounded BFS depth/node limits (`MAX_SUBGRAPH_NODES = 250`), reuses `taxonomy_topology_view.layout_topology_graph`, and renders XSS-safe offline HTML (`render_baseline_subgraph_html`, honest baseline legend) opened via zero-disk-write loopback preview (`open_html_in_browser`).
+
+
 
 
 

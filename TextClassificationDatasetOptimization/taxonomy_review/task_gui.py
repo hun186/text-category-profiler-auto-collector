@@ -15,6 +15,7 @@ from taxonomy_review.archive_path_preview import (
 )
 from taxonomy_review import gui_execution_service as exec_svc
 from taxonomy_review.backup_inspector import open_backup_inspector_window
+from taxonomy_review.baseline_taxonomy_explorer import open_baseline_explorer_window
 from taxonomy_review.kpi_report import open_kpi_window
 from taxonomy_review.multi_task_merge_preview import open_multi_task_merge_window
 from taxonomy_review.snapshot_inspector import open_snapshot_inspector_window
@@ -685,6 +686,12 @@ class ReviewWindow:
             dest_tools, text="備份盤點與版本比對…", command=self.show_backup_inspector,
         )
         self.backup_inspector_button.pack(side="left", padx=(8, 0))
+        dest_tools_row2 = ttk.Frame(destination)
+        dest_tools_row2.grid(row=4, column=0, columnspan=3, sticky="w", pady=(5, 0))
+        self.baseline_explorer_button = ttk.Button(
+            dest_tools_row2, text="瀏覽現行基準分類表…", command=self.show_baseline_explorer,
+        )
+        self.baseline_explorer_button.pack(side="left")
         actions = ttk.Frame(frame)
         actions.grid(row=6, column=0, columnspan=3, sticky="ew")
         self.start = ttk.Button(actions, text="執行唯讀審核預覽", command=self.begin)
@@ -901,6 +908,11 @@ class ReviewWindow:
         if report["OverallStatus"] == "RECOVERY_REQUIRED":
             self._prompt_guided_recovery()
 
+    def show_baseline_explorer(self):
+        if self.busy:
+            return
+        open_baseline_explorer_window(self.root)
+
     def set_busy(self, busy, *, writing=False):
         self.busy = busy
         self.write_in_progress = bool(busy and writing)
@@ -910,6 +922,7 @@ class ReviewWindow:
             self.kpi_button, self.diag_button, self.discover_button,
             self.snapshot_button, self.snapshot_inspector_button,
             self.merge_preview_button, self.backup_inspector_button,
+            self.baseline_explorer_button,
             *self.archive_inputs,
         ]:
             button.configure(state="disabled" if busy else "normal")

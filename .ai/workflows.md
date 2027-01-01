@@ -35,6 +35,11 @@
   python -m taxonomy_review.task_discovery --dir PATH [--json]
   ```
   唯讀掃描指定資料夾內之三階段 ZIP、比對既有爬文紀錄雜湊／來源檔名／時間戳記並列出建議或候選組合；不解壓、不寫入、不猜測日期，亦不代表已驗證 payload 或任務身分。
+- **現行基準分類表瀏覽與健康稽核（唯讀）**：
+  ```bash
+  python -m taxonomy_review.baseline_taxonomy_explorer [--base-tree PATH --base-class PATH] [--audit] [--search QUERY] [--filter MODE] [--node LABEL] [--subgraph LABEL] [--json]
+  ```
+  透過既有無 `O_CREAT` 寫入鎖唯讀擷取雙表，執行結構健康稽核（Tarjan SCC 循環、重複邊、大小寫碰撞、空白異常、缺漏／孤立條目）、關鍵字搜尋、節點譜系與局部拓撲佈局；不建鎖檔、不寫入。
 - **候選分類審核（唯讀移植）**：
   ```bash
   python -m taxonomy_review.class_table_ai_proposals --candidates PATH --json
@@ -48,7 +53,7 @@
   
 ## Windows 桌面 GUI
 - 雙擊 `TextClassificationDatasetOptimization/Start_ATEI_GUI.bat`（cwd 固定為腳本所在目錄；需 Python 3.11+ 與 Tkinter，不自動安裝 pip 依賴）。
-- 依序選取三個 ZIP（或點選「從資料夾自動偵測 ZIP…」唯讀掃描並載入候選組合；領域與主題提供既有歸檔目錄下拉清單且仍可手動輸入，任務日期 `YYYYMMDD` 維持不自動猜測）執行唯讀預覽。
+- 依序選取三個 ZIP（或點選「從資料夾自動偵測 ZIP…」唯讀掃描並載入候選組合；領域與主題提供既有歸檔目錄下拉清單且仍可手動輸入，任務日期 `YYYYMMDD` 維持不自動猜測）執行唯讀預覽；亦提供「瀏覽現行基準分類表…」唯讀檢索、健康稽核與零落盤局部拓撲瀏覽器檢視。
 - CI smoke 測試旗標（建立並銷毀實際 Tk root、不開檔）：
   ```cmd
   Start_ATEI_GUI.bat --smoke-test
