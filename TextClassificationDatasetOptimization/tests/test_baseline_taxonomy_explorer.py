@@ -105,6 +105,27 @@ class BaselineHealthAuditTests(unittest.TestCase):
         self.assertEqual(audit["OrphanClassTableRows"], ["Orphan"])
         self.assertIn("Trail ", audit["GraphNodesMissingMetadata"])
 
+    def test_duplicate_edge_only_tags_both_endpoints_for_filter_and_inspector(self):
+        tree, cls = _write_pair(
+            self.root,
+            [
+                "Root,Child,20261201,contains,",
+                "Root,Child,20261202,contains,",
+            ],
+            [
+                "Root,根,上層,",
+                "Child,子,下層,",
+            ],
+        )
+        idx = exp.load_baseline_index(tree, cls)
+        audit = exp.audit_baseline_health(idx)
+        self.assertEqual(audit["HealthStatus"], "ANOMALIES_DETECTED")
+        filtered = exp.search_taxonomy(idx, filter_mode="HAS_ANOMALY")
+        self.assertEqual([r["Label"] for r in filtered["Results"]], ["Child", "Root"])
+        for label in ("Root", "Child"):
+            detail = exp.inspect_node(idx, label)
+            self.assertIn("DUPLICATE_EDGE", detail["Anomalies"])
+
     def test_real_repo_baseline_loads_read_only_with_zero_lock_file(self):
         lock_file = DEFAULT_TREE.parent / ".atei-pair-writer.lock"
         existed_before = lock_file.exists()

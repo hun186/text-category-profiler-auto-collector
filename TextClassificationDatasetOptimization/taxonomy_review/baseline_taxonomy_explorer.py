@@ -212,6 +212,9 @@ def _compute_audit(
         label = item["Label"]
         if "SELF_LOOP" not in node_anomalies[label]:
             node_anomalies[label].append("SELF_LOOP")
+    for item in duplicate_edges:
+        node_anomalies[item["Parent"]].append("DUPLICATE_EDGE")
+        node_anomalies[item["Child"]].append("DUPLICATE_EDGE")
 
     normalized_anomalies = {label: sorted(set(tags)) for label, tags in node_anomalies.items()}
 
