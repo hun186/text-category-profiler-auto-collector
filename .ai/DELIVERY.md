@@ -57,3 +57,4 @@ Tier 1／Tier 3 的合格外部獨立審查不綁定品牌：可使用已設定�
 
 ## AARM 活動紀錄
 依 .ai/FRAMEWORK_LOG.md 記錄 GATE/OUTCOME 的實際驗收、阻擋、交付及證據索引；失敗或缺證據不標通過，Log 不替代 CI、Review 或授權。
+PR 摘要（AG-041／AG-043）依 .ai/FRAMEWORK_LOG.md 單獨重核當前專案授權、目的及可見範圍；僅於正常已授權建立／更新尚未合併 PR 內文時附帶一份有效固定摘要。不得為觀測另開 PR、commit、留言或追加 CI／Review，不修改已合併 PR；缺授權、能力或資料時略過，不影響原交付 Gate。

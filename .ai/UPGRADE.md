@@ -28,3 +28,4 @@
 
 ## AARM 活動紀錄
 依 .ai/FRAMEWORK_LOG.md 記錄 MIGRATION 的來源、映射、衝突、保全、驗收及回復；既有 Log、保留政策及待查證紀錄屬專案資料，保留而不覆寫或清理。
+於首次正式採用候選收尾，依 FRAMEWORK_LOG.md AG-043 保全原觀測授權、停用及較嚴格設定；尚無選擇才依 .ai/OBSERVABILITY_NOTICE.md 提供一次非強制詢問。選用不取代正式切換核准，未授權不蒐集、不寫 Log。
