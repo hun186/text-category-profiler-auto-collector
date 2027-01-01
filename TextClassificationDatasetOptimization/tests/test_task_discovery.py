@@ -301,6 +301,74 @@ class DiscoverTaskDirectoryTests(unittest.TestCase):
         names = [Path(b["Stage1"]).name for b in report["CandidateBundles"]]
         self.assertEqual(names, ["1. task_a.zip", "1. task_b.zip"])
 
+    def test_uncorroborated_multiple_stage2_zips_all_remain_selectable(self):
+        d = self.root / "two_uncorr_s2"
+        d.mkdir()
+        _write_zip(d / "1. task.zip", _stage1_members())
+        _write_zip(d / "s2_a.zip", _stage2_members(source_ref=None, report_body=None, include_summary=False))
+        _write_zip(d / "s2_b.zip", _stage2_members(source_ref=None, report_body=None, include_summary=False))
+        report = disc.discover_task_directory(d)
+        self.assertEqual(report["Status"], "MULTIPLE_CANDIDATES")
+        self.assertIsNone(report["RecommendedBundle"])
+        self.assertFalse(report["CandidateBundlesTruncated"])
+        pairs = [(Path(b["Stage1"]).name, Path(b["Stage2"]).name, b["Stage3"]) for b in report["CandidateBundles"]]
+        self.assertEqual(pairs, [("1. task.zip", "s2_a.zip", None), ("1. task.zip", "s2_b.zip", None)])
+        for bundle in report["CandidateBundles"]:
+            self.assertEqual(bundle["Scope"], "STAGE1_AND_STAGE2")
+            self.assertEqual(bundle["CorrelationLevel"], "SOLE_UNCORROBORATED")
+
+    def test_multiple_corroborated_stage3_revisions_all_preserved(self):
+        d = self.root / "multi_corr_s3"
+        d.mkdir()
+        _write_zip(d / "1. task.zip", _stage1_members())
+        _write_zip(d / "s2.zip", _stage2_members(source_ref="task.zip", report_body="same=1\n"))
+        _write_zip(d / "s3_a.zip", _stage3_members(source_ref="task.zip", report_body="same=1\n"))
+        _write_zip(d / "s3_b.zip", _stage3_members(source_ref="task.zip", report_body="same=1\n"))
+        report = disc.discover_task_directory(d)
+        self.assertEqual(report["Status"], "MULTIPLE_CANDIDATES")
+        self.assertIsNone(report["RecommendedBundle"])
+        triples = [
+            (Path(b["Stage1"]).name, Path(b["Stage2"]).name, Path(b["Stage3"]).name)
+            for b in report["CandidateBundles"]
+        ]
+        self.assertEqual(
+            triples,
+            [("1. task.zip", "s2.zip", "s3_a.zip"), ("1. task.zip", "s2.zip", "s3_b.zip")],
+        )
+        for bundle in report["CandidateBundles"]:
+            self.assertEqual(bundle["CorrelationLevel"], "CORROBORATED")
+
+    def test_uncovered_mismatched_stage3_remains_selectable_with_warning(self):
+        d = self.root / "corr_and_mismatch_s3"
+        d.mkdir()
+        _write_zip(d / "1. task.zip", _stage1_members())
+        _write_zip(d / "s2.zip", _stage2_members(source_ref="task.zip", report_body="same=1\n"))
+        _write_zip(d / "s3_match.zip", _stage3_members(source_ref="task.zip", report_body="same=1\n"))
+        _write_zip(d / "s3_mismatch.zip", _stage3_members(source_ref="task.zip", report_body="different=2\n"))
+        report = disc.discover_task_directory(d)
+        self.assertEqual(report["Status"], "MULTIPLE_CANDIDATES")
+        self.assertIsNone(report["RecommendedBundle"])
+        self.assertEqual(len(report["CandidateBundles"]), 2)
+        first, second = report["CandidateBundles"]
+        self.assertEqual(Path(first["Stage3"]).name, "s3_match.zip")
+        self.assertEqual(first["CorrelationLevel"], "CORROBORATED")
+        self.assertEqual(Path(second["Stage3"]).name, "s3_mismatch.zip")
+        self.assertEqual(second["CorrelationLevel"], "MISMATCH_WARNING")
+        self.assertTrue(any("CRAWLER_RECORD_CONTENT_DIFFERS" in w for w in second["Warnings"]))
+
+    def test_candidate_bundles_truncation_cap_and_formatter_warning(self):
+        d = self.root / "bundle_cap"
+        d.mkdir()
+        _write_zip(d / "1. task.zip", _stage1_members())
+        for name in ("s2_a.zip", "s2_b.zip", "s2_c.zip"):
+            _write_zip(d / name, _stage2_members(source_ref=None, report_body=None, include_summary=False))
+        with patch.object(disc, "MAX_CANDIDATE_BUNDLES", 2):
+            report = disc.discover_task_directory(d)
+            text = disc.format_discovery_text(report)
+        self.assertTrue(report["CandidateBundlesTruncated"])
+        self.assertEqual(len(report["CandidateBundles"]), 2)
+        self.assertIn("候選組合已達上限（2 組）", text)
+
     def test_ambiguous_empty_and_stage1_missing_statuses(self):
         empty = self.root / "empty"
         empty.mkdir()

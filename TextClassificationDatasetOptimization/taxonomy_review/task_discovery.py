@@ -26,6 +26,7 @@ from taxonomy_review import task_zip_plan
 
 MAX_SCAN_ENTRIES = 512
 MAX_SCAN_ZIPS = 64
+MAX_CANDIDATE_BUNDLES = 64
 MAX_ARCHIVE_DIR_ENTRIES = 512
 MAX_SUMMARY_READ_BYTES = task_zip_plan.MAX_SUMMARY_BYTES
 MAX_CRAWLER_RECORD_READ_BYTES = 16_000_000
@@ -35,6 +36,12 @@ _SCOPE_ORDER = {
     "FULL_THREE_STAGE": 0,
     "STAGE1_AND_STAGE2": 1,
     "STAGE1_ONLY": 2,
+}
+_CORRELATION_ORDER = {
+    "CORROBORATED": 0,
+    "PARTIAL_CORROBORATION": 1,
+    "SOLE_UNCORROBORATED": 2,
+    "MISMATCH_WARNING": 3,
 }
 
 
@@ -436,82 +443,143 @@ def _build_candidate_bundles(
     stage1s: list[dict],
     stage2s: list[dict],
     stage3s: list[dict],
-) -> list[dict]:
+) -> tuple[list[dict], bool]:
     bundles: list[dict] = []
     if not stage1s:
-        return bundles
+        return bundles, False
 
     # Single-candidate-per-stage cases always produce the single exact bundle so
     # callers see either corroborated match or explicit mismatch review warning.
     if len(stage1s) == 1 and len(stage2s) == 1 and len(stage3s) == 1:
-        return [_make_bundle(stage1s[0], stage2s[0], stage3s[0])]
+        return [_make_bundle(stage1s[0], stage2s[0], stage3s[0])], False
     if len(stage1s) == 1 and len(stage2s) == 1 and not stage3s:
-        return [_make_bundle(stage1s[0], stage2s[0], None)]
+        return [_make_bundle(stage1s[0], stage2s[0], None)], False
     if len(stage1s) == 1 and not stage2s:
         bundle = _make_bundle(stage1s[0], None, None)
         if stage3s:
             bundle["Warnings"].append("STAGE3_FOUND_WITHOUT_STAGE2")
-        return [bundle]
+        return [bundle], False
 
-    used_s1: set[str] = set()
-    used_s2: set[str] = set()
-    used_s3: set[str] = set()
+    seen_keys: set[tuple[str, str | None, str | None]] = set()
+    corroborated_s1_s2: set[tuple[str, str]] = set()
+    covered_s1: set[str] = set()
+    covered_s2: set[str] = set()
+    covered_s3: set[str] = set()
+    c12_cache: dict[tuple[str, str], dict] = {}
+    c23_cache: dict[tuple[str, str], dict] = {}
 
-    # Pass 1: fully corroborated triples (Stage1<->Stage2 name match + Stage2<->Stage3 match).
-    # Pass 2: Stage2<->Stage3 corroborated triples with no Stage1<->Stage2 mismatch.
-    for require_s1_match in (True, False):
-        for s1 in stage1s:
-            if s1["Path"] in used_s1:
+    def get_c12(s1: dict, s2: dict) -> dict:
+        key = (s1["Path"], s2["Path"])
+        if key not in c12_cache:
+            c12_cache[key] = _compare_s1_s2(s1, s2)
+        return c12_cache[key]
+
+    def get_c23(s2: dict, s3: dict) -> dict:
+        key = (s2["Path"], s3["Path"])
+        if key not in c23_cache:
+            c23_cache[key] = _compare_s2_s3(s2, s3)
+        return c23_cache[key]
+
+    def add_bundle(s1: dict, s2: dict | None, s3: dict | None) -> bool:
+        key = (s1["Path"], s2["Path"] if s2 else None, s3["Path"] if s3 else None)
+        if key in seen_keys:
+            return False
+        seen_keys.add(key)
+        bundle = _make_bundle(s1, s2, s3)
+        if s2 is None and not stage2s and stage3s:
+            bundle["Warnings"].append("STAGE3_FOUND_WITHOUT_STAGE2")
+        bundles.append(bundle)
+        covered_s1.add(s1["Path"])
+        if s2 is not None:
+            covered_s2.add(s2["Path"])
+        if s3 is not None:
+            covered_s3.add(s3["Path"])
+        return True
+
+    # Pass 1: preserve ALL corroborated triples (do not greedily consume each ZIP once).
+    for s1 in stage1s:
+        for s2 in stage2s:
+            c12 = get_c12(s1, s2)
+            if c12["HasMismatch"]:
                 continue
-            for s2 in stage2s:
-                if s2["Path"] in used_s2:
-                    continue
-                c12 = _compare_s1_s2(s1, s2)
-                if c12["HasMismatch"]:
-                    continue
-                if require_s1_match and c12["SourceNameMatches"] is not True:
+            for s3 in stage3s:
+                c23 = get_c23(s2, s3)
+                if c23["Corroborated"] and not c23["HasMismatch"]:
+                    add_bundle(s1, s2, s3)
+                    corroborated_s1_s2.add((s1["Path"], s2["Path"]))
+
+    # Pass 2: preserve ALL corroborated Stage 1 + Stage 2 pairs not already in a corroborated triple.
+    for s1 in stage1s:
+        for s2 in stage2s:
+            if (s1["Path"], s2["Path"]) in corroborated_s1_s2:
+                continue
+            c12 = get_c12(s1, s2)
+            if c12["SourceNameMatches"] is True and not c12["HasMismatch"]:
+                add_bundle(s1, s2, None)
+
+    # Pass 3: ensure every detected Stage 2 ZIP remains selectable (including uncorroborated
+    # or mismatched candidates when no corroborated bundle covers it).
+    for s2 in stage2s:
+        if s2["Path"] in covered_s2:
+            continue
+        added = False
+        if stage3s:
+            for s1 in stage1s:
+                if get_c12(s1, s2)["HasMismatch"]:
                     continue
                 for s3 in stage3s:
-                    if s3["Path"] in used_s3:
-                        continue
-                    c23 = _compare_s2_s3(s2, s3)
-                    if c23["Corroborated"] and not c23["HasMismatch"]:
-                        bundles.append(_make_bundle(s1, s2, s3))
-                        used_s1.add(s1["Path"])
-                        used_s2.add(s2["Path"])
-                        used_s3.add(s3["Path"])
-                        break
-                if s1["Path"] in used_s1:
-                    break
+                    if not get_c23(s2, s3)["HasMismatch"]:
+                        added |= add_bundle(s1, s2, s3)
+        if not added:
+            for s1 in stage1s:
+                if not get_c12(s1, s2)["HasMismatch"]:
+                    added |= add_bundle(s1, s2, None)
+        if not added:
+            for s1 in stage1s:
+                if stage3s:
+                    for s3 in stage3s:
+                        added |= add_bundle(s1, s2, s3)
+                else:
+                    added |= add_bundle(s1, s2, None)
 
-    # Pass 3: remaining corroborated Stage 1 + Stage 2 pairs.
-    for s1 in stage1s:
-        if s1["Path"] in used_s1:
-            continue
-        for s2 in stage2s:
-            if s2["Path"] in used_s2:
+    # Pass 4: ensure every detected Stage 3 ZIP remains selectable when Stage 2 exists.
+    if stage2s:
+        for s3 in stage3s:
+            if s3["Path"] in covered_s3:
                 continue
-            c12 = _compare_s1_s2(s1, s2)
-            if c12["SourceNameMatches"] is True and not c12["HasMismatch"]:
-                bundles.append(_make_bundle(s1, s2, None))
-                used_s1.add(s1["Path"])
-                used_s2.add(s2["Path"])
-                break
+            added = False
+            for s1 in stage1s:
+                for s2 in stage2s:
+                    if not get_c12(s1, s2)["HasMismatch"] and not get_c23(s2, s3)["HasMismatch"]:
+                        added |= add_bundle(s1, s2, s3)
+            if not added:
+                for s1 in stage1s:
+                    for s2 in stage2s:
+                        if not get_c12(s1, s2)["HasMismatch"]:
+                            added |= add_bundle(s1, s2, s3)
+            if not added:
+                for s1 in stage1s:
+                    for s2 in stage2s:
+                        added |= add_bundle(s1, s2, s3)
 
-    # Pass 4: remaining unmatched Stage 1 candidates as Stage 1-only bundles.
+    # Pass 5: ensure every detected Stage 1 ZIP remains selectable.
     for s1 in stage1s:
-        if s1["Path"] not in used_s1:
-            bundles.append(_make_bundle(s1, None, None))
+        if s1["Path"] not in covered_s1:
+            add_bundle(s1, None, None)
 
     bundles.sort(
         key=lambda b: (
+            _CORRELATION_ORDER.get(b["CorrelationLevel"], 9),
             _SCOPE_ORDER.get(b["Scope"], 9),
             b["Stage1"],
             b["Stage2"] or "",
             b["Stage3"] or "",
         )
     )
-    return bundles
+    truncated = len(bundles) > MAX_CANDIDATE_BUNDLES
+    if truncated:
+        bundles = bundles[:MAX_CANDIDATE_BUNDLES]
+    return bundles, truncated
 
 
 def discover_task_directory(directory: str | Path) -> dict:
@@ -570,7 +638,7 @@ def discover_task_directory(directory: str | Path) -> dict:
         else:
             invalid.append(item)
 
-    bundles = _build_candidate_bundles(stage1s, stage2s, stage3s)
+    bundles, bundles_truncated = _build_candidate_bundles(stage1s, stage2s, stage3s)
     recommended = None
 
     if not stage1s and not stage2s and not stage3s:
@@ -604,6 +672,7 @@ def discover_task_directory(directory: str | Path) -> dict:
         "Status": status,
         "RecommendedBundle": recommended,
         "CandidateBundles": bundles,
+        "CandidateBundlesTruncated": bundles_truncated,
         "Stage1": [item["Path"] for item in stage1s],
         "Stage2": [item["Path"] for item in stage2s],
         "Stage3": [item["Path"] for item in stage3s],
@@ -799,6 +868,10 @@ def format_discovery_text(report: dict) -> str:
                 detail = item.get("Reason") or item.get("Error") or item.get("Detail") or item.get("Kind") or ""
                 name = item.get("Name", "")
                 lines.append(f"- {name}" + (f"：{detail}" if detail else ""))
+
+    if report.get("CandidateBundlesTruncated"):
+        lines.append("")
+        lines.append(f"⚠ 候選組合已達上限（{MAX_CANDIDATE_BUNDLES} 組），其餘組合未列出。")
 
     if report.get("ScanTruncated"):
         lines.append("")
