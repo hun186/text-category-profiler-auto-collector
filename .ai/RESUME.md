@@ -9,4 +9,4 @@
 5. 僅在確實中斷、尚有未完工作、未解阻擋、跨會話批次或上下文即將耗盡時，依 COLLABORATION 保存最小 status／handoff 與 evidence，讀回實際 checkpoint 與 Git SHA；例行可獨立合併的功能 PR 免改 `handoff.md`（AG-038）。突然中斷時從最後可查證的 Git 與平台狀態恢復，重新核對後續變動、未提交修改和仍在進行的操作；高風險操作依原授權與條件另行判定。
 
 ## AARM 活動紀錄
-依 .ai/FRAMEWORK_LOG.md 記錄 RESUME 的實際 checkpoint、已查核讀取、續接/跳過與結果；新會話在已授權 checkpoint 按需維護，不載入歷史 Log。
+依 .ai/FRAMEWORK_LOG.md 記錄 RESUME 的實際 checkpoint、已查核讀取、續接/跳過與結果；新會話在已授權 checkpoint 按需維護，不載入歷史 Log。有開發寫入授權之會話依 FRAMEWORK_LOG.md 最小唯讀重核主線 Accepted 觀測偏好 ADR，未授權不蒐集或寫入。

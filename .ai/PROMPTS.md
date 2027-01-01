@@ -29,4 +29,4 @@ Always specify repository if not already bound. Use platform entry then CORE.md.
 - 「檢查 AARM Log／驗收 AARM 作動情況／做一下 AI 框架的 Log 分析」依 .ai/FRAMEWORK_LOG.md 專案自主自檢與效益分析唯讀查核已授權紀錄；只掛載當前專案即可，不安裝、不更新、不清檔；中央按 docs/AARM_FIELD_ACCEPTANCE.md 查核指定專案。
 - 「AARM 具體幫了什麼忙」：按實際事件與產物說明觀測成果、證據類型、缺口，不把自述或規範存在當成功，不虛構節省數字。
 - 「整理 AARM 問題回報提詞」：產出可由使用者帶回中央的非敏感摘要，不自行開 Issue/PR、外傳或修正。
-- 「啟用 AARM Log／設定保留期限」依 .ai/FRAMEWORK_LOG.md 明確核准儲存、模式、寫入/到期清理權限；不授權外傳或修改其他 repo。
+- 「檢查 AARM 紀錄設定」唯讀；「啟用／停用 AARM 紀錄（Log／PR 摘要）」依 .ai/FRAMEWORK_LOG.md AG-043 及 .ai/OBSERVABILITY_NOTICE.md 分開告知、同意與保存偏好，不觸發框架更新。「設定保留期限」另行明確核准儲存、模式、寫入/到期清理權限；不授權外傳或修改其他 repo。
