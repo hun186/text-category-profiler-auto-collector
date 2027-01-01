@@ -30,6 +30,11 @@
   python -m taxonomy_review.task_review --stage1 PATH --stage2 PATH --stage3 PATH
   ```
   可選自訂基準雙表；JSON 回報既有爬文紀錄配對證據（非已驗證任務身分）、清校覆蓋率與精確圖標籤衝突；不解壓、不寫入。
+- **任務資料夾自動偵測 ZIP（唯讀）**：
+  ```bash
+  python -m taxonomy_review.task_discovery --dir PATH [--json]
+  ```
+  唯讀掃描指定資料夾內之三階段 ZIP、比對既有爬文紀錄雜湊／來源檔名／時間戳記並列出建議或候選組合；不解壓、不寫入、不猜測日期，亦不代表已驗證 payload 或任務身分。
 - **候選分類審核（唯讀移植）**：
   ```bash
   python -m taxonomy_review.class_table_ai_proposals --candidates PATH --json
@@ -43,7 +48,7 @@
   
 ## Windows 桌面 GUI
 - 雙擊 `TextClassificationDatasetOptimization/Start_ATEI_GUI.bat`（cwd 固定為腳本所在目錄；需 Python 3.11+ 與 Tkinter，不自動安裝 pip 依賴）。
-- 依序選取三個 ZIP（並可選填歸檔根目錄／domain／topic／日期 `YYYYMMDD`）執行唯讀預覽。
+- 依序選取三個 ZIP（或點選「從資料夾自動偵測 ZIP…」唯讀掃描並載入候選組合；領域與主題提供既有歸檔目錄下拉清單且仍可手動輸入，任務日期 `YYYYMMDD` 維持不自動猜測）執行唯讀預覽。
 - CI smoke 測試旗標（建立並銷毀實際 Tk root、不開檔）：
   ```cmd
   Start_ATEI_GUI.bat --smoke-test

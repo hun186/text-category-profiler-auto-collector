@@ -131,6 +131,13 @@
   2. Ready preflight validates ZIP payloads, taxonomy conflicts, per-member archive destinations, and coordinator `TaskCommitPreviewId` under lock; `execute_gui_commit_plan(plan, confirmed=True)` runs `coord.commit_task` (`TAXONOMY_AND_ARCHIVE` or `ARCHIVE_ONLY`) + best-effort KPI ledger append.
   3. Interrupted transactions (`RECOVERY_REQUIRED`) block new commits and expose background-threaded `prepare_gui_recovery_plan` -> checkbox-confirmed `execute_gui_recovery_plan` (`ABORT_AND_ROLLBACK` or `FINALIZE_PUBLISHED_TASK`).
 
+## Task directory ZIP discovery and archive catalog (ATEI-002 / ATEI-005)
+- `task_discovery` (`classify_zip_file`, `discover_task_directory`, `list_archive_domains_and_topics`, `format_discovery_text`, and CLI `python -m taxonomy_review.task_discovery --dir PATH [--json]`): strictly read-only directory scanner and correlation helper (`FilesModified: false`, `LockFileCreated: false`, `SameTaskVerified: false`, `PayloadIntegrityVerified: false`, `Approved: false`).
+- Rejects parent traversal and symlink/reparse ancestors, skips symlink/reparse entries, bounds scans (`MAX_SCAN_ENTRIES = 512`, `MAX_SCAN_ZIPS = 64`, `MAX_ARCHIVE_DIR_ENTRIES = 512`), and verifies crawler report members (`抓取摘要.txt` up to `MAX_SUMMARY_READ_BYTES`; `抓取結果.csv`/`索引展開結果.csv` up to 16 MiB) via bounded raw streams (`task_zip_plan._member_chunks`) with decoded-length and CRC32 checks.
+- Classifies Stage 1 carefully before Stage 2 (because valid Stage 1 archives contain `#T#[label]/url.txt` link subtrees), marks mixed-marker archives `AMBIGUOUS`, and correlates candidates via `task_pairing` rules (source archive name, crawler record SHA-256, package timestamp). Never auto-recommends when mismatches, ambiguity, truncation, or multiple candidates exist.
+- `list_archive_domains_and_topics` reads plain immediate domain/topic subdirectories under `archive_root` (excluding `#T#[` and 8-digit `YYYYMMDD` directories) without creating directories. GUI exposes `"從資料夾自動偵測 ZIP…"` (auto-filling only unambiguous non-mismatched recommendations, opening an explicit picker modal otherwise, never clobbering on empty results) and editable `領域`/`主題` comboboxes while keeping `任務日期 YYYYMMDD` unguessed.
+
+
 
 
 
