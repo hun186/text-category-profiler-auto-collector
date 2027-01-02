@@ -65,6 +65,7 @@ CRITICAL_FINDING_KINDS = frozenset({
     "STAGE3_UNLABELLED_TXT",
     "NESTED_LABEL_DIRECTORY",
     "MALFORMED_LABEL_DIRECTORY",
+    "ARTICLE_UNREADABLE",
     "ARTICLE_EMPTY_OR_BLANK",
     "ARTICLE_NUL_BYTE",
     "ARTICLE_INVALID_UTF8",
@@ -85,9 +86,11 @@ WARNING_FINDING_KINDS = frozenset({
     "STAGE3_MISSING_CLEANING_RECORD",
     "EMPTY_LABEL_DIRECTORY",
     "SYMLINK_OR_REPARSE_SKIPPED",
+    "UNREADABLE_PATH_SKIPPED",
 })
 
 ARTICLE_ISSUE_KINDS = frozenset({
+    "ARTICLE_UNREADABLE",
     "ARTICLE_EMPTY_OR_BLANK",
     "ARTICLE_NUL_BYTE",
     "ARTICLE_INVALID_UTF8",
@@ -160,13 +163,16 @@ def _check_article_file(path: Path) -> str | None:
     try:
         handle, size = _open_plain_file(path)
     except OSError:
-        return "ARTICLE_INVALID_UTF8"
+        return "ARTICLE_UNREADABLE"
     with handle:
         if size == 0:
             return "ARTICLE_EMPTY_OR_BLANK"
         if size > MAX_ARTICLE_BYTES:
             return "ARTICLE_EXCEEDS_BUDGET"
-        raw = handle.read(MAX_ARTICLE_BYTES + 1)
+        try:
+            raw = handle.read(MAX_ARTICLE_BYTES + 1)
+        except OSError:
+            return "ARTICLE_UNREADABLE"
     if len(raw) > MAX_ARTICLE_BYTES:
         return "ARTICLE_EXCEEDS_BUDGET"
     if b"\x00" in raw:
@@ -221,16 +227,18 @@ def _scan_stage1_dir(stage1_dir: Path, root: Path, budget: list[int], findings: 
     while stack:
         current = stack.pop()
         try:
-            entries = sorted(os.scandir(current), key=lambda e: e.name)
+            with os.scandir(current) as it:
+                entries = sorted(it, key=lambda e: e.name)
         except OSError as exc:
-            _add_finding(findings, "SYMLINK_OR_REPARSE_SKIPPED", _rel_str(current, root), f"unreadable: {exc}")
+            _add_finding(findings, "UNREADABLE_PATH_SKIPPED", _rel_str(current, root), f"scandir: {exc}")
             continue
         for entry in entries:
             _consume_budget(budget)
             path = Path(entry.path)
             try:
                 info = entry.stat(follow_symlinks=False)
-            except OSError:
+            except OSError as exc:
+                _add_finding(findings, "UNREADABLE_PATH_SKIPPED", _rel_str(path, root), f"stat: {exc}")
                 continue
             if _is_reparse_or_link(info):
                 _add_finding(findings, "SYMLINK_OR_REPARSE_SKIPPED", _rel_str(path, root))
@@ -278,15 +286,18 @@ def _scan_label_subtree(
     while stack:
         current, active_label = stack.pop()
         try:
-            entries = sorted(os.scandir(current), key=lambda e: e.name)
-        except OSError:
+            with os.scandir(current) as it:
+                entries = sorted(it, key=lambda e: e.name)
+        except OSError as exc:
+            _add_finding(findings, "UNREADABLE_PATH_SKIPPED", _rel_str(current, root), f"scandir: {exc}")
             continue
         for entry in entries:
             _consume_budget(budget)
             path = Path(entry.path)
             try:
                 info = entry.stat(follow_symlinks=False)
-            except OSError:
+            except OSError as exc:
+                _add_finding(findings, "UNREADABLE_PATH_SKIPPED", _rel_str(path, root), f"stat: {exc}")
                 continue
             if _is_reparse_or_link(info):
                 _add_finding(findings, "SYMLINK_OR_REPARSE_SKIPPED", _rel_str(path, root))
@@ -430,9 +441,10 @@ def _audit_dated_task(
     stage3_dirs: list[Path] = []
 
     try:
-        entries = sorted(os.scandir(task_dir), key=lambda e: e.name)
+        with os.scandir(task_dir) as it:
+            entries = sorted(it, key=lambda e: e.name)
     except OSError as exc:
-        _add_finding(findings, "SYMLINK_OR_REPARSE_SKIPPED", rel_task, f"unreadable: {exc}")
+        _add_finding(findings, "UNREADABLE_PATH_SKIPPED", rel_task, f"scandir: {exc}")
         entries = []
 
     for entry in entries:
@@ -440,7 +452,8 @@ def _audit_dated_task(
         path = Path(entry.path)
         try:
             info = entry.stat(follow_symlinks=False)
-        except OSError:
+        except OSError as exc:
+            _add_finding(findings, "UNREADABLE_PATH_SKIPPED", _rel_str(path, root), f"stat: {exc}")
             continue
         if _is_reparse_or_link(info):
             _add_finding(findings, "SYMLINK_OR_REPARSE_SKIPPED", _rel_str(path, root))
@@ -604,16 +617,18 @@ def audit_archived_corpus(
     while stack:
         current = stack.pop()
         try:
-            entries = sorted(os.scandir(current), key=lambda e: e.name)
+            with os.scandir(current) as it:
+                entries = sorted(it, key=lambda e: e.name)
         except OSError as exc:
-            _add_finding(root_findings, "SYMLINK_OR_REPARSE_SKIPPED", _rel_str(current, root), f"unreadable: {exc}")
+            _add_finding(root_findings, "UNREADABLE_PATH_SKIPPED", _rel_str(current, root), f"scandir: {exc}")
             continue
         for entry in entries:
             _consume_budget(budget)
             path = Path(entry.path)
             try:
                 info = entry.stat(follow_symlinks=False)
-            except OSError:
+            except OSError as exc:
+                _add_finding(root_findings, "UNREADABLE_PATH_SKIPPED", _rel_str(path, root), f"stat: {exc}")
                 continue
             if _is_reparse_or_link(info):
                 _add_finding(root_findings, "SYMLINK_OR_REPARSE_SKIPPED", _rel_str(path, root))

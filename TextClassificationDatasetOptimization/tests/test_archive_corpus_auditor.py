@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 from taxonomy_review import archive_corpus_auditor as aud
@@ -206,6 +207,73 @@ class ArchiveCorpusAuditorTests(unittest.TestCase):
         self.assertIn("STAGE3_UNLABELLED_TXT", lost_skip_kinds)
         self.assertIn("STAGE3_NO_LABEL_DIRECTORIES", lost_skip_kinds)
         self.assertNotIn("ARTICLE_INVALID_UTF8", lost_skip_kinds)
+
+    def test_unreadable_stage3_dir_and_entry_stat_error_reported(self):
+        task_dir = self.arch / "能源" / "不可讀" / "20261211"
+        _make_clean_task(task_dir, label="Grid")
+        locked = task_dir / "3. task_清整結果" / "#T#[Grid]" / "locked_sub"
+        locked.mkdir(parents=True)
+        (locked / "hidden.txt").write_bytes(b"\xff\xfe\x80")
+        real_scandir = os.scandir
+
+        # Case 1: os.scandir raises PermissionError on nested Stage 3 subdir.
+        def scandir_deny_locked(target):
+            if Path(target) == locked:
+                raise PermissionError("denied")
+            return real_scandir(target)
+
+        with mock.patch.object(aud.os, "scandir", side_effect=scandir_deny_locked):
+            report = aud.audit_archived_corpus(
+                self.arch, base_tree=self.tree, base_class=self.cls,
+            )
+        self.assertEqual(report["OverallStatus"], "WARNINGS_ONLY")
+        task = report["Tasks"][0]
+        self.assertEqual(task["Status"], "WARNING")
+        unreadable = [f for f in task["Findings"] if f["Kind"] == "UNREADABLE_PATH_SKIPPED"]
+        self.assertEqual(len(unreadable), 1)
+        self.assertIn("locked_sub", unreadable[0]["Path"])
+
+        # Case 2: entry.stat(follow_symlinks=False) raises PermissionError.
+        class _DeniedEntry:
+            def __init__(self, wrapped):
+                self._wrapped = wrapped
+                self.name = wrapped.name
+                self.path = wrapped.path
+
+            def stat(self, *, follow_symlinks=False):
+                raise PermissionError("stat denied")
+
+        class _ProxyScandir:
+            def __init__(self, inner):
+                self._inner = inner
+
+            def __enter__(self):
+                entries = []
+                for e in self._inner.__enter__():
+                    if Path(e.path) == locked:
+                        entries.append(_DeniedEntry(e))
+                    else:
+                        entries.append(e)
+                return iter(entries)
+
+            def __exit__(self, exc_type, exc, tb):
+                return self._inner.__exit__(exc_type, exc, tb)
+
+        def scandir_proxy_stat_err(target):
+            if Path(target) == locked.parent:
+                return _ProxyScandir(real_scandir(target))
+            return real_scandir(target)
+
+        with mock.patch.object(aud.os, "scandir", side_effect=scandir_proxy_stat_err):
+            report2 = aud.audit_archived_corpus(
+                self.arch, base_tree=self.tree, base_class=self.cls,
+            )
+        self.assertEqual(report2["OverallStatus"], "WARNINGS_ONLY")
+        task2 = report2["Tasks"][0]
+        self.assertEqual(task2["Status"], "WARNING")
+        unreadable2 = [f for f in task2["Findings"] if f["Kind"] == "UNREADABLE_PATH_SKIPPED"]
+        self.assertEqual(len(unreadable2), 1)
+        self.assertIn("locked_sub", unreadable2[0]["Path"])
 
     def test_undated_legacy_label_dir_and_symlink_safety(self):
         legacy = self.arch / "舊分類" / "#T#[Grid]"
