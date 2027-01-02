@@ -151,6 +151,62 @@ class ArchiveCorpusAuditorTests(unittest.TestCase):
         )
         self.assertEqual(report_skip["Summary"]["ArticleContentIssueCount"], 0)
 
+    def test_stage3_unlabelled_txt_and_missing_label_dirs_reported(self):
+        # Legitimate Stage 3 report TXT files outside #T#[label] stay HEALTHY.
+        t_ok = self.arch / "能源" / "正常報告" / "20261208"
+        _make_clean_task(t_ok, label="Grid")
+        s3_ok = t_ok / "3. task_清整結果"
+        (s3_ok / "抓取摘要.txt").write_text("crawler summary", encoding="utf-8")
+        (s3_ok / "文本清校摘要.txt").write_text("cleaning summary", encoding="utf-8")
+        r_ok = aud.audit_archived_corpus(self.arch, base_tree=self.tree, base_class=self.cls)
+        self.assertEqual(r_ok["OverallStatus"], "HEALTHY")
+        self.assertEqual(r_ok["Summary"]["CriticalFindingCount"], 0)
+
+        # Unlabelled invalid-UTF-8 TXT with zero #T#[label] dirs must be CRITICAL.
+        t_lost = self.arch / "能源" / "遺失標籤" / "20261209"
+        s1 = t_lost / "1. task_解壓_除去文本元素據連結檔案"
+        s1.mkdir(parents=True)
+        (s1 / "新增邊.csv").write_text("#母類別,子類別,日期,關係,備註\n", encoding="utf-8")
+        _write_valid_zip(t_lost / "2. task_爬文結果.zip", name="#T#[Grid]/raw.txt")
+        s3_lost = t_lost / "3. task_清整結果"
+        s3_lost.mkdir(parents=True)
+        (s3_lost / "文本清校處理紀錄.csv").write_text("action\nretain\n", encoding="utf-8")
+        (s3_lost / "lost.txt").write_bytes(b"\xff\xfe\x80")
+
+        # Empty Stage 3 dir with no #T#[label] dirs and no TXT files must also be CRITICAL.
+        t_empty = self.arch / "能源" / "空清整" / "20261210"
+        s1e = t_empty / "1. task_解壓_除去文本元素據連結檔案"
+        s1e.mkdir(parents=True)
+        (s1e / "新增邊.csv").write_text("#母類別,子類別,日期,關係,備註\n", encoding="utf-8")
+        _write_valid_zip(t_empty / "2. task_爬文結果.zip", name="#T#[Grid]/raw.txt")
+        s3_empty = t_empty / "3. task_清整結果"
+        s3_empty.mkdir(parents=True)
+        (s3_empty / "文本清校處理紀錄.csv").write_text("action\nretain\n", encoding="utf-8")
+
+        r = aud.audit_archived_corpus(self.arch, base_tree=self.tree, base_class=self.cls, check_article_encoding=True)
+        self.assertEqual(r["OverallStatus"], "CRITICAL_ISSUES")
+        by_path = {t["RelativePath"]: t for t in r["Tasks"]}
+        lost_task = by_path["能源/遺失標籤/20261209"]
+        lost_kinds = {f["Kind"] for f in lost_task["Findings"]}
+        self.assertEqual(lost_task["Status"], "CRITICAL")
+        self.assertIn("STAGE3_UNLABELLED_TXT", lost_kinds)
+        self.assertIn("STAGE3_NO_LABEL_DIRECTORIES", lost_kinds)
+        self.assertIn("ARTICLE_INVALID_UTF8", lost_kinds)
+
+        empty_task = by_path["能源/空清整/20261210"]
+        empty_kinds = {f["Kind"] for f in empty_task["Findings"]}
+        self.assertEqual(empty_task["Status"], "CRITICAL")
+        self.assertIn("STAGE3_NO_LABEL_DIRECTORIES", empty_kinds)
+
+        # Even when skipping encoding checks, structural Stage 3 findings persist.
+        r_skip = aud.audit_archived_corpus(self.arch, base_tree=self.tree, base_class=self.cls, check_article_encoding=False)
+        lost_skip_kinds = {
+            f["Kind"] for f in {t["RelativePath"]: t for t in r_skip["Tasks"]}["能源/遺失標籤/20261209"]["Findings"]
+        }
+        self.assertIn("STAGE3_UNLABELLED_TXT", lost_skip_kinds)
+        self.assertIn("STAGE3_NO_LABEL_DIRECTORIES", lost_skip_kinds)
+        self.assertNotIn("ARTICLE_INVALID_UTF8", lost_skip_kinds)
+
     def test_undated_legacy_label_dir_and_symlink_safety(self):
         legacy = self.arch / "舊分類" / "#T#[Grid]"
         legacy.mkdir(parents=True)

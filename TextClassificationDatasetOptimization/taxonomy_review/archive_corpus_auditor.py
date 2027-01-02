@@ -56,9 +56,13 @@ STAGE1_PREFIX_RE = re.compile(r"^1\.\s+")
 STAGE2_PREFIX_RE = re.compile(r"^2\.\s+")
 STAGE3_PREFIX_RE = re.compile(r"^3\.\s+")
 
+STAGE3_KNOWN_REPORT_TXTS = frozenset({"抓取摘要.txt", "文本清校摘要.txt"})
+
 CRITICAL_FINDING_KINDS = frozenset({
     "STAGE1_LINK_SUBTREE_LEAK",
     "STAGE2_ZIP_INVALID",
+    "STAGE3_NO_LABEL_DIRECTORIES",
+    "STAGE3_UNLABELLED_TXT",
     "NESTED_LABEL_DIRECTORY",
     "MALFORMED_LABEL_DIRECTORY",
     "ARTICLE_EMPTY_OR_BLANK",
@@ -314,14 +318,22 @@ def _scan_label_subtree(
             elif stat.S_ISREG(info.st_mode):
                 if require_cleaning_record and entry.name == CLEANING_RECORD:
                     has_cleaning_record = True
-                if active_label is not None and entry.name.lower().endswith(".txt"):
-                    article_count += 1
-                    label_article_counts[active_label] += 1
-                    if check_article_encoding:
-                        issue = _check_article_file(path)
-                        if issue is not None:
-                            article_issues += 1
-                            _add_finding(findings, issue, _rel_str(path, root))
+                if entry.name.lower().endswith(".txt"):
+                    if active_label is not None:
+                        article_count += 1
+                        label_article_counts[active_label] += 1
+                        if check_article_encoding:
+                            issue = _check_article_file(path)
+                            if issue is not None:
+                                article_issues += 1
+                                _add_finding(findings, issue, _rel_str(path, root))
+                    elif entry.name not in STAGE3_KNOWN_REPORT_TXTS:
+                        _add_finding(findings, "STAGE3_UNLABELLED_TXT", _rel_str(path, root), entry.name)
+                        if check_article_encoding:
+                            issue = _check_article_file(path)
+                            if issue is not None:
+                                article_issues += 1
+                                _add_finding(findings, issue, _rel_str(path, root))
 
     for label, rel_path in label_dirs:
         if label_article_counts.get(label, 0) == 0:
@@ -331,6 +343,7 @@ def _scan_label_subtree(
         "HasCleaningRecord": has_cleaning_record,
         "ArticleCount": article_count,
         "ArticleIssues": article_issues,
+        "LabelDirCount": len(label_dirs),
         "Labels": dict(sorted(label_article_counts.items())),
         "AllSeenLabels": sorted(seen_labels),
     }
@@ -475,6 +488,7 @@ def _audit_dated_task(
     has_cleaning_record = False
     article_count = 0
     article_issues = 0
+    stage3_label_dir_count = 0
     seen_labels: set[str] = set()
     label_counts: Counter[str] = Counter()
     if not stage3_dirs:
@@ -494,11 +508,14 @@ def _audit_dated_task(
             has_cleaning_record = has_cleaning_record or res3["HasCleaningRecord"]
             article_count += res3["ArticleCount"]
             article_issues += res3["ArticleIssues"]
+            stage3_label_dir_count += res3["LabelDirCount"]
             seen_labels.update(res3["AllSeenLabels"])
             for lbl, cnt in res3["Labels"].items():
                 label_counts[lbl] += cnt
         if not has_cleaning_record:
             _add_finding(findings, "STAGE3_MISSING_CLEANING_RECORD", _rel_str(stage3_dirs[0], root))
+        if stage3_label_dir_count == 0:
+            _add_finding(findings, "STAGE3_NO_LABEL_DIRECTORIES", _rel_str(stage3_dirs[0], root))
 
     _check_labels_against_baseline(
         sorted(seen_labels),
