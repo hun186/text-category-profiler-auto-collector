@@ -177,10 +177,17 @@ class ArchiveCorpusAuditorTests(unittest.TestCase):
 
     def test_render_audit_html_escapes_xss_and_never_includes_prose(self):
         secret_prose = "SUPER_SECRET_PROSE_TOKEN_98765"
-        task_dir = self.arch / "Domain<script>" / "Topic&1" / "20261206"
-        _make_clean_task(task_dir, label="BadLabel<img src=x onerror=alert(1)>", article_text=secret_prose)
+        task_dir = self.arch / "Domain&1" / "Topic'2" / "20261206"
+        _make_clean_task(task_dir, label="BadLabel&Co", article_text=secret_prose)
         report = aud.audit_archived_corpus(
             self.arch, base_tree=self.tree, base_class=self.cls,
+        )
+        # Inject angle-bracket XSS payloads directly into report fields so the
+        # test also runs on Windows (where `<`/`>` are forbidden in paths).
+        report["ArchiveRoot"] = r"C:\arch\<script>alert(1)</script>"
+        report["Tasks"][0]["RelativePath"] = "Domain<script>/Topic&1/20261206"
+        report["LabelAlignment"]["NotInTopicTree"][0]["ArchivedLabel"] = (
+            "BadLabel<img src=x onerror=alert(1)>"
         )
         html_doc = aud.render_audit_html(report)
         self.assertNotIn(secret_prose, html_doc)
@@ -188,8 +195,11 @@ class ArchiveCorpusAuditorTests(unittest.TestCase):
         self.assertNotIn("<img src=x", html_doc)
         self.assertIn("&lt;script&gt;", html_doc)
         self.assertIn("&lt;img src=x onerror=alert(1)&gt;", html_doc)
+        self.assertIn("Topic&amp;1", html_doc)
 
     def test_real_repo_archive_and_baseline_read_only_smoke(self):
+        if not DEFAULT_ARCHIVE_ROOT.is_dir():
+            self.skipTest("ChatGPT提供/ is not present in this checkout (e.g., sparse Hosted CI)")
         lock_file = DEFAULT_TREE.parent / ".atei-pair-writer.lock"
         existed_before = lock_file.exists()
         report = aud.audit_archived_corpus(
