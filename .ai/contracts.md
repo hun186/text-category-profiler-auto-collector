@@ -143,9 +143,8 @@
 - Health audit runs iterative Tarjan SCC for hierarchy cycles (no recursion limits), plus self-loops, exact duplicate edges, case-insensitive collisions, trailing/leading whitespace endpoints, blank-relation edges, missing metadata (informational), and orphan ClassTable rows.
 - Subgraph builder enforces bounded BFS depth/node limits (`MAX_SUBGRAPH_NODES = 250`), reuses `taxonomy_topology_view.layout_topology_graph`, and renders XSS-safe offline HTML (`render_baseline_subgraph_html`, honest baseline legend) opened via zero-disk-write loopback preview (`open_html_in_browser`).
 
-
-
-
-
-
-
+## Read-only archived corpus health and label alignment auditor (ATEI-002 / ATEI-005)
+- `archive_corpus_auditor` (`audit_archived_corpus`, `format_audit_text`, `render_audit_html`, `open_archive_auditor_window`, and CLI `python -m taxonomy_review.archive_corpus_auditor`): strictly read-only corpus and baseline alignment auditor (`FilesModified: false`, `LockFileCreated: false`, `Approved: false`).
+- Captures baseline CSV bytes exclusively through `backup_inspector._capture_live_pair_readonly` (no-create writer lock, symlink/reparse rejection, double-read stability check, canonical `VersionId`); never follows symlinks or Windows reparse points (`stat.S_ISLNK` / `FILE_ATTRIBUTE_REPARSE_POINT`).
+- Audits multi-level nested `domain/.../YYYYMMDD` tasks across Stage 1 (verifies `文本元素據連結檔案` and `#T#[label]` link-subtree exclusion, checks CSV/report presence), Stage 2 (unextracted ZIP header readability without decompression), and Stage 3 (`#T#[label]` article structure, optional UTF-8/NUL/empty/small-file encoding checks), reporting undated legacy `#T#[label]` directories separately without guessing dates.
+- Aligns discovered corpus labels against the captured baseline TopicTree (exact match, case-insensitive mismatch, missing from graph) and reports missing ClassTable metadata as informational only. Never logs or emits private article prose, and renders XSS-safe HTML dashboards opened exclusively via zero-disk-write loopback preview (`open_html_in_browser`).

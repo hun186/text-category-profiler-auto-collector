@@ -431,7 +431,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "snapshot_inspector_button", "topology_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "archive_auditor_button", "snapshot_inspector_button", "topology_button",
             "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -628,7 +628,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "snapshot_inspector_button", "topology_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "archive_auditor_button", "snapshot_inspector_button", "topology_button",
             "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -709,7 +709,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "snapshot_inspector_button", "topology_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "archive_auditor_button", "snapshot_inspector_button", "topology_button",
             "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -783,7 +783,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "snapshot_inspector_button", "topology_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "archive_auditor_button", "snapshot_inspector_button", "topology_button",
             "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -845,7 +845,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "snapshot_inspector_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "archive_auditor_button", "snapshot_inspector_button",
             "topology_button", "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -930,7 +930,7 @@ class GuiAdapterTests(unittest.TestCase):
         for name in (
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
-            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button", "baseline_explorer_button", "archive_auditor_button",
             "snapshot_inspector_button", "topology_button", "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -1107,7 +1107,7 @@ class GuiAdapterTests(unittest.TestCase):
             "start", "commit_button", "clear", "root_button", "runtime_button",
             "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
             "discover_button", "merge_preview_button", "backup_inspector_button",
-            "baseline_explorer_button", "snapshot_inspector_button", "topology_button",
+            "baseline_explorer_button", "archive_auditor_button", "snapshot_inspector_button", "topology_button",
             "progress",
         ):
             setattr(win, name, FakeWidget())
@@ -1126,4 +1126,55 @@ class GuiAdapterTests(unittest.TestCase):
             win.show_baseline_explorer()
             opener.assert_not_called()
 
+    def test_show_archive_auditor_and_set_busy(self):
+        class FakeVar:
+            def __init__(self, val=""):
+                self.val = val
 
+            def get(self):
+                return self.val
+
+        class FakeWidget:
+            def __init__(self):
+                self.state = None
+
+            def configure(self, **kw):
+                if "state" in kw:
+                    self.state = kw["state"]
+
+            def start(self, *_args):
+                pass
+
+            def stop(self):
+                pass
+
+        win = object.__new__(task_gui.ReviewWindow)
+        win.root = object()
+        win.busy = False
+        win.write_in_progress = False
+        win.last_report = None
+        win.select_buttons = []
+        win.archive_inputs = []
+        win.archive_root = FakeVar("/arch/root")
+        for name in (
+            "start", "commit_button", "clear", "root_button", "runtime_button",
+            "copy_tab_button", "kpi_button", "diag_button", "snapshot_button",
+            "discover_button", "merge_preview_button", "backup_inspector_button",
+            "baseline_explorer_button", "archive_auditor_button",
+            "snapshot_inspector_button", "topology_button", "progress",
+        ):
+            setattr(win, name, FakeWidget())
+
+        win.set_busy(True)
+        self.assertEqual(win.archive_auditor_button.state, "disabled")
+        win.set_busy(False)
+        self.assertEqual(win.archive_auditor_button.state, "normal")
+
+        with patch.object(task_gui, "open_archive_auditor_window") as opener:
+            win.show_archive_auditor()
+            opener.assert_called_once_with(win.root, archive_root="/arch/root")
+
+        with patch.object(task_gui, "open_archive_auditor_window") as opener:
+            win.busy = True
+            win.show_archive_auditor()
+            opener.assert_not_called()
