@@ -275,6 +275,23 @@ class ArchiveCorpusAuditorTests(unittest.TestCase):
         self.assertEqual(len(unreadable2), 1)
         self.assertIn("locked_sub", unreadable2[0]["Path"])
 
+    def test_duplicate_label_dir_one_empty_reports_empty_directory(self):
+        task_dir = self.arch / "能源" / "重複標籤" / "20261212"
+        _make_clean_task(task_dir, label="Grid")
+        empty_dup = task_dir / "3. task_清整結果" / "other-package" / "#T#[Grid]"
+        empty_dup.mkdir(parents=True)
+
+        report = aud.audit_archived_corpus(
+            self.arch, base_tree=self.tree, base_class=self.cls,
+        )
+        self.assertEqual(report["OverallStatus"], "WARNINGS_ONLY")
+        task = report["Tasks"][0]
+        self.assertEqual(task["Status"], "WARNING")
+        self.assertEqual(task["ArticleCount"], 1)
+        empty_findings = [f for f in task["Findings"] if f["Kind"] == "EMPTY_LABEL_DIRECTORY"]
+        self.assertEqual(len(empty_findings), 1)
+        self.assertIn("other-package/#T#[Grid]", empty_findings[0]["Path"])
+
     def test_undated_legacy_label_dir_and_symlink_safety(self):
         legacy = self.arch / "舊分類" / "#T#[Grid]"
         legacy.mkdir(parents=True)

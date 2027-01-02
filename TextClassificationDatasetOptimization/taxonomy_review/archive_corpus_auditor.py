@@ -275,16 +275,20 @@ def _scan_label_subtree(
     article_count = 0
     article_issues = 0
     label_article_counts: Counter[str] = Counter()
+    dir_article_counts: Counter[str] = Counter()
     seen_labels: set[str] = set()
     label_dirs: list[tuple[str, str]] = []
 
-    stack: list[tuple[Path, str | None]] = [(start_dir, initial_label)]
     if initial_label is not None:
+        init_rel = _rel_str(start_dir, root)
+        stack: list[tuple[Path, str | None, str | None]] = [(start_dir, initial_label, init_rel)]
         seen_labels.add(initial_label)
-        label_dirs.append((initial_label, _rel_str(start_dir, root)))
+        label_dirs.append((initial_label, init_rel))
+    else:
+        stack = [(start_dir, None, None)]
 
     while stack:
-        current, active_label = stack.pop()
+        current, active_label, active_label_dir_rel = stack.pop()
         try:
             with os.scandir(current) as it:
                 entries = sorted(it, key=lambda e: e.name)
@@ -314,18 +318,19 @@ def _scan_label_subtree(
                         )
                         continue
                     label = match.group(1)
+                    dir_rel = _rel_str(path, root)
                     if active_label is not None:
                         _add_finding(
                             findings,
                             "NESTED_LABEL_DIRECTORY",
-                            _rel_str(path, root),
+                            dir_rel,
                             f"{active_label}/{label}",
                         )
                     seen_labels.add(label)
-                    label_dirs.append((label, _rel_str(path, root)))
-                    stack.append((path, label))
+                    label_dirs.append((label, dir_rel))
+                    stack.append((path, label, dir_rel))
                 else:
-                    stack.append((path, active_label))
+                    stack.append((path, active_label, active_label_dir_rel))
             elif stat.S_ISREG(info.st_mode):
                 if require_cleaning_record and entry.name == CLEANING_RECORD:
                     has_cleaning_record = True
@@ -333,6 +338,8 @@ def _scan_label_subtree(
                     if active_label is not None:
                         article_count += 1
                         label_article_counts[active_label] += 1
+                        if active_label_dir_rel is not None:
+                            dir_article_counts[active_label_dir_rel] += 1
                         if check_article_encoding:
                             issue = _check_article_file(path)
                             if issue is not None:
@@ -347,7 +354,7 @@ def _scan_label_subtree(
                                 _add_finding(findings, issue, _rel_str(path, root))
 
     for label, rel_path in label_dirs:
-        if label_article_counts.get(label, 0) == 0:
+        if dir_article_counts.get(rel_path, 0) == 0:
             _add_finding(findings, "EMPTY_LABEL_DIRECTORY", rel_path, label)
 
     return {
