@@ -338,6 +338,63 @@ class ArchiveCorpusAuditorTests(unittest.TestCase):
         self.assertIn("&lt;img src=x onerror=alert(1)&gt;", html_doc)
         self.assertIn("Topic&amp;1", html_doc)
 
+    def test_render_audit_html_and_text_include_legacy_and_root_findings(self):
+        secret_prose = "LEGACY_SECRET_PROSE_424242"
+        legacy = self.arch / "舊分類" / "#T#[Grid]"
+        legacy.mkdir(parents=True)
+        (legacy / "broken.txt").write_bytes(b"\xff\xfe\x80")
+        (legacy / "ok.txt").write_text(secret_prose, encoding="utf-8")
+        locked_root = self.arch / "locked_root_dir"
+        locked_root.mkdir()
+        real_scandir = os.scandir
+
+        def scandir_deny_root(target):
+            if Path(target) == locked_root:
+                raise PermissionError("root denied")
+            return real_scandir(target)
+
+        with mock.patch.object(aud.os, "scandir", side_effect=scandir_deny_root):
+            report = aud.audit_archived_corpus(
+                self.arch, base_tree=self.tree, base_class=self.cls,
+            )
+
+        self.assertEqual(report["OverallStatus"], "CRITICAL_ISSUES")
+        html_doc = aud.render_audit_html(report)
+        text_doc = aud.format_audit_text(report)
+        self.assertNotIn(secret_prose, html_doc)
+        self.assertNotIn(secret_prose, text_doc)
+        for token in (
+            "ARTICLE_INVALID_UTF8",
+            "舊分類/#T#[Grid]",
+            "broken.txt",
+            "UNREADABLE_PATH_SKIPPED",
+            "locked_root_dir",
+        ):
+            self.assertIn(token, html_doc)
+        for token in (
+            "ARTICLE_INVALID_UTF8",
+            "舊分類/#T#[Grid]",
+            "UNREADABLE_PATH_SKIPPED",
+            "locked_root_dir",
+        ):
+            self.assertIn(token, text_doc)
+
+        # Ensure XSS payloads in RootFindings and UndatedLegacyDirs are escaped.
+        report["RootFindings"][0]["Path"] = "root/<script>alert(1)</script>"
+        report["RootFindings"][0]["Detail"] = "err<script>alert(2)</script>"
+        report["UndatedLegacyDirs"][0]["RelativePath"] = "legacy/<script>alert(3)</script>"
+        xss_html = aud.render_audit_html(report)
+        self.assertNotIn("<script>", xss_html)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", xss_html)
+        self.assertIn("&lt;script&gt;alert(2)&lt;/script&gt;", xss_html)
+        self.assertIn("&lt;script&gt;alert(3)&lt;/script&gt;", xss_html)
+
+        # Blank/whitespace archive_root must fail closed instead of scanning CWD.
+        with self.assertRaises(aud.ArchiveAuditError):
+            aud._validate_plain_dir("")
+        with self.assertRaises(aud.ArchiveAuditError):
+            aud.audit_archived_corpus("   ", base_tree=self.tree, base_class=self.cls)
+
     def test_real_repo_archive_and_baseline_read_only_smoke(self):
         if not DEFAULT_ARCHIVE_ROOT.is_dir():
             self.skipTest("ChatGPT提供/ is not present in this checkout (e.g., sparse Hosted CI)")

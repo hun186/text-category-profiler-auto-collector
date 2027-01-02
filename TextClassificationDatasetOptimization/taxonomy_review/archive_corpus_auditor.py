@@ -110,6 +110,8 @@ def _is_reparse_or_link(info: os.stat_result) -> bool:
 
 
 def _validate_plain_dir(path: str | Path) -> Path:
+    if not str(path).strip():
+        raise ArchiveAuditError("archive root must not be empty")
     raw = Path(path)
     if ".." in raw.parts:
         raise ArchiveAuditError("archive root must not contain parent traversal")
@@ -832,6 +834,24 @@ def format_audit_text(report: dict) -> str:
             kind_str = ", ".join(f"{k}×{v}" for k, v in sorted(kinds.items()))
             lines.append(f"  - [{t['Status']}] {t['RelativePath']}（{t['ArticleCount']} 篇）：{kind_str}")
 
+    problem_legacy = [
+        d for d in report.get("UndatedLegacyDirs", [])
+        if d["CriticalCount"] > 0 or d["WarningCount"] > 0
+    ]
+    if problem_legacy:
+        lines.append(f"\n【待檢視未標日期舊版目錄（{len(problem_legacy)}）】")
+        for d in problem_legacy[:40]:
+            sev = "CRITICAL" if d["CriticalCount"] > 0 else "WARNING"
+            kinds = Counter(f["Kind"] for f in d.get("Findings", []) if f["Severity"] != "INFO")
+            kind_str = ", ".join(f"{k}×{v}" for k, v in sorted(kinds.items()))
+            lines.append(f"  - [{sev}] {d['RelativePath']}（{d['ArticleCount']} 篇）：{kind_str}")
+
+    root_findings = report.get("RootFindings", [])
+    if root_findings:
+        lines.append(f"\n【根目錄掃描異常（{len(root_findings)}）】")
+        for f in root_findings[:40]:
+            lines.append(f"  - [{f['Severity']}] {f['Kind']} — {f['Path']}")
+
     lines.append("\n本報告僅供唯讀健檢，未建立鎖檔、未讀取或輸出文章內文，亦未修改任何檔案。")
     return "\n".join(lines)
 
@@ -885,6 +905,48 @@ def render_audit_html(report: dict) -> str:
         )
     task_table_body = "".join(task_rows) or '<tr><td colspan="7">尚無日期任務</td></tr>'
 
+    root_findings = report.get("RootFindings", [])
+    root_rows = []
+    for f in root_findings:
+        sev = f.get("Severity", "INFO")
+        color = {"CRITICAL": "#D93025", "WARNING": "#E37400", "INFO": "#5F6368"}.get(sev, "#5F6368")
+        root_rows.append(
+            "<tr>"
+            f'<td><span class="badge" style="background:{color}">{html.escape(str(sev))}</span></td>'
+            f"<td>{html.escape(str(f.get('Kind', '')))}</td>"
+            f"<td>{html.escape(str(f.get('Path', '')))}</td>"
+            f"<td>{html.escape(str(f.get('Detail', '') or '—'))}</td>"
+            "</tr>"
+        )
+    root_table_body = "".join(root_rows) or '<tr><td colspan="4">無根目錄掃描異常</td></tr>'
+
+    legacy_dirs = report.get("UndatedLegacyDirs", [])
+    legacy_rows = []
+    for d in legacy_dirs:
+        if d["CriticalCount"] > 0:
+            st, color = "CRITICAL", "#D93025"
+        elif d["WarningCount"] > 0:
+            st, color = "WARNING", "#E37400"
+        else:
+            st, color = "HEALTHY", "#1E8E3E"
+        non_info = [f for f in d.get("Findings", []) if f.get("Severity") != "INFO"]
+        kinds = Counter(f["Kind"] for f in non_info)
+        kind_summary = ", ".join(f"{k}×{v}" for k, v in sorted(kinds.items()))
+        sample_paths = ", ".join(str(f.get("Path", "")) for f in non_info[:5] if f.get("Path"))
+        detail = f"{kind_summary}（{sample_paths}）" if (kind_summary and sample_paths) else (kind_summary or "—")
+        legacy_rows.append(
+            "<tr>"
+            f'<td><span class="badge" style="background:{color}">{html.escape(st)}</span></td>'
+            f"<td>{html.escape(str(d.get('RelativePath', '')))}</td>"
+            f"<td>{html.escape(str(d.get('Label', '')))}</td>"
+            f"<td style='text-align:right'>{int(d['ArticleCount'])}</td>"
+            f"<td style='text-align:right'>{int(d['CriticalCount'])}</td>"
+            f"<td style='text-align:right'>{int(d['WarningCount'])}</td>"
+            f"<td>{html.escape(detail)}</td>"
+            "</tr>"
+        )
+    legacy_table_body = "".join(legacy_rows) or '<tr><td colspan="7">尚無未標日期舊版目錄</td></tr>'
+
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -922,6 +984,16 @@ def render_audit_html(report: dict) -> str:
 <table>
   <thead><tr><th>狀態</th><th>任務路徑</th><th>篇數</th><th>標籤數</th><th>重大</th><th>警告</th><th>發現摘要</th></tr></thead>
   <tbody>{task_table_body}</tbody>
+</table>
+<h2>根目錄掃描異常（{len(root_findings)}）</h2>
+<table>
+  <thead><tr><th>嚴重度</th><th>類型</th><th>路徑</th><th>說明</th></tr></thead>
+  <tbody>{root_table_body}</tbody>
+</table>
+<h2>未標日期舊版 #T#[label] 目錄（{len(legacy_dirs)}）</h2>
+<table>
+  <thead><tr><th>狀態</th><th>目錄路徑</th><th>標籤</th><th>篇數</th><th>重大</th><th>警告</th><th>發現與受影響路徑</th></tr></thead>
+  <tbody>{legacy_table_body}</tbody>
 </table>
 <p style="font-size:12px;color:#5F6368">本報告由零落盤唯讀健檢產生，未修改任何檔案、未建立鎖檔，且不含文章內文。</p>
 </body>
@@ -1046,6 +1118,16 @@ def open_archive_auditor_window(
                 task_lines.append(
                     f"[{t['Status']:8s}] {t['RelativePath']} | 正文 {t['ArticleCount']} | 標籤 {t['LabelCount']} | {detail}"
                 )
+            for d in value.get("UndatedLegacyDirs", []):
+                if d["CriticalCount"] > 0 or d["WarningCount"] > 0:
+                    st = "CRITICAL" if d["CriticalCount"] > 0 else "WARNING"
+                    kinds = Counter(f["Kind"] for f in d.get("Findings", []) if f["Severity"] != "INFO")
+                    detail = ", ".join(f"{k}×{v}" for k, v in sorted(kinds.items()))
+                    task_lines.append(
+                        f"[{st:8s}] [舊版] {d['RelativePath']} | 正文 {d['ArticleCount']} | {detail}"
+                    )
+            for f in value.get("RootFindings", []):
+                task_lines.append(f"[{f['Severity']:8s}] [根目錄] {f['Kind']} | {f['Path']}")
             set_text(tasks_text, "\n".join(task_lines) or "尚無日期任務。")
 
             la = value["LabelAlignment"]
@@ -1068,6 +1150,9 @@ def open_archive_auditor_window(
             state["report"] = None
             status_var.set(f"健檢失敗：{value}")
             set_text(summary_text, f"無法執行歸檔語料健檢：\n{value}")
+            set_text(tasks_text, "")
+            set_text(labels_text, "")
+            set_text(json_text, "")
 
     rescan_btn.configure(command=start_scan)
     browser_btn.configure(command=open_browser)
