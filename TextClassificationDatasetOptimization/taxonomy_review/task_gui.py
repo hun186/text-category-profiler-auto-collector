@@ -14,6 +14,7 @@ from taxonomy_review.archive_path_preview import (
     DEFAULT_ARCHIVE_ROOT, plan_archive_paths, verify_member_destinations,
 )
 from taxonomy_review import gui_execution_service as exec_svc
+from taxonomy_review.archive_corpus_auditor import open_archive_auditor_window
 from taxonomy_review.backup_inspector import open_backup_inspector_window
 from taxonomy_review.baseline_taxonomy_explorer import open_baseline_explorer_window
 from taxonomy_review.kpi_report import open_kpi_window
@@ -692,6 +693,10 @@ class ReviewWindow:
             dest_tools_row2, text="瀏覽現行基準分類表…", command=self.show_baseline_explorer,
         )
         self.baseline_explorer_button.pack(side="left")
+        self.archive_auditor_button = ttk.Button(
+            dest_tools_row2, text="歸檔語料健檢…", command=self.show_archive_auditor,
+        )
+        self.archive_auditor_button.pack(side="left", padx=(8, 0))
         actions = ttk.Frame(frame)
         actions.grid(row=6, column=0, columnspan=3, sticky="ew")
         self.start = ttk.Button(actions, text="執行唯讀審核預覽", command=self.begin)
@@ -913,6 +918,11 @@ class ReviewWindow:
             return
         open_baseline_explorer_window(self.root)
 
+    def show_archive_auditor(self):
+        if self.busy:
+            return
+        open_archive_auditor_window(self.root, archive_root=self.archive_root.get())
+
     def set_busy(self, busy, *, writing=False):
         self.busy = busy
         self.write_in_progress = bool(busy and writing)
@@ -922,7 +932,7 @@ class ReviewWindow:
             self.kpi_button, self.diag_button, self.discover_button,
             self.snapshot_button, self.snapshot_inspector_button,
             self.merge_preview_button, self.backup_inspector_button,
-            self.baseline_explorer_button,
+            self.baseline_explorer_button, self.archive_auditor_button,
             *self.archive_inputs,
         ]:
             button.configure(state="disabled" if busy else "normal")
